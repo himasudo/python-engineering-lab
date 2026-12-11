@@ -18,6 +18,9 @@ class ReviewMetadata(unittest.TestCase):
         self.assertEqual(summary['historical']['baseline_commit'], 'd14e9b4')
         self.assertEqual(summary['historical']['data'], json.loads((ROOT/'evidence/summary.json').read_text()))
         self.assertNotIn('application_tests', summary['current'], 'inventory must not invent test outcomes')
+        latest = ROOT/'evidence/review-followup/verification.json'
+        if latest.exists():
+            self.assertEqual(summary['current']['recorded_verification'], json.loads(latest.read_text()))
 
     def test_acceptance_rejects_missing_review_dimensions_and_wrong_destinations(self):
         spec = json.loads(ar.SPEC.read_text())

@@ -45,11 +45,11 @@ Milestone 8 added `evidence/gap-probes.json` (29 measured probes) across A to G;
 
 ## Verification scope
 
-- Current Python suite: evidence/remediation/python-tests.log (203 run, 7 tool-dependent skips).
-- Current complete JavaScript suite: evidence/remediation/javascript-tests.log (52 passing). `npm test` discovers all test files.
+- Current Python suite: evidence/review-followup/python-tests.log (204 run, 7 tool-dependent skips).
+- Current complete JavaScript suite: evidence/review-followup/javascript-tests.log (53 passing). `npm test` discovers all test files.
 - All 25 fixed build cases rerun without replacing inherited captures: evidence/remediation/workbench/verification.json. Individual inherited phase outcomes are compared; this does not prove full semantic equivalence.
 - Exact-runtime, import, dependency, data/tool and compatibility assertions: their individual evidence collections.
-- HTTP APIs, rendered internal destinations and a live edited build: evidence/remediation/http/verification.json. Node rendering/handler stubs do not constitute browser verification.
+- Latest HTTP APIs, rendered internal destinations and a live edited build: evidence/review-followup/http/verification.json. The follow-up also records a real native build with compiler tools outside the default PATH (evidence/review-followup/native-toolchain.json). Node rendering/handler stubs do not constitute browser verification.
 - Browser verification: evidence/browser-qa-v2.json is historical. The current review could not execute an actual browser; responsive layout, accessibility, keyboard navigation and browser-console/network inspection remain unverified.
 
 Passing these checks verifies particular software/evidence contracts. It does not certify every explanation as exhaustive, establish learner mastery or represent a formal accessibility audit.

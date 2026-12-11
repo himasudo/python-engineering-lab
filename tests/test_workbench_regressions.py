@@ -1,12 +1,14 @@
 """Execute real builds: editor identity and inherited configuration must not falsify results."""
 import os
+import shlex
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import server
-from workbench.runner import ROOT, build_case
+from workbench.runner import ROOT, build_case, native_toolchain
 
 SPECIMEN = (ROOT / 'specimen/pyproject.toml').read_text()
 
@@ -29,7 +31,8 @@ class BuildRegressions(unittest.TestCase):
             self.assertEqual(Path(result['target_identity']['prefix']), Path(result['commands'][0]['command'][-1]))
             self.assertTrue(all(c['exit_code'] == 0 for c in result['commands']), result['phase_exit_codes'])
             for command in result['commands']:
-                env = command['environment_overrides']
+                env = command['environment']
+                self.assertNotIn('environment_overrides', command)
                 self.assertEqual(env['PIP_CONFIG_FILE'], os.devnull)
                 self.assertNotIn('PIP_TARGET', env)
                 self.assertNotEqual(env['HOME'], str(home))
@@ -53,3 +56,23 @@ class BuildRegressions(unittest.TestCase):
         self.assertNotIn('wheel', result['setuptools'])
         self.assertIn('egg_base', ' '.join(result['errors']))
         self.assertNotIn('would hold metadata', ' '.join(result['warnings']))
+
+    def test_native_compiler_outside_default_path_builds_without_host_flags(self):
+        gcc, gxx = shutil.which('gcc'), shutil.which('g++')
+        if not gcc or not gxx:
+            self.skipTest('GCC and G++ required for the nonstandard toolchain regression')
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary) / 'compiler tools'
+            directory.mkdir()
+            (directory/'gcc').symlink_to(gcc)
+            (directory/'g++').symlink_to(gxx)
+            with patch.dict(os.environ, {'PATH':str(directory), 'CC':'missing-compiler', 'CFLAGS':'--invalid-host-flag'}):
+                tools = native_toolchain()
+                self.assertEqual(shlex.split(tools['CC']), [str(directory/'gcc')])
+                result = build_case('native-extension')
+            self.assertEqual(result['phase_exit_codes']['build wheel'], 0)
+            self.assertEqual(result['phase_exit_codes']['import/application probe'], 0)
+            self.assertEqual(result['phase_exit_codes']['native wrong initialization symbol (expected failure)'], 1)
+            for command in result['commands']:
+                self.assertEqual(command['environment']['CC'], tools['CC'])
+                self.assertNotIn('CFLAGS', command['environment'])

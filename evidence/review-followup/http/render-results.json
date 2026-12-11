@@ -1,0 +1,1217 @@
+{
+  "kind": "ASSISTANT_RUN Node render-function inspection; no browser or layout engine",
+  "count": 683,
+  "errors": [],
+  "hashErrors": [],
+  "links": [
+    "#depth/execution",
+    "#depth/imports",
+    "#depth/packaging",
+    "#depth/dependencies",
+    "#depth/integration",
+    "#depth/execution/a02-the-shell-prepares-arguments-and-resource-destinations",
+    "#depth/execution/a01-establish-the-layers-before-following-a-command",
+    "#depth/execution/a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies",
+    "#depth/execution/a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations",
+    "#depth/execution/a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs",
+    "#depth/execution/a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts",
+    "#depth/execution/a07-a-code-object-is-a-description-a-function-binds-it-to-an-environment",
+    "#depth/execution/a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects",
+    "#depth/execution/a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type",
+    "#depth/execution/a10-builtins-and-extensions-cross-an-interface-boundary",
+    "#depth/execution/a11-object-headers-payloads-and-container-references-are-concrete-layouts",
+    "#depth/execution/a12-reference-ownership-explains-lifetime-more-precisely-than-variable-counts",
+    "#depth/execution/a13-cyclic-collection-uses-graph-information-beyond-raw-reference-counts",
+    "#depth/execution/a14-pymalloc-native-allocation-and-os-mappings-have-different-granularities",
+    "#depth/execution/a15-use-the-source-and-experiments-together-to-defend-an-explanation",
+    "#depth/execution/a16-read-the-exact-baseline-measurements-including-what-changed-under-observation",
+    "#depth/execution/a17-decode-the-measured-native-instructions-without-confusing-their-addresses-with-python-state",
+    "#depth/execution/a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls",
+    "#depth/execution/a19-import-system-calls-and-the-two-kinds-of-pyc-validation",
+    "#depth/execution/a20-python-frames-and-c-frames-measured-with-gdb-and-strace-k",
+    "#depth/execution/a21-from-bytes-100-to-an-mmap-pymalloc-glibc-and-the-kernel",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+    "#depth/execution/a23-the-shell-s-path-lookup-one-process-s-map-and-cpython-s-own-machine-code-measured",
+    "#depth/execution/a24-interpreter-and-thread-state-as-objects-with-ids-measured",
+    "#depth/execution/a25-other-implementations-of-the-language-what-carries-over-not-executed-here",
+    "#depth/execution/a26-fetching-a-bytecode-instruction-is-a-native-control-flow-operation",
+    "#depth/execution/a27-loading-an-extension-and-calling-its-c-function-are-different-transitions",
+    "#experiments/execution",
+    "#walks/cli-runtime",
+    "#workbench",
+    "#resolution",
+    "#depth/execution/a01-establish-the-layers-before-following-a-command?anchor=prerequisites-and-vocabulary",
+    "#depth/execution/a01-establish-the-layers-before-following-a-command?anchor=a-controlled-starting-specimen",
+    "#depth/execution/a02-the-shell-prepares-arguments-and-resource-destinations?anchor=actor-input-and-state",
+    "#depth/execution/a02-the-shell-prepares-arguments-and-resource-destinations?anchor=process-creation-versus-program-replacement",
+    "#depth/execution/a02-the-shell-prepares-arguments-and-resource-destinations?anchor=verification-and-limits",
+    "#depth/execution/a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies?anchor=what-is-in-the-executable",
+    "#depth/execution/a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies?anchor=dynamic-linker-state-and-side-effects",
+    "#depth/execution/a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies?anchor=failures-you-can-locate",
+    "#depth/execution/a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations?anchor=refresher-covered-in-the-memory-systems-lab",
+    "#depth/execution/a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations?anchor=python-bridge-which-layer-issues-the-mapping",
+    "#depth/execution/a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations?anchor=controlled-observation",
+    "#depth/execution/a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs?anchor=data-structures-and-ownership",
+    "#depth/execution/a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs?anchor=startup-paths-and-script-selection",
+    "#depth/execution/a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs?anchor=version-sensitive-boundary",
+    "#depth/execution/a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts?anchor=file-to-ast-source-path",
+    "#depth/execution/a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts?anchor=tokenization-and-parsing",
+    "#depth/execution/a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts?anchor=ast-to-code-compiler-path",
+    "#depth/execution/a07-a-code-object-is-a-description-a-function-binds-it-to-an-environment?anchor=concrete-fields-and-lifetimes",
+    "#depth/execution/a07-a-code-object-is-a-description-a-function-binds-it-to-an-environment?anchor=frames-and-exceptions-preserve-different-information",
+    "#depth/execution/a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects?anchor=inspect-the-pinned-structure",
+    "#depth/execution/a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects?anchor=controlled-call-state-experiment",
+    "#depth/execution/a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects?anchor=native-stack-versus-python-frame-stack",
+    "#depth/execution/a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type?anchor=base-execution-model",
+    "#depth/execution/a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type?anchor=specialization-is-conditional-execution-machinery",
+    "#depth/execution/a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type?anchor=arbitrary-precision-integers-and-native-instructions",
+    "#depth/execution/a10-builtins-and-extensions-cross-an-interface-boundary?anchor=calling-native-code",
+    "#depth/execution/a10-builtins-and-extensions-cross-an-interface-boundary?anchor=gil-and-thread-state-boundaries",
+    "#depth/execution/a10-builtins-and-extensions-cross-an-interface-boundary?anchor=failure-design",
+    "#depth/execution/a11-object-headers-payloads-and-container-references-are-concrete-layouts?anchor=pyobject-is-a-header-contract-not-the-whole-object",
+    "#depth/execution/a11-object-headers-payloads-and-container-references-are-concrete-layouts?anchor=a-shallow-size-example",
+    "#depth/execution/a12-reference-ownership-explains-lifetime-more-precisely-than-variable-counts?anchor=strong-borrowed-and-transferred-references",
+    "#depth/execution/a12-reference-ownership-explains-lifetime-more-precisely-than-variable-counts?anchor=deallocation-can-re-enter-python",
+    "#depth/execution/a13-cyclic-collection-uses-graph-information-beyond-raw-reference-counts?anchor=a-two-object-cycle",
+    "#depth/execution/a13-cyclic-collection-uses-graph-information-beyond-raw-reference-counts?anchor=controlled-evidence-with-weak-references",
+    "#depth/execution/a14-pymalloc-native-allocation-and-os-mappings-have-different-granularities?anchor=allocation-domains-and-small-request-machinery",
+    "#depth/execution/a14-pymalloc-native-allocation-and-os-mappings-have-different-granularities?anchor=diagnose-retention-with-multiple-observations",
+    "#depth/execution/a15-use-the-source-and-experiments-together-to-defend-an-explanation?anchor=a-reproducible-evidence-sequence",
+    "#depth/execution/a15-use-the-source-and-experiments-together-to-defend-an-explanation?anchor=delayed-transfer-prompts",
+    "#depth/execution/a16-read-the-exact-baseline-measurements-including-what-changed-under-observation?anchor=type-aware-native-layout-observation",
+    "#depth/execution/a16-read-the-exact-baseline-measurements-including-what-changed-under-observation?anchor=ownership-and-gc-observations",
+    "#depth/execution/a16-read-the-exact-baseline-measurements-including-what-changed-under-observation?anchor=allocation-and-fault-observations",
+    "#depth/execution/a16-read-the-exact-baseline-measurements-including-what-changed-under-observation?anchor=execution-and-startup-observations",
+    "#depth/execution/a17-decode-the-measured-native-instructions-without-confusing-their-addresses-with-python-state?anchor=four-different-things-called-a-stack",
+    "#depth/execution/a17-decode-the-measured-native-instructions-without-confusing-their-addresses-with-python-state?anchor=addresses-in-a-disassembler-have-a-context",
+    "#depth/execution/a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls?anchor=what-the-release-binary-is-made-of",
+    "#depth/execution/a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls?anchor=startup-system-calls",
+    "#depth/execution/a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls?anchor=correction-11-december-2026-which-startup-modules-belong-to-the-distribution",
+    "#depth/execution/a19-import-system-calls-and-the-two-kinds-of-pyc-validation?anchor=a-package-import-cold-and-warm",
+    "#depth/execution/a19-import-system-calls-and-the-two-kinds-of-pyc-validation?anchor=why-startup-reads-encodings-init-py-after-a-valid-pyc",
+    "#depth/execution/a20-python-frames-and-c-frames-measured-with-gdb-and-strace-k?anchor=the-experiment",
+    "#depth/execution/a21-from-bytes-100-to-an-mmap-pymalloc-glibc-and-the-kernel?anchor=configuration-read-from-the-source",
+    "#depth/execution/a21-from-bytes-100-to-an-mmap-pymalloc-glibc-and-the-kernel?anchor=the-experiment",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=is-the-ubuntu-build-s-gil-code-the-upstream-code",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=state-and-the-hand-off-protocol-from-the-source",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=which-line-made-each-futex-call-debug-build-strace-k",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=how-often-ownership-changes-without-tracing-in-between-gdb-switch-number",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=timing-repeated-release-build-untraced",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=release-build-futex-counts-repeated-and-a-correction",
+    "#depth/execution/a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs?anchor=what-is-specific-to-this-machine",
+    "#walks/bytecode-dispatch",
+    "#walks/native-extension-loader",
+    "#walks/native-callable-vectorcall",
+    "#depth/imports/2-the-load-lifecycle-publish-the-object-before-running-its-body",
+    "#depth/imports/1-identify-the-runtime-object-before-discussing-a-file",
+    "#depth/imports/3-discovery-is-a-protocol-with-multiple-delegation-levels",
+    "#depth/imports/4-four-caches-with-different-invalidation-rules",
+    "#depth/imports/5-regular-and-namespace-packages-search-candidates-have-different-strength",
+    "#depth/imports/6-absolute-names-relative-resolution-and-from-import-bindings",
+    "#depth/imports/7-direct-script-execution-and-m-establish-different-module-context",
+    "#depth/imports/8-source-cached-code-and-extension-modules-use-different-loading-paths",
+    "#depth/imports/9-bytecode-caches-a-header-policy-plus-serialized-code-not-saved-globals",
+    "#depth/imports/10-startup-path-construction-executable-configuration-before-application-imports",
+    "#depth/imports/11-site-processing-and-pth-are-executable-startup-behavior",
+    "#depth/imports/12-a-venv-is-a-set-of-files-plus-a-startup-convention",
+    "#depth/imports/13-prefixes-venv-detection-and-the-3-12-3-14-boundary",
+    "#depth/imports/14-activation-modifies-shell-state-wrappers-select-an-interpreter",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+    "#depth/imports/16-diagnose-an-import-failure-by-its-earliest-violated-contract",
+    "#depth/imports/17-practice-through-changed-conditions-with-explicit-evidence",
+    "#experiments/imports",
+    "#walks/import-module-lifecycle",
+    "#depth/imports/3-discovery-is-a-protocol-with-multiple-delegation-levels?anchor=source-walkthrough-a-dotted-child-import",
+    "#depth/imports/6-absolute-names-relative-resolution-and-from-import-bindings?anchor=controlled-prediction",
+    "#depth/imports/12-a-venv-is-a-set-of-files-plus-a-startup-convention?anchor=what-a-venv-shares-with-the-host-measured",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=site-directories-dist-packages-and-three-of-them",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=install-schemes-posix-local-deb-system-and-venv",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=pep-668-the-externally-managed-marker",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=ensurepip-is-disabled-for-the-system-interpreter-and-venv-takes-pip-from-usr-share-python-wheels",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=activate-quoting-cve-2024-9287",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=sys-path-0-by-launch-mode-measured-on-the-system-interpreter",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=the-same-import-from-two-directories-measured",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=missing-path-entries-and-unwritable-caches",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=debian-installed-distributions-have-no-record",
+    "#depth/imports/15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3?anchor=what-changes-for-the-learner",
+    "https://docs.python.org/3.12/reference/import.html",
+    "https://docs.python.org/3/library/sys_path_init.html",
+    "https://peps.python.org/pep-0552/",
+    "https://docs.python.org/3.12/library/venv.html",
+    "#depth/imports/17-practice-through-changed-conditions-with-explicit-evidence?anchor=evidence-index",
+    "#depth/imports/17-practice-through-changed-conditions-with-explicit-evidence?anchor=official-contract-and-version-references",
+    "#depth/packaging/d2-why-the-modern-interfaces-exist",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work",
+    "#depth/packaging/e1-parse-toml-then-identify-each-consumer",
+    "#depth/packaging/e2-the-build-system-table-in-detail",
+    "#depth/packaging/e3-project-identity-and-descriptive-metadata",
+    "#depth/packaging/e4-runtime-requirements-extras-and-dynamic-fields",
+    "#depth/packaging/e5-entry-points-are-serialized-object-references",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation",
+    "#depth/packaging/e7-follow-configuration-into-setuptools-actual-consumer-state",
+    "#depth/packaging/f1-the-full-regular-install-path",
+    "#depth/packaging/f2-hook-negotiation-through-real-setuptools-source",
+    "#depth/packaging/f3-editable-installation-is-a-protocol-with-multiple-strategies",
+    "#depth/packaging/f4-installation-records-and-uninstallation",
+    "#depth/packaging/f5-index-candidates-wheel-tags-and-native-builds",
+    "#depth/packaging/f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured",
+    "#depth/packaging/primary-source-index-for-this-module",
+    "#experiments/workbench-verification",
+    "#experiments/backend-internals",
+    "#walks/packaging-project-input",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=pip-an-application-running-inside-a-selected-interpreter",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=setuptools-project-interpretation-and-artifact-construction",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=wheel-format-file-and-separately-distributed-tooling",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=build-a-focused-build-frontend",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=packaging-parsers-and-semantic-primitives",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=pypi-and-package-indexes-services-and-interfaces",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=source-distributions-and-built-distributions",
+    "#depth/packaging/d1-identify-the-thing-before-following-its-work?anchor=frontend-backend-metadata-discovery-and-entry-points",
+    "#depth/packaging/d2-why-the-modern-interfaces-exist?anchor=historical-setup-py-and-the-frontend-backend-boundary",
+    "#depth/packaging/e1-parse-toml-then-identify-each-consumer?anchor=from-bytes-to-tables-and-typed-values",
+    "#depth/packaging/e1-parse-toml-then-identify-each-consumer?anchor=consumer-and-phase-map",
+    "#depth/packaging/e1-parse-toml-then-identify-each-consumer?anchor=which-schema-the-backend-checks-each-field-against-measured",
+    "#depth/packaging/e2-the-build-system-table-in-detail?anchor=requires-distributions-needed-before-the-backend-can-work",
+    "#depth/packaging/e2-the-build-system-table-in-detail?anchor=build-backend-an-importable-implementation-reference",
+    "#depth/packaging/e2-the-build-system-table-in-detail?anchor=backend-path-load-a-backend-from-the-source-tree",
+    "#depth/packaging/e3-project-identity-and-descriptive-metadata?anchor=name-and-version-release-identity",
+    "#depth/packaging/e3-project-identity-and-descriptive-metadata?anchor=description-and-readme-metadata-inputs-not-runtime-resources",
+    "#depth/packaging/e3-project-identity-and-descriptive-metadata?anchor=other-common-metadata-without-hidden-operational-effects",
+    "#depth/packaging/e4-runtime-requirements-extras-and-dynamic-fields?anchor=requires-python-candidate-eligibility-not-interpreter-installation",
+    "#depth/packaging/e4-runtime-requirements-extras-and-dynamic-fields?anchor=dependencies-application-requirements-carried-in-metadata",
+    "#depth/packaging/e4-runtime-requirements-extras-and-dynamic-fields?anchor=optional-dependencies-published-extras-add-edges",
+    "#depth/packaging/e4-runtime-requirements-extras-and-dynamic-fields?anchor=dynamic-delegate-responsibility-explicitly",
+    "#depth/packaging/e5-entry-points-are-serialized-object-references?anchor=console-scripts-and-gui-scripts",
+    "#depth/packaging/e5-entry-points-are-serialized-object-references?anchor=general-entry-point-groups-and-consumers",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation?anchor=package-names-source-roots-and-installation-destinations",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation?anchor=explicit-package-lists-automatic-discovery-and-find-configuration",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation?anchor=namespace-discovery-and-accidental-directories",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation?anchor=package-data-manifest-in-and-two-different-archives",
+    "#depth/packaging/e6-file-selection-is-a-multi-stage-transformation?anchor=tool-configuration-is-not-tool-installation",
+    "#walks/setuptools-config-consumer",
+    "#walks/packaging-hook-exchange",
+    "#walks/packaging-build-env-ubuntu-pip24",
+    "#depth/packaging/f1-the-full-regular-install-path?anchor=python-m-pip-install-phases-with-independently-owned-state",
+    "#depth/packaging/f1-the-full-regular-install-path?anchor=what-build-isolation-actually-separates",
+    "#depth/packaging/f1-the-full-regular-install-path?anchor=build-isolation-and-the-hook-process-measured",
+    "#walks/packaging-egg-info-to-dist-info",
+    "#depth/packaging/f2-hook-negotiation-through-real-setuptools-source?anchor=requirements-metadata-and-wheel-hooks",
+    "#depth/packaging/f2-hook-negotiation-through-real-setuptools-source?anchor=hook-signatures-return-values-and-consistency-obligations",
+    "#depth/packaging/f2-hook-negotiation-through-real-setuptools-source?anchor=what-the-metadata-hook-leaves-on-disk-measured",
+    "#depth/packaging/f2-hook-negotiation-through-real-setuptools-source?anchor=configuration-settings-are-a-separate-input-channel",
+    "#walks/packaging-editable-strategies",
+    "#depth/packaging/f3-editable-installation-is-a-protocol-with-multiple-strategies?anchor=what-the-editable-wheel-communicates",
+    "#depth/packaging/f3-editable-installation-is-a-protocol-with-multiple-strategies?anchor=static-path-exposure-generated-import-hooks-and-strict-link-trees",
+    "#depth/packaging/f3-editable-installation-is-a-protocol-with-multiple-strategies?anchor=measured-strategy-selection-for-the-src-and-flat-layouts",
+    "#depth/packaging/f3-editable-installation-is-a-protocol-with-multiple-strategies?anchor=metadata-lifetime-and-the-process-import-cache",
+    "#depth/packaging/f4-installation-records-and-uninstallation?anchor=a-wheel-s-members-are-transformed-into-an-installation-scheme",
+    "#depth/packaging/f4-installation-records-and-uninstallation?anchor=uninstallation-uses-ownership-records-not-import-analysis",
+    "#depth/packaging/f5-index-candidates-wheel-tags-and-native-builds?anchor=pip-install-some-package-finding-is-not-importing",
+    "#depth/packaging/f5-index-candidates-wheel-tags-and-native-builds?anchor=pip-install-dev-the-same-pipeline-with-extra-edges",
+    "#depth/packaging/f5-index-candidates-wheel-tags-and-native-builds?anchor=what-a-complete-local-packaging-explanation-must-establish",
+    "#depth/packaging/f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured?anchor=two-ways-pip-starts",
+    "#depth/packaging/f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured?anchor=configuration-file-then-environment-then-command-line",
+    "#depth/packaging/f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured?anchor=source-distribution-fallback",
+    "#depth/packaging/f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured?anchor=the-public-index",
+    "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+    "https://peps.python.org/pep-0517/",
+    "https://peps.python.org/pep-0660/",
+    "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+    "https://packaging.python.org/en/latest/specifications/entry-points/",
+    "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+    "https://setuptools.pypa.io/en/latest/userguide/package_discovery.html",
+    "https://setuptools.pypa.io/en/latest/userguide/datafiles.html",
+    "https://setuptools.pypa.io/en/latest/userguide/development_mode.html",
+    "https://pip.pypa.io/en/stable/reference/build-system/",
+    "#depth/dependencies/distribution-identity-import-identity-and-normalization",
+    "#depth/dependencies/a-requirement-is-a-structured-instruction-to-another-component",
+    "#depth/dependencies/a-dependency-graph-changes-when-a-candidate-changes",
+    "#depth/dependencies/version-ordering-is-a-defined-comparison-not-lexical-sorting",
+    "#depth/dependencies/specifier-matching-and-installer-policy-are-separate-layers",
+    "#depth/dependencies/markers-evaluate-requirements-for-a-target-environment",
+    "#depth/dependencies/extras-and-dependency-groups-have-different-metadata-lifetimes",
+    "#depth/dependencies/backtracking-is-revision-of-a-candidate-assignment",
+    "#depth/dependencies/read-the-actual-pip-provider-boundary",
+    "#depth/dependencies/pip-s-resolver-loop-measured",
+    "#depth/dependencies/cycles-are-graph-structure-not-automatic-inconsistency",
+    "#depth/dependencies/candidate-availability-includes-sources-and-artifact-compatibility",
+    "#depth/dependencies/constraints-narrow-decisions-without-requesting-installation",
+    "#depth/dependencies/reproducibility-has-several-distinct-objects-to-preserve",
+    "#depth/dependencies/hash-verification-constrains-accepted-bytes",
+    "#depth/dependencies/lockfiles-are-formats-with-target-and-tool-semantics",
+    "#depth/dependencies/installing-from-the-committed-locks-in-a-new-checkout-measured",
+    "#depth/dependencies/offline-operation-and-caches-answer-different-questions",
+    "#depth/dependencies/compare-pip-and-uv-through-the-operations-actually-measured",
+    "#depth/dependencies/a-repeatable-investigation-protocol",
+    "#depth/dependencies/primary-sources-and-verification-boundaries",
+    "#experiments/dependencies",
+    "#walks/dependencies-source-1",
+    "#depth/integration/h02-read-the-configuration-as-a-set-of-consumer-contracts",
+    "#depth/integration/h01-define-the-specimen-and-the-question-before-running-a-tool",
+    "#depth/integration/h03-observe-backend-negotiation-rather-than-infer-it-from-a-progress-line",
+    "#depth/integration/h04-compare-source-archive-and-installed-state",
+    "#depth/integration/h05-trace-fresh-regular-and-editable-executions",
+    "#depth/integration/h06-diagnose-the-earliest-violated-contract",
+    "#depth/integration/h07-use-reproducibility-evidence-at-the-appropriate-target-scope",
+    "#depth/integration/h08-practise-independent-explanations-using-changed-conditions",
+    "#experiments/lifecycle-python312",
+    "#experiments/hook-exchange",
+    "#experiments/wheel-reproducibility",
+    "#walks/packaging-install-record",
+    "#workbench/backend-path",
+    "#workbench/build-hook-transcript",
+    "#workbench/dynamic-build-dependency",
+    "#execution",
+    "#depth/integration/h03-observe-backend-negotiation-rather-than-infer-it-from-a-progress-line?anchor=the-hook-exchange-inside-an-install-measured",
+    "#workbench/metadata-static",
+    "#experiments/native-tags",
+    "#workbench/flat-src",
+    "#experiments/data-tools",
+    "#workbench/local-install",
+    "#workbench/local-dev-install",
+    "#workbench/strict-editable",
+    "#workbench/hook-editable",
+    "#depth/integration/h05-trace-fresh-regular-and-editable-executions?anchor=phase-order-and-module-origin-measured",
+    "#depth/integration/h07-use-reproducibility-evidence-at-the-appropriate-target-scope?anchor=why-one-source-gave-three-wheel-hashes-measured",
+    "#walks/source-to-code",
+    "#walks/function-entry",
+    "#walks/binary-operation",
+    "#walks/frame-materialization",
+    "#walks/small-allocation",
+    "#walks/cyclic-gc",
+    "#walks/gil-handoff",
+    "#walks/thread-state",
+    "#walks/import-path-protocol",
+    "#walks/import-namespace-precedence",
+    "#walks/import-bytecode-validation",
+    "#walks/import-relative-and-fromlist",
+    "#walks/site-pth-processing",
+    "#walks/venv-builder-and-prefixes",
+    "#walks/packaging-frontend-provision",
+    "#walks/packaging-isolation-virtual",
+    "#walks/packaging-isolation-venv",
+    "#walks/resolver-loop-ubuntu-pip24",
+    "#walks/resolver-loop-pip26",
+    "#walks/packaging-requirements-hook",
+    "#walks/packaging-metadata",
+    "#walks/packaging-wheel-build",
+    "#walks/packaging-discovery",
+    "#walks/packaging-uninstall",
+    "#walks/dependencies-source-2",
+    "#walks/dependencies-source-3",
+    "/files/sources/cpython-3.12.3/Programs/python.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Programs/python.c#L13",
+    "/files/sources/cpython-3.12.3/Modules/main.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L756",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L728",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L35",
+    "/files/sources/cpython-3.12.3/Python/pylifecycle.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c#L1267",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c#L1033",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L705",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L550",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/main.c#L317",
+    "/files/sources/cpython-3.12.3/Python/pythonrun.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pythonrun.c#L376",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pythonrun.c#L1625",
+    "/files/sources/cpython-3.12.3/Parser/peg_api.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Parser/peg_api.c#L19",
+    "/files/sources/cpython-3.12.3/Parser/pegen.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Parser/pegen.c#L943",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pythonrun.c#L1730",
+    "/files/sources/cpython-3.12.3/Python/compile.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/compile.c#L575",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/compile.c#L512",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/compile.c#L1744",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/compile.c#L7659",
+    "/files/sources/cpython-3.12.3/Python/ceval.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L553",
+    "/files/sources/cpython-3.12.3/Objects/call.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/call.c#L408",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L1659",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L216",
+    "/files/sources/cpython-3.12.3/Include/internal/pycore_frame.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_frame.h#L119",
+    "/files/sources/cpython-3.12.3/Include/internal/pycore_ceval.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_ceval.h#L85",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L654",
+    "/files/sources/cpython-3.12.3/Python/bytecodes.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L191",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L203",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L3368",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L384",
+    "/files/sources/cpython-3.12.3/Objects/longobject.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/longobject.c#L3450",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L642",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_frame.h#L80",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_frame.h#L96",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_frame.h#L205",
+    "/files/sources/cpython-3.12.3/Objects/obmalloc.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/obmalloc.c#L1561",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/obmalloc.c#L1513",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/obmalloc.c#L1377",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/obmalloc.c#L1143",
+    "/files/sources/cpython-3.12.3/Modules/gcmodule.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L1194",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L1108",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L419",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L484",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L571",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L971",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L1173",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/gcmodule.c#L1007",
+    "/files/sources/cpython-3.12.3/Include/internal/pycore_gil.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Include/internal/pycore_gil.h#L23",
+    "/files/sources/cpython-3.12.3/Python/ceval_gil.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L221",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L376",
+    "/files/sources/cpython-3.12.3/Python/condvar.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/condvar.h#L73",
+    "/files/sources/cpython-3.12.3/Python/thread_pthread.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/thread_pthread.h#L136",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L84",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/bytecodes.c#L2153",
+    "/files/sources/cpython-3.12.3/Python/ceval_macros.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_macros.h#L119",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L834",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L1054",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L300",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L323",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_gil.c#L416",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c#L628",
+    "/files/sources/cpython-3.12.3/Python/pystate.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pystate.c#L748",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pylifecycle.c#L653",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pystate.c#L1401",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pystate.c#L1349",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pystate.c#L1381",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/pystate.c#L255",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_macros.h#L142",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_macros.h#L92",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_macros.h#L76",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval_macros.h#L79",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/ceval.c#L842",
+    "/files/sources/cpython-3.12.3/Python/generated_cases.c.h",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/generated_cases.c.h#L83",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/generated_cases.c.h#L4641",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/generated_cases.c.h#L532",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/generated_cases.c.h#L930",
+    "/files/sources/cpython-3.12.3/Lib/importlib/_bootstrap_external.py",
+    "/files/sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1268",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1290",
+    "/files/sources/cpython-3.12.3/Python/import.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/import.c#L3742",
+    "/files/sources/cpython-3.12.3/Python/importdl.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/importdl.c#L96",
+    "/files/sources/cpython-3.12.3/Python/dynload_shlib.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/dynload_shlib.c#L80",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/dynload_shlib.c#L109",
+    "https://github.com/python/cpython/blob/v3.12.3/Python/import.c#L3796",
+    "/files/sources/cpython-3.12.3/Objects/methodobject.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/methodobject.c#L44",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/methodobject.c#L488",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/methodobject.c#L510",
+    "/files/sources/cpython-3.12.3/Objects/abstract.c",
+    "https://github.com/python/cpython/blob/v3.12.3/Objects/abstract.c#L1060",
+    "/files/sources/cpython-3.12.3/Lib/importlib/_bootstrap.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1349",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1304",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1240",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L806",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L733",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L911",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1339",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1434",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1521",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1492",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1470",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1457",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1558",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1593",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1676",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1496",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1505",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1514",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1537",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1354",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1062",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1096",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1098",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1101",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1112",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1129",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1131",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1285",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1231",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1375",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1390",
+    "/files/sources/cpython-3.12.3/Lib/site.py",
+    "/files/sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L592",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L607",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L216",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L161",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L194",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L209",
+    "/files/sources/cpython-3.12.3/Lib/venv/__init__.py",
+    "/files/sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/venv/__init__.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L60",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L174",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L281",
+    "/files/sources/cpython-3.12.3/Modules/getpath.py",
+    "https://github.com/python/cpython/blob/v3.12.3/Modules/getpath.py#L338",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L497",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L536",
+    "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L405",
+    "/files/sources/pip-26.2.2/pip/_internal/pyproject.py",
+    "/files/sources/pip-26.2.2/pip/_internal/distributions/sdist.py",
+    "/files/sources/pip-26.2.2/pip/_internal/build_env/virtual.py",
+    "/files/sources/pip-26.2.2/pip/_internal/build_env/venv.py",
+    "/files/sources/pip-24.0-debian/pip/_internal/build_env.py",
+    "/files/sources/pip-24.0-debian/pip/_vendor/pyproject_hooks/_impl.py",
+    "/files/sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L378",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L385",
+    "/files/sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_in_process/__init__.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/__init__.py#L18",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L390",
+    "/files/sources/pip-26.2.2/pip/_internal/utils/subprocess.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/utils/subprocess.py#L235",
+    "/files/sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/_in_process.py#L353",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/_in_process.py#L58",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L398",
+    "/files/sources/pip-26.2.2/pip/_internal/cli/base_command.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/cli/base_command.py#L164",
+    "#experiments/resolver-trace",
+    "/files/sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+    "/files/sources/pip-24.0-debian/pip/_internal/resolution/resolvelib/provider.py",
+    "/files/sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L484",
+    "/files/sources/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/resolution/resolvelib/provider.py#L145",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/resolution/resolvelib/provider.py#L240",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L214",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L519",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L356",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L286",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L298",
+    "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L542",
+    "/files/sources/setuptools-84.2.1/setuptools/build_meta.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L368",
+    "/files/sources/setuptools-84.2.1/setuptools/command/dist_info.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/dist_info.py#L96",
+    "/files/sources/setuptools-84.2.1/setuptools/command/egg_info.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/egg_info.py#L322",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/dist_info.py#L83",
+    "/files/sources/setuptools-84.2.1/setuptools/command/bdist_wheel.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/bdist_wheel.py#L614",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L340",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L355",
+    "/files/sources/setuptools-84.2.1/setuptools/command/editable_wheel.py",
+    "/files/sources/setuptools-84.2.1/setuptools/discovery.py",
+    "/files/sources/pip-26.2.2/pip/_internal/operations/install/wheel.py",
+    "/files/sources/pip-26.2.2/pip/_internal/req/req_uninstall.py",
+    "/files/sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L64",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L108",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L149",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L231",
+    "/files/sources/setuptools-84.2.1/setuptools/config/_apply_pyprojecttoml.py",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/_apply_pyprojecttoml.py#L69",
+    "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/_apply_pyprojecttoml.py#L87",
+    "/files/artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/resolver.py",
+    "/files/artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+    "/files/artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/candidates.py",
+    "#experiments/index-cache",
+    "#experiments/specimen-types",
+    "#experiments/cpython-build",
+    "#experiments/lifecycle",
+    "#experiments/build-frontend",
+    "#experiments/native",
+    "#experiments/native-trace",
+    "#experiments/native-trials",
+    "#experiments/ubuntu-env",
+    "#experiments/import-machinery",
+    "#experiments/wheel-provenance",
+    "#experiments/gap-probes",
+    "#experiments/field-owners",
+    "#experiments/remediation",
+    "#evidence",
+    "/files/evidence/execution-deep.json",
+    "/files/evidence/imports-deep.json",
+    "/files/evidence/dependencies-deep.json",
+    "/files/evidence/packaging-matrix.json",
+    "/files/evidence/index-cache.json",
+    "/files/evidence/native-tags.json",
+    "/files/evidence/specimen-types.json",
+    "/files/evidence/cpython-build.json",
+    "/files/evidence/workbench/verification.json",
+    "/files/evidence/lifecycle.json",
+    "/files/evidence/build-frontend.json",
+    "/files/evidence/native.json",
+    "/files/evidence/native-trace.json",
+    "/files/evidence/native-trials.json",
+    "/files/evidence/ubuntu-env.json",
+    "/files/evidence/import-machinery.json",
+    "/files/evidence/backend-internals.json",
+    "/files/evidence/lifecycle-python312/lifecycle.json",
+    "/files/evidence/wheel-provenance.json",
+    "/files/evidence/hook-exchange.json",
+    "/files/evidence/resolver-trace.json",
+    "/files/evidence/wheel-reproducibility.json",
+    "/files/evidence/gap-probes.json",
+    "/files/evidence/field-owners.json",
+    "/files/evidence/remediation/experiments.json",
+    "#workbench/dynamic-version",
+    "#workbench/remapped-package-dir",
+    "#workbench/include-exclude",
+    "#workbench/namespace-package",
+    "#workbench/package-data",
+    "#workbench/exclude-data",
+    "#workbench/readme-missing",
+    "#workbench/wrong-root",
+    "#workbench/backend-missing",
+    "#workbench/requirement-impossible",
+    "#workbench/python-incompatible",
+    "#workbench/static-dynamic-conflict",
+    "#workbench/native-extension",
+    "#workbench/uninstall",
+    "#workbench/dev-extra",
+    "#workbench/entry-points",
+    "#resolve"
+  ],
+  "anchors": [
+    {
+      "module": "execution",
+      "section": "a01-establish-the-layers-before-following-a-command",
+      "anchor": "prerequisites-and-vocabulary"
+    },
+    {
+      "module": "execution",
+      "section": "a01-establish-the-layers-before-following-a-command",
+      "anchor": "a-controlled-starting-specimen"
+    },
+    {
+      "module": "execution",
+      "section": "a02-the-shell-prepares-arguments-and-resource-destinations",
+      "anchor": "actor-input-and-state"
+    },
+    {
+      "module": "execution",
+      "section": "a02-the-shell-prepares-arguments-and-resource-destinations",
+      "anchor": "process-creation-versus-program-replacement"
+    },
+    {
+      "module": "execution",
+      "section": "a02-the-shell-prepares-arguments-and-resource-destinations",
+      "anchor": "verification-and-limits"
+    },
+    {
+      "module": "execution",
+      "section": "a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies",
+      "anchor": "what-is-in-the-executable"
+    },
+    {
+      "module": "execution",
+      "section": "a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies",
+      "anchor": "dynamic-linker-state-and-side-effects"
+    },
+    {
+      "module": "execution",
+      "section": "a03-linux-loads-elf-segments-the-linker-resolves-native-dependencies",
+      "anchor": "failures-you-can-locate"
+    },
+    {
+      "module": "execution",
+      "section": "a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations",
+      "anchor": "refresher-covered-in-the-memory-systems-lab"
+    },
+    {
+      "module": "execution",
+      "section": "a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations",
+      "anchor": "python-bridge-which-layer-issues-the-mapping"
+    },
+    {
+      "module": "execution",
+      "section": "a04-virtual-addresses-page-tables-and-resident-memory-explain-different-observations",
+      "anchor": "controlled-observation"
+    },
+    {
+      "module": "execution",
+      "section": "a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs",
+      "anchor": "data-structures-and-ownership"
+    },
+    {
+      "module": "execution",
+      "section": "a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs",
+      "anchor": "startup-paths-and-script-selection"
+    },
+    {
+      "module": "execution",
+      "section": "a05-cpython-initialization-constructs-an-interpreter-before-your-script-runs",
+      "anchor": "version-sensitive-boundary"
+    },
+    {
+      "module": "execution",
+      "section": "a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts",
+      "anchor": "file-to-ast-source-path"
+    },
+    {
+      "module": "execution",
+      "section": "a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts",
+      "anchor": "tokenization-and-parsing"
+    },
+    {
+      "module": "execution",
+      "section": "a06-opening-the-script-parsing-and-compilation-have-separate-failure-contracts",
+      "anchor": "ast-to-code-compiler-path"
+    },
+    {
+      "module": "execution",
+      "section": "a07-a-code-object-is-a-description-a-function-binds-it-to-an-environment",
+      "anchor": "concrete-fields-and-lifetimes"
+    },
+    {
+      "module": "execution",
+      "section": "a07-a-code-object-is-a-description-a-function-binds-it-to-an-environment",
+      "anchor": "frames-and-exceptions-preserve-different-information"
+    },
+    {
+      "module": "execution",
+      "section": "a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects",
+      "anchor": "inspect-the-pinned-structure"
+    },
+    {
+      "module": "execution",
+      "section": "a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects",
+      "anchor": "controlled-call-state-experiment"
+    },
+    {
+      "module": "execution",
+      "section": "a08-interpreter-frame-layout-explains-locals-stack-and-materialized-frame-objects",
+      "anchor": "native-stack-versus-python-frame-stack"
+    },
+    {
+      "module": "execution",
+      "section": "a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type",
+      "anchor": "base-execution-model"
+    },
+    {
+      "module": "execution",
+      "section": "a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type",
+      "anchor": "specialization-is-conditional-execution-machinery"
+    },
+    {
+      "module": "execution",
+      "section": "a09-trace-increment-7-through-the-evaluator-then-change-the-operand-type",
+      "anchor": "arbitrary-precision-integers-and-native-instructions"
+    },
+    {
+      "module": "execution",
+      "section": "a10-builtins-and-extensions-cross-an-interface-boundary",
+      "anchor": "calling-native-code"
+    },
+    {
+      "module": "execution",
+      "section": "a10-builtins-and-extensions-cross-an-interface-boundary",
+      "anchor": "gil-and-thread-state-boundaries"
+    },
+    {
+      "module": "execution",
+      "section": "a10-builtins-and-extensions-cross-an-interface-boundary",
+      "anchor": "failure-design"
+    },
+    {
+      "module": "execution",
+      "section": "a11-object-headers-payloads-and-container-references-are-concrete-layouts",
+      "anchor": "pyobject-is-a-header-contract-not-the-whole-object"
+    },
+    {
+      "module": "execution",
+      "section": "a11-object-headers-payloads-and-container-references-are-concrete-layouts",
+      "anchor": "a-shallow-size-example"
+    },
+    {
+      "module": "execution",
+      "section": "a12-reference-ownership-explains-lifetime-more-precisely-than-variable-counts",
+      "anchor": "strong-borrowed-and-transferred-references"
+    },
+    {
+      "module": "execution",
+      "section": "a12-reference-ownership-explains-lifetime-more-precisely-than-variable-counts",
+      "anchor": "deallocation-can-re-enter-python"
+    },
+    {
+      "module": "execution",
+      "section": "a13-cyclic-collection-uses-graph-information-beyond-raw-reference-counts",
+      "anchor": "a-two-object-cycle"
+    },
+    {
+      "module": "execution",
+      "section": "a13-cyclic-collection-uses-graph-information-beyond-raw-reference-counts",
+      "anchor": "controlled-evidence-with-weak-references"
+    },
+    {
+      "module": "execution",
+      "section": "a14-pymalloc-native-allocation-and-os-mappings-have-different-granularities",
+      "anchor": "allocation-domains-and-small-request-machinery"
+    },
+    {
+      "module": "execution",
+      "section": "a14-pymalloc-native-allocation-and-os-mappings-have-different-granularities",
+      "anchor": "diagnose-retention-with-multiple-observations"
+    },
+    {
+      "module": "execution",
+      "section": "a15-use-the-source-and-experiments-together-to-defend-an-explanation",
+      "anchor": "a-reproducible-evidence-sequence"
+    },
+    {
+      "module": "execution",
+      "section": "a15-use-the-source-and-experiments-together-to-defend-an-explanation",
+      "anchor": "delayed-transfer-prompts"
+    },
+    {
+      "module": "execution",
+      "section": "a16-read-the-exact-baseline-measurements-including-what-changed-under-observation",
+      "anchor": "type-aware-native-layout-observation"
+    },
+    {
+      "module": "execution",
+      "section": "a16-read-the-exact-baseline-measurements-including-what-changed-under-observation",
+      "anchor": "ownership-and-gc-observations"
+    },
+    {
+      "module": "execution",
+      "section": "a16-read-the-exact-baseline-measurements-including-what-changed-under-observation",
+      "anchor": "allocation-and-fault-observations"
+    },
+    {
+      "module": "execution",
+      "section": "a16-read-the-exact-baseline-measurements-including-what-changed-under-observation",
+      "anchor": "execution-and-startup-observations"
+    },
+    {
+      "module": "execution",
+      "section": "a17-decode-the-measured-native-instructions-without-confusing-their-addresses-with-python-state",
+      "anchor": "four-different-things-called-a-stack"
+    },
+    {
+      "module": "execution",
+      "section": "a17-decode-the-measured-native-instructions-without-confusing-their-addresses-with-python-state",
+      "anchor": "addresses-in-a-disassembler-have-a-context"
+    },
+    {
+      "module": "execution",
+      "section": "a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls",
+      "anchor": "what-the-release-binary-is-made-of"
+    },
+    {
+      "module": "execution",
+      "section": "a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls",
+      "anchor": "startup-system-calls"
+    },
+    {
+      "module": "execution",
+      "section": "a18-the-release-interpreter-on-the-learner-s-distribution-elf-ld-so-and-startup-system-calls",
+      "anchor": "correction-11-december-2026-which-startup-modules-belong-to-the-distribution"
+    },
+    {
+      "module": "execution",
+      "section": "a19-import-system-calls-and-the-two-kinds-of-pyc-validation",
+      "anchor": "a-package-import-cold-and-warm"
+    },
+    {
+      "module": "execution",
+      "section": "a19-import-system-calls-and-the-two-kinds-of-pyc-validation",
+      "anchor": "why-startup-reads-encodings-init-py-after-a-valid-pyc"
+    },
+    {
+      "module": "execution",
+      "section": "a20-python-frames-and-c-frames-measured-with-gdb-and-strace-k",
+      "anchor": "the-experiment"
+    },
+    {
+      "module": "execution",
+      "section": "a21-from-bytes-100-to-an-mmap-pymalloc-glibc-and-the-kernel",
+      "anchor": "configuration-read-from-the-source"
+    },
+    {
+      "module": "execution",
+      "section": "a21-from-bytes-100-to-an-mmap-pymalloc-glibc-and-the-kernel",
+      "anchor": "the-experiment"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "is-the-ubuntu-build-s-gil-code-the-upstream-code"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "state-and-the-hand-off-protocol-from-the-source"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "which-line-made-each-futex-call-debug-build-strace-k"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "how-often-ownership-changes-without-tracing-in-between-gdb-switch-number"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "timing-repeated-release-build-untraced"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "release-build-futex-counts-repeated-and-a-correction"
+    },
+    {
+      "module": "execution",
+      "section": "a22-the-gil-as-two-threads-and-a-futex-measured-hand-offs",
+      "anchor": "what-is-specific-to-this-machine"
+    },
+    {
+      "module": "imports",
+      "section": "3-discovery-is-a-protocol-with-multiple-delegation-levels",
+      "anchor": "source-walkthrough-a-dotted-child-import"
+    },
+    {
+      "module": "imports",
+      "section": "6-absolute-names-relative-resolution-and-from-import-bindings",
+      "anchor": "controlled-prediction"
+    },
+    {
+      "module": "imports",
+      "section": "12-a-venv-is-a-set-of-files-plus-a-startup-convention",
+      "anchor": "what-a-venv-shares-with-the-host-measured"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "site-directories-dist-packages-and-three-of-them"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "install-schemes-posix-local-deb-system-and-venv"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "pep-668-the-externally-managed-marker"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "ensurepip-is-disabled-for-the-system-interpreter-and-venv-takes-pip-from-usr-share-python-wheels"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "activate-quoting-cve-2024-9287"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "sys-path-0-by-launch-mode-measured-on-the-system-interpreter"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "the-same-import-from-two-directories-measured"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "missing-path-entries-and-unwritable-caches"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "debian-installed-distributions-have-no-record"
+    },
+    {
+      "module": "imports",
+      "section": "15-ubuntu-s-python3-12-layer-what-the-learner-s-interpreter-adds-to-upstream-3-12-3",
+      "anchor": "what-changes-for-the-learner"
+    },
+    {
+      "module": "imports",
+      "section": "17-practice-through-changed-conditions-with-explicit-evidence",
+      "anchor": "evidence-index"
+    },
+    {
+      "module": "imports",
+      "section": "17-practice-through-changed-conditions-with-explicit-evidence",
+      "anchor": "official-contract-and-version-references"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "pip-an-application-running-inside-a-selected-interpreter"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "setuptools-project-interpretation-and-artifact-construction"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "wheel-format-file-and-separately-distributed-tooling"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "build-a-focused-build-frontend"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "packaging-parsers-and-semantic-primitives"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "pypi-and-package-indexes-services-and-interfaces"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "source-distributions-and-built-distributions"
+    },
+    {
+      "module": "packaging",
+      "section": "d1-identify-the-thing-before-following-its-work",
+      "anchor": "frontend-backend-metadata-discovery-and-entry-points"
+    },
+    {
+      "module": "packaging",
+      "section": "d2-why-the-modern-interfaces-exist",
+      "anchor": "historical-setup-py-and-the-frontend-backend-boundary"
+    },
+    {
+      "module": "packaging",
+      "section": "e1-parse-toml-then-identify-each-consumer",
+      "anchor": "from-bytes-to-tables-and-typed-values"
+    },
+    {
+      "module": "packaging",
+      "section": "e1-parse-toml-then-identify-each-consumer",
+      "anchor": "consumer-and-phase-map"
+    },
+    {
+      "module": "packaging",
+      "section": "e1-parse-toml-then-identify-each-consumer",
+      "anchor": "which-schema-the-backend-checks-each-field-against-measured"
+    },
+    {
+      "module": "packaging",
+      "section": "e2-the-build-system-table-in-detail",
+      "anchor": "requires-distributions-needed-before-the-backend-can-work"
+    },
+    {
+      "module": "packaging",
+      "section": "e2-the-build-system-table-in-detail",
+      "anchor": "build-backend-an-importable-implementation-reference"
+    },
+    {
+      "module": "packaging",
+      "section": "e2-the-build-system-table-in-detail",
+      "anchor": "backend-path-load-a-backend-from-the-source-tree"
+    },
+    {
+      "module": "packaging",
+      "section": "e3-project-identity-and-descriptive-metadata",
+      "anchor": "name-and-version-release-identity"
+    },
+    {
+      "module": "packaging",
+      "section": "e3-project-identity-and-descriptive-metadata",
+      "anchor": "description-and-readme-metadata-inputs-not-runtime-resources"
+    },
+    {
+      "module": "packaging",
+      "section": "e3-project-identity-and-descriptive-metadata",
+      "anchor": "other-common-metadata-without-hidden-operational-effects"
+    },
+    {
+      "module": "packaging",
+      "section": "e4-runtime-requirements-extras-and-dynamic-fields",
+      "anchor": "requires-python-candidate-eligibility-not-interpreter-installation"
+    },
+    {
+      "module": "packaging",
+      "section": "e4-runtime-requirements-extras-and-dynamic-fields",
+      "anchor": "dependencies-application-requirements-carried-in-metadata"
+    },
+    {
+      "module": "packaging",
+      "section": "e4-runtime-requirements-extras-and-dynamic-fields",
+      "anchor": "optional-dependencies-published-extras-add-edges"
+    },
+    {
+      "module": "packaging",
+      "section": "e4-runtime-requirements-extras-and-dynamic-fields",
+      "anchor": "dynamic-delegate-responsibility-explicitly"
+    },
+    {
+      "module": "packaging",
+      "section": "e5-entry-points-are-serialized-object-references",
+      "anchor": "console-scripts-and-gui-scripts"
+    },
+    {
+      "module": "packaging",
+      "section": "e5-entry-points-are-serialized-object-references",
+      "anchor": "general-entry-point-groups-and-consumers"
+    },
+    {
+      "module": "packaging",
+      "section": "e6-file-selection-is-a-multi-stage-transformation",
+      "anchor": "package-names-source-roots-and-installation-destinations"
+    },
+    {
+      "module": "packaging",
+      "section": "e6-file-selection-is-a-multi-stage-transformation",
+      "anchor": "explicit-package-lists-automatic-discovery-and-find-configuration"
+    },
+    {
+      "module": "packaging",
+      "section": "e6-file-selection-is-a-multi-stage-transformation",
+      "anchor": "namespace-discovery-and-accidental-directories"
+    },
+    {
+      "module": "packaging",
+      "section": "e6-file-selection-is-a-multi-stage-transformation",
+      "anchor": "package-data-manifest-in-and-two-different-archives"
+    },
+    {
+      "module": "packaging",
+      "section": "e6-file-selection-is-a-multi-stage-transformation",
+      "anchor": "tool-configuration-is-not-tool-installation"
+    },
+    {
+      "module": "packaging",
+      "section": "f1-the-full-regular-install-path",
+      "anchor": "python-m-pip-install-phases-with-independently-owned-state"
+    },
+    {
+      "module": "packaging",
+      "section": "f1-the-full-regular-install-path",
+      "anchor": "what-build-isolation-actually-separates"
+    },
+    {
+      "module": "packaging",
+      "section": "f1-the-full-regular-install-path",
+      "anchor": "build-isolation-and-the-hook-process-measured"
+    },
+    {
+      "module": "packaging",
+      "section": "f2-hook-negotiation-through-real-setuptools-source",
+      "anchor": "requirements-metadata-and-wheel-hooks"
+    },
+    {
+      "module": "packaging",
+      "section": "f2-hook-negotiation-through-real-setuptools-source",
+      "anchor": "hook-signatures-return-values-and-consistency-obligations"
+    },
+    {
+      "module": "packaging",
+      "section": "f2-hook-negotiation-through-real-setuptools-source",
+      "anchor": "what-the-metadata-hook-leaves-on-disk-measured"
+    },
+    {
+      "module": "packaging",
+      "section": "f2-hook-negotiation-through-real-setuptools-source",
+      "anchor": "configuration-settings-are-a-separate-input-channel"
+    },
+    {
+      "module": "packaging",
+      "section": "f3-editable-installation-is-a-protocol-with-multiple-strategies",
+      "anchor": "what-the-editable-wheel-communicates"
+    },
+    {
+      "module": "packaging",
+      "section": "f3-editable-installation-is-a-protocol-with-multiple-strategies",
+      "anchor": "static-path-exposure-generated-import-hooks-and-strict-link-trees"
+    },
+    {
+      "module": "packaging",
+      "section": "f3-editable-installation-is-a-protocol-with-multiple-strategies",
+      "anchor": "measured-strategy-selection-for-the-src-and-flat-layouts"
+    },
+    {
+      "module": "packaging",
+      "section": "f3-editable-installation-is-a-protocol-with-multiple-strategies",
+      "anchor": "metadata-lifetime-and-the-process-import-cache"
+    },
+    {
+      "module": "packaging",
+      "section": "f4-installation-records-and-uninstallation",
+      "anchor": "a-wheel-s-members-are-transformed-into-an-installation-scheme"
+    },
+    {
+      "module": "packaging",
+      "section": "f4-installation-records-and-uninstallation",
+      "anchor": "uninstallation-uses-ownership-records-not-import-analysis"
+    },
+    {
+      "module": "packaging",
+      "section": "f5-index-candidates-wheel-tags-and-native-builds",
+      "anchor": "pip-install-some-package-finding-is-not-importing"
+    },
+    {
+      "module": "packaging",
+      "section": "f5-index-candidates-wheel-tags-and-native-builds",
+      "anchor": "pip-install-dev-the-same-pipeline-with-extra-edges"
+    },
+    {
+      "module": "packaging",
+      "section": "f5-index-candidates-wheel-tags-and-native-builds",
+      "anchor": "what-a-complete-local-packaging-explanation-must-establish"
+    },
+    {
+      "module": "packaging",
+      "section": "f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured",
+      "anchor": "two-ways-pip-starts"
+    },
+    {
+      "module": "packaging",
+      "section": "f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured",
+      "anchor": "configuration-file-then-environment-then-command-line"
+    },
+    {
+      "module": "packaging",
+      "section": "f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured",
+      "anchor": "source-distribution-fallback"
+    },
+    {
+      "module": "packaging",
+      "section": "f6-how-pip-starts-reads-its-configuration-and-falls-back-to-an-sdist-measured",
+      "anchor": "the-public-index"
+    },
+    {
+      "module": "integration",
+      "section": "h03-observe-backend-negotiation-rather-than-infer-it-from-a-progress-line",
+      "anchor": "the-hook-exchange-inside-an-install-measured"
+    },
+    {
+      "module": "integration",
+      "section": "h05-trace-fresh-regular-and-editable-executions",
+      "anchor": "phase-order-and-module-origin-measured"
+    },
+    {
+      "module": "integration",
+      "section": "h07-use-reproducibility-evidence-at-the-appropriate-target-scope",
+      "anchor": "why-one-source-gave-three-wheel-hashes-measured"
+    }
+  ]
+}

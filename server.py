@@ -310,7 +310,9 @@ def field_labs_with_evidence():
 def current_evidence_summary():
     """Inventory is computed now; execution results always retain their own provenance."""
     docs, walks = depth_documents(), source_walks()
-    verification = ROOT / 'evidence/remediation/verification.json'
+    verification = ROOT / 'evidence/review-followup/verification.json'
+    if not verification.exists():
+        verification = ROOT / 'evidence/remediation/verification.json'
     return {
         'meaning': 'Current file inventory, not a fresh experiment or test run',
         'deep_material': {'modules': len(docs), 'sections': sum(len(d['sections']) for d in docs),

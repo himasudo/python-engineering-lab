@@ -5,6 +5,14 @@ import {createDeepViews,readerEvidenceLinks} from '../web/deep_ui.mjs';
 
 const walks=JSON.parse(fs.readFileSync(new URL('../content/packaging_walks.json',import.meta.url)));
 const data={walks,experiments:[{id:'lifecycle-python312'},{id:'hook-exchange'},{id:'wheel-reproducibility'}]};
+test('command evidence distinguishes effective environment from legacy overrides',()=>{
+ const views=createDeepViews({experiments:[
+  {id:'current',data:{commands:[{command:['python'],exit_code:0,environment:{PATH:'/tools'}}]}},
+  {id:'legacy',data:{commands:[{command:['python'],exit_code:0,environment_overrides:{CC:'gcc'}}]}}
+ ]},{toast:()=>{},rerender:()=>{}});
+ assert.match(views.experiments('current'),/effective isolated environment:/);
+ assert.match(views.experiments('legacy'),/recorded environment overrides \(legacy capture\):/);
+});
 test('integration reader links resolve to relevant catalogue entries',()=>{
  const links=readerEvidenceLinks('integration',data);
  assert.equal(links.length,5);

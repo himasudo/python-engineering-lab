@@ -1,0 +1,245 @@
+test_computed_constraints_hold (test_acceptance.Acceptance.test_computed_constraints_hold) ... ok
+test_every_reference_resolves (test_acceptance.Acceptance.test_every_reference_resolves) ... ok
+test_one_entry_per_requirement_and_partial_entries_state_a_gap (test_acceptance.Acceptance.test_one_entry_per_requirement_and_partial_entries_state_a_gap) ... ok
+test_report_is_current (test_acceptance.Acceptance.test_report_is_current) ... ok
+test_validator_reports_a_broken_reference (test_acceptance.Acceptance.test_validator_reports_a_broken_reference) ... ok
+test_cited_source_lines (test_backend_internals.BackendInternals.test_cited_source_lines) ... ok
+test_editable_outputs_follow_the_strategy (test_backend_internals.BackendInternals.test_editable_outputs_follow_the_strategy) ... ok
+test_editable_strategy_matches_select_strategy_branches (test_backend_internals.BackendInternals.test_editable_strategy_matches_select_strategy_branches) ... ok
+test_every_record_ran_with_the_pinned_setuptools (test_backend_internals.BackendInternals.test_every_record_ran_with_the_pinned_setuptools) ... ok
+test_experiment_is_listed (test_backend_internals.BackendInternals.test_experiment_is_listed) ... ok
+test_metadata_hook_writes_egg_info_first_and_keeps_it (test_backend_internals.BackendInternals.test_metadata_hook_writes_egg_info_first_and_keeps_it) ... ok
+test_retained_setuptools_files_are_the_wheel_members (test_backend_internals.BackendInternals.test_retained_setuptools_files_are_the_wheel_members) ... ok
+test_walk_observations_resolve_to_recorded_values (test_backend_internals.BackendInternals.test_walk_observations_resolve_to_recorded_values) ... ok
+test_dynamic_metadata_uses_only_fixed_attribute (test_deep_workbench.BoundedConfigurationTests.test_dynamic_metadata_uses_only_fixed_attribute) ... ok
+test_executable_backend_selection_is_not_editor_input (test_deep_workbench.BoundedConfigurationTests.test_executable_backend_selection_is_not_editor_input) ... ok
+test_external_files_and_requirements_not_read_or_installed (test_deep_workbench.BoundedConfigurationTests.test_external_files_and_requirements_not_read_or_installed) ... ok
+test_fixed_specimen_accepts_metadata_and_discovery_edits (test_deep_workbench.BoundedConfigurationTests.test_fixed_specimen_accepts_metadata_and_discovery_edits) ... ok
+test_invalid_experiment_fails_before_execution (test_deep_workbench.DeepHTTPTests.test_invalid_experiment_fails_before_execution) ... 127.0.0.1 - - [11/Dec/2026 15:21:20] "POST /api/workbench HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "POST /api/workbench HTTP/1.1" 400 -
+ok
+test_new_read_routes_and_retained_file_access (test_deep_workbench.DeepHTTPTests.test_new_read_routes_and_retained_file_access) ... 127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/depth HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/walks HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/experiments HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/field-labs HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/workbench HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /api/dependency-examples HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /files/content/deep_execution.md HTTP/1.1" 200 -
+ok
+test_private_build_tree_not_exposed_by_traversal (test_deep_workbench.DeepHTTPTests.test_private_build_tree_not_exposed_by_traversal) ... 127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /files/.research/Python-3.12.3/python HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /files/sources/../.research/Python-3.12.3/python HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "GET /files/../../etc/passwd HTTP/1.1" 404 -
+ok
+test_real_requirement_and_target_resolution_routes (test_deep_workbench.DeepHTTPTests.test_real_requirement_and_target_resolution_routes) ... 127.0.0.1 - - [11/Dec/2026 15:21:20] "POST /api/requirement HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:20] "POST /api/resolve HTTP/1.1" 200 -
+ok
+test_all_packaging_case_evidence_has_target_identity (test_deep_workbench.RetainedEvidenceTests.test_all_packaging_case_evidence_has_target_identity) ... ok
+test_deep_probe_expectations_pass (test_deep_workbench.RetainedEvidenceTests.test_deep_probe_expectations_pass) ... ok
+test_every_deep_document_has_navigable_unique_sections (test_deep_workbench.RetainedEvidenceTests.test_every_deep_document_has_navigable_unique_sections) ... ok
+test_walk_excerpts_and_symbols_match_retained_bytes (test_deep_workbench.RetainedEvidenceTests.test_walk_excerpts_and_symbols_match_retained_bytes) ... ok
+test_all_target_presets_match_their_declared_assignments (test_deep_workbench.TargetResolutionTests.test_all_target_presets_match_their_declared_assignments) ... ok
+test_constraint_does_not_add_unrequested_distribution (test_deep_workbench.TargetResolutionTests.test_constraint_does_not_add_unrequested_distribution) ... ok
+test_direct_urls_and_duplicate_candidates_rejected (test_deep_workbench.TargetResolutionTests.test_direct_urls_and_duplicate_candidates_rejected) ... ok
+test_extras_added_by_later_requirement_reach_fixed_point (test_deep_workbench.TargetResolutionTests.test_extras_added_by_later_requirement_reach_fixed_point) ... ok
+test_inconsistent_cycle_terminates_without_assignment (test_deep_workbench.TargetResolutionTests.test_inconsistent_cycle_terminates_without_assignment) ... ok
+test_prerelease_policy_is_explicit (test_deep_workbench.TargetResolutionTests.test_prerelease_policy_is_explicit) ... ok
+test_real_version_ordering_is_not_lexical (test_deep_workbench.TargetResolutionTests.test_real_version_ordering_is_not_lexical) ... ok
+test_requirement_parser_reports_names_and_marker_target (test_deep_workbench.TargetResolutionTests.test_requirement_parser_reports_names_and_marker_target) ... ok
+test_wheel_compatibility_is_supplied_target_contract (test_deep_workbench.TargetResolutionTests.test_wheel_compatibility_is_supplied_target_contract) ... ok
+test_automatic_discovery_uses_src_layout_not_root_scan (test_discovery.RealDiscovery.test_automatic_discovery_uses_src_layout_not_root_scan) ... ok
+test_code_importing_settings_are_not_passed_on (test_discovery.RealDiscovery.test_code_importing_settings_are_not_passed_on) ... ok
+test_flat_layout_excludes_tests_and_docs (test_discovery.RealDiscovery.test_flat_layout_excludes_tests_and_docs) ... ok
+test_flat_layout_with_two_packages_is_refused (test_discovery.RealDiscovery.test_flat_layout_with_two_packages_is_refused) ... ok
+test_missing_init_depends_on_namespaces_setting (test_discovery.RealDiscovery.test_missing_init_depends_on_namespaces_setting) ... ok
+test_paths_outside_tree_are_refused (test_discovery.RealDiscovery.test_paths_outside_tree_are_refused) ... ok
+test_specimen_find_config_and_wheel (test_discovery.RealDiscovery.test_specimen_find_config_and_wheel) ... ok
+test_written_pyproject_round_trips (test_discovery.RealDiscovery.test_written_pyproject_round_trips) ... ok
+test_every_link_resolves (test_failures.FailureLab.test_every_link_resolves) ... ok
+test_labels_follow_the_source (test_failures.FailureLab.test_labels_follow_the_source) ... ok
+test_the_failure_runs_actually_failed (test_failures.FailureLab.test_the_failure_runs_actually_failed) ... ok
+test_ubuntu_failures_present_with_their_messages (test_failures.FailureLab.test_ubuntu_failures_present_with_their_messages) ... ok
+test_content_builder_leaves_maintained_files_alone (test_field_labs.FieldLabs.test_content_builder_leaves_maintained_files_alone) ... ok
+test_discovery_root_shows_both_outcomes (test_field_labs.FieldLabs.test_discovery_root_shows_both_outcomes) ... ok
+test_entry_point_fields_link_to_the_case_that_declares_them (test_field_labs.FieldLabs.test_entry_point_fields_link_to_the_case_that_declares_them) ... ok
+test_every_link_resolves (test_field_labs.FieldLabs.test_every_link_resolves) ... ok
+test_field_reference_matches_the_recorded_runs (test_field_labs.FieldLabs.test_field_reference_matches_the_recorded_runs) ... ok
+test_tool_tables_link_to_runs_of_the_tool (test_field_labs.FieldLabs.test_tool_tables_link_to_runs_of_the_tool) ... ok
+test_unchanged_specimen_links_say_so (test_field_labs.FieldLabs.test_unchanged_specimen_links_say_so) ... ok
+test_each_table_is_checked_against_its_own_schema (test_field_owners.FieldOwners.test_each_table_is_checked_against_its_own_schema) ... ok
+test_one_record_per_field_lab_and_every_lab_links_it (test_field_owners.FieldOwners.test_one_record_per_field_lab_and_every_lab_links_it) ... ok
+test_provenance_and_redaction (test_field_owners.FieldOwners.test_provenance_and_redaction) ... ok
+test_unknown_keys_closed_standard_tables_open_tool_tables (test_field_owners.FieldOwners.test_unknown_keys_closed_standard_tables_open_tool_tables) ... ok
+test_empty_discovery_root_builds_a_wheel_without_code (test_gap_probes.GapProbes.test_empty_discovery_root_builds_a_wheel_without_code) ... ok
+test_every_probe_ended_as_expected (test_gap_probes.GapProbes.test_every_probe_ended_as_expected) ... ok
+test_how_pip_starts (test_gap_probes.GapProbes.test_how_pip_starts) ... ok
+test_import_search_path_depends_on_how_python_was_started (test_gap_probes.GapProbes.test_import_search_path_depends_on_how_python_was_started) ... ok
+test_lock_files_hold_paths_of_the_machine_that_wrote_them (test_gap_probes.GapProbes.test_lock_files_hold_paths_of_the_machine_that_wrote_them) ... ok
+test_memory_map_places_each_probe (test_gap_probes.GapProbes.test_memory_map_places_each_probe) ... ok
+test_missing_version_is_rejected_by_the_backend (test_gap_probes.GapProbes.test_missing_version_is_rejected_by_the_backend) ... ok
+test_number_add_reads_the_type_pointer (test_gap_probes.GapProbes.test_number_add_reads_the_type_pointer) ... ok
+test_omitted_build_fields (test_gap_probes.GapProbes.test_omitted_build_fields) ... ok
+test_pip_option_precedence (test_gap_probes.GapProbes.test_pip_option_precedence) ... ok
+test_public_index_download (test_gap_probes.GapProbes.test_public_index_download) ... ok
+test_sdist_fallback (test_gap_probes.GapProbes.test_sdist_fallback) ... ok
+test_shell_searches_path_then_forks_and_execs (test_gap_probes.GapProbes.test_shell_searches_path_then_forks_and_execs) ... ok
+test_thread_and_interpreter_ids (test_gap_probes.GapProbes.test_thread_and_interpreter_ids) ... ok
+test_venv_is_not_a_sandbox (test_gap_probes.GapProbes.test_venv_is_not_a_sandbox) ... ok
+test_backend_variable_was_renamed_between_vendored_versions (test_hook_exchange.HookExchange.test_backend_variable_was_renamed_between_vendored_versions) ... ok
+test_cited_lines (test_hook_exchange.HookExchange.test_cited_lines) ... ok
+test_every_case_ended_as_expected (test_hook_exchange.HookExchange.test_every_case_ended_as_expected) ... ok
+test_every_successful_exchange_is_a_json_round_trip (test_hook_exchange.HookExchange.test_every_successful_exchange_is_a_json_round_trip) ... ok
+test_hook_sequences (test_hook_exchange.HookExchange.test_hook_sequences) ... ok
+test_missing_backend_is_reported_through_output_json (test_hook_exchange.HookExchange.test_missing_backend_is_reported_through_output_json) ... ok
+test_nested_build_dependency_install (test_hook_exchange.HookExchange.test_nested_build_dependency_install) ... ok
+test_no_container_paths (test_hook_exchange.HookExchange.test_no_container_paths) ... ok
+test_no_isolation_builds_with_what_the_venv_has (test_hook_exchange.HookExchange.test_no_isolation_builds_with_what_the_venv_has) ... ok
+test_project_without_build_system_table_uses_the_legacy_backend (test_hook_exchange.HookExchange.test_project_without_build_system_table_uses_the_legacy_backend) ... ok
+test_regular_install_builds_through_the_wheel_hooks_then_installs (test_hook_exchange.HookExchange.test_regular_install_builds_through_the_wheel_hooks_then_installs) ... ok
+test_retained_pip26_files_are_wheel_members (test_hook_exchange.HookExchange.test_retained_pip26_files_are_wheel_members) ... ok
+test_retained_ubuntu_files_match_their_recorded_hashes (test_hook_exchange.HookExchange.test_retained_ubuntu_files_match_their_recorded_hashes) ... ok
+test_script_path_depends_on_how_pip_is_imported (test_hook_exchange.HookExchange.test_script_path_depends_on_how_pip_is_imported) ... ok
+test_venv_isolation_uses_a_real_venv (test_hook_exchange.HookExchange.test_venv_isolation_uses_a_real_venv) ... ok
+test_virtual_isolation_uses_sitecustomize_and_pythonpath (test_hook_exchange.HookExchange.test_virtual_isolation_uses_sitecustomize_and_pythonpath) ... ok
+test_walk_observations_resolve (test_hook_exchange.HookExchange.test_walk_observations_resolve) ... ok
+test_all_records_passed (test_import_machinery.ImportMachinery.test_all_records_passed) ... ok
+test_builtin_and_frozen_names_match_measurement (test_import_machinery.ImportMachinery.test_builtin_and_frozen_names_match_measurement) ... ok
+test_cited_source_lines (test_import_machinery.ImportMachinery.test_cited_source_lines) ... ok
+test_measured_rules_the_model_encodes (test_import_machinery.ImportMachinery.test_measured_rules_the_model_encodes) ... ok
+test_node_model_tests (test_import_machinery.ImportMachinery.test_node_model_tests) ... ok
+test_paths_and_suffixes_match_measurement (test_import_machinery.ImportMachinery.test_paths_and_suffixes_match_measurement) ... ok
+test_startup_modules_match_measurement (test_import_machinery.ImportMachinery.test_startup_modules_match_measurement) ... ok
+test_child_process_step_shows_the_hook_runner_and_its_files (test_lifecycle_observed.LifecycleObservedTests.test_child_process_step_shows_the_hook_runner_and_its_files) ... ok
+test_editable_and_regular_imports_come_from_different_places (test_lifecycle_observed.LifecycleObservedTests.test_editable_and_regular_imports_come_from_different_places) ... ok
+test_every_pointer_resolves_to_a_passing_record (test_lifecycle_observed.LifecycleObservedTests.test_every_pointer_resolves_to_a_passing_record) ... ok
+test_existing_steps_and_labels_are_kept (test_lifecycle_observed.LifecycleObservedTests.test_existing_steps_and_labels_are_kept) ... ok
+test_regular_install_output_shows_selection_between_metadata_and_build (test_lifecycle_observed.LifecycleObservedTests.test_regular_install_output_shows_selection_between_metadata_and_build) ... ok
+test_traces_endpoint_serves_resolved_observations (test_lifecycle_observed.LifecycleObservedTests.test_traces_endpoint_serves_resolved_observations) ... 127.0.0.1 - - [11/Dec/2026 15:21:22] "GET /api/traces HTTP/1.1" 200 -
+ok
+test_built_artifacts_are_recorded_with_their_hashes (test_lifecycle_ubuntu.LifecycleUbuntu.test_built_artifacts_are_recorded_with_their_hashes) ... ok
+test_direct_hooks_used_the_lab_setuptools_not_the_system_one (test_lifecycle_ubuntu.LifecycleUbuntu.test_direct_hooks_used_the_lab_setuptools_not_the_system_one) ... ok
+test_every_command_exited_as_expected (test_lifecycle_ubuntu.LifecycleUbuntu.test_every_command_exited_as_expected) ... ok
+test_interpreter_and_frontend_are_ubuntu_python312_and_pip24 (test_lifecycle_ubuntu.LifecycleUbuntu.test_interpreter_and_frontend_are_ubuntu_python312_and_pip24) ... ok
+test_isolated_pip_wheel_ran_the_hooks (test_lifecycle_ubuntu.LifecycleUbuntu.test_isolated_pip_wheel_ran_the_hooks) ... ok
+test_regular_copy_ignores_edit_and_editable_install_follows_it (test_lifecycle_ubuntu.LifecycleUbuntu.test_regular_copy_ignores_edit_and_editable_install_follows_it) ... ok
+test_script_refuses_to_write_into_evidence_root (test_lifecycle_ubuntu.LifecycleUbuntu.test_script_refuses_to_write_into_evidence_root) ... ok
+test_downloads_matched_pypi_digests (test_lifecycle_ubuntu.WheelProvenance.test_downloads_matched_pypi_digests) ... ok
+test_rebuilt_wheels_differ_only_in_install_metadata (test_lifecycle_ubuntu.WheelProvenance.test_rebuilt_wheels_differ_only_in_install_metadata) ... ok
+test_futex_calls_come_from_ceval_gil_c (test_native_live.LiveGilTests.test_futex_calls_come_from_ceval_gil_c) ... skipped 'not installed: /usr/bin/python3.12d'
+test_futex_traffic_needs_a_second_thread_and_split_lines_must_be_joined (test_native_live.LiveGilTests.test_futex_traffic_needs_a_second_thread_and_split_lines_must_be_joined) ... skipped 'not installed: /usr/bin/python3.12'
+test_switch_number_rises_only_with_competing_threads (test_native_live.LiveGilTests.test_switch_number_rises_only_with_competing_threads) ... skipped 'not installed: /usr/bin/python3.12d, gdb'
+test_two_cpu_bound_threads_do_not_use_two_cpus (test_native_live.LiveGilTests.test_two_cpu_bound_threads_do_not_use_two_cpus) ... skipped 'not installed: /usr/bin/python3.12'
+test_frozen_modules_and_site_order_the_syscall_counts (test_native_live.LiveStartupTests.test_frozen_modules_and_site_order_the_syscall_counts) ... skipped 'not installed: /usr/bin/python3.12'
+test_memory_systems_lab_routes_are_named_consistently (test_native_trace.NativeTraceContentTests.test_memory_systems_lab_routes_are_named_consistently) ... ok
+test_new_sections_exist_and_cite_the_evidence (test_native_trace.NativeTraceContentTests.test_new_sections_exist_and_cite_the_evidence) ... ok
+test_server_lists_the_collection (test_native_trace.NativeTraceContentTests.test_server_lists_the_collection) ... ok
+test_allocator_tiers_match_pymalloc_arithmetic (test_native_trace.NativeTraceEvidenceTests.test_allocator_tiers_match_pymalloc_arithmetic) ... ok
+test_checked_hash_pycs_explain_the_source_reads (test_native_trace.NativeTraceEvidenceTests.test_checked_hash_pycs_explain_the_source_reads) ... ok
+test_debug_hooks_add_one_header_per_hooked_domain_to_large_objects (test_native_trace.NativeTraceEvidenceTests.test_debug_hooks_add_one_header_per_hooked_domain_to_large_objects) ... ok
+test_evaluator_reentry_only_through_c (test_native_trace.NativeTraceEvidenceTests.test_evaluator_reentry_only_through_c) ... ok
+test_every_record_is_complete_and_succeeded (test_native_trace.NativeTraceEvidenceTests.test_every_record_is_complete_and_succeeded) ... ok
+test_first_arena_is_requested_by_the_object_allocator (test_native_trace.NativeTraceEvidenceTests.test_first_arena_is_requested_by_the_object_allocator) ... ok
+test_frozen_modules_and_site_change_only_file_backed_imports (test_native_trace.NativeTraceEvidenceTests.test_frozen_modules_and_site_change_only_file_backed_imports) ... ok
+test_gdb_pool_header_agrees_with_measured_stride (test_native_trace.NativeTraceEvidenceTests.test_gdb_pool_header_agrees_with_measured_stride) ... ok
+test_gil_handoffs_scale_with_threads_and_interval (test_native_trace.NativeTraceEvidenceTests.test_gil_handoffs_scale_with_threads_and_interval) ... ok
+test_import_cache_states (test_native_trace.NativeTraceEvidenceTests.test_import_cache_states) ... ok
+test_interpreters_are_the_same_source_release_and_debug (test_native_trace.NativeTraceEvidenceTests.test_interpreters_are_the_same_source_release_and_debug) ... ok
+test_no_workspace_or_home_paths_are_retained (test_native_trace.NativeTraceEvidenceTests.test_no_workspace_or_home_paths_are_retained) ... ok
+test_walk_steps_point_at_the_code_they_describe (test_native_trials.GilWalkTests.test_walk_steps_point_at_the_code_they_describe) ... ok
+test_futex_calls_are_attributed_to_ceval_gil_lines (test_native_trials.NativeTrialsEvidenceTests.test_futex_calls_are_attributed_to_ceval_gil_lines) ... ok
+test_no_multithread_speedup_and_cpu_near_one (test_native_trials.NativeTrialsEvidenceTests.test_no_multithread_speedup_and_cpu_near_one) ... ok
+test_parser_check_explains_the_first_capture_undercount (test_native_trials.NativeTrialsEvidenceTests.test_parser_check_explains_the_first_capture_undercount) ... ok
+test_records_are_complete (test_native_trials.NativeTrialsEvidenceTests.test_records_are_complete) ... ok
+test_section_reports_the_measured_medians (test_native_trials.NativeTrialsEvidenceTests.test_section_reports_the_measured_medians) ... ok
+test_server_lists_the_collection (test_native_trials.NativeTrialsEvidenceTests.test_server_lists_the_collection) ... ok
+test_startup_and_allocator_repeat (test_native_trials.NativeTrialsEvidenceTests.test_startup_and_allocator_repeat) ... ok
+test_switch_number_tracks_intervals_at_5_ms (test_native_trials.NativeTrialsEvidenceTests.test_switch_number_tracks_intervals_at_5_ms) ... ok
+test_trials_keep_every_run_and_consistent_summaries (test_native_trials.NativeTrialsEvidenceTests.test_trials_keep_every_run_and_consistent_summaries) ... ok
+test_gil_and_evaluator_sources_are_unpatched (test_native_trials.UbuntuPatchAuditTests.test_gil_and_evaluator_sources_are_unpatched) ... ok
+test_orig_tarball_is_upstream_and_all_patches_apply (test_native_trials.UbuntuPatchAuditTests.test_orig_tarball_is_upstream_and_all_patches_apply) ... ok
+test_patched_files_are_retained_with_their_patches (test_native_trials.UbuntuPatchAuditTests.test_patched_files_are_retained_with_their_patches) ... ok
+test_cited_lines (test_resolver_trace.ResolverTrace.test_cited_lines) ... ok
+test_conflict_backjumping_differs_by_version (test_resolver_trace.ResolverTrace.test_conflict_backjumping_differs_by_version) ... ok
+test_every_example_is_recorded_or_skipped_with_a_reason (test_resolver_trace.ResolverTrace.test_every_example_is_recorded_or_skipped_with_a_reason) ... ok
+test_model_view_is_reproduced_by_the_current_model (test_resolver_trace.ResolverTrace.test_model_view_is_reproduced_by_the_current_model) ... ok
+test_no_container_paths (test_resolver_trace.ResolverTrace.test_no_container_paths) ... ok
+test_order_differs_by_version (test_resolver_trace.ResolverTrace.test_order_differs_by_version) ... ok
+test_pip24_direct_field_never_discriminates (test_resolver_trace.ResolverTrace.test_pip24_direct_field_never_discriminates) ... ok
+test_preference_tuple_shapes (test_resolver_trace.ResolverTrace.test_preference_tuple_shapes) ... ok
+test_retained_pip26_files_are_wheel_members (test_resolver_trace.ResolverTrace.test_retained_pip26_files_are_wheel_members) ... ok
+test_retained_versions_and_hashes (test_resolver_trace.ResolverTrace.test_retained_versions_and_hashes) ... ok
+test_runs_pass_and_match_expected_and_model (test_resolver_trace.ResolverTrace.test_runs_pass_and_match_expected_and_model) ... ok
+test_summary_is_derived_from_events (test_resolver_trace.ResolverTrace.test_summary_is_derived_from_events) ... ok
+test_walk_observations_resolve (test_resolver_trace.ResolverTrace.test_walk_observations_resolve) ... ok
+test_acceptance_rejects_missing_review_dimensions_and_wrong_destinations (test_review_metadata.ReviewMetadata.test_acceptance_rejects_missing_review_dimensions_and_wrong_destinations) ... ok
+test_current_inventory_and_historical_capture_are_distinct (test_review_metadata.ReviewMetadata.test_current_inventory_and_historical_capture_are_distinct) ... ok
+test_new_source_provenance_and_literal_walks_match (test_review_metadata.ReviewMetadata.test_new_source_provenance_and_literal_walks_match) ... ok
+test_no_note_store_code (test_scope.Scope.test_no_note_store_code) ... ok
+test_the_specimen_is_the_only_application_package (test_scope.Scope.test_the_specimen_is_the_only_application_package) ... ok
+test_artifact_contains_resource_and_entrypoint (test_server.ContentTests.test_artifact_contains_resource_and_entrypoint) ... ok
+test_fenced_comment_does_not_become_heading (test_server.ContentTests.test_fenced_comment_does_not_become_heading) ... ok
+test_source_hashes_are_real (test_server.ContentTests.test_source_hashes_are_real) ... ok
+test_trace_source_targets_exist_or_explicit_native_explanation (test_server.ContentTests.test_trace_source_targets_exist_or_explicit_native_explanation) ... ok
+test_wheel_records_match_archive_bytes (test_server.ContentTests.test_wheel_records_match_archive_bytes) ... ok
+test_all_data_and_static_routes (test_server.HTTPTests.test_all_data_and_static_routes) ... 127.0.0.1 - - [11/Dec/2026 15:21:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /app.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /core.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/chapters HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/runtime HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/sources HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/fields HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/failures HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/traces HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/references HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:23] "GET /api/wheels HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 15:21:24] "GET /api/evidence HTTP/1.1" 200 -
+ok
+test_bounded_and_malformed_requests (test_server.HTTPTests.test_bounded_and_malformed_requests) ... 127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 400 -
+ok
+test_json_dates_serializable (test_server.HTTPTests.test_json_dates_serializable) ... 127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 200 -
+ok
+test_post_actual_parser (test_server.HTTPTests.test_post_actual_parser) ... 127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 200 -
+ok
+test_rejects_cross_origin_and_bad_content (test_server.HTTPTests.test_rejects_cross_origin_and_bad_content) ... 127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 403 -
+127.0.0.1 - - [11/Dec/2026 15:21:24] "POST /api/toml HTTP/1.1" 415 -
+ok
+test_dynamic_conflict_and_backend_path (test_server.TomlTests.test_dynamic_conflict_and_backend_path) ... ok
+test_exclude_changes_packages (test_server.TomlTests.test_exclude_changes_packages) ... ok
+test_handles_structural_errors (test_server.TomlTests.test_handles_structural_errors) ... ok
+test_missing_build_table_tool_only_is_valid (test_server.TomlTests.test_missing_build_table_tool_only_is_valid) ... ok
+test_parse_actual_specimen (test_server.TomlTests.test_parse_actual_specimen) ... ok
+test_parse_error_is_not_schema_error (test_server.TomlTests.test_parse_error_is_not_schema_error) ... ok
+test_refuses_arbitrary_paths (test_server.TomlTests.test_refuses_arbitrary_paths) ... ok
+test_unknown_backend_is_not_loaded (test_server.TomlTests.test_unknown_backend_is_not_loaded) ... ok
+test_wrong_root_and_namespace (test_server.TomlTests.test_wrong_root_and_namespace) ... ok
+test_default_scheme_live (test_ubuntu_env.LiveUbuntuChecks.test_default_scheme_live) ... skipped 'needs Ubuntu/Debian /usr/bin/python3.12'
+test_ensurepip_disabled_live (test_ubuntu_env.LiveUbuntuChecks.test_ensurepip_disabled_live) ... skipped 'needs Ubuntu/Debian /usr/bin/python3.12'
+test_activate_quoting (test_ubuntu_env.RetainedUbuntuEvidence.test_activate_quoting) ... ok
+test_ensurepip_and_venv_seed (test_ubuntu_env.RetainedUbuntuEvidence.test_ensurepip_and_venv_seed) ... ok
+test_every_record_passed_or_was_skipped_with_reason (test_ubuntu_env.RetainedUbuntuEvidence.test_every_record_passed_or_was_skipped_with_reason) ... ok
+test_importer_cache_pyc_and_uninstall (test_ubuntu_env.RetainedUbuntuEvidence.test_importer_cache_pyc_and_uninstall) ... ok
+test_interpreter_is_ubuntu_build_and_files_match_retained_copies (test_ubuntu_env.RetainedUbuntuEvidence.test_interpreter_is_ubuntu_build_and_files_match_retained_copies) ... ok
+test_pep668_block_and_exemptions (test_ubuntu_env.RetainedUbuntuEvidence.test_pep668_block_and_exemptions) ... ok
+test_site_and_scheme_results (test_ubuntu_env.RetainedUbuntuEvidence.test_site_and_scheme_results) ... ok
+test_sys_path0 (test_ubuntu_env.RetainedUbuntuEvidence.test_sys_path0) ... ok
+test_debian_pip_lines_and_hashes (test_ubuntu_env.SectionCitesWhatItClaims.test_debian_pip_lines_and_hashes) ... ok
+test_patched_source_lines (test_ubuntu_env.SectionCitesWhatItClaims.test_patched_source_lines) ... ok
+test_section_names_existing_records_and_labels_mint_unverified (test_ubuntu_env.SectionCitesWhatItClaims.test_section_names_existing_records_and_labels_mint_unverified) ... ok
+test_server_lists_collection (test_ubuntu_env.SectionCitesWhatItClaims.test_server_lists_collection) ... ok
+test_walk_steps_carry_current_ubuntu_lines (test_ubuntu_env.SectionCitesWhatItClaims.test_walk_steps_carry_current_ubuntu_lines) ... ok
+test_every_build_succeeded_with_the_recorded_tools (test_wheel_reproducibility.WheelReproducibilityTests.test_every_build_succeeded_with_the_recorded_tools) ... ok
+test_retained_lifecycle_wheel_has_the_same_member_bytes (test_wheel_reproducibility.WheelReproducibilityTests.test_retained_lifecycle_wheel_has_the_same_member_bytes) ... ok
+test_source_date_epoch_gives_identical_bytes_and_still_shows_content_changes (test_wheel_reproducibility.WheelReproducibilityTests.test_source_date_epoch_gives_identical_bytes_and_still_shows_content_changes) ... ok
+test_without_source_date_epoch_only_timestamps_change (test_wheel_reproducibility.WheelReproducibilityTests.test_without_source_date_epoch_only_timestamps_change) ... ok
+test_distribution_rename_and_omitted_script_are_supported_edits (test_workbench_regressions.BuildRegressions.test_distribution_rename_and_omitted_script_are_supported_edits) ... ok
+test_host_pip_target_and_configuration_cannot_redirect_writes (test_workbench_regressions.BuildRegressions.test_host_pip_target_and_configuration_cannot_redirect_writes) ... ok
+test_missing_root_reports_failed_build_without_predicting_an_artifact (test_workbench_regressions.BuildRegressions.test_missing_root_reports_failed_build_without_predicting_an_artifact) ... ok
+test_native_compiler_outside_default_path_builds_without_host_flags (test_workbench_regressions.BuildRegressions.test_native_compiler_outside_default_path_builds_without_host_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 204 tests in 15.717s
+
+OK (skipped=7)

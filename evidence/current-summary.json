@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-11T14:29:35.555342+00:00",
+  "captured_utc": "2026-12-11T15:22:48.256155+00:00",
   "evidence": "STATIC inventory snapshot; execution evidence is separately identified",
   "current": {
     "meaning": "Current file inventory, not a fresh experiment or test run",
@@ -17,79 +17,72 @@
     },
     "recorded_verification": {
       "observer": "ASSISTANT_RUN",
-      "captured_utc": "2026-12-11T14:24:07.468568+00:00",
-      "baseline_commit": "3009a8d547dfb6b88a64477ff51c87f275a8b108",
-      "runtime": {
-        "python": "3.12.16",
-        "node": "v24.24.0"
+      "captured_utc": "2026-12-11T15:22:47.580024+00:00",
+      "baseline_commit": "ce8a403054c87650e32ac1a410f073ac9e92615c",
+      "status": "completed within stated limitations",
+      "api_snapshot": {
+        "path": "evidence/review-followup/http/api-snapshots.json.gz",
+        "uncompressed_sha256": "f90431e6dd9ce37a12ab2c810d8e2b908ce52b654fd366e97ee03ef1b9b76731",
+        "encoding": "gzip; decoded bytes exactly equal the original HTTP capture"
+      },
+      "external_review": {
+        "classification": "USER_EVIDENCE \u2014 user-forwarded third-party report",
+        "reviewer": "Claude",
+        "claimed_runtime": "Python 3.13",
+        "claimed_python": {
+          "run": 203,
+          "passed": 201,
+          "skipped": 2
+        },
+        "claimed_javascript_passed": 52,
+        "claimed_browser": "Headless Chrome: 146 nav/tab links, wrong-root, skip link, fields, integration, evidence and themes",
+        "limitation": "No raw logs, browser artifacts or exact inspected SHA were attached to the forwarded report or found in PR comments. Not independently reproduced here."
+      },
+      "browser": {
+        "status": "UNVERIFIED",
+        "reason": "The local Chromium launcher points to a missing binary. New responsive layout/overlap changes need an actual browser recheck."
       },
       "suites": [
         {
           "command": "python -m unittest discover -s tests -v",
-          "tests_run": 203,
-          "passed": 196,
+          "run": 204,
+          "passed": 197,
           "skipped": 7,
           "failed": 0,
-          "log": "evidence/remediation/python-tests.log"
+          "log": "evidence/review-followup/python-tests.log"
         },
         {
           "command": "npm test",
-          "tests_run": 52,
-          "passed": 52,
+          "run": 53,
+          "passed": 53,
           "skipped": 0,
           "failed": 0,
-          "log": "evidence/remediation/javascript-tests.log"
+          "log": "evidence/review-followup/javascript-tests.log"
         }
       ],
-      "initial_failure": {
-        "log": "evidence/remediation/python-tests-initial.log",
-        "reason": "Two new native-loader walk steps initially lacked Ubuntu source-line metadata. Generated the metadata and reran the complete suite successfully."
+      "native_toolchain": {
+        "command": "python experiments/toolchain_review.py --output evidence/review-followup/native-toolchain.json",
+        "report": "evidence/review-followup/native-toolchain.json",
+        "all_passed": true
       },
-      "fixed_cases": {
-        "command": "python tools/verify_workbench_review.py --output evidence/remediation/workbench",
-        "report": "evidence/remediation/workbench/verification.json",
-        "cases": 25,
+      "http": {
+        "command": "python tools/verify_http_review.py --output evidence/review-followup/http",
+        "report": "evidence/review-followup/http/verification.json",
         "all_passed": true,
-        "meaning": "Compare each inherited phase outcome; raw commands/outputs preserved separately. Not full semantic equivalence."
-      },
-      "http_and_node": {
-        "command": "python tools/verify_http_review.py --output evidence/remediation/http",
-        "report": "evidence/remediation/http/verification.json",
         "api_routes": 16,
         "rendered_states": 683,
-        "retained_file_requests": 88,
-        "all_passed": true
+        "retained_file_requests": 88
       },
-      "offline_installation_and_extraction": {
-        "command": "python tools/build_bundle.py",
-        "report": "evidence/remediation/clean-bundle.json",
-        "exit_code": 0,
-        "method": "Fresh venv installs requirements-lab.txt with --no-index from extracted bundled wheels; manifest, local HTTP APIs and a real packaging build checked."
+      "historical_remediation": {
+        "files_compared_with_starting_revision": 44,
+        "changed": 0
       },
-      "inherited_evidence": {
-        "baseline_commit": "3009a8d547dfb6b88a64477ff51c87f275a8b108",
-        "files_compared_byte_for_byte": 93,
-        "changed": []
+      "scope": {
+        "layout": "STATIC changes; actual browser dimensions unverified",
+        "keyboard": "DOM-stub handler checks only; actual browser traversal unverified",
+        "platform": "Linux only; macOS/Homebrew and Windows not executed"
       },
-      "clean_checkout": {
-        "status": "passed",
-        "report": "evidence/remediation/clean-checkout.json",
-        "equivalent_published_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3",
-        "local_commit": "ad67a9aa3871bb29ee07d847643bb29a0884695f",
-        "tree": "a6bcf847eb608625b3237d6b212882b9cdbbb8d4",
-        "method": "Separate git clone --no-hardlinks from local branch; clean before checks, fresh venv provisioned from included offline wheelhouse. Same OS as review.",
-        "all_passed": true
-      },
-      "github_actions": "No outcome asserted; inspect PR run separately.",
-      "browser": {
-        "status": "UNVERIFIED",
-        "reason": "Local browser binary unavailable; cloud browser could not reach loopback app. Node render/DOM stubs and HTTP are not browser evidence."
-      },
-      "limits": [
-        "Same workspace Linux and CPython 3.12.16, not exact 3.12.3 experiment reruns or foreign-platform execution.",
-        "No learner evidence or mastery inferred."
-      ],
-      "code_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3"
+      "github_actions": "No run outcome asserted."
     }
   },
   "historical": {

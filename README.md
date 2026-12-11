@@ -97,7 +97,7 @@ python -m unittest discover -s tests -v
 npm test
 ```
 
-The suites check APIs, safe configuration boundaries, target resolution, marker/extra propagation, cycles, source excerpt/hash integrity, archive records and Markdown rendering. Experiment suites separately assert actual behavior and intended failures. Current independent-review results are indexed in `evidence/remediation/verification.json`. The 203 Python tests (7 tool-dependent skips) and 52 JavaScript tests are distinct from actual HTTP/build reruns. `evidence/browser-qa-v2.json` is inherited evidence; current desktop/responsive, accessibility and browser-console QA remain unverified. See [REMEDIATION_2026-12-11.md](REMEDIATION_2026-12-11.md).
+The suites check APIs, safe configuration boundaries, target resolution, marker/extra propagation, cycles, source excerpt/hash integrity, archive records and Markdown rendering. Experiment suites separately assert actual behavior and intended failures. Latest review results are indexed in `evidence/review-followup/verification.json`; the original independent pass remains in `evidence/remediation/verification.json`. The latest suites run 204 Python tests (7 tool-dependent skips) and 53 JavaScript tests, separately from actual HTTP/build reruns. See [FOLLOWUP_REVIEW_2026-12-11.md](FOLLOWUP_REVIEW_2026-12-11.md). `evidence/browser-qa-v2.json` is inherited evidence; current desktop/responsive, accessibility and browser-console QA remain unverified. See [REMEDIATION_2026-12-11.md](REMEDIATION_2026-12-11.md).
 
 ## Structure and provenance
 

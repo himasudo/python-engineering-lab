@@ -1,5 +1,14 @@
 # Change log
 
+## 2026-12-11 — Follow-up review fixes
+
+- Label the TOML inspector process exit separately from a caught backend build error.
+- Record the whole isolated build environment under `environment`; retain reader compatibility for historical `environment_overrides`.
+- Discover GCC/G++ outside the default PATH, quote absolute tool paths and retain environment filtering. Test and capture a real native build through a directory containing spaces.
+- Leave initial focus alone so native Tab order starts at the skip link; retain focus movement after route navigation.
+- Constrain grid content, wrap long links and keep code/table overflow local; separate sidebar part labels from title tracks. Actual responsive/browser appearance remains unverified here.
+- Record the user-forwarded Claude report separately from new execution evidence. Latest suites: 204 Python tests (7 skipped), 53 JavaScript tests. See FOLLOWUP_REVIEW_2026-12-11.md.
+
 ## 2026-12-11 — Independent review remediation
 
 - Filter inherited pip/Python/compiler configuration before creating disposable build environments; record the effective environment. Correct edited distribution-name and omitted-script probes.

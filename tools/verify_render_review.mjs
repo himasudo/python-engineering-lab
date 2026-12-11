@@ -1,10 +1,12 @@
 // Node render/handler inspection only; this does not run a browser or layout engine.
 // node tools/verify_render_review.mjs <API snapshot JSON> <new output JSON>
 import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {createDeepViews} from '../web/deep_ui.mjs';
 import {createStateViews} from '../web/state_ui.mjs';
 import {renderMarkdown} from '../web/markdown.mjs';
-const api=JSON.parse(fs.readFileSync(process.argv[2]));
+const input=fs.readFileSync(process.argv[2]);
+const api=JSON.parse(input[0]===0x1f&&input[1]===0x8b?gunzipSync(input):input);
 const data=Object.fromEntries(Object.entries(api).map(([k,v])=>[k,v.data]));
 data.dependencyExamples=data['dependency-examples'];data.fieldLabs=data['field-labs'];
 const elements={};globalThis.document={querySelector:s=>(elements[s]??={}),querySelectorAll:s=>[]};

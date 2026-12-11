@@ -5,6 +5,7 @@ import hashlib
 import importlib.metadata as md
 import json
 import os
+import shlex
 from pathlib import Path
 import shutil
 import subprocess
@@ -59,6 +60,22 @@ def isolated_environment(base: Path) -> dict[str, str]:
             'PIP_CONFIG_FILE': os.devnull, 'PIP_DISABLE_PIP_VERSION_CHECK': '1',
             'PIP_NO_INDEX': '1', 'PIP_NO_CACHE_DIR': '1',
             'PIP_FIND_LINKS': str(ROOT / 'artifacts')}
+
+
+def native_toolchain() -> dict[str, str]:
+    """Resolve host tools once without inheriting compiler flags or relative PATH entries.
+
+    Trusted installed compilers can live in /usr/local or Homebrew. Child PATH
+    contains only their directories and the OS defaults, not the full host PATH.
+    """
+    search = os.pathsep.join(p for p in os.environ.get('PATH', os.defpath).split(os.pathsep)
+                             if p and Path(p).is_absolute())
+    cc = shutil.which('gcc', path=search) or 'gcc'
+    cxx = shutil.which('g++', path=search) or 'g++'
+    directories = [str(Path(p).parent) for p in (cc, cxx) if Path(p).is_absolute()]
+    path = os.pathsep.join(dict.fromkeys([*directories, *os.defpath.split(os.pathsep)]))
+    return {'CC': shlex.quote(cc), 'CXX': shlex.quote(cxx),
+            'LDSHARED': shlex.join([cc, '-shared']), 'PATH': path}
 
 # All Python code below belongs to original fixed specimens. Editor text never supplies code.
 BACKEND='''from setuptools import build_meta as _impl
@@ -184,15 +201,13 @@ def build_case(case:str,text_override=None,retain_artifacts=False):
         if case!='metadata-static':raise ValueError('Editable config is supported only for metadata-static')
         validate_override(text_override)
     logs=[];result={'id':case,'title':CASES[case]['title'],'evidence':'Measured execution','versions':{},'commands':logs,'artifacts':[],'hooks':[],'observations':[],'limitations':['Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed.']}
+    toolchain = native_toolchain() if case == 'native-extension' else {}
     def run(argv,cwd,phase):
         context=isolated_environment(base)
-        toolchain={}
-        if case=='native-extension':
-            toolchain={'CC':'gcc','CXX':'g++','LDSHARED':'gcc -shared'}
-            context.update(toolchain)
+        context.update(toolchain)
         started=time.monotonic()
         p=subprocess.run(list(map(str,argv)),cwd=cwd,env=context,capture_output=True,text=True,timeout=90)
-        logs.append({'phase':phase,'command':list(map(str,argv)),'cwd':str(cwd),'environment_overrides':context,'stdout':p.stdout,'stderr':p.stderr,'exit_code':p.returncode,'elapsed_seconds':round(time.monotonic()-started,4)})
+        logs.append({'phase':phase,'command':list(map(str,argv)),'cwd':str(cwd),'environment':context,'stdout':p.stdout,'stderr':p.stderr,'exit_code':p.returncode,'elapsed_seconds':round(time.monotonic()-started,4)})
         return p
     def entries(archive):
         with zipfile.ZipFile(archive) as z:
