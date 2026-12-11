@@ -271,3 +271,11 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** for each hook pip runs, the `input.json` it wrote, the child argv and cwd, the environment the child received, the `sitecustomize.py` that default isolation generates, the `output.json` the child wrote and the value pip returned; every nested pip command and its description. A probe started with the hook's interpreter, cwd and environment shows `sys.path`, the prefix, the user-site state and where setuptools is imported from. Compare Ubuntu's pip 24.0 with pip 26.2.2, default isolation with `--use-feature venv-isolation` and with `--no-build-isolation`, and the two missing-backend counterexamples (exit 2, `no_backend` in `output.json`).
 
 **Limits:** pip 26.2.2 is imported from its wheel file, so its hook script is a temporary copy and its nested install runs the archive path. The cases share one venv in order, so the no-isolation case sees the editable install made just before it. The probe is a separate process. The inherited container PATH is written as `<inherited PATH>`.
+
+## 18. pip's resolver loop (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/resolver_trace.py [--python /usr/bin/python3.12]` writes `evidence/resolver-trace.json` (13 records). Offline: `--no-index --find-links artifacts/dependency-lab/wheelhouse`, `--dry-run`. About 25 seconds.
+
+**Observe/why:** for each preset in `content/dependency_examples.json`, pip's rounds, the requirement and parent behind every criterion, each pin and rejection, every preference tuple, pip 26's narrowing, each backjump with the state stack before and after, and pip 26's save and rollback of the stack. Compare Ubuntu's pip 24.0 with pip 26.2.2, and both with the teaching search (`model`). `summary` is derived from the events; `repeat` reports a second identical run.
+
+**Limits:** resolution only; the Windows/Python 3.13 preset is skipped because pip evaluates markers for its own interpreter; pip 26.2.2 is imported from its wheel file; the wrappers record Python-level calls and time nothing.

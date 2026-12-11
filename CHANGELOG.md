@@ -1,5 +1,26 @@
 # Change log
 
+## 2026-12-11 — pip's resolver loop, measured for two pip versions (milestone 6)
+
+Base: `aacbf48`. Audit rows R19 to R21 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- `experiments/resolver_trace.py` and `evidence/resolver-trace.json` (13 records, ASSISTANT_RUN on Ubuntu python3.12 3.12.3): every controlled dependency example resolved offline with `pip install --dry-run --report` by Ubuntu's pip 24.0 (resolvelib 1.0.1) and by pip 26.2.2 (resolvelib 1.2.1). A driver records every reporter callback, every `get_preference` tuple, pip 26's `narrow_requirement_selection`, and each backjump with the state stack before and after, the optimistic ratio and the save and rollback calls. Each run is repeated once and must give identical events. The teaching search runs on the same example and both selections are recorded. The Windows/Python 3.13 preset is recorded as skipped with the reason. `tests/test_resolver_trace.py` (13).
+- Measured findings: the two versions pick the same assignment as each other and as the teaching search on every preset; pip 24.0 orders by inferred depth and pip 26.2.2 by upper bound, so they pin codec and db in opposite orders; pip 24.0's `direct` field is False in every tuple because `zip()` makes `candidate` a tuple; on the conflict preset pip 26.2.2's optimistic backjump fails, its saved stack is restored and the conflict is met in rounds 3, 6 and 10 against round 2 for pip 24.0.
+- Source walks "Resolver loop (Ubuntu pip 24.0, resolvelib 1.0.1)" (8 steps) and "Resolver loop (pip 26.2.2, resolvelib 1.2.1)" (9 steps), each step with recorded values.
+- Dependencies tab: choosing a preset now shows pip's recorded trace for both versions beside the teaching search, with round-by-round stepping, the events of each round in words and raw, the first preference tuples, pip's error for the conflict preset, and an agreement verdict. `tests/resolver_trace.test.mjs` (7).
+- Retained resolvelib `__init__.py`, the resolver and reporter modules, and pip's `provider.py`, `reporter.py` and `factory.py` for both pip versions; the Ubuntu copies are hashed in `SOURCE.json` and the pip 26.2.2 copies are checked against the wheel's bytes.
+- deep_dependencies "pip's resolver loop, measured".
+
+### Corrected
+
+- deep_dependencies now says that its 3.12.16 run is historical evidence and that the resolver traces come from Ubuntu's 3.12.3.
+
+### Still limited
+
+- `--dry-run` covers resolution only; the local wheelhouse makes discovery cheap and exercises no index, lazy wheel or metadata build. pip 26.2.2 was imported from its wheel file. No manual browser check was done.
+
 ## 2026-12-11 — pip's hook subprocess and build isolation, measured (milestone 5)
 
 Base: `07bfd17`. Audit rows R16 to R18 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).

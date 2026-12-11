@@ -33,6 +33,18 @@
       "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/exceptions.py",
       "sha256": "4e617588d1449de49669e9b0960e9ae5ba4fbaad9c3072bb775f92be3b101dbd"
     },
+    "pip/_internal/resolution/resolvelib/factory.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/resolution/resolvelib/factory.py",
+      "sha256": "beaaa4fa18dc85d85287059575e5b6fc0fb965b94b844fe70bfbf7321cf84af7"
+    },
+    "pip/_internal/resolution/resolvelib/provider.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/resolution/resolvelib/provider.py",
+      "sha256": "e2ddb78af8ebbaa33a84a057d4aa46893b7e3381c68517199c62d5d1cd352bb5"
+    },
+    "pip/_internal/resolution/resolvelib/reporter.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/resolution/resolvelib/reporter.py",
+      "sha256": "6059bd850bf3e031426e365e153439ea14f3dc073e9830671e478d455bcc1cb6"
+    },
     "pip/_internal/utils/misc.py": {
       "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/misc.py",
       "sha256": "7cd5f069e7a292f9d4b7808f30520be3e2106d90f1c638f88c3a730a2e19b0ec"
@@ -56,6 +68,18 @@
     "pip/_vendor/pyproject_hooks/_in_process/_in_process.py": {
       "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
       "sha256": "9b66f7e1cf75ec85b9a3e43fe936081e5b0af6549494d8b2ac84d3507ff3c1ec"
+    },
+    "pip/_vendor/resolvelib/__init__.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/resolvelib/__init__.py",
+      "sha256": "879d3d4dd11ca5be7ee382689da5377b1d93335e465412e333d08d08fc274d3b"
+    },
+    "pip/_vendor/resolvelib/reporters.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/resolvelib/reporters.py",
+      "sha256": "4d26d1996cd3736eb0d2082c5756f15697960c1f10348adeeadc1897b1886411"
+    },
+    "pip/_vendor/resolvelib/resolvers.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/resolvelib/resolvers.py",
+      "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d"
     }
   }
 }

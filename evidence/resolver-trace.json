@@ -1,0 +1,5486 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-11T11:34:29Z",
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "limits": [
+    "--dry-run resolves and reports without installing; download and install phases are not exercised.",
+    "The wheelhouse is the lab's synthetic offline catalog; no index is contacted.",
+    "pip 26.2.2 is imported from its wheel file inside the same venv as pip 24.0; pip 24.0 is the venv's own pip.",
+    "Wrappers call the original reporter and provider methods; they record and change nothing.",
+    "Examples whose marker environment differs from this host are not run with pip; pip evaluates markers for the running interpreter."
+  ],
+  "records": [
+    {
+      "id": "backtrack-pip24",
+      "example": "backtrack",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/backtrack-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/backtrack-constraints.txt",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "model": {
+        "selected": {
+          "fde-app": "1.5.0",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.5.1"
+        },
+        "decisions": 19,
+        "visits": 6,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 8,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==2.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-app==1.5.0"
+          },
+          {
+            "round": 4,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 5,
+            "pinned": "fde-db==2.0.0"
+          },
+          {
+            "round": 6,
+            "pinned": "fde-codec==2.5.1"
+          }
+        ],
+        "conflict_rounds": [
+          2
+        ],
+        "backjumps": [
+          {
+            "round": 2,
+            "states_before": 4,
+            "optimistic_ratio": null,
+            "states_after": 2,
+            "result": true
+          }
+        ],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 0, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          }
+        },
+        "final_mapping": {
+          "fde-app": "1.5.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.5.1"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app>=1",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec>=4",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec>=4",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              }
+            ],
+            "optimistic_ratio": null,
+            "saved_states": null
+          },
+          {
+            "event": "backjump_exit",
+            "returned": true,
+            "stack": [
+              {},
+              {}
+            ]
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {}
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec>=4",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec>=4",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-app": "1.5.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 4,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 5
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 5,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 6
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 6,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 7
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0",
+              "fde-codec": "2.5.1"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, False, True, False, 1.0, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, False, True, False, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, False, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, False, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, False, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, False, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": "(True, False, True, False, 2.0, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "backtrack-pip26",
+      "example": "backtrack",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/backtrack-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/backtrack-constraints.txt",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.5.1",
+        "fde-db": "2.0.0"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "model": {
+        "selected": {
+          "fde-app": "1.5.0",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.5.1"
+        },
+        "decisions": 19,
+        "visits": 6,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 9,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==2.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-codec==3.2.0"
+          },
+          {
+            "round": 4,
+            "pinned": "fde-app==1.5.0"
+          },
+          {
+            "round": 5,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 6,
+            "pinned": "fde-codec==2.5.1"
+          },
+          {
+            "round": 7,
+            "pinned": "fde-db==2.0.0"
+          }
+        ],
+        "conflict_rounds": [
+          3
+        ],
+        "backjumps": [
+          {
+            "round": 3,
+            "states_before": 5,
+            "optimistic_ratio": 0.1,
+            "states_after": 2,
+            "result": true
+          }
+        ],
+        "save_state_calls": 1,
+        "rollback_states_calls": 0,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ],
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [
+          "fde-codec"
+        ],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, True, True, True, 0, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        },
+        "final_mapping": {
+          "fde-app": "1.5.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-codec": "2.5.1",
+          "fde-db": "2.0.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app>=1",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": [
+              "fde-app",
+              "fde-db"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=99",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "Python >=99",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "3.2.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              }
+            ],
+            "optimistic_ratio": 0.1,
+            "saved_states": false
+          },
+          {
+            "event": "save_state",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              }
+            ],
+            "optimistic_ratio": 0.1
+          },
+          {
+            "event": "backjump_exit",
+            "returned": true,
+            "stack": [
+              {},
+              {}
+            ]
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {}
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": [
+              "fde-app",
+              "fde-db"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 2,
+              "fde-app": 1,
+              "fde-db": 1
+            },
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=99",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "Python >=99",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 4,
+            "mapping": {
+              "fde-app": "1.5.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 5
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 4,
+              "fde-app": 1,
+              "fde-db": 2
+            },
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 5,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 6
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 6,
+              "fde-app": 1,
+              "fde-db": 3
+            },
+            "conflict_promoted": [
+              "fde-codec"
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 6,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 7
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 7,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.5.1",
+              "fde-db": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 8
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.5.1",
+              "fde-db": "2.0.0"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, True, True, True, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, True, True, True, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(False, True, True, False, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "conflict-pip24",
+      "example": "conflict",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/conflict-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/conflict-constraints.txt",
+        "fde-app==2.0.0",
+        "fde-db>=2"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "selected": null,
+      "expected": null,
+      "model": {
+        "selected": null,
+        "decisions": 16,
+        "visits": 3,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 3,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==2.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          }
+        ],
+        "conflict_rounds": [
+          2
+        ],
+        "backjumps": [
+          {
+            "round": 2,
+            "states_before": 4,
+            "optimistic_ratio": null,
+            "states_after": 2,
+            "result": false
+          }
+        ],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          }
+        },
+        "final_mapping": null
+      },
+      "repeat": {
+        "exit_code": 1,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "ERROR: Cannot install fde-app==2.0.0 and fde-db==2.0.0 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app==2.0.0",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              }
+            ],
+            "optimistic_ratio": null,
+            "saved_states": null
+          },
+          {
+            "event": "backjump_exit",
+            "returned": false,
+            "stack": [
+              {},
+              {}
+            ]
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": null,
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "conflict-pip26",
+      "example": "conflict",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/conflict-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/conflict-constraints.txt",
+        "fde-app==2.0.0",
+        "fde-db>=2"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "selected": null,
+      "expected": null,
+      "model": {
+        "selected": null,
+        "decisions": 16,
+        "visits": 3,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 11,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==2.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-codec==3.2.0"
+          },
+          {
+            "round": 4,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 5,
+            "pinned": "fde-codec==3.2.0"
+          },
+          {
+            "round": 7,
+            "pinned": "fde-app==2.0.0"
+          },
+          {
+            "round": 8,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 9,
+            "pinned": "fde-codec==3.2.0"
+          }
+        ],
+        "conflict_rounds": [
+          3,
+          6,
+          10
+        ],
+        "backjumps": [
+          {
+            "round": 3,
+            "states_before": 5,
+            "optimistic_ratio": 0.1,
+            "states_after": 2,
+            "result": false
+          },
+          {
+            "round": 6,
+            "states_before": 4,
+            "optimistic_ratio": 0.0,
+            "states_after": 2,
+            "result": true
+          },
+          {
+            "round": 10,
+            "states_before": 5,
+            "optimistic_ratio": 0.0,
+            "states_after": 2,
+            "result": false
+          }
+        ],
+        "save_state_calls": 1,
+        "rollback_states_calls": 1,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ],
+          [
+            "<Python from Requires-Python>"
+          ],
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [
+          "fde-codec"
+        ],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, True, False, True, 0, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        },
+        "final_mapping": null
+      },
+      "repeat": {
+        "exit_code": 1,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "ERROR: Cannot install fde-app==2.0.0 and fde-db==2.0.0 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app==2.0.0",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": [
+              "fde-app",
+              "fde-db"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "3.2.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              }
+            ],
+            "optimistic_ratio": 0.1,
+            "saved_states": false
+          },
+          {
+            "event": "save_state",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              }
+            ],
+            "optimistic_ratio": 0.1
+          },
+          {
+            "event": "backjump_exit",
+            "returned": false,
+            "stack": [
+              {},
+              {}
+            ]
+          },
+          {
+            "event": "rollback_states",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              }
+            ],
+            "optimistic_ratio": 0.0
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 4,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 5
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 5,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "3.2.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 6
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              }
+            ],
+            "optimistic_ratio": 0.0,
+            "saved_states": false
+          },
+          {
+            "event": "backjump_exit",
+            "returned": true,
+            "stack": [
+              {},
+              {}
+            ]
+          },
+          {
+            "event": "ending_round",
+            "index": 6,
+            "mapping": {}
+          },
+          {
+            "event": "starting_round",
+            "index": 7
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": [
+              "fde-app",
+              "fde-db"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 2,
+              "fde-app": 1,
+              "fde-db": 1
+            },
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 7,
+            "mapping": {
+              "fde-app": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 8
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 4,
+              "fde-app": 1,
+              "fde-db": 2
+            },
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 8,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 9
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "conflict_counts": {
+              "fde-codec": 6,
+              "fde-app": 1,
+              "fde-db": 3
+            },
+            "conflict_promoted": [
+              "fde-codec"
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "3.2.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 9,
+            "mapping": {
+              "fde-app": "2.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "3.2.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 10
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "resolving_conflicts",
+            "causes": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              },
+              {
+                "requirement": "fde-codec<3 and >=2",
+                "parent": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "backjump_enter",
+            "stack": [
+              {},
+              {
+                "fde-app": "2.0.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              },
+              {
+                "fde-app": "2.0.0",
+                "<Python from Requires-Python>": "3.12.3",
+                "fde-codec": "3.2.0"
+              }
+            ],
+            "optimistic_ratio": 0.0,
+            "saved_states": false
+          },
+          {
+            "event": "backjump_exit",
+            "returned": false,
+            "stack": [
+              {},
+              {}
+            ]
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, True, False, True, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, True, False, True, 0, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 1, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(False, True, True, False, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": null,
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "cycle-pip24",
+      "example": "cycle",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/cycle-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/cycle-constraints.txt",
+        "fde-cycle-a==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      },
+      "expected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      },
+      "model": {
+        "selected": {
+          "fde-cycle-a": "1.0.0",
+          "fde-cycle-b": "1.0.0"
+        },
+        "decisions": 3,
+        "visits": 3,
+        "actions": [
+          "try candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 4,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-cycle-a==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-cycle-b==1.0.0"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-cycle-a": {
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-cycle-a')"
+          },
+          "fde-cycle-b": {
+            "pinned": [
+              "fde-cycle-a"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-cycle-b')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-cycle-a"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          }
+        },
+        "final_mapping": {
+          "fde-cycle-a": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-cycle-b": "1.0.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-a==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-b==1.0.0",
+            "parent": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-cycle-a": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-a==1.0.0",
+            "parent": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-cycle-b": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-cycle-b": "1.0.0"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-cycle-a",
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-cycle-a')"
+          },
+          {
+            "identifier": "fde-cycle-b",
+            "pinned": [
+              "fde-cycle-a"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-cycle-b')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-cycle-a"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-cycle-b",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-cycle-a"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-cycle-b')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "cycle-pip26",
+      "example": "cycle",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/cycle-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/cycle-constraints.txt",
+        "fde-cycle-a==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      },
+      "expected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      },
+      "model": {
+        "selected": {
+          "fde-cycle-a": "1.0.0",
+          "fde-cycle-b": "1.0.0"
+        },
+        "decisions": 3,
+        "visits": 3,
+        "actions": [
+          "try candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 4,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-cycle-a==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-cycle-b==1.0.0"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [],
+        "first_preference": {},
+        "final_mapping": {
+          "fde-cycle-a": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-cycle-b": "1.0.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-a==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-b==1.0.0",
+            "parent": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-cycle-a",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-cycle-a": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "<Python from Requires-Python>",
+              "fde-cycle-b"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-cycle-a==1.0.0",
+            "parent": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-cycle-b",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-cycle-b": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-cycle-a": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-cycle-b": "1.0.0"
+            }
+          }
+        ],
+        "preferences": [],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "extra-pip24",
+      "example": "extra",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/extra-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/extra-constraints.txt",
+        "fde-feature[fast]==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-feature": "1.0.0",
+        "fde-accelerator": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "expected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      },
+      "model": {
+        "selected": {
+          "fde-feature": "1.0.0",
+          "fde-codec": "2.5.1",
+          "fde-accelerator": "1.0.0"
+        },
+        "decisions": 5,
+        "visits": 4,
+        "actions": [
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 6,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-feature==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-feature[fast]==1.0.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-accelerator==1.0.0"
+          },
+          {
+            "round": 4,
+            "pinned": "fde-codec==2.5.1"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-feature": {
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-feature')"
+          },
+          "fde-feature[fast]": {
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, inf, False, 'fde-feature[fast]')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "fde-feature"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-feature"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          "fde-accelerator": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-accelerator')"
+          }
+        },
+        "final_mapping": {
+          "fde-feature": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-feature[fast]": "1.0.0",
+          "fde-accelerator": "1.0.0",
+          "fde-codec": "2.5.1"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature[fast]==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-feature": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature 1.0.0 (from <lab>/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl)",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-accelerator>=1; extra == \"fast\"",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-accelerator",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-accelerator",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-accelerator": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 4,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-accelerator": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 5
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-accelerator": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-feature",
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-feature')"
+          },
+          {
+            "identifier": "fde-feature[fast]",
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, inf, False, 'fde-feature[fast]')"
+          },
+          {
+            "identifier": "fde-feature[fast]",
+            "pinned": [
+              "fde-feature"
+            ],
+            "returned": "(True, False, False, True, 1.0, inf, False, 'fde-feature[fast]')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-feature"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-feature"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-feature[fast]",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature"
+            ],
+            "returned": "(True, False, False, True, 1.0, inf, False, 'fde-feature[fast]')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-accelerator",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-accelerator')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-accelerator",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "extra-pip26",
+      "example": "extra",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/extra-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/extra-constraints.txt",
+        "fde-feature[fast]==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      },
+      "expected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      },
+      "model": {
+        "selected": {
+          "fde-feature": "1.0.0",
+          "fde-codec": "2.5.1",
+          "fde-accelerator": "1.0.0"
+        },
+        "decisions": 5,
+        "visits": 4,
+        "actions": [
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 6,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-feature==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-feature[fast]==1.0.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-codec==2.5.1"
+          },
+          {
+            "round": 4,
+            "pinned": "fde-accelerator==1.0.0"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [],
+        "first_preference": {
+          "fde-feature": {
+            "pinned": [],
+            "returned": "(True, True, False, True, 0, False, 'fde-feature')"
+          },
+          "fde-feature[fast]": {
+            "pinned": [],
+            "returned": "(True, True, False, True, inf, False, 'fde-feature[fast]')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          "fde-accelerator": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, True, True, True, inf, False, 'fde-accelerator')"
+          }
+        },
+        "final_mapping": {
+          "fde-feature": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-feature[fast]": "1.0.0",
+          "fde-codec": "2.5.1",
+          "fde-accelerator": "1.0.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature[fast]==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": [
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-feature",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-feature": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-feature[fast]",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-feature[fast]",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-feature[fast]",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-feature 1.0.0 (from <lab>/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl)",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-accelerator>=1; extra == \"fast\"",
+            "parent": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-feature[fast]",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-codec",
+              "fde-accelerator"
+            ],
+            "returned": [
+              "fde-codec",
+              "fde-accelerator"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-accelerator",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-accelerator",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 4,
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-codec": "2.5.1",
+              "fde-accelerator": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 5
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-feature": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-feature[fast]": "1.0.0",
+              "fde-codec": "2.5.1",
+              "fde-accelerator": "1.0.0"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-feature",
+            "pinned": [],
+            "returned": "(True, True, False, True, 0, False, 'fde-feature')"
+          },
+          {
+            "identifier": "fde-feature[fast]",
+            "pinned": [],
+            "returned": "(True, True, False, True, inf, False, 'fde-feature[fast]')"
+          },
+          {
+            "identifier": "fde-feature[fast]",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature"
+            ],
+            "returned": "(True, True, False, True, inf, False, 'fde-feature[fast]')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-accelerator",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-feature",
+              "fde-feature[fast]"
+            ],
+            "returned": "(True, True, True, True, inf, False, 'fde-accelerator')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "marker312-pip24",
+      "example": "marker312",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/marker312-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/marker312-constraints.txt",
+        "fde-target==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "expected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "model": {
+        "selected": {
+          "fde-target": "1.0.0",
+          "fde-linux-helper": "1.0.0",
+          "fde-codec": "2.5.1"
+        },
+        "decisions": 5,
+        "visits": 4,
+        "actions": [
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 5,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-target==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-linux-helper==1.0.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-codec==2.5.1"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-target": {
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-target')"
+          },
+          "fde-linux-helper": {
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-linux-helper')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          }
+        },
+        "final_mapping": {
+          "fde-target": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-linux-helper": "1.0.0",
+          "fde-codec": "2.5.1"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-target==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-linux-helper==1.0.0; sys_platform == \"linux\"",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3; python_version < \"3.13\"",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-target": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-linux-helper",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-linux-helper",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-target",
+            "pinned": [],
+            "returned": "(True, False, False, True, 1.0, 0, False, 'fde-target')"
+          },
+          {
+            "identifier": "fde-linux-helper",
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-linux-helper')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-target"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-linux-helper",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, False, False, True, 2.0, inf, False, 'fde-linux-helper')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-linux-helper",
+              "fde-target"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "marker312-pip26",
+      "example": "marker312",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/marker312-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/marker312-constraints.txt",
+        "fde-target==1.0.0"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "expected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "model": {
+        "selected": {
+          "fde-target": "1.0.0",
+          "fde-linux-helper": "1.0.0",
+          "fde-codec": "2.5.1"
+        },
+        "decisions": 5,
+        "visits": 4,
+        "actions": [
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 5,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-target==1.0.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-linux-helper==1.0.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-codec==2.5.1"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [],
+        "first_preference": {
+          "fde-linux-helper": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, True, False, True, inf, False, 'fde-linux-helper')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        },
+        "final_mapping": {
+          "fde-target": "1.0.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-linux-helper": "1.0.0",
+          "fde-codec": "2.5.1"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-target==1.0.0",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-linux-helper==1.0.0; sys_platform == \"linux\"",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3; python_version < \"3.13\"",
+            "parent": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-target",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-target": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "<Python from Requires-Python>",
+              "fde-linux-helper",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-linux-helper",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-linux-helper",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-linux-helper",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-linux-helper",
+              "version": "1.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.5.1"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-target": "1.0.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-linux-helper": "1.0.0",
+              "fde-codec": "2.5.1"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-linux-helper",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, True, False, True, inf, False, 'fde-linux-helper')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-target"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "marker313win",
+      "skipped": true,
+      "reason": "The example targets {\"python_version\": \"3.13\", \"python_full_version\": \"3.13.0\", \"sys_platform\": \"win32\"}; pip evaluates markers for the interpreter it runs in, and this host is {\"python_full_version\": \"3.12.3\", \"sys_platform\": \"linux\", \"implementation_name\": \"cpython\"}.",
+      "model": {
+        "selected": {
+          "fde-target": "1.0.0",
+          "fde-win-helper": "1.0.0",
+          "fde-codec": "3.2.0"
+        },
+        "decisions": 4,
+        "visits": 4,
+        "actions": [
+          "try candidate",
+          "try candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "expected": {
+        "fde-target": "1.0.0",
+        "fde-win-helper": "1.0.0",
+        "fde-codec": "3.2.0"
+      }
+    },
+    {
+      "id": "constraint-pip24",
+      "example": "constraint",
+      "frontend": "pip24",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "pip",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/constraint-pip24-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/constraint-constraints.txt",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.3.0"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.3.0"
+      },
+      "model": {
+        "selected": {
+          "fde-app": "1.5.0",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.3.0"
+        },
+        "decisions": 22,
+        "visits": 6,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 5,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==1.5.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-db==2.0.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-codec==2.3.0"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [],
+        "promoted": [],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 2, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          "<Python from Requires-Python>": {
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          }
+        },
+        "final_mapping": {
+          "fde-app": "1.5.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.3.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "24.0",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app>=1",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec>=4",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec>=4",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "1.5.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.3.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.3.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0",
+              "fde-codec": "2.3.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-db": "2.0.0",
+              "fde-codec": "2.3.0"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 1, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, False, True, True, 1.0, 2, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 2, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "<Python from Requires-Python>",
+            "pinned": [
+              "fde-app"
+            ],
+            "returned": "(False, False, True, True, 2.0, inf, True, '<Python from Requires-Python>')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 1.0, 2, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": "(True, False, True, True, 2.0, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "constraint-pip26",
+      "example": "constraint",
+      "frontend": "pip26",
+      "command": [
+        "<venv>/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/resolver_trace.py>",
+        "<lab>/artifacts/pip-26.2.2-py3-none-any.whl",
+        "<out>",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--report",
+        "<tmp>/constraint-pip26-report.json",
+        "--quiet",
+        "-c",
+        "<tmp>/constraint-constraints.txt",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.3.0",
+        "fde-db": "2.0.0"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.3.0"
+      },
+      "model": {
+        "selected": {
+          "fde-app": "1.5.0",
+          "fde-db": "2.0.0",
+          "fde-codec": "2.3.0"
+        },
+        "decisions": 22,
+        "visits": 6,
+        "actions": [
+          "skip candidate",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "skip candidate",
+          "exhausted",
+          "backtrack",
+          "try candidate",
+          "try candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "skip candidate",
+          "try candidate",
+          "satisfied"
+        ]
+      },
+      "agrees_with_model": true,
+      "passed": true,
+      "summary": {
+        "rounds": 5,
+        "pins": [
+          {
+            "round": 0,
+            "pinned": "fde-app==1.5.0"
+          },
+          {
+            "round": 1,
+            "pinned": "<Python from Requires-Python>==3.12.3"
+          },
+          {
+            "round": 2,
+            "pinned": "fde-codec==2.3.0"
+          },
+          {
+            "round": 3,
+            "pinned": "fde-db==2.0.0"
+          }
+        ],
+        "conflict_rounds": [],
+        "backjumps": [],
+        "save_state_calls": 0,
+        "rollback_states_calls": 0,
+        "narrowed": [
+          [
+            "<Python from Requires-Python>"
+          ]
+        ],
+        "promoted": [],
+        "first_preference": {
+          "fde-app": {
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-app')"
+          },
+          "fde-db": {
+            "pinned": [],
+            "returned": "(True, True, True, True, 2, False, 'fde-db')"
+          },
+          "fde-codec": {
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        },
+        "final_mapping": {
+          "fde-app": "1.5.0",
+          "<Python from Requires-Python>": "3.12.3",
+          "fde-codec": "2.3.0",
+          "fde-db": "2.0.0"
+        }
+      },
+      "repeat": {
+        "exit_code": 0,
+        "identical_events": true,
+        "identical_preferences": true
+      },
+      "stdout_tail": "",
+      "stderr_tail": "",
+      "trace": {
+        "pip_version": "26.2.2",
+        "events": [
+          {
+            "event": "starting"
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-app>=1",
+            "parent": null
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-db>=2",
+            "parent": null
+          },
+          {
+            "event": "starting_round",
+            "index": 0
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-app",
+              "fde-db"
+            ],
+            "returned": [
+              "fde-app",
+              "fde-db"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=99",
+            "parent": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "3.0.0"
+            },
+            "information": [
+              {
+                "requirement": "Python >=99",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "3.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<4 and >=3",
+            "parent": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "rejecting_candidate",
+            "candidate": {
+              "name": "fde-app",
+              "version": "2.0.0"
+            },
+            "information": [
+              {
+                "requirement": "fde-codec<4 and >=3",
+                "parent": {
+                  "name": "fde-app",
+                  "version": "2.0.0"
+                }
+              }
+            ]
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-app",
+              "version": "1.5.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 0,
+            "mapping": {
+              "fde-app": "1.5.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 1
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "<Python from Requires-Python>",
+              "fde-codec"
+            ],
+            "returned": [
+              "<Python from Requires-Python>"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "<Python from Requires-Python>",
+              "version": "3.12.3"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 1,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 2
+          },
+          {
+            "event": "narrow_requirement_selection",
+            "identifiers": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "returned": [
+              "fde-db",
+              "fde-codec"
+            ],
+            "backtrack_causes": [],
+            "conflict_counts": {},
+            "conflict_promoted": []
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-codec",
+              "version": "2.3.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-codec",
+              "version": "2.3.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 2,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.3.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 3
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "Python >=3.10",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "adding_requirement",
+            "requirement": "fde-codec<3 and >=2",
+            "parent": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "pinning",
+            "candidate": {
+              "name": "fde-db",
+              "version": "2.0.0"
+            }
+          },
+          {
+            "event": "ending_round",
+            "index": 3,
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.3.0",
+              "fde-db": "2.0.0"
+            }
+          },
+          {
+            "event": "starting_round",
+            "index": 4
+          },
+          {
+            "event": "ending",
+            "mapping": {
+              "fde-app": "1.5.0",
+              "<Python from Requires-Python>": "3.12.3",
+              "fde-codec": "2.3.0",
+              "fde-db": "2.0.0"
+            }
+          }
+        ],
+        "preferences": [
+          {
+            "identifier": "fde-app",
+            "pinned": [],
+            "returned": "(True, True, True, True, 1, False, 'fde-app')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [],
+            "returned": "(True, True, True, True, 2, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-db",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, True, 2, False, 'fde-db')"
+          },
+          {
+            "identifier": "fde-codec",
+            "pinned": [
+              "<Python from Requires-Python>",
+              "fde-app"
+            ],
+            "returned": "(True, True, True, False, inf, False, 'fde-codec')"
+          }
+        ],
+        "resolution_class": "pip._vendor.resolvelib.resolvers.resolution.Resolution"
+      },
+      "report_environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "6.18.44-fc-v1523",
+        "platform_system": "Linux",
+        "platform_version": "#1 SMP PREEMPT_DYNAMIC @0",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN"
+    }
+  ]
+}

@@ -1874,7 +1874,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1886,7 +1887,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1898,7 +1900,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1910,7 +1913,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1922,7 +1926,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1934,7 +1939,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1946,7 +1952,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1958,7 +1965,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1970,7 +1978,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1982,7 +1991,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1994,7 +2004,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2006,7 +2017,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2018,7 +2030,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2030,7 +2043,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2042,7 +2056,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2054,7 +2069,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2066,7 +2082,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2078,7 +2095,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
     },
@@ -2090,7 +2108,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2102,7 +2121,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2114,7 +2134,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2126,7 +2147,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2138,7 +2160,8 @@
       "reader_route": "#depth/dependencies",
       "evidence": [
         "evidence/dependencies-deep.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/resolver-trace.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },

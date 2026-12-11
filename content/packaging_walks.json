@@ -1058,6 +1058,668 @@
     ]
   },
   {
+    "id": "resolver-loop-ubuntu-pip24",
+    "title": "Resolver loop (Ubuntu pip 24.0, resolvelib 1.0.1): preference, pin, conflict, backjump",
+    "project": "pip",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "path": "pip/_vendor/resolvelib/resolvers.py",
+    "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+    "callable": "Resolution.resolve",
+    "evidence": "Source-code inspection of retained Ubuntu files, with values from a measured run (evidence/resolver-trace.json, ASSISTANT_RUN)",
+    "scope": "Values come from experiments/resolver_trace.py, which runs `pip install --dry-run --report` against the lab's offline wheelhouse with Ubuntu's pip 24.0 and with pip 26.2.2 in one venv on CPython 3.12.3, and wraps pip's reporter, PipProvider.get_preference, narrow_requirement_selection and Resolution._backjump/_save_state/_rollback_states. The wrappers call the originals and change nothing. Each run was repeated once and gave the same event sequence. A state stack entry is shown as its pinned mapping only.",
+    "steps": [
+      {
+        "symbol": "def resolve(self, requirements, max_rounds):",
+        "line": 381,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "    def resolve(self, requirements, max_rounds):\n        if self._states:\n            raise RuntimeError(\"already resolved\")\n\n        self._r.starting()\n\n        # Initialize the root state.\n        self._states = [\n            State(\n                mapping=collections.OrderedDict(),\n                criteria={},\n                backtrack_causes=[],\n            )\n        ]\n        for r in requirements:\n            try:\n                self._add_to_criteria(self.state.criteria, r, parent=None)\n            except RequirementsConflicted as e:\n                raise ResolutionImpossible(e.criterion.information)\n\n        # The root state is saved as a sentinel so the first ever pin can have\n        # something to backtrack to if it fails. The root state is basically\n        # pinning the virtual \"root\" package in the graph.\n        self._push_new_state()\n\n        for round_index in range(max_rounds):\n            self._r.starting_round(index=round_index)\n\n            unsatisfied_names = [\n                key",
+        "explanation": "State is a stack. The root state holds one criterion per user requirement; nothing is pinned. A second copy is pushed at once so that the first pin has a state to fall back to.",
+        "inputs": [
+          "requirements",
+          "max_rounds"
+        ],
+        "state": "self._states: list of State(mapping, criteria, backtrack_causes).",
+        "outputs": "Two states, empty mapping.",
+        "next": "round loop",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "adding_requirement"
+              }
+            ],
+            "label": "First criterion added, from the command line"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "rounds"
+            ],
+            "label": "Rounds this resolution used"
+          }
+        ]
+      },
+      {
+        "symbol": "name = min(unsatisfied_names, key=self._get_preference)",
+        "line": 426,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "            name = min(unsatisfied_names, key=self._get_preference)\n            failure_causes = self._attempt_to_pin_criterion(name)",
+        "explanation": "One identifier is pinned per round: the one whose preference tuple is smallest. Every unsatisfied identifier is scored again each round.",
+        "inputs": [
+          "unsatisfied_names",
+          "PipProvider.get_preference"
+        ],
+        "state": "No change.",
+        "outputs": "name",
+        "next": "get_preference",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "first_preference",
+              "fde-db"
+            ],
+            "label": "First tuple for fde-db (fde-db>=2, from the command line)"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "first_preference",
+              "fde-codec"
+            ],
+            "label": "First tuple for fde-codec (fde-codec<4,>=3, from fde-app 2.0.0)"
+          }
+        ]
+      },
+      {
+        "symbol": "candidate, ireqs = zip(*lookups)",
+        "line": 146,
+        "path": "pip/_internal/resolution/resolvelib/provider.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/resolution/resolvelib/provider.py",
+        "sha256": "e2ddb78af8ebbaa33a84a057d4aa46893b7e3381c68517199c62d5d1cd352bb5",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "            candidate, ireqs = zip(*lookups)\n        else:\n            candidate, ireqs = None, ()\n\n        operators = [\n            specifier.operator\n            for specifier_set in (ireq.specifier for ireq in ireqs if ireq)\n            for specifier in specifier_set\n        ]\n\n        direct = candidate is not None",
+        "explanation": "Counterexample inside pip 24.0: zip returns a tuple, so `candidate` is (None,) rather than None for a plain version range, and `direct` is True for every identifier that has information. The second tuple field is therefore False for all of them and orders nothing. pip 26.2.2 tests isinstance(r, ExplicitRequirement) instead.",
+        "inputs": [
+          "information[identifier]"
+        ],
+        "state": "None.",
+        "outputs": "direct, pinned, unfree.",
+        "next": "return tuple",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "first_preference",
+              "fde-codec",
+              "returned"
+            ],
+            "label": "fde-codec has no URL, yet field 2 (not direct) is False"
+          }
+        ]
+      },
+      {
+        "symbol": "return (",
+        "line": 187,
+        "path": "pip/_internal/resolution/resolvelib/provider.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/resolution/resolvelib/provider.py",
+        "sha256": "e2ddb78af8ebbaa33a84a057d4aa46893b7e3381c68517199c62d5d1cd352bb5",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "        return (\n            not requires_python,\n            not direct,\n            not pinned,\n            not backtrack_cause,\n            inferred_depth,\n            requested_order,\n            not unfree,\n            identifier,\n        )",
+        "explanation": "Smaller sorts first. After the Requires-Python and backtrack-cause fields the deciding field here is inferred_depth: fde-db came from the command line (1.0), fde-codec from a dependency (2.0), so fde-db is tried before fde-codec. Trying fde-db 2.0.0 while fde-app 2.0.0 is pinned is what produces the conflict in this example.",
+        "inputs": [
+          "requires_python",
+          "direct",
+          "pinned",
+          "backtrack_cause",
+          "inferred_depth",
+          "requested_order",
+          "unfree"
+        ],
+        "state": "self._known_depths is updated.",
+        "outputs": "An 8-field tuple.",
+        "next": "_attempt_to_pin_criterion",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "pins"
+            ],
+            "label": "Pin order, by round"
+          }
+        ]
+      },
+      {
+        "symbol": "def _attempt_to_pin_criterion(self, name):",
+        "line": 233,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "    def _attempt_to_pin_criterion(self, name):\n        criterion = self.state.criteria[name]\n\n        causes = []\n        for candidate in criterion.candidates:\n            try:\n                criteria = self._get_updated_criteria(candidate)\n            except RequirementsConflicted as e:\n                self._r.rejecting_candidate(e.criterion, candidate)\n                causes.append(e.criterion)\n                continue",
+        "explanation": "Candidates are tried newest first. A candidate whose dependencies contradict an existing criterion is rejected and its criterion kept as a cause. A pin is the first candidate that adds no contradiction; it does not look ahead.",
+        "inputs": [
+          "self.state.criteria[name].candidates"
+        ],
+        "state": "On success the new criteria are merged and the candidate appended to the mapping.",
+        "outputs": "An empty list on success, or the causes when every candidate failed.",
+        "next": "resolving_conflicts",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "rejecting_candidate"
+              }
+            ],
+            "label": "First rejection: fde-app 3.0.0"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "rejecting_candidate",
+                "candidate": {
+                  "name": "fde-db",
+                  "version": "2.0.0"
+                }
+              }
+            ],
+            "label": "fde-db 2.0.0 rejected: its codec range and fde-app 2.0.0's do not overlap"
+          }
+        ]
+      },
+      {
+        "symbol": "self._r.resolving_conflicts(causes=causes)",
+        "line": 433,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "                self._r.resolving_conflicts(causes=causes)\n                success = self._backjump(causes)\n                self.state.backtrack_causes[:] = causes\n\n                # Dead ends everywhere. Give up.\n                if not success:\n                    raise ResolutionImpossible(self.state.backtrack_causes)",
+        "explanation": "Failure to pin does not end resolution. The causes go to _backjump; only a False result raises ResolutionImpossible, which pip reports as the conflict error and exit status 1.",
+        "inputs": [
+          "causes"
+        ],
+        "state": "backtrack_causes of the new top state is replaced.",
+        "outputs": "A new round, or ResolutionImpossible.",
+        "next": "_backjump",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "backjumps"
+            ],
+            "label": "Backtrack example: one backjump, result True"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip24",
+            "pointer": [
+              "summary",
+              "backjumps"
+            ],
+            "label": "Conflict example (fde-app==2.0.0): one backjump, result False"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip24",
+            "pointer": [
+              "exit_code"
+            ],
+            "label": "Exit status of the conflict example"
+          }
+        ]
+      },
+      {
+        "symbol": "while not incompatible_state:",
+        "line": 312,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "            while not incompatible_state:\n                # Retrieve the last candidate pin and known incompatibilities.\n                try:\n                    broken_state = self._states.pop()\n                    name, candidate = broken_state.mapping.popitem()\n                except (IndexError, KeyError):\n                    raise ResolutionImpossible(causes)\n                current_dependencies = {\n                    self._p.identify(d)\n                    for d in self._p.get_dependencies(candidate)\n                }\n                incompatible_state = not current_dependencies.isdisjoint(\n                    incompatible_deps",
+        "explanation": "resolvelib 1.0.1 pops states until it reaches a pin whose dependencies mention a package named in the causes, then re-applies the collected incompatibilities to the state below. Here the stack of four states drops to two and fde-app 2.0.0 is marked incompatible, so the next round tries fde-app 1.5.0.",
+        "inputs": [
+          "causes",
+          "self._states"
+        ],
+        "state": "States are discarded; one new state is pushed.",
+        "outputs": "True when the incompatibilities apply cleanly.",
+        "next": "next round",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "backjump_enter"
+              },
+              "stack"
+            ],
+            "label": "Stack on entry (pinned mapping of each state)"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "backjump_exit"
+              },
+              "stack"
+            ],
+            "label": "Stack on exit"
+          }
+        ]
+      },
+      {
+        "symbol": "self._r.ending(state=self.state)",
+        "line": 417,
+        "path": "pip/_vendor/resolvelib/resolvers.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/resolvelib/resolvers.py",
+        "sha256": "1bcaec2d94aaeb883956622afa507b51c209d608c0c48409993178444665790d",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "                self._r.ending(state=self.state)\n                return self.state",
+        "explanation": "Resolution ends when every criterion is satisfied by the current pins. The result is the last state's mapping; pip then orders it for installation.",
+        "inputs": [
+          "self.state"
+        ],
+        "state": "None.",
+        "outputs": "The final state.",
+        "next": null,
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "summary",
+              "final_mapping"
+            ],
+            "label": "Final mapping, pip 24.0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "resolver-loop-pip26",
+    "title": "Resolver loop (pip 26.2.2, resolvelib 1.2.1): narrowing, upper bounds, optimistic backjumping",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+    "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+    "callable": "Resolution.resolve",
+    "evidence": "Source-code inspection of retained files, with values from a measured run (evidence/resolver-trace.json, ASSISTANT_RUN)",
+    "scope": "Values come from experiments/resolver_trace.py, which runs `pip install --dry-run --report` against the lab's offline wheelhouse with Ubuntu's pip 24.0 and with pip 26.2.2 in one venv on CPython 3.12.3, and wraps pip's reporter, PipProvider.get_preference, narrow_requirement_selection and Resolution._backjump/_save_state/_rollback_states. The wrappers call the originals and change nothing. Each run was repeated once and gave the same event sequence. A state stack entry is shown as its pinned mapping only.",
+    "steps": [
+      {
+        "symbol": "narrowed_unstatisfied_names = list(",
+        "line": 484,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L484",
+        "excerpt": "                narrowed_unstatisfied_names = list(\n                    self._p.narrow_requirement_selection(\n                        identifiers=unsatisfied_names,\n                        resolutions=self.state.mapping,\n                        candidates=IteratorMapping(\n                            self.state.criteria,\n                            operator.attrgetter(\"candidates\"),\n                        ),\n                        information=IteratorMapping(\n                            self.state.criteria,\n                            operator.attrgetter(\"information\"),\n                        ),\n                        backtrack_causes=self.state.backtrack_causes,\n                    )\n                )",
+        "explanation": "Absent from resolvelib 1.0.1 (Ubuntu pip 24.0): before scoring, the provider may cut the candidate list. get_preference then only ranks what is left, and is not called at all when one name remains.",
+        "inputs": [
+          "unsatisfied_names",
+          "self.state.mapping",
+          "backtrack_causes"
+        ],
+        "state": "None in resolvelib; the provider keeps its own counters.",
+        "outputs": "A shorter list of identifiers.",
+        "next": "PipProvider.narrow_requirement_selection",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip26",
+            "pointer": [
+              "summary",
+              "narrowed"
+            ],
+            "label": "Rounds where the list was cut, and what remained"
+          }
+        ]
+      },
+      {
+        "symbol": "backtrack_identifiers = set()",
+        "line": 145,
+        "path": "pip/_internal/resolution/resolvelib/provider.py",
+        "source_file": "sources/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+        "sha256": "364c78035e8c380c630a3f63166f309a5324e5c6d687560adbe518593284242c",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/resolution/resolvelib/provider.py#L145",
+        "excerpt": "        backtrack_identifiers = set()\n        for info in backtrack_causes:\n            names = [info.requirement.name]\n            if info.parent is not None:\n                names.append(info.parent.name)\n            for name in names:\n                backtrack_identifiers.add(name)\n                if name not in resolutions:\n                    self._conflict_counts[name] += 1\n                    if self._conflict_counts[name] >= _CONFLICT_PRIORITY_THRESHOLD:\n                        self._conflict_promoted.add(name)\n\n        current_backtrack_causes = []\n        promoted = []\n        for identifier in identifiers:\n            if identifier == REQUIRES_PYTHON_IDENTIFIER:\n                return [identifier]\n\n            if identifier in backtrack_identifiers:\n                current_backtrack_causes.append(identifier)\n                continue\n\n            if identifier in self._conflict_promoted:\n                promoted.append(identifier)\n                continue\n\n        if current_backtrack_causes:\n            return current_backtrack_causes\n\n        if promoted:\n            return promoted",
+        "explanation": "pip keeps Requires-Python alone, then the current backtrack causes, then names promoted after appearing unpinned in conflicts _CONFLICT_PRIORITY_THRESHOLD (5) times. The counters live on the provider and survive backjumps.",
+        "inputs": [
+          "identifiers",
+          "resolutions",
+          "backtrack_causes"
+        ],
+        "state": "self._conflict_counts and self._conflict_promoted grow.",
+        "outputs": "The narrowed identifiers.",
+        "next": "get_preference",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "trace",
+              "events",
+              56
+            ],
+            "label": "First round where fde-codec is promoted (counts shown)"
+          }
+        ]
+      },
+      {
+        "symbol": "upper_bounded = any(",
+        "line": 240,
+        "path": "pip/_internal/resolution/resolvelib/provider.py",
+        "source_file": "sources/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+        "sha256": "364c78035e8c380c630a3f63166f309a5324e5c6d687560adbe518593284242c",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/resolution/resolvelib/provider.py#L240",
+        "excerpt": "        upper_bounded = any(\n            ((op in (\"<\", \"<=\", \"~=\")) or (op == \"==\" and \"*\" in ver))\n            for op, ver in operators\n        )\n        unfree = bool(operators)\n        requested_order = self._user_requested.get(identifier, math.inf)\n\n        conflict_promoted = identifier in self._conflict_promoted\n\n        return (\n            not conflict_promoted,\n            not direct,\n            not pinned,\n            not upper_bounded,\n            requested_order,\n            not unfree,\n            identifier,\n        )\n\n    def find_matches(\n        self,",
+        "explanation": "The 7-field tuple drops inferred depth and adds upper_bounded. fde-codec<4,>=3 has an upper bound and fde-db>=2 has not, so pip 26 pins fde-codec 3.2.0 before trying fde-db, the opposite order from pip 24.0. Both reach the same selection.",
+        "inputs": [
+          "information[identifier]",
+          "self._conflict_promoted"
+        ],
+        "state": "None.",
+        "outputs": "A 7-field tuple.",
+        "next": "min(..., key=self._get_preference)",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip26",
+            "pointer": [
+              "summary",
+              "first_preference",
+              "fde-db"
+            ],
+            "label": "First tuple for fde-db"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip26",
+            "pointer": [
+              "summary",
+              "first_preference",
+              "fde-codec"
+            ],
+            "label": "First tuple for fde-codec: field 4 (not upper_bounded) is False"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip26",
+            "pointer": [
+              "summary",
+              "pins"
+            ],
+            "label": "Pin order, by round"
+          }
+        ]
+      },
+      {
+        "symbol": "def _attempt_to_pin_criterion(self, name: KT) -> list[Criterion[RT, CT]]:",
+        "line": 214,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L214",
+        "excerpt": "    def _attempt_to_pin_criterion(self, name: KT) -> list[Criterion[RT, CT]]:\n        criterion = self.state.criteria[name]\n\n        causes: list[Criterion[RT, CT]] = []\n        for candidate in criterion.candidates:\n            try:\n                criteria = self._get_updated_criteria(candidate)\n            except RequirementsConflicted as e:\n                self._r.rejecting_candidate(e.criterion, candidate)\n                causes.append(e.criterion)\n                continue",
+        "explanation": "Same contract as 1.0.1. The measured difference is in which requirement is checked first: pip 26 adds Requires-Python before other dependencies, so fde-app 3.0.0 is rejected for Python >=99 rather than for fde-codec>=4.",
+        "inputs": [
+          "self.state.criteria[name].candidates"
+        ],
+        "state": "On success the new criteria are merged.",
+        "outputs": "Empty list or the failing criteria.",
+        "next": "resolving_conflicts",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip26",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "rejecting_candidate"
+              }
+            ],
+            "label": "First rejection, pip 26.2.2"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "backtrack-pip24",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "rejecting_candidate"
+              }
+            ],
+            "label": "Same candidate, Ubuntu pip 24.0"
+          }
+        ]
+      },
+      {
+        "symbol": "self._r.resolving_conflicts(causes=causes)",
+        "line": 519,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L519",
+        "excerpt": "                self._r.resolving_conflicts(causes=causes)\n\n                try:\n                    success = self._backjump(causes)\n                except ResolutionImpossible:\n                    if self._optimistic_backjumping_ratio and self._save_states:\n                        failed_optimistic_backjumping = True\n                    else:\n                        raise\n                else:\n                    failed_optimistic_backjumping = bool(\n                        not success\n                        and self._optimistic_backjumping_ratio\n                        and self._save_states\n                    )\n\n                if failed_optimistic_backjumping and self._save_states:\n                    self._rollback_states()\n                else:\n                    self.state.backtrack_causes[:] = causes\n\n                    # Dead ends everywhere. Give up.\n                    if not success:\n                        raise ResolutionImpossible(self.state.backtrack_causes)",
+        "explanation": "A failed backjump does not always end resolution. While optimistic backjumping is on and a saved stack exists, the failure is absorbed: the saved states are restored and the conflict is met again with the safe rule.",
+        "inputs": [
+          "causes"
+        ],
+        "state": "May replace self._states with saved states.",
+        "outputs": "A new round, or ResolutionImpossible.",
+        "next": "_backjump",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "summary",
+              "conflict_rounds"
+            ],
+            "label": "Rounds in which the same conflict was resolved, pip 26.2.2"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip24",
+            "pointer": [
+              "summary",
+              "conflict_rounds"
+            ],
+            "label": "Same example, Ubuntu pip 24.0"
+          }
+        ]
+      },
+      {
+        "symbol": "not self._optimistic_backjumping_ratio",
+        "line": 356,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L356",
+        "excerpt": "                    not self._optimistic_backjumping_ratio\n                    and name not in incompatible_deps\n                ):\n                    # For safe backjumping only backjump if the current dependency\n                    # is not the same as the incompatible dependency\n                    break\n\n                # On the first time a non-safe backjump is done the state\n                # is saved so we can restore it later if the resolution fails\n                if (\n                    self._optimistic_backjumping_ratio\n                    and self._save_states is None\n                    and name not in incompatible_deps\n                ):\n                    self._save_state()\n\n                # If the current dependencies and the incompatible dependencies\n                # are overlapping then we have likely found a cause of the\n                # incompatibility\n                current_dependencies = {\n                    self._p.identify(d) for d in self._p.get_dependencies(candidate)\n                }\n                if not current_dependencies.isdisjoint(incompatible_deps):\n                    break",
+        "explanation": "Optimistic mode (ratio 0.1) keeps popping past states that do not mention the incompatible packages, and saves the stack the first time it does so. Safe mode stops at the first state whose pinned name is not among them.",
+        "inputs": [
+          "incompatible_deps",
+          "self._optimistic_backjumping_ratio"
+        ],
+        "state": "self._save_states is set once.",
+        "outputs": "The broken state to repair.",
+        "next": "_patch_criteria",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "summary",
+              "backjumps"
+            ],
+            "label": "Each backjump: round, ratio, stack depth, result"
+          }
+        ]
+      },
+      {
+        "symbol": "def _save_state(self) -> None:",
+        "line": 286,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L286",
+        "excerpt": "    def _save_state(self) -> None:\n        \"\"\"Save states for potential rollback if optimistic backjumping fails.\"\"\"\n        if self._save_states is None:\n            self._save_states = [\n                State(\n                    mapping=s.mapping.copy(),\n                    criteria=s.criteria.copy(),\n                    backtrack_causes=s.backtrack_causes[:],\n                )\n                for s in self._states\n            ]",
+        "explanation": "A shallow copy of every state on the stack at that moment.",
+        "inputs": [
+          "self._states"
+        ],
+        "state": "self._save_states.",
+        "outputs": "None.",
+        "next": "rollback on failure",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "save_state"
+              }
+            ],
+            "label": "Stack saved during the first backjump"
+          }
+        ]
+      },
+      {
+        "symbol": "def _rollback_states(self) -> None:",
+        "line": 298,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L298",
+        "excerpt": "    def _rollback_states(self) -> None:\n        \"\"\"Rollback states and disable optimistic backjumping.\"\"\"\n        self._optimistic_backjumping_ratio = 0.0\n        if self._save_states:\n            self._states = self._save_states\n            self._save_states = None",
+        "explanation": "Optimism is switched off for the rest of the run and the saved stack restored. In the conflict example this is why pip 26 meets the same conflict in rounds 3, 6 and 10 where pip 24.0 stops in round 2.",
+        "inputs": [
+          "self._save_states"
+        ],
+        "state": "ratio 0.0; self._states replaced.",
+        "outputs": "None.",
+        "next": "next round",
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "trace",
+              "events",
+              {
+                "event": "rollback_states"
+              }
+            ],
+            "label": "Rollback: ratio now 0.0, restored stack"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "summary",
+              "rollback_states_calls"
+            ],
+            "label": "Rollbacks in the run"
+          }
+        ]
+      },
+      {
+        "symbol": "raise ResolutionImpossible(self.state.backtrack_causes)",
+        "line": 542,
+        "path": "pip/_vendor/resolvelib/resolvers/resolution.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/resolvelib/resolvers/resolution.py",
+        "sha256": "dc9ff3916fac0f7118f8194d5e3ca59fffe78e9c87e67d146494fab95ec285e0",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/resolvelib/resolvers/resolution.py#L542",
+        "excerpt": "                        raise ResolutionImpossible(self.state.backtrack_causes)",
+        "explanation": "With optimism off and no state left to repair, the causes go to pip, which formats them as the conflict message and exits 1. Both pip versions name the same two requirements.",
+        "inputs": [
+          "self.state.backtrack_causes"
+        ],
+        "state": "None.",
+        "outputs": "ResolutionImpossible.",
+        "next": null,
+        "observed": [
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "exit_code"
+            ],
+            "label": "Exit status, pip 26.2.2"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "stderr_tail"
+            ],
+            "label": "pip's message"
+          },
+          {
+            "file": "evidence/resolver-trace.json",
+            "record": "conflict-pip26",
+            "pointer": [
+              "repeat"
+            ],
+            "label": "Second identical run"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "packaging-requirements-hook",
     "title": "A backend reports requirements rather than silently installing them",
     "project": "setuptools",

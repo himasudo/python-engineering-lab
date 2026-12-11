@@ -1,6 +1,6 @@
 # Dependency resolution and reproducibility: from declarations to installed bytes
 
-This module uses an original offline catalog of tiny distributions. Each catalog entry is a real wheel with METADATA, WHEEL, importable code and a correctly generated RECORD. Names beginning with `fde-` are teaching fixtures, not claims about public packages. The catalog lives under `artifacts/dependency-lab/wheelhouse/`; its source generator is `experiments/dependencies_deep.py`. The recorded run used CPython 3.12.16, pip 26.2.2, packaging 26.4 and uv 0.13.13. Exact tool versions matter because an interface specification, a library's matching behavior and an installer's candidate-selection policy are different things.
+This module uses an original offline catalog of tiny distributions. Each catalog entry is a real wheel with METADATA, WHEEL, importable code and a correctly generated RECORD. Names beginning with `fde-` are teaching fixtures, not claims about public packages. The catalog lives under `artifacts/dependency-lab/wheelhouse/`; its source generator is `experiments/dependencies_deep.py`. The recorded run used CPython 3.12.16, pip 26.2.2, packaging 26.4 and uv 0.13.13. That run is captured historical evidence. The resolver traces in “pip's resolver loop, measured” were recorded separately on Ubuntu's python3.12 (3.12.3) with Ubuntu's pip 24.0 and with pip 26.2.2. Exact tool versions matter because an interface specification, a library's matching behavior and an installer's candidate-selection policy are different things.
 
 The browser's finite-catalog model can expose search decisions. Actual pip reports and installations establish behavior for the recorded tool and catalog. Neither should be substituted for the other. Use the examples in `content/dependency_examples.json` to change a bound, target environment or selected extra. Then compare the predicted result with the corresponding real experiment record.
 
@@ -162,7 +162,7 @@ A resolver that receives an extra-qualified requirement later in its search must
 
 A minimal explanatory resolver state needs at least these components: selected candidates; active requirements with their origins; accumulated constraints per identity; requested extras; candidate exclusions learned from failed choices; and pending identities whose requirements have changed. Its search algorithm chooses an unresolved identity, tries an eligible candidate, adds that candidate's active dependencies and checks consistency. A failure revises an earlier choice and removes state that depended on that choice.
 
-The following is a simplified explanatory trace over the real fixture data. It is not the exact event ordering of pip's internal resolver:
+The following is a simplified explanatory trace over the real fixture data. It is not the exact event ordering of pip's internal resolver; the measured ordering for two pip versions follows in “pip's resolver loop, measured”:
 
 | Step | Tentative selection | Newly relevant condition | Result |
 | --- | --- | --- | --- |
@@ -189,6 +189,39 @@ In `_internal/resolution/resolvelib/provider.py`, `PipProvider.get_preference` c
 In `_internal/resolution/resolvelib/candidates.py`, `ExtrasCandidate` provides an exact-base dependency so extra-qualified nodes agree on one base distribution. `RequiresPythonCandidate` is another internal representation involved in expressing interpreter compatibility. These are resolver objects, not extra installed Python packages or standalone wheel files.
 
 The source snippets retained with the dependency artifacts include exact paths, line locations, file hashes and installed versions. Follow the caller into provider/factory code and compare the captured `--report` result. The report is a selected installation plan, not a transcript of every failed branch. Pip's `PIP_RESOLVER_DEBUG` can expose additional diagnostic details for a controlled local run, but this lab does not require that unstable debug interface for its assertions.
+
+### pip's resolver loop, measured
+
+`experiments/resolver_trace.py` runs each controlled example with `pip install --dry-run --ignore-installed --no-index --find-links <wheelhouse> --report` in a venv made by Ubuntu's python3.12 (3.12.3). It runs Ubuntu's pip 24.0 (resolvelib 1.0.1) and pip 26.2.2 (resolvelib 1.2.1, imported from its wheel file). A driver replaces pip's reporter with a subclass and wraps `PipProvider.get_preference`, `narrow_requirement_selection` and resolvelib's `_backjump`, `_save_state` and `_rollback_states`. Every wrapper calls the original and records arguments and results; none changes them. Each pip run was repeated with the same arguments and produced the same event sequence and the same preference tuples. Evidence: `evidence/resolver-trace.json` (Measured execution, ASSISTANT_RUN). The `marker313win` example targets Windows and Python 3.13; pip evaluates markers for the interpreter it runs in, so that example is recorded as skipped with that reason and only the teaching search evaluates it.
+
+**State.** resolvelib keeps a stack of states. Each state holds a mapping of pinned candidates (in pin order), one criterion per identifier with its candidates, the requirements and parents that produced it and its known incompatibilities, and the backtrack causes of the last conflict. Each round pins exactly one identifier. pip adds two kinds of identifier that are not distributions: `<Python from Requires-Python>`, pinned to the running interpreter's version, and one identifier per requested extra. The `extra` example ends with both `fde-feature` and `fde-feature[fast]` at 1.0.0 in pip's mapping; the installation report lists only `fde-feature`.
+
+**Which identifier is pinned next.** Both versions take the identifier with the smallest preference tuple. The tuples differ:
+
+| | Ubuntu pip 24.0 | pip 26.2.2 |
+| --- | --- | --- |
+| Fields | not requires_python, not direct, not pinned, not backtrack_cause, inferred_depth, requested_order, not unfree, identifier | not conflict_promoted, not direct, not pinned, not upper_bounded, requested_order, not unfree, identifier |
+| Before scoring | All unsatisfied identifiers are scored | `narrow_requirement_selection` keeps Requires-Python alone, then current backtrack causes, then names promoted after 5 unpinned conflict appearances |
+| fde-db>=2 vs fde-codec>=3,<4 (backtrack example) | `(…, 1.0, 1, …)` vs `(…, 2.0, inf, …)`: db first by depth | db `(True, True, True, True, 1, …)` vs codec `(True, True, True, False, inf, …)`: codec first, because it has an upper bound |
+| Requires-Python check for fde-app 3.0.0 | Rejected for `fde-codec>=4` | Rejected for `Python >=99`; in this trace pip 26 adds the candidate's Requires-Python before its other dependencies |
+
+**A counterexample inside pip 24.0.** Its provider computes `candidate, ireqs = zip(*lookups)` and then `direct = candidate is not None`. `zip` returns a tuple, so `candidate` is `(None,)` for a plain version range and `direct` is True for every identifier that has information. In every recorded pip 24.0 tuple the second field is False, including `fde-codec`, which no requirement names by URL. The field exists in the tuple and orders nothing. pip 26.2.2 computes it with `isinstance(r, ExplicitRequirement)`. This is why reading the field list in a docstring is not enough to predict the order.
+
+**Backtracking example (`fde-app>=1`, `fde-db>=2`).**
+
+| Round | Ubuntu pip 24.0 | pip 26.2.2 |
+| --- | --- | --- |
+| 0 | Reject app 3.0.0; pin app 2.0.0 | Reject app 3.0.0; pin app 2.0.0 |
+| 1 | Pin Python 3.12.3 | Pin Python 3.12.3 (narrowed to it alone) |
+| 2 | Try db 2.0.0: its codec range does not meet app 2.0.0's. Conflict; backjump from 4 states to 2 | Pin codec 3.2.0 |
+| 3 | Reject app 3.0.0; pin app 1.5.0 | Try db 2.0.0: conflict. Optimistic backjump from 5 states to 2; stack saved |
+| 4 to 6 (pip 24.0) / 4 to 7 (pip 26.2.2) | Python, db 2.0.0, codec 2.5.1 | app 1.5.0, Python, codec 2.5.1 (now promoted), db 2.0.0 |
+
+Both end with app 1.5.0, db 2.0.0 and codec 2.5.1, which is also the teaching search's answer. Different order, same assignment: the order is policy, the assignment is constrained by the metadata.
+
+**Conflict example (`fde-app==2.0.0`, `fde-db>=2`).** pip 24.0 meets the conflict in round 2, its one backjump returns False and pip exits 1. pip 26.2.2 meets the same conflict in rounds 3, 6 and 10. Its first backjump runs in optimistic mode (ratio 0.1): it saves the stack, pops past states that do not mention the conflicting packages and fails. Because a saved stack exists, resolvelib does not give up; `_rollback_states` restores the saved stack and sets the ratio to 0.0. The second backjump, in safe mode, succeeds and resolution starts again from an empty mapping; the only app candidate is again 2.0.0, and the third backjump returns False. Both versions then raise `ResolutionImpossible` with the same two causes and print the same message. On this unsatisfiable input pip 26.2.2 used 11 rounds against pip 24.0's 3 and met the conflict three times; the rollback and the second, safe backjump account for the repeats. The fixture catalog has no case where a longer jump would help, so any benefit is not measured here.
+
+**What this does not show.** `--dry-run` stops after resolution: download, build and install are not exercised. The wheelhouse is a local directory, so candidate discovery and metadata fetching are cheap and no lazy-wheel or index behaviour is involved. The wrappers observe pip's Python-level calls; they do not time anything. The source walks `resolver-loop-ubuntu-pip24` and `resolver-loop-pip26` tie each statement above to a retained source line and to the recorded value.
 
 ### Cycles are graph structure, not automatic inconsistency
 

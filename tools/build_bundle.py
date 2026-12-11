@@ -44,8 +44,8 @@ manifest=json.loads((root/'MANIFEST_SHA256.json').read_text())
 for name,digest in manifest.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest
 docs=server.depth_documents();walks=server.source_walks()
 sections=sum(len(d['sections']) for d in docs);steps=sum(len(w['steps']) for w in walks)
-assert len(docs)==5 and sections==80,sections
-assert len(walks)==32 and steps==187,(len(walks),steps)
+assert len(docs)==5 and sections==81,sections
+assert len(walks)==34 and steps==204,(len(walks),steps)
 http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler)
 t=threading.Thread(target=http.serve_forever,daemon=True);t.start()
 routes=['/','/api/depth','/api/walks','/api/experiments','/api/field-labs','/api/workbench','/api/dependency-examples','/api/wheels','/files/content/deep_execution.md']
