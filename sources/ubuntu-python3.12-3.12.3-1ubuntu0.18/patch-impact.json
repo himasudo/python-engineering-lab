@@ -1,0 +1,664 @@
+{
+ "schema": "python-lab-ubuntu-patch-impact-v1",
+ "evidence": "Source-code inspection (ASSISTANT_RUN patch application)",
+ "source_package": "python3.12 3.12.3-1ubuntu0.18",
+ "dsc": "python3.12_3.12.3-1ubuntu0.18.dsc",
+ "dsc_sha256": "5868289bfce2ce74546f4dd674e00b351f3a22ec15914543b3b5f6be410cafb4",
+ "orig_tarball": {
+  "name": "python3.12_3.12.3.orig.tar.xz",
+  "sha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+  "bytes": 20625068,
+  "equals_python_org_Python-3.12.3.tar.xz": true
+ },
+ "debian_tarball": {
+  "name": "python3.12_3.12.3-1ubuntu0.18.debian.tar.xz",
+  "sha256": "7d7bbdc621b42e46261a0d6da7f0d8540c0fa7349ccb2f90915759323f26f926"
+ },
+ "series_entries": 89,
+ "patches_failed": [],
+ "files_changed": 117,
+ "files_added": [
+  "Lib/_distutils_system_mod.py",
+  "Misc/NEWS.d/next/Library/2024-05-24-14-32-24.gh-issue-119506.-nMNqq.rst",
+  "Misc/NEWS.d/next/Library/2025-07-23-00-35-29.gh-issue-130577.c7EITy.rst",
+  "Misc/NEWS.d/next/Security/2025-05-30-22-33-27.gh-issue-136065.bu337o.rst",
+  "Misc/NEWS.d/next/Security/2025-06-02-11-32-23.gh-issue-135034.RLGjbp.rst",
+  "Misc/NEWS.d/next/Security/2025-06-13-15-55-22.gh-issue-135462.KBeJpc.rst",
+  "Misc/NEWS.d/next/Security/2026-04-26-19-30-45.gh-issue-149018.a9SqWb.rst",
+  "Misc/NEWS.d/next/Security/2026-06-10-13-08-19.gh-issue-151558.mL74i2.rst",
+  "Misc/NEWS.d/next/Security/2026-06-23-13-28-16.gh-issue-151981.xBHEcU.rst",
+  "Misc/NEWS.d/next/Security/2026-06-23-14-19-30.gh-issue-151987.8mNIMf.rst",
+  "Misc/NEWS.d/next/Security/2026-07-04-17-00-00.gh-issue-153030.RovkP6.rst",
+  "Misc/NEWS.d/next/Security/2026-08-10-12-00-00.gh-issue-156293.sNIcbk.rst",
+  "Misc/NEWS.d/next/Security/2026-09-06-11-02-46.gh-issue-157190.tarhln.rst",
+  "Misc/NEWS.d/next/Security/2026-09-16-14-05-19.gh-issue-156793.Qa1T5Z.rst",
+  "Misc/NEWS.d/next/Security/2026-09-23-11-34-30.gh-issue-156793.zC_AjF.rst",
+  "Misc/NEWS.d/next/Security/2026-10-21-16-55-07.gh-issue-160040.9PjFjC.rst",
+  "Modules/_ssl/distrusted_spki.h"
+ ],
+ "changed_files": {
+  "Doc/Makefile": [
+   "sphinx3.diff"
+  ],
+  "Doc/conf.py": [
+   "sphinx3.diff"
+  ],
+  "Doc/library/asyncio-eventloop.rst": [
+   "CVE-2026-19553.patch"
+  ],
+  "Doc/library/asyncio-stream.rst": [
+   "CVE-2026-19553.patch"
+  ],
+  "Doc/library/email.errors.rst": [
+   "CVE-2024-6923.patch"
+  ],
+  "Doc/library/email.policy.rst": [
+   "CVE-2024-6923.patch"
+  ],
+  "Doc/library/email.utils.rst": [
+   "CVE-2023-27043.patch"
+  ],
+  "Doc/library/html.parser.rst": [
+   "CVE-2025-69534-6.patch"
+  ],
+  "Doc/library/http.cookies.rst": [
+   "CVE-2026-0672.patch"
+  ],
+  "Doc/library/ipaddress.rst": [
+   "CVE-2024-4032.patch"
+  ],
+  "Doc/library/os.path.rst": [
+   "CVE-202x-12718-4138-4x3x-4517.patch"
+  ],
+  "Doc/library/ssl.rst": [
+   "CVE-2026-19445.patch",
+   "CVE-2026-19553.patch"
+  ],
+  "Doc/library/tarfile.rst": [
+   "CVE-202x-12718-4138-4x3x-4517.patch"
+  ],
+  "Doc/tools/templates/layout.html": [
+   "local-doc-references.diff"
+  ],
+  "Doc/whatsnew/3.12.rst": [
+   "CVE-202x-12718-4138-4x3x-4517.patch"
+  ],
+  "Include/cpython/bytesobject.h": [
+   "CVE-2025-4516.patch"
+  ],
+  "Include/cpython/unicodeobject.h": [
+   "CVE-2025-4516.patch"
+  ],
+  "Include/pyexpat.h": [
+   "CVE-2026-7210.patch"
+  ],
+  "Include/pyhash.h": [
+   "CVE-2026-7210.patch"
+  ],
+  "Lib/argparse.py": [
+   "lib-argparse.diff",
+   "argparse-no-shutil.diff"
+  ],
+  "Lib/asyncio/selector_events.py": [
+   "CVE-2024-12254.patch"
+  ],
+  "Lib/compileall.py": [
+   "python3.12-updates.diff"
+  ],
+  "Lib/ctypes/util.py": [
+   "ctypes-arm.diff"
+  ],
+  "Lib/dbm/gnu.py": [
+   "gdbm-import.diff"
+  ],
+  "Lib/dbm/ndbm.py": [
+   "gdbm-import.diff"
+  ],
+  "Lib/email/_header_value_parser.py": [
+   "CVE-2024-6923.patch",
+   "CVE-2025-1795-2.patch",
+   "CVE-2025-11468.patch"
+  ],
+  "Lib/email/_policybase.py": [
+   "CVE-2024-6923.patch"
+  ],
+  "Lib/email/errors.py": [
+   "CVE-2024-6923.patch"
+  ],
+  "Lib/email/generator.py": [
+   "CVE-2024-6923.patch",
+   "CVE-2026-1299.patch"
+  ],
+  "Lib/email/utils.py": [
+   "CVE-2023-27043.patch"
+  ],
+  "Lib/ensurepip/__init__.py": [
+   "ensurepip-disabled.diff"
+  ],
+  "Lib/ftplib.py": [
+   "CVE-2026-8328.patch"
+  ],
+  "Lib/genericpath.py": [
+   "CVE-202x-12718-4138-4x3x-4517.patch"
+  ],
+  "Lib/gettext.py": [
+   "langpack-gettext.diff"
+  ],
+  "Lib/html/parser.py": [
+   "CVE-2025-6069.patch",
+   "CVE-2025-69534-1.patch",
+   "CVE-2025-69534-2.patch",
+   "CVE-2025-69534-3.patch",
+   "CVE-2025-69534-4.patch",
+   "CVE-2025-69534-5.patch",
+   "CVE-2025-69534-6.patch",
+   "CVE-2026-15308.patch"
+  ],
+  "Lib/http/client.py": [
+   "CVE-2025-13836.patch",
+   "CVE-2026-1502.patch"
+  ],
+  "Lib/http/cookies.py": [
+   "CVE-2024-7592.patch",
+   "CVE-2026-0672.patch",
+   "CVE-2026-3644.patch",
+   "CVE-2026-6019-1.patch",
+   "CVE-2026-6019-2.patch"
+  ],
+  "Lib/idlelib/help.html": [
+   "local-doc-references.diff"
+  ],
+  "Lib/importlib/_bootstrap_external.py": [
+   "CVE-2026-2297.patch"
+  ],
+  "Lib/ipaddress.py": [
+   "CVE-2024-4032.patch"
+  ],
+  "Lib/locale.py": [
+   "locale-module.diff"
+  ],
+  "Lib/ntpath.py": [
+   "CVE-202x-12718-4138-4x3x-4517.patch",
+   "CVE-2025-6075-12.patch"
+  ],
+  "Lib/pathlib.py": [
+   "ntpath-import.diff"
+  ],
+  "Lib/plistlib.py": [
+   "CVE-2025-13837.patch"
+  ],
+  "Lib/posixpath.py": [
+   "CVE-202x-12718-4138-4x3x-4517.patch",
+   "CVE-2025-6075-12.patch"
+  ],
+  "Lib/py_compile.py": [
+   "fix-py_compile.diff"
+  ],
+  "Lib/pydoc.py": [
+   "deb-locations.diff",
+   "distutils-install-layout.diff",
+   "pydoc-use-pager.diff"
+  ],
+  "Lib/site.py": [
+   "distutils-install-layout.diff"
+  ],
+  "Lib/ssl.py": [
+   "CVE-2026-19553.patch"
+  ],
+  "Lib/sysconfig.py": [
+   "sysconfig-debian-schemes.diff",
+   "multiarch.diff",
+   "sysconfigdata-name.diff"
+  ],
+  "Lib/tarfile.py": [
+   "CVE-2024-6232.patch",
+   "CVE-202x-12718-4138-4x3x-4517.patch",
+   "CVE-2025-8194.patch",
+   "CVE-2025-13462.patch",
+   "CVE-2026-7774.patch",
+   "CVE-2026-4360.patch",
+   "CVE-2026-11972.patch",
+   "CVE-2026-11940.patch",
+   "CVE-2026-82049.patch"
+  ],
+  "Lib/tempfile.py": [
+   "tempfile-minimal.diff"
+  ],
+  "Lib/test/certdata/make_ssl_certs.py": [
+   "CVE-2026-115557.patch"
+  ],
+  "Lib/test/support/__init__.py": [
+   "CVE-2026-0865.patch",
+   "CVE-2025-69534-1.patch"
+  ],
+  "Lib/test/support/os_helper.py": [
+   "CVE-2026-82049.patch"
+  ],
+  "Lib/test/test_asyncio/test_selector_events.py": [
+   "CVE-2024-12254.patch"
+  ],
+  "Lib/test/test_asyncio/test_sslproto.py": [
+   "CVE-2026-19553.patch"
+  ],
+  "Lib/test/test_bz2.py": [
+   "CVE-2026-9669.patch"
+  ],
+  "Lib/test/test_codeccallbacks.py": [
+   "CVE-2025-4516.patch"
+  ],
+  "Lib/test/test_codecs.py": [
+   "CVE-2025-4516.patch"
+  ],
+  "Lib/test/test_email/test__header_value_parser.py": [
+   "CVE-2025-1795-2.patch",
+   "CVE-2025-11468.patch"
+  ],
+  "Lib/test/test_email/test_email.py": [
+   "CVE-2023-27043.patch"
+  ],
+  "Lib/test/test_email/test_generator.py": [
+   "CVE-2024-6923.patch",
+   "CVE-2026-1299.patch"
+  ],
+  "Lib/test/test_email/test_policy.py": [
+   "CVE-2024-6923.patch",
+   "CVE-2026-1299.patch"
+  ],
+  "Lib/test/test_ftplib.py": [
+   "CVE-2026-8328.patch"
+  ],
+  "Lib/test/test_genericpath.py": [
+   "CVE-2025-6075-12.patch"
+  ],
+  "Lib/test/test_htmlparser.py": [
+   "CVE-2025-6069.patch",
+   "CVE-2025-69534-1.patch",
+   "CVE-2025-69534-2.patch",
+   "CVE-2025-69534-3.patch",
+   "CVE-2025-69534-4.patch",
+   "CVE-2025-69534-5.patch",
+   "CVE-2025-69534-6.patch",
+   "CVE-2026-15308.patch"
+  ],
+  "Lib/test/test_http_cookies.py": [
+   "CVE-2024-7592.patch",
+   "CVE-2026-0672.patch",
+   "CVE-2026-3644.patch",
+   "CVE-2026-6019-1.patch",
+   "CVE-2026-6019-2.patch"
+  ],
+  "Lib/test/test_httplib.py": [
+   "CVE-2025-13836.patch",
+   "CVE-2026-1502.patch"
+  ],
+  "Lib/test/test_io.py": [
+   "lp2144593-fix-TextIOWrapper-write-during-flush.patch"
+  ],
+  "Lib/test/test_ipaddress.py": [
+   "CVE-2024-4032.patch"
+  ],
+  "Lib/test/test_minidom.py": [
+   "CVE-2025-12084-1.patch",
+   "CVE-2025-12084-2.patch",
+   "CVE-2025-12084-3.patch"
+  ],
+  "Lib/test/test_ntpath.py": [
+   "CVE-202x-12718-4138-4x3x-4517.patch",
+   "CVE-2025-6075-12.patch"
+  ],
+  "Lib/test/test_plistlib.py": [
+   "CVE-2025-13837.patch"
+  ],
+  "Lib/test/test_posixpath.py": [
+   "CVE-202x-12718-4138-4x3x-4517.patch"
+  ],
+  "Lib/test/test_pyexpat.py": [
+   "CVE-2026-4224.patch"
+  ],
+  "Lib/test/test_site.py": [
+   "distutils-install-layout.diff"
+  ],
+  "Lib/test/test_ssl.py": [
+   "CVE-2026-19445.patch",
+   "CVE-2026-19553.patch",
+   "CVE-2026-115557.patch"
+  ],
+  "Lib/test/test_sysconfig.py": [
+   "sysconfig-debian-schemes.diff"
+  ],
+  "Lib/test/test_tarfile.py": [
+   "CVE-2024-6232.patch",
+   "CVE-202x-12718-4138-4x3x-4517.patch",
+   "CVE-2025-8194.patch",
+   "CVE-2025-13462.patch",
+   "CVE-2026-7774.patch",
+   "CVE-2026-4360.patch",
+   "CVE-2026-11972.patch",
+   "CVE-2026-11940.patch",
+   "CVE-2026-82049.patch"
+  ],
+  "Lib/test/test_unicodedata.py": [
+   "CVE-2026-3276.patch"
+  ],
+  "Lib/test/test_urllib.py": [
+   "CVE-2025-15282.patch"
+  ],
+  "Lib/test/test_urlparse.py": [
+   "CVE-2025-0938.patch"
+  ],
+  "Lib/test/test_venv.py": [
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/test/test_webbrowser.py": [
+   "CVE-2026-4519-1.patch",
+   "CVE-2026-4519-2.patch",
+   "CVE-2026-4786.patch"
+  ],
+  "Lib/test/test_wsgiref.py": [
+   "CVE-2026-0865.patch",
+   "CVE-2026-0865-2.patch"
+  ],
+  "Lib/test/test_zipfile/_path/test_path.py": [
+   "CVE-2024-8088-1.patch",
+   "CVE-2024-8088-2.patch"
+  ],
+  "Lib/test/test_zipfile/test_core.py": [
+   "CVE-2025-8291.patch"
+  ],
+  "Lib/tkinter/__init__.py": [
+   "tkinter-import.diff"
+  ],
+  "Lib/urllib/parse.py": [
+   "CVE-2025-0938.patch"
+  ],
+  "Lib/urllib/request.py": [
+   "CVE-2025-15282.patch"
+  ],
+  "Lib/venv/__init__.py": [
+   "ensurepip-disabled.diff",
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/venv/scripts/common/activate": [
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/venv/scripts/nt/activate.bat": [
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/venv/scripts/posix/activate.csh": [
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/venv/scripts/posix/activate.fish": [
+   "CVE-2024-9287.patch"
+  ],
+  "Lib/webbrowser.py": [
+   "CVE-2026-4519-1.patch",
+   "CVE-2026-4519-2.patch",
+   "CVE-2026-4786.patch"
+  ],
+  "Lib/wsgiref/headers.py": [
+   "CVE-2026-0865.patch",
+   "CVE-2026-0865-2.patch"
+  ],
+  "Lib/xml/dom/minidom.py": [
+   "CVE-2025-12084-1.patch",
+   "CVE-2025-12084-2.patch"
+  ],
+  "Lib/zipfile/__init__.py": [
+   "CVE-2025-8291.patch"
+  ],
+  "Lib/zipfile/_path/__init__.py": [
+   "CVE-2024-8088-1.patch",
+   "CVE-2024-8088-2.patch"
+  ],
+  "Makefile.pre.in": [
+   "profiled-build.diff",
+   "multiarch.diff",
+   "reproducible-buildinfo.diff",
+   "sysconfigdata-name.diff",
+   "destshared-location.diff",
+   "makefile-bootstrap.diff",
+   "CVE-2026-115557.patch"
+  ],
+  "Misc/python.man": [
+   "deb-locations.diff"
+  ],
+  "Modules/Setup": [
+   "setup-modules.diff"
+  ],
+  "Modules/_bz2module.c": [
+   "CVE-2026-6100.patch",
+   "CVE-2026-9669.patch"
+  ],
+  "Modules/_elementtree.c": [
+   "CVE-2026-7210.patch"
+  ],
+  "Modules/_io/textio.c": [
+   "lp2144593-fix-TextIOWrapper-write-during-flush.patch"
+  ],
+  "Modules/_lzmamodule.c": [
+   "CVE-2026-6100.patch"
+  ],
+  "Modules/_ssl.c": [
+   "lp-2157534-ssl-memory-leak.patch",
+   "CVE-2026-19445.patch",
+   "CVE-2026-115557.patch"
+  ],
+  "Modules/pyexpat.c": [
+   "CVE-2026-4224.patch",
+   "CVE-2026-7210.patch"
+  ],
+  "Modules/unicodedata.c": [
+   "CVE-2026-3276.patch"
+  ],
+  "Modules/zlibmodule.c": [
+   "CVE-2026-6100.patch"
+  ],
+  "Objects/bytesobject.c": [
+   "CVE-2025-4516.patch"
+  ],
+  "Objects/unicodeobject.c": [
+   "CVE-2025-4516.patch"
+  ],
+  "Parser/string_parser.c": [
+   "CVE-2025-4516.patch"
+  ],
+  "Tools/scripts/run_tests.py": [
+   "test-no-random-order.diff"
+  ],
+  "configure.ac": [
+   "link-opt.diff",
+   "disable-sem-check.diff",
+   "sysconfigdata-name.diff",
+   "issue108447.diff"
+  ]
+ },
+ "watched_files": {
+  "Python/ceval_gil.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "a9621cb0c267f50cb3cb30631e3cf8fa7bd6733f929273f0c7b9b55c9c7d5ceb",
+   "ubuntu_sha256": "a9621cb0c267f50cb3cb30631e3cf8fa7bd6733f929273f0c7b9b55c9c7d5ceb"
+  },
+  "Python/condvar.h": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "4967aae4db44e441f1b47ace049cd64fa4dc8391481e6d9b0dcd62d9a0f6c684",
+   "ubuntu_sha256": "4967aae4db44e441f1b47ace049cd64fa4dc8391481e6d9b0dcd62d9a0f6c684"
+  },
+  "Python/thread_pthread.h": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "467f48143ba6bd2dc8f139934d46fdaefe48b11ddf19e476a71ad156996f9195",
+   "ubuntu_sha256": "467f48143ba6bd2dc8f139934d46fdaefe48b11ddf19e476a71ad156996f9195"
+  },
+  "Include/internal/pycore_gil.h": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "cf455aacd5651e5b43547ebe69bb324eab84238d92665df53c1df32434bd0d9b",
+   "ubuntu_sha256": "cf455aacd5651e5b43547ebe69bb324eab84238d92665df53c1df32434bd0d9b"
+  },
+  "Python/ceval.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "353e9790230e79831b848e46a7149d5496c0a1cdf900e49e86b82dcc7d2eef95",
+   "ubuntu_sha256": "353e9790230e79831b848e46a7149d5496c0a1cdf900e49e86b82dcc7d2eef95"
+  },
+  "Python/ceval_macros.h": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "3191f006924630d06aafd10deade8f6c4ff551a4efcde2902c4e9a5326cf51fd",
+   "ubuntu_sha256": "3191f006924630d06aafd10deade8f6c4ff551a4efcde2902c4e9a5326cf51fd"
+  },
+  "Python/bytecodes.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "b0b7ba76aa16ec8c049b49dd60bcaf82e391d63317d4b5a4120b147f4e4f0e39",
+   "ubuntu_sha256": "b0b7ba76aa16ec8c049b49dd60bcaf82e391d63317d4b5a4120b147f4e4f0e39"
+  },
+  "Objects/obmalloc.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "2a26dd25525a83f1576c85cc896300fd9fe82aa3a4305e3b8b6a547233ff2f35",
+   "ubuntu_sha256": "2a26dd25525a83f1576c85cc896300fd9fe82aa3a4305e3b8b6a547233ff2f35"
+  },
+  "Include/internal/pycore_obmalloc.h": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "d8738004c5dbb5520f401919ed55181a48a9e64a3b51930309fc99fb9d219576",
+   "ubuntu_sha256": "d8738004c5dbb5520f401919ed55181a48a9e64a3b51930309fc99fb9d219576"
+  },
+  "Python/pystate.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "15965ddb605d0053314a552b83fcbaed8b3e1066e7e319f36d28b4f75aca1e14",
+   "ubuntu_sha256": "15965ddb605d0053314a552b83fcbaed8b3e1066e7e319f36d28b4f75aca1e14"
+  },
+  "Python/pylifecycle.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "11c54b0c0e3876ee6a080ef0f099eaea4f65c7bdf75748c56508c4d159a68e20",
+   "ubuntu_sha256": "11c54b0c0e3876ee6a080ef0f099eaea4f65c7bdf75748c56508c4d159a68e20"
+  },
+  "Modules/main.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "bd994fa4a7b9d73c46078dc2a962c423dfd67cfecb8309d43ceb40c3682b64a2",
+   "ubuntu_sha256": "bd994fa4a7b9d73c46078dc2a962c423dfd67cfecb8309d43ceb40c3682b64a2"
+  },
+  "Modules/getpath.py": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "1322eb11030193507258d91dad281fd866386ceaba05d94711ae93a88037b54f",
+   "ubuntu_sha256": "1322eb11030193507258d91dad281fd866386ceaba05d94711ae93a88037b54f"
+  },
+  "Modules/getpath.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "95385a8d67c8770cef12da9b050567428bec0bdafbe815e7cfb98759c0b80971",
+   "ubuntu_sha256": "95385a8d67c8770cef12da9b050567428bec0bdafbe815e7cfb98759c0b80971"
+  },
+  "Python/import.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "8b0473e3972d22ed745e44fb3c61d34328e4cd9813e22dd8f4f4d818fc4410c7",
+   "ubuntu_sha256": "8b0473e3972d22ed745e44fb3c61d34328e4cd9813e22dd8f4f4d818fc4410c7"
+  },
+  "Lib/importlib/_bootstrap.py": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+   "ubuntu_sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed"
+  },
+  "Lib/importlib/_bootstrap_external.py": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "CVE-2026-2297.patch"
+   ],
+   "upstream_sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+   "ubuntu_sha256": "97c6211750d63067712ad2cd74d50be33337f1fb1cd2c769022ced9b401edd92"
+  },
+  "Lib/site.py": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "distutils-install-layout.diff"
+   ],
+   "upstream_sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+   "ubuntu_sha256": "619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55"
+  },
+  "Lib/sysconfig.py": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "sysconfig-debian-schemes.diff",
+    "multiarch.diff",
+    "sysconfigdata-name.diff"
+   ],
+   "upstream_sha256": "11422a6dbcaa7e46effe3b3bc2e1ae3386fe7177d8f182558ad137f3a7fae1c1",
+   "ubuntu_sha256": "e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d"
+  },
+  "Lib/venv/__init__.py": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "ensurepip-disabled.diff",
+    "CVE-2024-9287.patch"
+   ],
+   "upstream_sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
+   "ubuntu_sha256": "cddaaaf2e6c4251f0235dbdbad6bb76e79240008dce0015ac69d689f2db61420"
+  },
+  "Lib/venv/scripts/common/activate": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "CVE-2024-9287.patch"
+   ],
+   "upstream_sha256": "76b3d2a782a6b9871ba5b0fe6096a7e315b06c9095be1618ebf5087e9ba1f73b",
+   "ubuntu_sha256": "286793b9580172afc5fe5007fe998949e43538fefbf1bb8042c3a1db5e8d3d7c"
+  },
+  "Lib/ensurepip/__init__.py": {
+   "changed_by_ubuntu": true,
+   "patches": [
+    "ensurepip-disabled.diff"
+   ],
+   "upstream_sha256": "02ee7ac7c72ea6f2f9124842f9fc242f4f836a547719ce12f8ac3018e0409f56",
+   "ubuntu_sha256": "dbdc767f9d0316511cf0055db7b53ac17f80d227ec1e930e8d568b9c27d98d94"
+  },
+  "Python/compile.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "4bc90a6e31378b7e6309decb0938e559ee109fa84264c50f3e8190af544047f5",
+   "ubuntu_sha256": "4bc90a6e31378b7e6309decb0938e559ee109fa84264c50f3e8190af544047f5"
+  },
+  "Objects/call.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "9cb62b153c5ecff9dd1504620fa63ef82129bca39fe004e4f5b93bbb7428b777",
+   "ubuntu_sha256": "9cb62b153c5ecff9dd1504620fa63ef82129bca39fe004e4f5b93bbb7428b777"
+  },
+  "Modules/gcmodule.c": {
+   "changed_by_ubuntu": false,
+   "patches": [],
+   "upstream_sha256": "a1b0aedb8855a02fc06124a27c9775a26c1e5ad513cb6647a7ad330c24c74ada",
+   "ubuntu_sha256": "a1b0aedb8855a02fc06124a27c9775a26c1e5ad513cb6647a7ad330c24c74ada"
+  }
+ },
+ "patches_retained": [
+  "CVE-2024-9287.patch",
+  "CVE-2026-2297.patch",
+  "distutils-install-layout.diff",
+  "ensurepip-disabled.diff",
+  "multiarch.diff",
+  "sysconfig-debian-schemes.diff",
+  "sysconfigdata-name.diff"
+ ],
+ "patched_files_retained": [
+  "patched/Lib/site.py",
+  "patched/Lib/sysconfig.py",
+  "patched/Lib/venv/__init__.py",
+  "patched/Lib/venv/scripts/common/activate",
+  "patched/Lib/ensurepip/__init__.py",
+  "patched/Lib/importlib/_bootstrap_external.py"
+ ],
+ "interpretation": "A file listed under changed_files differs between upstream v3.12.3 and the source the Ubuntu binaries were built from. A watched file with changed_by_ubuntu false is byte-identical to the upstream file in sources/cpython-3.12.3, so upstream line numbers apply to the Ubuntu build.",
+ "limits": [
+  "Built binaries can also differ through configure options and compiler flags (debian/rules), which this record does not compare.",
+  "Only the patch series in debian/patches is applied; no build-time code generation is run."
+ ]
+}
