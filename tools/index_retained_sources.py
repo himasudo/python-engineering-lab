@@ -15,7 +15,7 @@ for item in original:
 for walk in server.source_walks():
  for index,step in enumerate(walk['steps']):
   relative=step.get('path',step.get('source_path',walk.get('path',walk.get('source_path'))))
-  retained=ROOT/walk['source_file'] if 'source_file' in walk else ROOT/'sources/cpython-3.12.3'/relative
+  retained=ROOT/step.get('source_file',walk.get('source_file','sources/cpython-3.12.3/'+relative))
   body=retained.read_bytes();text=body.decode();excerpt=step['excerpt']
   if excerpt not in text:raise ValueError('Excerpt mismatch: '+str(retained))
   ident='walk-'+walk['id']+'-'+str(index+1)

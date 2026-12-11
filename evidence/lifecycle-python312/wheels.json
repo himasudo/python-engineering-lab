@@ -1,0 +1,88 @@
+[
+  {
+    "filename": "trace_probe_lab-0.1.0-py3-none-any.whl",
+    "kind": "regular",
+    "sha256": "ea9eb4f73c6abf881aa184250c8cd794f61c2c5200c4d64277efe886162d4e1d",
+    "files": [
+      {
+        "path": "trace_probe/__init__.py",
+        "size": 362,
+        "text": "\"\"\"A small original investigation specimen, not a course assignment solution.\"\"\"\nfrom importlib.resources import files\nfrom packaging.specifiers import SpecifierSet\n\ndef accepts(version: str, constraint: str) -> bool:\n    return version in SpecifierSet(constraint)\n\ndef message() -> str:\n    return files(__package__).joinpath('message.txt').read_text().strip()\n"
+      },
+      {
+        "path": "trace_probe/cli.py",
+        "size": 321,
+        "text": "import argparse\nfrom . import accepts, message\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=message())\n    parser.add_argument('version')\n    parser.add_argument('constraint')\n    args = parser.parse_args()\n    print(accepts(args.version, args.constraint))\n\nif __name__ == '__main__':\n    main()\n"
+      },
+      {
+        "path": "trace_probe/message.txt",
+        "size": 64,
+        "text": "Inspect the installed artifact before trusting the source tree.\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "size": 835,
+        "text": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "size": 91,
+        "text": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "size": 53,
+        "text": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "size": 12,
+        "text": "trace_probe\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "size": 663,
+        "text": "trace_probe/__init__.py,sha256=fFfL18vCyTN_rqbLJc3rQuWyem2tHTI_pVZogdhRyr0,362\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\n"
+      }
+    ],
+    "evidence": "Measured execution: actual ZIP artifact"
+  },
+  {
+    "filename": "trace_probe_lab-0.1.0-0.editable-py3-none-any.whl",
+    "kind": "editable",
+    "sha256": "69382e13714851455cb5792d205361deaed97893e27e2fa8e1e2c8e7cd141cda",
+    "files": [
+      {
+        "path": "__editable__.trace_probe_lab-0.1.0.pth",
+        "size": 46,
+        "text": "/tmp/python-engineering-rt8j0te7/specimen/src\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "size": 835,
+        "text": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "size": 91,
+        "text": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "size": 53,
+        "text": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "size": 12,
+        "text": "trace_probe\n"
+      },
+      {
+        "path": "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "size": 525,
+        "text": "__editable__.trace_probe_lab-0.1.0.pth,sha256=afWyqoribR0lono7R7Z_bnYzlE40J5vmGCyt8ANMQ38,46\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\n"
+      }
+    ],
+    "evidence": "Measured execution: actual ZIP artifact"
+  }
+]

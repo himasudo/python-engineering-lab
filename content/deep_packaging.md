@@ -424,6 +424,25 @@ Editable metadata is intended to describe the same project identity as its regul
 
 Optional-hook absence and a hook raising an error are different events. A supported fallback can address the absence of metadata preparation by building a wheel and inspecting it. An arbitrary exception from an implemented hook does not generally mean the frontend should ignore the failure and pretend it was absent. Compare hook availability, invocation and exception propagation separately in the source walk.
 
+### What the metadata hook leaves on disk, measured
+
+`evidence/backend-internals.json` (Measured execution, ASSISTANT_RUN, Ubuntu python3.12 3.12.3, setuptools 84.2.1) calls `prepare_metadata_for_build_wheel` directly on the specimen with wrappers around the inner functions. The wrappers record calls; they do not change arguments or results. The walk [Metadata hook: egg-info is written, converted and kept](#walks/packaging-egg-info-to-dist-info) shows each source step next to the recorded value.
+
+| Order | Call (source) | Observed state |
+| --- | --- | --- |
+| 1 | `egg_info.run` (egg_info.py 322) | `trace_probe_lab.egg-info/` with PKG-INFO, SOURCES.txt, dependency_links.txt, entry_points.txt, requires.txt, top_level.txt. dependency_links.txt holds only a newline. |
+| 2 | `_maybe_bkp_dir` (dist_info.py 83) | `trace_probe_lab.egg-info.__bkp__/` exists beside the original when egg2dist starts, because the hook passes `--keep-egg-info` (build_meta.py 377). |
+| 3 | `bdist_wheel.egg2dist` (bdist_wheel.py 614) | `trace_probe_lab-0.1.0.dist-info/` holds METADATA, entry_points.txt and top_level.txt. PKG-INFO became METADATA; requires.txt and SOURCES.txt were not copied; the blank dependency_links.txt was deleted. egg2dist then deleted the .egg-info, and the backup was moved back. |
+| 4, 5 | `_bubble_up_info_directory` (build_meta.py 340), `.egg-info` then `.dist-info` | Returned `trace_probe_lab.egg-info`, then `trace_probe_lab-0.1.0.dist-info`. Nothing moved, because dist_info already wrote at the top level. |
+
+The hook returned `trace_probe_lab-0.1.0.dist-info`, and `metadata_directory` ended with both info directories. The requirements reach METADATA as `Requires-Dist` lines inside PKG-INFO; requires.txt is a setuptools-internal format that the .dist-info does not carry.
+
+Two consequences follow from the source and the measurement. A frontend that lists `metadata_directory` and expects a single entry is wrong for setuptools 84.2.1. `_find_info_directory` (build_meta.py 355) asserts that exactly one directory with the suffix exists at the first level that has a match, so a metadata directory reused across two builds with different versions fails with an AssertionError inside the hook, not in the frontend.
+
+The build_editable hook goes through the same conversion twice. The measured editable records show an `egg_info.run` and an `egg2dist` under a `.tmp-*` directory for the editable wheel's own metadata, and a second `egg_info.run` in a `*.build-temp` directory used by the editable strategy.
+
+Ubuntu's own setuptools (python3-setuptools 68.1.2, `/usr/lib/python3/dist-packages`) is installed as an .egg-info directory with no RECORD file. The lab never runs it as a backend: every hook call here puts the lab's setuptools 84.2.1 first on `sys.path` in a `-I` process, and `evidence/wheel-provenance.json` shows that wheel's .py files are byte-identical to the PyPI wheel.
+
 ### Configuration settings are a separate input channel
 
 Frontend options such as `--config-settings editable_mode=strict` become a mapping supplied to backend hooks. The meanings of keys are backend-specific. A key valid for setuptools is not automatically valid for another backend. Multiple supplied values and string/list treatment should be inspected in the actual hook transcript and version.
@@ -449,6 +468,22 @@ For a simple source-root mapping, setuptools can choose `_StaticPth`, which writ
 For other mappings, `_TopLevelFinder` writes a finder implementation and activation .pth. The finder maps names to source roots without broadly adding unrelated top-level directories. This is why extrapolating from a simple src project's one-line .pth to every editable installation is wrong.
 
 Cases `strict-editable` and `hook-editable` compare real artifact members and fresh-process imports. Test an existing-file edit, a newly created module, a metadata edit and removal of auxiliary/source state independently. Their outcomes need not match. Inspect `__file__`/spec origin and the installed .pth/hook rather than assume the source location from the word editable.
+
+### Measured strategy selection for the src and flat layouts
+
+The same evidence file calls `build_editable` on the src-layout specimen and on a flat-layout copy, with no config settings, with `editable_mode=compat` and with `editable_mode=strict`. The walk [Editable strategy selection depends on mode and layout](#walks/packaging-editable-strategies) shows these values at each branch of `_select_strategy`.
+
+| Record | `_simple_layout` returned | Strategy | What the editable wheel installs |
+| --- | --- | --- | --- |
+| src, default | True (`package_dir={'': 'src'}`) | `_StaticPth` | `__editable__.trace_probe_lab-0.1.0.pth` with one line: the absolute path of `src` |
+| src, compat | True | `_StaticPth` | Same .pth; setuptools also prints a warning that compat mode is deprecated |
+| src, strict | not called | `_LinkTree` | .pth naming `build/__editable__.trace_probe_lab-0.1.0-py3-none-any` inside the project; that directory holds symlinks to `__init__.py`, `cli.py` and `message.txt` |
+| flat, default | False (`package_dir={}`) | `_TopLevelFinder` | `__editable___trace_probe_flat_0_1_0_finder.py` plus a .pth line `import __editable___trace_probe_flat_0_1_0_finder; __editable___trace_probe_flat_0_1_0_finder.install()` |
+| flat, strict | not called | `_LinkTree` | .pth naming a link tree under the project's `build/` |
+
+Strict mode returns before `_simple_layout` is consulted, which is why that call is absent in both strict records. The flat default is the case where a one-line path .pth would be wrong: the flat tree also has `tests/` (a package with `__init__.py`) and `docs/conf.py` at its root. Adding the project root to `sys.path` would make `tests` and `docs` importable too, although discovery packaged only `trace_probe` (the `_simple_layout` call above shows `packages=['trace_probe']`). So setuptools installs a finder that maps only `trace_probe`.
+
+An installed run on Ubuntu python3.12 with pip 24.0 (`evidence/lifecycle-python312/`, Measured execution, ASSISTANT_RUN) confirms the default src case through a real frontend. After `pip install --no-build-isolation --editable`, site-packages held `__editable__.trace_probe_lab-0.1.0.pth` containing the specimen's `src` path. A fresh process imported `trace_probe` from `specimen/src/trace_probe/__init__.py` and saw an edited `message.txt`. `direct_url.json` recorded `{"dir_info": {"editable": true}, ...}`. The same run shows that the earlier regular install ignored the edit.
 
 ### Metadata lifetime and the process import cache
 

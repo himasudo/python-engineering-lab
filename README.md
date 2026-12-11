@@ -40,7 +40,7 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 | **Dependencies** | Real PEP440/508 parsing, extras/markers/Requires-Python/constraints, target-aware graph and reversible finite search; compare actual pip/uv evidence. |
 | **Build lab** | 25 captured controlled cases and a live local run button. Metadata, in-tree hooks, dynamic build/runtime requirements, discovery/data/layouts, editable strategies, native build, entry-point consumers and uninstall. |
 | **Wheels** | Actual regular, editable and native archive records, literal metadata/member contents and hashes; installed additions retained separately. |
-| **Source walks** | 29 walkthroughs / 166 exact locations explaining inputs, state, outputs and failure boundaries; 193 indexed literal excerpts and full retained files. |
+| **Source walks** | 30 walkthroughs / 173 exact locations explaining inputs, state, outputs and failure boundaries; 200 indexed literal excerpts and full retained files. |
 | **Failures** | 15 predict-then-reveal failures; 11 show the recorded command, exit status and output, labelled inherited capture or ASSISTANT_RUN. |
 | **Evidence** | Exact commands, working directories, target versions, stdout/stderr/status, assertions, actual source/build provenance and deliberate failures. |
 

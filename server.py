@@ -54,6 +54,16 @@ def depth_documents():
         result.append({'id':ident,'title':title,'parts':parts,'source':str(path.relative_to(ROOT)),'intro':'\n'.join(intro),'sections':sections})
     return result
 
+def resolve_observation(spec):
+    """Read one value from a recorded evidence file; the walk stores only a pointer, never a copy."""
+    record=next(r for r in json.loads((ROOT/spec['file']).read_text())['records'] if r['id']==spec['record'])
+    value=record
+    for key in spec['pointer']:
+        if isinstance(key,dict):value=next(item for item in value if all(item.get(k)==v for k,v in key.items()))
+        else:value=value[key]
+    provenance='Measured execution, ASSISTANT_RUN' if spec['file'] in ASSISTANT_RUN_FILES else 'Captured historical evidence'
+    return {**spec,'value':value,'exit_code':record.get('exit_code'),'provenance':provenance+' ('+spec['file']+')'}
+
 def source_walks():
     result=[]
     for module,filename in [('execution','execution_walks.json'),('imports','import_walks.json'),('packaging','packaging_walks.json')]:
@@ -66,6 +76,7 @@ def source_walks():
                 normalized={**step}
                 if 'outputs_or_state' in step:normalized.setdefault('outputs',step['outputs_or_state'])
                 if 'failure_boundary' in step:normalized.setdefault('state',{'failure_boundary':step['failure_boundary']})
+                if 'observed' in step:normalized['observed']=[resolve_observation(o) for o in step['observed']]
                 steps.append(normalized)
             result.append({**record,'steps':steps,'module':module})
     dependency_path=ROOT/'content/dependency_examples.json'
@@ -90,7 +101,7 @@ def source_walks():
     return result
 
 def experiment_index():
-    paths=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json'),('native-trace','Release/debug CPython 3.12.3: strace, GDB, allocator and GIL','evidence/native-trace.json'),('native-trials','Repeated native trials and GIL futex attribution','evidence/native-trials.json'),('ubuntu-env','Ubuntu python3.12: PEP 668, ensurepip, dist-packages, activate quoting','evidence/ubuntu-env.json'),('import-machinery','Ubuntu python3.12 import state: meta_path, finder cache, startup modules, .pth rules','evidence/import-machinery.json')]
+    paths=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json'),('native-trace','Release/debug CPython 3.12.3: strace, GDB, allocator and GIL','evidence/native-trace.json'),('native-trials','Repeated native trials and GIL futex attribution','evidence/native-trials.json'),('ubuntu-env','Ubuntu python3.12: PEP 668, ensurepip, dist-packages, activate quoting','evidence/ubuntu-env.json'),('import-machinery','Ubuntu python3.12 import state: meta_path, finder cache, startup modules, .pth rules','evidence/import-machinery.json'),('backend-internals','setuptools 84.2.1 hooks: egg-info to dist-info and editable strategy selection','evidence/backend-internals.json'),('lifecycle-python312','Ubuntu python3.12 + pip 24.0: build, isolated pip wheel, venv install, editable install','evidence/lifecycle-python312/lifecycle.json'),('wheel-provenance','Lab wheels compared byte for byte with PyPI','evidence/wheel-provenance.json')]
     result=[]
     for ident,title,relative in paths:
         path=ROOT/relative
@@ -234,7 +245,7 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
                 limitation='Discovery and the optional wheel build run real setuptools 84.2.1 on a fixed tree in a temporary directory; configuration that would import project code (tool.setuptools.dynamic, cmdclass) is not passed on. No installation, dependency resolution or network access. Not a complete pyproject schema validator.')
 
 
-ASSISTANT_RUN_FILES={'evidence/ubuntu-env.json','evidence/import-machinery.json'}
+ASSISTANT_RUN_FILES={'evidence/ubuntu-env.json','evidence/import-machinery.json','evidence/backend-internals.json','evidence/lifecycle-python312/lifecycle.json','evidence/wheel-provenance.json'}
 def _tail(text,width=240):
     """First 3 and last 6 lines: the error header and the final message both stay visible."""
     rows=[l[:width] for l in (text or '').rstrip().splitlines()]

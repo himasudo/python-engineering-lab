@@ -1,5 +1,27 @@
 # Change log
 
+## 2026-12-11 — setuptools hook internals and an Ubuntu lifecycle run (milestone 4)
+
+Base: `b4f7ca4`. Audit rows R13 to R15 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- `experiments/backend_internals.py` and `evidence/backend-internals.json` (6 records, ASSISTANT_RUN on Ubuntu python3.12 3.12.3, setuptools 84.2.1). The script wraps `egg_info.run`, `bdist_wheel.egg2dist`, `_bubble_up_info_directory`, `_simple_layout` and `_select_strategy` inside a hook process and records their arguments, results and the files on disk at each call. Records: the metadata hook's egg-info to dist-info conversion; `build_editable` for the src specimen (default, compat, strict) and a flat layout (default, strict). `tests/test_backend_internals.py` (8).
+- Source walk "Metadata hook: egg-info is written, converted and kept" (7 steps across `build_meta.py`, `dist_info.py`, `egg_info.py`, `bdist_wheel.py`). Walk steps can now carry `observed` pointers into an evidence file. The server resolves them when the page loads, and the walk view shows the recorded values with their provenance. The editable-strategy walk shows the measured outcome at each branch.
+- Retained `setuptools/command/dist_info.py`, `bdist_wheel.py` and `egg_info.py` (84.2.1) from the lab's wheel. A test checks every retained setuptools file against the wheel's bytes.
+- `experiments/wheel_provenance.py` and `evidence/wheel-provenance.json`: the lab's setuptools 84.2.1, packaging 26.4 and pip 26.2.2 wheels compared with PyPI's. pip is identical. The two wheels rebuilt from installed distributions differ only in their top-level RECORD (and lack vendored INSTALLER/RECORD/REQUESTED files); every `.py` member is identical.
+- `evidence/lifecycle-python312/`: the lifecycle experiment run on Ubuntu `/usr/bin/python3.12` with its own pip 24.0 (23 commands, all as expected): direct hooks, wheel from sdist, an isolated `pip wheel`, a venv install, tests, the regular copy ignoring a source edit, an editable install following it, and the `.pth` and `direct_url.json` it left. `tests/test_lifecycle_ubuntu.py` (9).
+- deep_packaging F2 "What the metadata hook leaves on disk, measured" and F3 "Measured strategy selection for the src and flat layouts".
+
+### Corrected
+
+- `experiments/lifecycle.py` overwrote `evidence/lifecycle.json`, `wheels.json`, `installed-files.json`, `summary.json` and the wheels in `artifacts/` on every run, and its summary text stated "CPython runtime is 3.12.16" whatever ran. It now takes `--python` and `--output-dir`, refuses to write into `evidence/` itself, records the interpreter it ran, uses the wheels in `artifacts/` and runs the direct hooks with the lab's setuptools first on `sys.path` under `-I`. Rebuilding a wheel from an installed distribution now fails with a clear message when the distribution has no RECORD (Debian packages), instead of `StopIteration`. The inherited top-level files are unchanged.
+- Walk steps may name their own `source_file`; `tools/index_retained_sources.py` and the walk test follow it.
+
+### Still limited
+
+- The hooks in `backend-internals.json` are called directly in one process, not through pip's hook runner; the subprocess and JSON exchange between pip and the hook is not captured yet. No manual browser check was done.
+
 ## 2026-12-11 — Interactive tools expose real state (milestone 3)
 
 Base: `39915d3`. Audit rows R10 to R12 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).

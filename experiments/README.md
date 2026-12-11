@@ -11,16 +11,16 @@ Run commands from the extracted app directory in its dedicated environment. A sc
 **Command:**
 
 ```bash
-python experiments/lifecycle.py
+python experiments/lifecycle.py [--python /usr/bin/python3.12] [--output-dir evidence/lifecycle-NAME]
 ```
 
 **Controlled inputs:** A fresh temporary copy of `specimen/`; fixed package metadata; one runtime dependency; a text resource; regular then editable installation. The script removes inherited PYTHONPATH/PYTHONHOME from subprocess environments.
 
-**Observe:** `evidence/lifecycle.json` has each exact argv, cwd, stdout, stderr and exit status. `evidence/wheels.json` has real archive member bytes and hashes. `evidence/installed-files.json` records added paths. The clean install runs tests and `trace-probe`. A source edit leaves the regular installed resource unchanged; an editable installation exposes subsequent source/resource changes in fresh processes.
+**Observe:** each run writes a new directory, `evidence/lifecycle-<interpreter>/` (for example `evidence/lifecycle-python312/`). Its `lifecycle.json` has each exact argv, cwd, stdout, stderr and exit status; `wheels.json` has real archive member bytes and hashes; `installed-files.json` records added paths. The `evidence/lifecycle.json`, `wheels.json`, `installed-files.json` and `summary.json` at the top of `evidence/` are the inherited capture from an earlier runtime; the script no longer writes there. The clean install runs tests and `trace-probe`. A source edit leaves the regular installed resource unchanged; an editable installation exposes subsequent source/resource changes in fresh processes.
 
 **Why:** Build discovery selects files; wheels copy or expose them; installation creates wrappers/records; startup/import selects installed code. Each phase has its own state.
 
-**Limits:** The direct hook path disables frontend isolation by directly invoking installed setuptools; a separate pip wheel command measures real isolation using offline backend fixtures. Those fixture wheels are reconstructed from installed distributions, not upstream PyPI wheels. Temporary editable paths cease to exist after cleanup, so the retained editable wheel is for inspection only. This pure-Python specimen does not establish native compilation portability.
+**Limits:** The direct hook path has no frontend isolation: it calls the lab's setuptools 84.2.1 (first on `sys.path`, `-I`) in the chosen interpreter. A separate `pip wheel` command measures real isolation using the offline wheels in `artifacts/`. The setuptools and packaging wheels there were rebuilt from installed distributions; `evidence/wheel-provenance.json` shows they differ from PyPI's only in RECORD files. Temporary editable paths cease to exist after cleanup, so the retained editable wheel is for inspection only. This pure-Python specimen does not establish native compilation portability.
 
 ## 2. Actual PyPA build frontend
 
@@ -247,4 +247,20 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** `sys.meta_path`, `sys.path_hooks`, `sys.path_importer_cache`, `sys.path` and the modules already imported right after startup under `-I -S`, `-I` and `-s`; built-in and frozen module names; extension, source and bytecode suffixes; the `.pth` files in the site directories and the Debian package that owns each; which candidate wins inside one entry (module file over namespace directory, source over sourceless bytecode) and across entries (a later regular package over an earlier namespace portion); a script-directory `json.py` shadowing `json` while `os.py` does not; `None` cached for a missing entry and `''` cached under the working directory; `site.addsitedir` on a comment, a path, a missing path and an import line. The import simulator's lists and rules are copies of these results, checked by `tests/test_import_machinery.py`.
 
 **Limits:** Captured on Ubuntu 24.04 in a container. Its site directories hold `.pth` files a learner machine may not have; the `pth-files` record names the owner where `dpkg` knows one. Temporary directories are deleted afterwards.
+
+## 15. setuptools hook internals (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/backend_internals.py [--python /usr/bin/python3.12]` writes `evidence/backend-internals.json` (6 records).
+
+**Observe/why:** inside one hook process, the order of `egg_info.run`, `bdist_wheel.egg2dist` and the two `_bubble_up_info_directory` calls; the `.__bkp__` copy that `--keep-egg-info` creates; which files reach the `.dist-info`; what `prepare_metadata_for_build_wheel` returns and leaves. For `build_editable`, what `_simple_layout` and `_select_strategy` returned for the src specimen (default, compat, strict) and a flat tree (default, strict), the `.pth` contents, finder modules and link-tree symlinks.
+
+**Limits:** hooks are called directly with the lab's setuptools first on `sys.path` in `python3.12 -I -S`, not through pip's hook runner; build requirements are not provisioned. Wrappers only observe. Temporary paths are deleted afterwards.
+
+## 16. Lifecycle on Ubuntu python3.12 and wheel provenance (measured, ASSISTANT_RUN)
+
+**Commands:** `python3 experiments/lifecycle.py --python /usr/bin/python3.12` writes `evidence/lifecycle-python312/` (lifecycle.json, wheels.json, installed-files.json, summary.json and the three built artifacts). `python3 experiments/wheel_provenance.py` writes `evidence/wheel-provenance.json` and needs network access to PyPI.
+
+**Observe/why:** the same lifecycle as experiment 1, with the frontend being the interpreter's own pip (24.0 from `/usr/lib/python3/dist-packages` for `pip wheel`, then 24.0 inside the venv). The editable install's `.pth`, `__file__` and `direct_url.json` are printed. The provenance check shows what "reconstructed from installed distributions" changed relative to the PyPI wheels.
+
+**Limits:** `pip wheel` writes only to a temporary wheel directory; nothing is installed into the system interpreter. `HOME` is a temporary directory and the pip cache is off. The script refuses to write into `evidence/` itself; the inherited files there come from an earlier runtime.
 

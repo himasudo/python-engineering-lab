@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-11T11:05:38Z",
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "setuptools_wheel": "artifacts/setuptools-84.2.1-py3-none-any.whl",
+  "records": [
+    {
+      "id": "metadata-egg-info-intermediate",
+      "question": "What does prepare_metadata_for_build_wheel write before the .dist-info directory exists?",
+      "project": "specimen",
+      "hook": "metadata",
+      "config_settings": {},
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "metadata",
+        "<out>",
+        "{}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "running dist_info\ncreating /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info\nwriting /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/SOURCES.txt'\ncreating '/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab-0.1.0.dist-info'",
+      "stderr_tail": "",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_lab-0.1.0.dist-info",
+        "metadata_dir_after": [
+          "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "trace_probe_lab.egg-info/PKG-INFO",
+          "trace_probe_lab.egg-info/SOURCES.txt",
+          "trace_probe_lab.egg-info/dependency_links.txt",
+          "trace_probe_lab.egg-info/entry_points.txt",
+          "trace_probe_lab.egg-info/requires.txt",
+          "trace_probe_lab.egg-info/top_level.txt"
+        ],
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": "trace_probe_lab.egg-info",
+            "distinfo_path": "trace_probe_lab-0.1.0.dist-info",
+            "metadata_dir_before": [
+              "trace_probe_lab.egg-info/PKG-INFO",
+              "trace_probe_lab.egg-info/SOURCES.txt",
+              "trace_probe_lab.egg-info/dependency_links.txt",
+              "trace_probe_lab.egg-info/entry_points.txt",
+              "trace_probe_lab.egg-info/requires.txt",
+              "trace_probe_lab.egg-info/top_level.txt",
+              "trace_probe_lab.egg-info.__bkp__/PKG-INFO",
+              "trace_probe_lab.egg-info.__bkp__/SOURCES.txt",
+              "trace_probe_lab.egg-info.__bkp__/dependency_links.txt",
+              "trace_probe_lab.egg-info.__bkp__/entry_points.txt",
+              "trace_probe_lab.egg-info.__bkp__/requires.txt",
+              "trace_probe_lab.egg-info.__bkp__/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/entry_points.txt\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/requires.txt\n/tmp/lab-backend-yhif7wxk/out-metadata-egg-info-intermediate/trace_probe_lab.egg-info/top_level.txt\nsrc/trace_probe/__init__.py\nsrc/trace_probe/cli.py\nsrc/trace_probe/message.txt\ntests/test_probe.py",
+              "dependency_links.txt": "\n",
+              "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+              "requires.txt": "packaging>=24\n\n[dev]\npytest>=8\nmypy>=1.10\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "_bubble_up_info_directory",
+            "suffix": ".egg-info",
+            "metadata_dir_before": [
+              "trace_probe_lab-0.1.0.dist-info/METADATA",
+              "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+              "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+              "trace_probe_lab.egg-info/PKG-INFO",
+              "trace_probe_lab.egg-info/SOURCES.txt",
+              "trace_probe_lab.egg-info/dependency_links.txt",
+              "trace_probe_lab.egg-info/entry_points.txt",
+              "trace_probe_lab.egg-info/requires.txt",
+              "trace_probe_lab.egg-info/top_level.txt"
+            ],
+            "returned": "trace_probe_lab.egg-info"
+          },
+          {
+            "call": "_bubble_up_info_directory",
+            "suffix": ".dist-info",
+            "metadata_dir_before": [
+              "trace_probe_lab-0.1.0.dist-info/METADATA",
+              "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+              "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+              "trace_probe_lab.egg-info/PKG-INFO",
+              "trace_probe_lab.egg-info/SOURCES.txt",
+              "trace_probe_lab.egg-info/dependency_links.txt",
+              "trace_probe_lab.egg-info/entry_points.txt",
+              "trace_probe_lab.egg-info/requires.txt",
+              "trace_probe_lab.egg-info/top_level.txt"
+            ],
+            "returned": "trace_probe_lab-0.1.0.dist-info"
+          }
+        ]
+      },
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "editable-src-default",
+      "question": "Which editable strategy does the src-layout specimen get in the default mode?",
+      "project": "specimen",
+      "hook": "editable",
+      "config_settings": {},
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "editable",
+        "<out>",
+        "{}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "writing /tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to /tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to /tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to /tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nadding '__editable__.trace_probe_lab-0.1.0.pth'\ncreating '/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmp1_y2ll19trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'",
+      "stderr_tail": "\n        Editable install will be performed using .pth file to extend `sys.path` with:\n        ['src']\n        \nOptions like `package-data`, `include/exclude-package-data` or\n`packages.find.exclude/include` may have no effect.\n",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_lab-0.1.0-0.editable-py3-none-any.whl",
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": ".tmp-sqt0kb9p/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": ".tmp-sqt0kb9p/trace_probe_lab.egg-info",
+            "distinfo_path": ".tmp-sqt0kb9p/trace_probe_lab-0.1.0.dist-info",
+            "metadata_dir_before": [
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/PKG-INFO",
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/SOURCES.txt",
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/dependency_links.txt",
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/entry_points.txt",
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/requires.txt",
+              ".tmp-sqt0kb9p/trace_probe_lab.egg-info/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/entry_points.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/requires.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-default/.tmp-sqt0kb9p/trace_probe_lab.egg-info/top_level.txt\nsrc/trace_probe/__init__.py\nsrc/trace_probe/cli.py\nsrc/trace_probe/message.txt\ntests/test_probe.py",
+              "dependency_links.txt": "\n",
+              "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+              "requires.txt": "packaging>=24\n\n[dev]\npytest>=8\nmypy>=1.10\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "/tmp/tmp91t6e79u.build-temp/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "_simple_layout",
+            "packages": [
+              "trace_probe"
+            ],
+            "package_dir": {
+              "": "src"
+            },
+            "project_dir": ".",
+            "returned": true
+          },
+          {
+            "call": "_select_strategy",
+            "mode": null,
+            "name": "trace_probe_lab-0.1.0",
+            "returned": "_StaticPth"
+          }
+        ]
+      },
+      "evidence": "Measured execution",
+      "wheel_members": [
+        "__editable__.trace_probe_lab-0.1.0.pth",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ],
+      "pth_files": {
+        "__editable__.trace_probe_lab-0.1.0.pth": "/tmp/lab-backend-yhif7wxk/project-specimen-1/src\n"
+      },
+      "finder_modules": [],
+      "project_build_symlinks": []
+    },
+    {
+      "id": "editable-src-compat",
+      "question": "Which editable strategy does the src-layout specimen get in compat mode?",
+      "project": "specimen",
+      "hook": "editable",
+      "config_settings": {
+        "editable_mode": "compat"
+      },
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "editable",
+        "<out>",
+        "{\"editable_mode\": \"compat\"}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "writing /tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to /tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to /tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to /tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nadding '__editable__.trace_probe_lab-0.1.0.pth'\ncreating '/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmpj5iogvnmtrace_probe_lab-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'",
+      "stderr_tail": "        Please adapt your code accordingly to use either the 'strict' or the\n        'lenient' modes.\n\n        See https://setuptools.pypa.io/en/latest/userguide/development_mode.html for details.\n        ********************************************************************************\n\n!!\n  mode = _EditableMode.convert(self.mode)\n\n        Editable install will be performed using .pth file to extend `sys.path` with:\n        ['src']\n        \nOptions like `package-data`, `include/exclude-package-data` or\n`packages.find.exclude/include` may have no effect.\n",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_lab-0.1.0-0.editable-py3-none-any.whl",
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": ".tmp-vwsjee9e/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": ".tmp-vwsjee9e/trace_probe_lab.egg-info",
+            "distinfo_path": ".tmp-vwsjee9e/trace_probe_lab-0.1.0.dist-info",
+            "metadata_dir_before": [
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/PKG-INFO",
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/SOURCES.txt",
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/dependency_links.txt",
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/entry_points.txt",
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/requires.txt",
+              ".tmp-vwsjee9e/trace_probe_lab.egg-info/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/entry_points.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/requires.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-compat/.tmp-vwsjee9e/trace_probe_lab.egg-info/top_level.txt\nsrc/trace_probe/__init__.py\nsrc/trace_probe/cli.py\nsrc/trace_probe/message.txt\ntests/test_probe.py",
+              "dependency_links.txt": "\n",
+              "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+              "requires.txt": "packaging>=24\n\n[dev]\npytest>=8\nmypy>=1.10\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "/tmp/tmpv3hqvxj3.build-temp/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "_simple_layout",
+            "packages": [
+              "trace_probe"
+            ],
+            "package_dir": {
+              "": "src"
+            },
+            "project_dir": ".",
+            "returned": true
+          },
+          {
+            "call": "_select_strategy",
+            "mode": "compat",
+            "name": "trace_probe_lab-0.1.0",
+            "returned": "_StaticPth"
+          }
+        ]
+      },
+      "evidence": "Measured execution",
+      "wheel_members": [
+        "__editable__.trace_probe_lab-0.1.0.pth",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ],
+      "pth_files": {
+        "__editable__.trace_probe_lab-0.1.0.pth": "/tmp/lab-backend-yhif7wxk/project-specimen-2/src\n"
+      },
+      "finder_modules": [],
+      "project_build_symlinks": []
+    },
+    {
+      "id": "editable-src-strict",
+      "question": "Which editable strategy does the src-layout specimen get in strict mode?",
+      "project": "specimen",
+      "hook": "editable",
+      "config_settings": {
+        "editable_mode": "strict"
+      },
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "editable",
+        "<out>",
+        "{\"editable_mode\": \"strict\"}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "writing requirements to /tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nsymbolically linking /tmp/lab-backend-yhif7wxk/project-specimen-3/src/trace_probe/__init__.py -> /tmp/lab-backend-yhif7wxk/project-specimen-3/build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe\nsymbolically linking /tmp/lab-backend-yhif7wxk/project-specimen-3/src/trace_probe/cli.py -> /tmp/lab-backend-yhif7wxk/project-specimen-3/build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe\nsymbolically linking /tmp/lab-backend-yhif7wxk/project-specimen-3/src/trace_probe/message.txt -> /tmp/lab-backend-yhif7wxk/project-specimen-3/build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe\nadding '__editable__.trace_probe_lab-0.1.0.pth'\ncreating '/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmp_9cnrvr6trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'",
+      "stderr_tail": "New or renamed files may not be automatically picked up without a new installation.\n\n/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/command/editable_wheel.py:354: InformationOnly: Editable installation.\n!!\n\n        ********************************************************************************\n        Strict editable installation performed using the auxiliary directory:\n            build/__editable__.trace_probe_lab-0.1.0-py3-none-any\n\n        Please be careful to not remove this directory, otherwise you might not be able\n        to import/use your package.\n        ********************************************************************************\n\n!!\n  with strategy, WheelFile(wheel_path, \"w\") as wheel_obj:",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_lab-0.1.0-0.editable-py3-none-any.whl",
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": ".tmp-grsj36d7/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": ".tmp-grsj36d7/trace_probe_lab.egg-info",
+            "distinfo_path": ".tmp-grsj36d7/trace_probe_lab-0.1.0.dist-info",
+            "metadata_dir_before": [
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/PKG-INFO",
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/SOURCES.txt",
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/dependency_links.txt",
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/entry_points.txt",
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/requires.txt",
+              ".tmp-grsj36d7/trace_probe_lab.egg-info/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/entry_points.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/requires.txt\n/tmp/lab-backend-yhif7wxk/out-editable-src-strict/.tmp-grsj36d7/trace_probe_lab.egg-info/top_level.txt\nsrc/trace_probe/__init__.py\nsrc/trace_probe/cli.py\nsrc/trace_probe/message.txt\ntests/test_probe.py",
+              "dependency_links.txt": "\n",
+              "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+              "requires.txt": "packaging>=24\n\n[dev]\npytest>=8\nmypy>=1.10\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "/tmp/tmppon6ujir.build-temp/trace_probe_lab.egg-info",
+            "returned": null
+          },
+          {
+            "call": "_select_strategy",
+            "mode": "strict",
+            "name": "trace_probe_lab-0.1.0",
+            "returned": "_LinkTree"
+          }
+        ]
+      },
+      "evidence": "Measured execution",
+      "wheel_members": [
+        "__editable__.trace_probe_lab-0.1.0.pth",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ],
+      "pth_files": {
+        "__editable__.trace_probe_lab-0.1.0.pth": "/tmp/lab-backend-yhif7wxk/project-specimen-3/build/__editable__.trace_probe_lab-0.1.0-py3-none-any\n"
+      },
+      "finder_modules": [],
+      "project_build_symlinks": [
+        "build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe/__init__.py",
+        "build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe/cli.py",
+        "build/__editable__.trace_probe_lab-0.1.0-py3-none-any/trace_probe/message.txt"
+      ]
+    },
+    {
+      "id": "editable-flat-default",
+      "question": "Which editable strategy does a flat layout get in the default mode?",
+      "project": "flat",
+      "hook": "editable",
+      "config_settings": {},
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "editable",
+        "<out>",
+        "{}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "running egg_info\ncreating /tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info\nwriting /tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/PKG-INFO\nwriting dependency_links to /tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/dependency_links.txt\nwriting top-level names to /tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/top_level.txt\nwriting manifest file '/tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nadding '__editable___trace_probe_flat_0_1_0_finder.py'\nadding '__editable__.trace_probe_flat-0.1.0.pth'\ncreating '/tmp/lab-backend-yhif7wxk/out-editable-flat-default/.tmp-ww71kldy/trace_probe_flat-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmp0g7fi1e0trace_probe_flat-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_flat-0.1.0.dist-info/METADATA'\nadding 'trace_probe_flat-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_flat-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_flat-0.1.0.dist-info/RECORD'",
+      "stderr_tail": "Editable install will be performed using a meta path finder.\n\nOptions like `package-data`, `include/exclude-package-data` or\n`packages.find.exclude/include` may have no effect.\n\n/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/command/editable_wheel.py:354: InformationOnly: Editable installation.\n!!\n\n        ********************************************************************************\n        Please be careful with folders in your working directory with the same\n        name as your package as they may take precedence during imports.\n        ********************************************************************************\n\n!!\n  with strategy, WheelFile(wheel_path, \"w\") as wheel_obj:",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_flat-0.1.0-0.editable-py3-none-any.whl",
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": ".tmp-ww71kldy/trace_probe_flat.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": ".tmp-ww71kldy/trace_probe_flat.egg-info",
+            "distinfo_path": ".tmp-ww71kldy/trace_probe_flat-0.1.0.dist-info",
+            "metadata_dir_before": [
+              ".tmp-ww71kldy/trace_probe_flat.egg-info/PKG-INFO",
+              ".tmp-ww71kldy/trace_probe_flat.egg-info/SOURCES.txt",
+              ".tmp-ww71kldy/trace_probe_flat.egg-info/dependency_links.txt",
+              ".tmp-ww71kldy/trace_probe_flat.egg-info/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-flat\nVersion: 0.1.0\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-editable-flat-default/.tmp-ww71kldy/trace_probe_flat.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-editable-flat-default/.tmp-ww71kldy/trace_probe_flat.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-editable-flat-default/.tmp-ww71kldy/trace_probe_flat.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-editable-flat-default/.tmp-ww71kldy/trace_probe_flat.egg-info/top_level.txt\ntests/test_probe.py\ntrace_probe/__init__.py\ntrace_probe/cli.py",
+              "dependency_links.txt": "\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "/tmp/tmpub3ys0qc.build-temp/trace_probe_flat.egg-info",
+            "returned": null
+          },
+          {
+            "call": "_simple_layout",
+            "packages": [
+              "trace_probe"
+            ],
+            "package_dir": {},
+            "project_dir": ".",
+            "returned": false
+          },
+          {
+            "call": "_select_strategy",
+            "mode": null,
+            "name": "trace_probe_flat-0.1.0",
+            "returned": "_TopLevelFinder"
+          }
+        ]
+      },
+      "evidence": "Measured execution",
+      "wheel_members": [
+        "__editable__.trace_probe_flat-0.1.0.pth",
+        "__editable___trace_probe_flat_0_1_0_finder.py",
+        "trace_probe_flat-0.1.0.dist-info/METADATA",
+        "trace_probe_flat-0.1.0.dist-info/RECORD",
+        "trace_probe_flat-0.1.0.dist-info/WHEEL",
+        "trace_probe_flat-0.1.0.dist-info/top_level.txt"
+      ],
+      "pth_files": {
+        "__editable__.trace_probe_flat-0.1.0.pth": "import __editable___trace_probe_flat_0_1_0_finder; __editable___trace_probe_flat_0_1_0_finder.install()"
+      },
+      "finder_modules": [
+        "__editable___trace_probe_flat_0_1_0_finder.py"
+      ],
+      "project_build_symlinks": []
+    },
+    {
+      "id": "editable-flat-strict",
+      "question": "Which editable strategy does a flat layout get in strict mode?",
+      "project": "flat",
+      "hook": "editable",
+      "config_settings": {
+        "editable_mode": "strict"
+      },
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "<CHILD in experiments/backend_internals.py>",
+        "<setuptools 84.2.1 dir>",
+        "editable",
+        "<out>",
+        "{\"editable_mode\": \"strict\"}"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "creating /tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info\nwriting /tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/PKG-INFO\nwriting dependency_links to /tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/dependency_links.txt\nwriting top-level names to /tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/top_level.txt\nwriting manifest file '/tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info/SOURCES.txt'\nsymbolically linking /tmp/lab-backend-yhif7wxk/project-flat-5/trace_probe/__init__.py -> /tmp/lab-backend-yhif7wxk/project-flat-5/build/__editable__.trace_probe_flat-0.1.0-py3-none-any/trace_probe\nsymbolically linking /tmp/lab-backend-yhif7wxk/project-flat-5/trace_probe/cli.py -> /tmp/lab-backend-yhif7wxk/project-flat-5/build/__editable__.trace_probe_flat-0.1.0-py3-none-any/trace_probe\nadding '__editable__.trace_probe_flat-0.1.0.pth'\ncreating '/tmp/lab-backend-yhif7wxk/out-editable-flat-strict/.tmp-iodp2zlj/trace_probe_flat-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmp1fcxecjhtrace_probe_flat-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_flat-0.1.0.dist-info/METADATA'\nadding 'trace_probe_flat-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_flat-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_flat-0.1.0.dist-info/RECORD'",
+      "stderr_tail": "New or renamed files may not be automatically picked up without a new installation.\n\n/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/command/editable_wheel.py:354: InformationOnly: Editable installation.\n!!\n\n        ********************************************************************************\n        Strict editable installation performed using the auxiliary directory:\n            build/__editable__.trace_probe_flat-0.1.0-py3-none-any\n\n        Please be careful to not remove this directory, otherwise you might not be able\n        to import/use your package.\n        ********************************************************************************\n\n!!\n  with strategy, WheelFile(wheel_path, \"w\") as wheel_obj:",
+      "data": {
+        "setuptools_version": "84.2.1",
+        "setuptools_file": "/tmp/lab-setuptools-84.2.1-3bd60028ba54/setuptools/__init__.py",
+        "returned": "trace_probe_flat-0.1.0-0.editable-py3-none-any.whl",
+        "calls": [
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": ".tmp-iodp2zlj/trace_probe_flat.egg-info",
+            "returned": null
+          },
+          {
+            "call": "bdist_wheel.egg2dist",
+            "egginfo_path": ".tmp-iodp2zlj/trace_probe_flat.egg-info",
+            "distinfo_path": ".tmp-iodp2zlj/trace_probe_flat-0.1.0.dist-info",
+            "metadata_dir_before": [
+              ".tmp-iodp2zlj/trace_probe_flat.egg-info/PKG-INFO",
+              ".tmp-iodp2zlj/trace_probe_flat.egg-info/SOURCES.txt",
+              ".tmp-iodp2zlj/trace_probe_flat.egg-info/dependency_links.txt",
+              ".tmp-iodp2zlj/trace_probe_flat.egg-info/top_level.txt"
+            ],
+            "egg_info_files": {
+              "PKG-INFO": "Metadata-Version: 2.4\nName: trace-probe-flat\nVersion: 0.1.0\n",
+              "SOURCES.txt": "README.md\npyproject.toml\n/tmp/lab-backend-yhif7wxk/out-editable-flat-strict/.tmp-iodp2zlj/trace_probe_flat.egg-info/PKG-INFO\n/tmp/lab-backend-yhif7wxk/out-editable-flat-strict/.tmp-iodp2zlj/trace_probe_flat.egg-info/SOURCES.txt\n/tmp/lab-backend-yhif7wxk/out-editable-flat-strict/.tmp-iodp2zlj/trace_probe_flat.egg-info/dependency_links.txt\n/tmp/lab-backend-yhif7wxk/out-editable-flat-strict/.tmp-iodp2zlj/trace_probe_flat.egg-info/top_level.txt\ntests/test_probe.py\ntrace_probe/__init__.py\ntrace_probe/cli.py",
+              "dependency_links.txt": "\n",
+              "top_level.txt": "trace_probe\n"
+            },
+            "returned": null
+          },
+          {
+            "call": "egg_info.run",
+            "egg_info_dir": "/tmp/tmphjv7mzrn.build-temp/trace_probe_flat.egg-info",
+            "returned": null
+          },
+          {
+            "call": "_select_strategy",
+            "mode": "strict",
+            "name": "trace_probe_flat-0.1.0",
+            "returned": "_LinkTree"
+          }
+        ]
+      },
+      "evidence": "Measured execution",
+      "wheel_members": [
+        "__editable__.trace_probe_flat-0.1.0.pth",
+        "trace_probe_flat-0.1.0.dist-info/METADATA",
+        "trace_probe_flat-0.1.0.dist-info/RECORD",
+        "trace_probe_flat-0.1.0.dist-info/WHEEL",
+        "trace_probe_flat-0.1.0.dist-info/top_level.txt"
+      ],
+      "pth_files": {
+        "__editable__.trace_probe_flat-0.1.0.pth": "/tmp/lab-backend-yhif7wxk/project-flat-5/build/__editable__.trace_probe_flat-0.1.0-py3-none-any\n"
+      },
+      "finder_modules": [],
+      "project_build_symlinks": [
+        "build/__editable__.trace_probe_flat-0.1.0-py3-none-any/trace_probe/__init__.py",
+        "build/__editable__.trace_probe_flat-0.1.0-py3-none-any/trace_probe/cli.py"
+      ]
+    }
+  ],
+  "limits": [
+    "Hooks are called directly in one process, not through pip or pyproject_hooks; build requirements are not provisioned.",
+    "Wrappers observe calls; they do not change arguments or results.",
+    "Temporary paths no longer exist."
+  ]
+}

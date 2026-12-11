@@ -1,0 +1,35 @@
+{
+  "evidence": "Measured execution, ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T11:13:59Z",
+  "interpreter": {
+    "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "executable": "/usr/bin/python3.12",
+    "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+  },
+  "frontend_pip": "24.0",
+  "backend": "setuptools 84.2.1 from artifacts/ (direct hooks) and from the wheelhouse (pip build isolation)",
+  "wheelhouse": "artifacts/ (lab wheels; see evidence/wheel-provenance.json)",
+  "fixtures": [
+    "artifacts/packaging-26.4-py3-none-any.whl",
+    "artifacts/setuptools-84.2.1-py3-none-any.whl"
+  ],
+  "commands_recorded": 23,
+  "unexpected_failures": 0,
+  "operations": [
+    "setuptools build_wheel/build_editable/build_sdist",
+    "wheel rebuilt from sdist",
+    "pip wheel with default build isolation, offline",
+    "clean venv regular install and console script",
+    "specimen unit tests",
+    "regular source edit isolation",
+    "editable source/resource updates and .pth contents",
+    "pip check",
+    "installed file diff"
+  ],
+  "limitations": [
+    "The checkout directory is written as <lab> in recorded commands and output.",
+    "Source inspection is pinned to CPython 3.12.3 and setuptools 84.2.1; the interpreter that ran is recorded above.",
+    "Temporary editable paths no longer exist; the editable wheel here is for reading, not installing.",
+    "python -m build, uv and native extensions are not part of this experiment."
+  ]
+}

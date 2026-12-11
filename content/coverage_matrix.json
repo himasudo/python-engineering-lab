@@ -989,7 +989,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1001,7 +1002,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1013,7 +1015,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1025,7 +1028,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1037,7 +1041,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1049,7 +1054,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1061,7 +1067,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1073,7 +1080,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1085,7 +1093,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1097,7 +1106,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1109,7 +1119,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1121,7 +1132,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1133,7 +1145,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1145,7 +1158,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1157,7 +1171,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1169,7 +1184,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1181,7 +1197,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1193,7 +1210,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1205,7 +1223,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1217,7 +1236,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1229,7 +1249,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1241,7 +1262,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1253,7 +1275,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1265,7 +1288,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1277,7 +1301,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1289,7 +1314,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1301,7 +1327,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1313,7 +1340,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1325,7 +1353,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1337,7 +1366,8 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/packaging-matrix.json"
+        "evidence/packaging-matrix.json",
+        "evidence/backend-internals.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1349,7 +1379,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1361,7 +1393,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1373,7 +1407,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1385,7 +1421,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1397,7 +1435,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1409,7 +1449,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1421,7 +1463,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1433,7 +1477,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1445,7 +1491,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1457,7 +1505,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1469,7 +1519,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1481,7 +1533,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1493,7 +1547,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1505,7 +1561,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1517,7 +1575,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1529,7 +1589,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1541,7 +1603,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1553,7 +1617,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1565,7 +1631,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1577,7 +1645,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1589,7 +1659,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
     },
@@ -1601,7 +1673,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1613,7 +1687,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1625,7 +1701,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1637,7 +1715,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1649,7 +1729,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1661,7 +1743,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1673,7 +1757,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1685,7 +1771,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1697,7 +1785,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1709,7 +1799,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1721,7 +1813,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1733,7 +1827,9 @@
       "reader_route": "#depth/packaging",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/build-frontend.json"
+        "evidence/build-frontend.json",
+        "evidence/backend-internals.json",
+        "evidence/wheel-provenance.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2021,7 +2117,8 @@
       "reader_route": "#depth/integration",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/lifecycle.json"
+        "evidence/lifecycle.json",
+        "evidence/lifecycle-python312/lifecycle.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2033,7 +2130,8 @@
       "reader_route": "#depth/integration",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/lifecycle.json"
+        "evidence/lifecycle.json",
+        "evidence/lifecycle-python312/lifecycle.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2045,7 +2143,8 @@
       "reader_route": "#depth/integration",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/lifecycle.json"
+        "evidence/lifecycle.json",
+        "evidence/lifecycle-python312/lifecycle.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2057,7 +2156,8 @@
       "reader_route": "#depth/integration",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/lifecycle.json"
+        "evidence/lifecycle.json",
+        "evidence/lifecycle-python312/lifecycle.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2069,7 +2169,8 @@
       "reader_route": "#depth/integration",
       "evidence": [
         "evidence/workbench/verification.json",
-        "evidence/lifecycle.json"
+        "evidence/lifecycle.json",
+        "evidence/lifecycle-python312/lifecycle.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     }

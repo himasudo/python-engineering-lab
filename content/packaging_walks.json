@@ -381,6 +381,247 @@
     "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/build_meta.py"
   },
   {
+    "id": "packaging-egg-info-to-dist-info",
+    "title": "Metadata hook: egg-info is written, converted and kept",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/build_meta.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+    "callable": "prepare_metadata_for_build_wheel",
+    "evidence": "Source-code inspection of retained files, with values from a measured run (evidence/backend-internals.json, ASSISTANT_RUN)",
+    "scope": "The measured values come from calling the hook directly in one python3.12 -I -S process with setuptools 84.2.1 on the specimen project. A frontend such as pip runs the same hook in a subprocess after provisioning build requirements; that layer is not in this walk.",
+    "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+    "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py",
+    "steps": [
+      {
+        "symbol": "def prepare_metadata_for_build_wheel(",
+        "line": 368,
+        "path": "setuptools/build_meta.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+        "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L368",
+        "excerpt": "    def prepare_metadata_for_build_wheel(\n        self, metadata_directory: StrPath, config_settings: _ConfigSettings = None\n    ) -> str:\n        sys.argv = [\n            *sys.argv[:1],\n            *self._global_args(config_settings),\n            \"dist_info\",\n            \"--output-dir\",\n            str(metadata_directory),\n            \"--keep-egg-info\",\n        ]\n        with no_install_setup_requires():\n            self.run_setup()\n\n        self._bubble_up_info_directory(metadata_directory, \".egg-info\")\n        return self._bubble_up_info_directory(metadata_directory, \".dist-info\")",
+        "explanation": "The PEP 517 hook does not build metadata itself. It rewrites sys.argv so that the setuptools command line runs dist_info with --keep-egg-info, then runs setup in the same process. --keep-egg-info is why two info directories are left in metadata_directory.",
+        "inputs": [
+          "metadata_directory",
+          "config_settings"
+        ],
+        "state": "sys.argv is replaced for the duration of run_setup.",
+        "outputs": "The basename of the .dist-info directory.",
+        "next": "dist_info.run",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "returned"
+            ],
+            "label": "Value the hook returned"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "metadata_dir_after"
+            ],
+            "label": "Files left in metadata_directory after the hook"
+          }
+        ]
+      },
+      {
+        "symbol": "def run(self) -> None:",
+        "line": 96,
+        "path": "setuptools/command/dist_info.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/command/dist_info.py",
+        "sha256": "24ce523e3770c1651cf9c6585cd8f1bb9b84c66cdbf33043e7048cb2108e20ff",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/dist_info.py#L96",
+        "excerpt": "    def run(self) -> None:\n        self.output_dir.mkdir(parents=True, exist_ok=True)\n        self.egg_info.run()\n        egg_info_dir = self.egg_info.egg_info\n        assert os.path.isdir(egg_info_dir), \".egg-info dir should have been created\"\n\n        log.info(f\"creating '{os.path.abspath(self.dist_info_dir)}'\")\n        bdist_wheel = self.get_finalized_command('bdist_wheel')\n\n        # TODO: if bdist_wheel if merged into setuptools, just add \"keep_egg_info\" there\n        with self._maybe_bkp_dir(egg_info_dir, self.keep_egg_info):\n            bdist_wheel.egg2dist(egg_info_dir, self.dist_info_dir)",
+        "explanation": "dist_info runs egg_info first. Only after an .egg-info directory exists does it ask bdist_wheel to convert it. The conversion is wrapped in _maybe_bkp_dir because egg2dist deletes its input.",
+        "inputs": [
+          "output_dir",
+          "keep_egg_info"
+        ],
+        "state": "egg_info.egg_base is output_dir, set in finalize_options.",
+        "outputs": "An .egg-info directory, then a .dist-info directory beside it.",
+        "next": "egg_info.run",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "egg_info.run"
+              },
+              "egg_info_dir"
+            ],
+            "label": "Directory egg_info wrote, relative to metadata_directory"
+          }
+        ]
+      },
+      {
+        "symbol": "def run(self) -> None:",
+        "line": 322,
+        "path": "setuptools/command/egg_info.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/command/egg_info.py",
+        "sha256": "37bbdddc1a29864675b4a9bf97d131c336907ac83ed63d91e899006662a77134",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/egg_info.py#L322",
+        "excerpt": "    def run(self) -> None:\n        # Pre-load to avoid iterating over entry-points while an empty .egg-info\n        # exists in sys.path. See pypa/pyproject-hooks#206\n        writers = list(metadata.entry_points(group='egg_info.writers'))\n\n        self.mkpath(self.egg_info)\n        try:\n            os.utime(self.egg_info, None)\n        except OSError as e:\n            msg = f\"Cannot update time stamp of directory '{self.egg_info}'\"\n            raise distutils.errors.DistutilsFileError(msg) from e\n        for ep in writers:\n            writer = ep.load()\n            writer(self, ep.name, os.path.join(self.egg_info, ep.name))\n\n        # Get rid of native_libs.txt if it was put there by older bdist_egg\n        nl = os.path.join(self.egg_info, \"native_libs.txt\")\n        if os.path.exists(nl):\n            self.delete_file(nl)\n\n        self.find_sources()",
+        "explanation": "Every metadata file in the .egg-info comes from a writer registered under the egg_info.writers entry-point group. The writers are listed before the directory is created, because an empty .egg-info on sys.path could change what entry_points() sees. SOURCES.txt comes from find_sources, which is a separate manifest pass.",
+        "inputs": [
+          "egg_info.writers entry points",
+          "distribution metadata"
+        ],
+        "state": "self.egg_info is the target directory.",
+        "outputs": "PKG-INFO, requires.txt, entry_points.txt, top_level.txt, dependency_links.txt, SOURCES.txt",
+        "next": "_maybe_bkp_dir",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "bdist_wheel.egg2dist"
+              },
+              "egg_info_files"
+            ],
+            "label": "Contents of the .egg-info files when conversion started"
+          }
+        ]
+      },
+      {
+        "symbol": "def _maybe_bkp_dir(self, dir_path: str, requires_bkp: bool):",
+        "line": 83,
+        "path": "setuptools/command/dist_info.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/command/dist_info.py",
+        "sha256": "24ce523e3770c1651cf9c6585cd8f1bb9b84c66cdbf33043e7048cb2108e20ff",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/dist_info.py#L83",
+        "excerpt": "    def _maybe_bkp_dir(self, dir_path: str, requires_bkp: bool):\n        if requires_bkp:\n            bkp_name = f\"{dir_path}.__bkp__\"\n            _rm(bkp_name, ignore_errors=True)\n            shutil.copytree(dir_path, bkp_name, dirs_exist_ok=True, symlinks=True)\n            try:\n                yield\n            finally:\n                _rm(dir_path, ignore_errors=True)\n                shutil.move(bkp_name, dir_path)\n        else:\n            yield",
+        "explanation": "With keep_egg_info set, the .egg-info is copied to a sibling ending in .__bkp__ before conversion. When the block exits, whatever is left at the original path is removed and the backup is moved back. This is how the .egg-info survives an egg2dist call that deletes it.",
+        "inputs": [
+          "egg_info_dir",
+          "keep_egg_info"
+        ],
+        "state": "A .__bkp__ copy exists only while egg2dist runs.",
+        "outputs": "The original .egg-info restored.",
+        "next": "bdist_wheel.egg2dist",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "bdist_wheel.egg2dist"
+              },
+              "metadata_dir_before"
+            ],
+            "label": "metadata_directory at the moment egg2dist was called"
+          }
+        ]
+      },
+      {
+        "symbol": "def egg2dist(self, egginfo_path: str, distinfo_path: str) -> None:",
+        "line": 614,
+        "path": "setuptools/command/bdist_wheel.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/command/bdist_wheel.py",
+        "sha256": "3e7754745032fa5699eee8f34290851a52849d1206a093a5ea3076c550c5b04a",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/command/bdist_wheel.py#L614",
+        "excerpt": "    def egg2dist(self, egginfo_path: str, distinfo_path: str) -> None:\n        \"\"\"Convert an .egg-info directory into a .dist-info directory\"\"\"\n\n        def adios(p: str) -> None:\n            \"\"\"Appropriately delete directory, file or link.\"\"\"\n            if os.path.exists(p) and not os.path.islink(p) and os.path.isdir(p):\n                _shutil.rmtree(p)\n            elif os.path.exists(p):\n                os.unlink(p)\n\n        adios(distinfo_path)\n\n        if not os.path.exists(egginfo_path):\n            # There is no egg-info. This is probably because the egg-info\n            # file/directory is not named matching the distribution name used\n            # to name the archive file. Check for this case and report\n            # accordingly.\n            import glob\n\n            pat = os.path.join(os.path.dirname(egginfo_path), \"*.egg-info\")\n            possible = glob.glob(pat)\n            err = f\"Egg metadata expected at {egginfo_path} but not found\"\n            if possible:\n                alt = os.path.basename(possible[0])\n                err += f\" ({alt} found - possible misnamed archive file?)\"\n\n            raise ValueError(err)\n\n        # .egg-info is a directory\n        pkginfo_path = os.path.join(egginfo_path, \"PKG-INFO\")\n\n        # ignore common egg metadata that is useless to wheel\n        shutil.copytree(\n            egginfo_path,\n            distinfo_path,\n            ignore=lambda x, y: {\n                \"PKG-INFO\",\n                \"requires.txt\",\n                \"SOURCES.txt\",\n                \"not-zip-safe\",\n            },\n        )\n\n        # delete dependency_links if it is only whitespace\n        dependency_links_path = os.path.join(distinfo_path, \"dependency_links.txt\")\n        with open(dependency_links_path, encoding=\"utf-8\") as dependency_links_file:\n            dependency_links = dependency_links_file.read().strip()\n        if not dependency_links:\n            adios(dependency_links_path)\n\n        metadata_path = os.path.join(distinfo_path, \"METADATA\")\n        shutil.copy(pkginfo_path, metadata_path)\n\n        licenses_folder_path = os.path.join(distinfo_path, \"licenses\")\n        for license_path in self.license_paths:\n            safe_path = _safe_license_file(license_path)\n            dist_info_license_path = os.path.join(licenses_folder_path, safe_path)\n            os.makedirs(os.path.dirname(dist_info_license_path), exist_ok=True)\n            shutil.copy(license_path, dist_info_license_path)\n\n        adios(egginfo_path)",
+        "explanation": "egg2dist copies the .egg-info tree but drops PKG-INFO, requires.txt, SOURCES.txt and not-zip-safe. PKG-INFO is then copied in as METADATA, so the requirements survive as Requires-Dist lines rather than as requires.txt. dependency_links.txt is removed when it holds only whitespace. License files are copied under licenses/. Finally the input .egg-info is deleted.",
+        "inputs": [
+          "egginfo_path",
+          "distinfo_path",
+          "license_paths"
+        ],
+        "state": "Any existing distinfo_path is removed first.",
+        "outputs": "A .dist-info directory; the .egg-info is deleted (and restored by _maybe_bkp_dir).",
+        "next": "_bubble_up_info_directory",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "metadata_dir_after"
+            ],
+            "label": "Result: dist-info holds METADATA, entry_points.txt and top_level.txt only"
+          }
+        ]
+      },
+      {
+        "symbol": "def _bubble_up_info_directory(",
+        "line": 340,
+        "path": "setuptools/build_meta.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+        "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L340",
+        "excerpt": "    def _bubble_up_info_directory(\n        self, metadata_directory: StrPath, suffix: str\n    ) -> str:\n        \"\"\"\n        PEP 517 requires that the .dist-info directory be placed in the\n        metadata_directory. To comply, we MUST copy the directory to the root.\n\n        Returns the basename of the info directory, e.g. `proj-0.0.0.dist-info`.\n        \"\"\"\n        info_dir = self._find_info_directory(metadata_directory, suffix)\n        if not same_path(info_dir.parent, metadata_directory):\n            shutil.move(str(info_dir), metadata_directory)\n            # PEP 517 allow other files and dirs to exist in metadata_directory\n        return info_dir.name",
+        "explanation": "PEP 517 requires the .dist-info to sit directly in metadata_directory. The hook calls this twice, first for .egg-info and then for .dist-info. Each call finds the directory and moves it to the top level when it was produced deeper down. Here dist_info already wrote to metadata_directory, so nothing moves.",
+        "inputs": [
+          "metadata_directory",
+          "suffix"
+        ],
+        "state": "os.walk over metadata_directory.",
+        "outputs": "The basename of the directory found.",
+        "next": "_find_info_directory",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_bubble_up_info_directory",
+                "suffix": ".egg-info"
+              },
+              "returned"
+            ],
+            "label": "First call (.egg-info) returned"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "metadata-egg-info-intermediate",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_bubble_up_info_directory",
+                "suffix": ".dist-info"
+              },
+              "returned"
+            ],
+            "label": "Second call (.dist-info) returned"
+          }
+        ]
+      },
+      {
+        "symbol": "def _find_info_directory(self, metadata_directory: StrPath, suffix: str) -> Path:",
+        "line": 355,
+        "path": "setuptools/build_meta.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+        "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/build_meta.py#L355",
+        "excerpt": "    def _find_info_directory(self, metadata_directory: StrPath, suffix: str) -> Path:\n        for parent, dirs, _ in os.walk(metadata_directory):\n            candidates = [f for f in dirs if f.endswith(suffix)]\n\n            if len(candidates) != 0 or len(dirs) != 1:\n                assert len(candidates) == 1, (\n                    f\"Exactly one {suffix} should have been produced, but found {len(candidates)}: {candidates}\"\n                )\n                return Path(parent, candidates[0])\n\n        msg = f\"No {suffix} directory found in {metadata_directory}\"\n        raise errors.InternalError(msg)",
+        "explanation": "The search descends while each level has exactly one subdirectory and none matches. At the first level with a match, or with zero or several subdirectories, exactly one match is required, otherwise an AssertionError is raised. A metadata_directory holding two .dist-info directories therefore fails here, not later in the frontend.",
+        "inputs": [
+          "metadata_directory",
+          "suffix"
+        ],
+        "state": "No files are changed.",
+        "outputs": "Path of the single matching directory, or AssertionError / InternalError.",
+        "next": "Return to the frontend"
+      }
+    ]
+  },
+  {
     "id": "packaging-wheel-build",
     "title": "Construct a regular artifact through temporary backend output",
     "project": "setuptools",
@@ -453,7 +694,7 @@
     "path": "setuptools/command/editable_wheel.py",
     "source_file": "sources/setuptools-84.2.1/setuptools/command/editable_wheel.py",
     "callable": "editable_wheel._select_strategy",
-    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "evidence": "Source-code inspection; observed values come from a measured run (evidence/backend-internals.json, ASSISTANT_RUN)",
     "sha256": "adbb7bfdf337279e6338eee4af2b96c7506b51a33930643f6cea35f06553661e",
     "steps": [
       {
@@ -469,7 +710,74 @@
         "state": "mode converted; project path available.",
         "outputs": "One EditableStrategy selected.",
         "next": "Strict branch",
-        "excerpt": "\n    def _select_strategy(\n        self,\n        name: str,\n        tag: str,\n        build_lib: StrPath,\n    ) -> EditableStrategy:\n        \"\"\"Decides which strategy to use to implement an editable installation.\"\"\"\n        build_name = f\"__editable__.{name}-{tag}\"\n        project_dir = Path(self.project_dir)\n        mode = _EditableMode.convert(self.mode)\n\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file"
+        "excerpt": "\n    def _select_strategy(\n        self,\n        name: str,\n        tag: str,\n        build_lib: StrPath,\n    ) -> EditableStrategy:\n        \"\"\"Decides which strategy to use to implement an editable installation.\"\"\"\n        build_name = f\"__editable__.{name}-{tag}\"\n        project_dir = Path(self.project_dir)\n        mode = _EditableMode.convert(self.mode)\n\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-default",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_select_strategy"
+              },
+              "returned"
+            ],
+            "label": "editable-src-default: strategy chosen"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-compat",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_select_strategy"
+              },
+              "returned"
+            ],
+            "label": "editable-src-compat: strategy chosen"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-strict",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_select_strategy"
+              },
+              "returned"
+            ],
+            "label": "editable-src-strict: strategy chosen"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-flat-default",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_select_strategy"
+              },
+              "returned"
+            ],
+            "label": "editable-flat-default: strategy chosen"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-flat-strict",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_select_strategy"
+              },
+              "returned"
+            ],
+            "label": "editable-flat-strict: strategy chosen"
+          }
+        ]
       },
       {
         "symbol": "if mode is _EditableMode.STRICT:",
@@ -481,7 +789,25 @@
         "state": "Auxiliary directory initialized.",
         "outputs": "_LinkTree strategy.",
         "next": "Wheel .pth/link-tree construction",
-        "excerpt": "\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ..."
+        "excerpt": "\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-strict",
+            "pointer": [
+              "pth_files"
+            ],
+            "label": "src strict: .pth content"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-strict",
+            "pointer": [
+              "project_build_symlinks"
+            ],
+            "label": "src strict: symlinks created under the project build/ directory"
+          }
+        ]
       },
       {
         "symbol": "has_simple_layout = _simple_layout",
@@ -495,7 +821,33 @@
         "state": "Simple-layout predicate.",
         "outputs": "Branch decision.",
         "next": "Static path or generated finder",
-        "excerpt": "        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,"
+        "excerpt": "        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-default",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_simple_layout"
+              }
+            ],
+            "label": "src layout: _simple_layout call"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-flat-default",
+            "pointer": [
+              "data",
+              "calls",
+              {
+                "call": "_simple_layout"
+              }
+            ],
+            "label": "flat layout: _simple_layout call"
+          }
+        ]
       },
       {
         "symbol": "return _StaticPth(",
@@ -507,7 +859,25 @@
         "state": "Path-entry payload prepared.",
         "outputs": "_StaticPth strategy.",
         "next": "Interpreter site processing",
-        "excerpt": "            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:"
+        "excerpt": "            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-default",
+            "pointer": [
+              "pth_files"
+            ],
+            "label": "src default: .pth content (absolute src path)"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-src-compat",
+            "pointer": [
+              "stderr_tail"
+            ],
+            "label": "src compat: warning printed"
+          }
+        ]
       },
       {
         "symbol": "return _TopLevelFinder(",
@@ -519,7 +889,25 @@
         "state": "Generated hook implementation selected.",
         "outputs": "_TopLevelFinder strategy.",
         "next": "Meta-path finder at runtime",
-        "excerpt": "        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:\n    def __init__(self, dist: Distribution, name: str, path_entries: list[Path]) -> None:\n        self.dist = dist\n        self.name = name"
+        "excerpt": "        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:\n    def __init__(self, dist: Distribution, name: str, path_entries: list[Path]) -> None:\n        self.dist = dist\n        self.name = name",
+        "observed": [
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-flat-default",
+            "pointer": [
+              "pth_files"
+            ],
+            "label": "flat default: .pth content"
+          },
+          {
+            "file": "evidence/backend-internals.json",
+            "record": "editable-flat-default",
+            "pointer": [
+              "finder_modules"
+            ],
+            "label": "flat default: finder module added to the wheel"
+          }
+        ]
       }
     ],
     "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/command/editable_wheel.py"

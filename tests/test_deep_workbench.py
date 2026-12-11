@@ -61,7 +61,7 @@ class RetainedEvidenceTests(unittest.TestCase):
   for walk in server.source_walks():
    for step in walk['steps']:
     relative=step.get('path',step.get('source_path',walk.get('path',walk.get('source_path'))))
-    path=ROOT/walk['source_file'] if 'source_file' in walk else ROOT/'sources/cpython-3.12.3'/relative
+    path=ROOT/step.get('source_file',walk.get('source_file','sources/cpython-3.12.3/'+relative))
     with self.subTest(walk=walk['id'],symbol=step.get('symbol',step.get('callable'))):
      text=path.read_text();self.assertIn(step['excerpt'],text)
      digest=step.get('file_sha256',step.get('sha256',walk.get('sha256')))
