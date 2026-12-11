@@ -33,3 +33,7 @@ select{appearance:none;padding-right:32px;background-image:linear-gradient(45deg
  .state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .memory-region{gap:12px;flex-wrap:wrap}
 }
+/* Phone widths: long control labels and field names wrap; object graphs stack. */
+.control-row button{white-space:normal;text-align:left}
+summary code{overflow-wrap:anywhere}
+@media(max-width:760px){.object-graph{flex-wrap:wrap}}
