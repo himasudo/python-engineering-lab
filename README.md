@@ -33,7 +33,7 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 
 | Tool | What it lets you inspect |
 | --- | --- |
-| **Deep reader** | Five modules, 86 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 44,600 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
+| **Deep reader** | Five modules, 86 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 44,800 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
 | **Execution** | Six reversible schematic operation traces, operand-stack model and links into measured refcount/frame/code/specialization/allocation/layout observations. |
 | **Imports** | Virtual filesystem and launch mode (script, `-c`, `-m`, `-I`, `-P`, `-S`, `PYTHONPATH`, `.pth` files): the page shows sys.path being built, each `meta_path` finder consulted, `path_importer_cache` and `sys.modules`. Lists and rules are measured on Ubuntu python3.12. |
 | **TOML** | Real parsing and real setuptools 84.2.1 discovery (optionally a wheel build) on five fixed trees, per-field ownership/default/failure references and transfer of supported edits into a real fixed-specimen build. |
@@ -44,7 +44,7 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 | **Failures** | 15 predict-then-reveal failures; 11 show the recorded command, exit status and output, labelled inherited capture or ASSISTANT_RUN. |
 | **Evidence** | Exact commands, working directories, target versions, stdout/stderr/status, assertions, actual source/build provenance and deliberate failures. |
 
-Numbers describe structure, not mastery or correctness by themselves. Read [COVERAGE.md](COVERAGE.md), [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md) for the actual scope and boundaries.
+Numbers describe structure, not mastery or correctness by themselves. Read [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) for the status of each requirement and the record that shows it, and [COVERAGE.md](COVERAGE.md), [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md) for the actual scope and boundaries.
 
 ## Reproduce controlled packaging cases
 

@@ -70,3 +70,7 @@ All companion code/content/probes are assistant-authored. They do not prove lear
 
 `evidence/gap-probes.json` (29 records, ASSISTANT_RUN) measures one variant per probe on Ubuntu's `/usr/bin/python3.12` in a container running as root; each record's note names the variant. The shell trace is bash only. The memory-map probe places five addresses in one run; addresses change with ASLR. The disassembly matches only the `ob_type` load to a known offset, because the header that defines `PyTypeObject` is not retained. The lock-file probes use uv 0.11.32, not the uv 0.13.13 that wrote the files. `public-pypi-download` needs network access. No implementation other than CPython was run: PyPy downloads come from `downloads.python.org`, which this environment cannot reach, so A25's comparison is documentation only.
 
+### Field owners (milestone 9)
+
+`evidence/field-owners.json` shows which schema setuptools 84.2.1's bundled validator checks each field against, by calling the validator directly with one wrong-typed value per field. The schema URLs are identifiers compiled into setuptools; the specification documents themselves are not retained and their sites are not reachable from this environment, so the lab does not quote them. The probe does not run a build, so build-time messages are not part of it.
+

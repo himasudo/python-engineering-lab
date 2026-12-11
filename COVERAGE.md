@@ -2,9 +2,9 @@
 
 11 December 2026, Asia/Kolkata. This report supersedes the first implementation's report, retained under reports/v1/. It describes the original supplementary Python Engineering Lab, not the paid course or learner mastery.
 
-The initial module now has five deep-reader modules covering Parts A–H, 86 navigable sections, approximately 44,600 words of deep material, 35 source walkthroughs with 211 verified locations, and 238 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
+The initial module now has five deep-reader modules covering Parts A–H, 86 navigable sections, approximately 44,800 words of deep material, 35 source walkthroughs with 211 verified locations, and 238 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
 
-[REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) maps 162 technical bullets/integration requirements to explanatory modules and retained experiment collections. Each cited collection specifies the exact variant and runtime measured.
+[REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) maps 162 technical bullets/integration requirements to explanatory modules and retained experiment collections. Each cited collection specifies the exact variant and runtime measured. [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) goes one step further: for each bullet it names the record that shows it, says what that record shows, and states the remaining gap.
 
 ## Technical coverage
 

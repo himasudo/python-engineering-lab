@@ -297,3 +297,11 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Limits:** one variant per probe; see LIMITATIONS.md, "Gap probes".
 
 `experiments/hook_exchange.py` also gained the case `pip24-wheel-no-build-system` (a project without a `[build-system]` table); run it alone with `--only pip24-wheel-no-build-system`.
+
+## 21. Field owners (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/field_owners.py [--python /usr/bin/python3.12]` writes `evidence/field-owners.json`. Offline; unpacks the retained setuptools 84.2.1 wheel into a temporary directory and imports it with `python -I`. A few seconds.
+
+**Observe/why:** for each of the 28 fields in the field reference, setuptools' own pyproject validator is given a document that is valid except for that field. The record shows whether it was rejected, the message, and the `$id` of the schema whose compiled check rejected it: the build-system schema, the pyproject.toml specification's `[project]` schema, setuptools' own schema, or none (pytest, mypy and Ruff tables are not checked). Three unknown-key counterexamples show standardized tables are closed and another tool's table is not.
+
+**Limits:** the URLs are schema identifiers compiled into setuptools, not fetched documents; see LIMITATIONS.md, "Field owners".

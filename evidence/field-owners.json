@@ -1,0 +1,1287 @@
+{
+  "schema": 1,
+  "experiment": "field-owners",
+  "evidence": "Measured execution, ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T12:23:46Z",
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "validator": "setuptools 84.2.1 setuptools/config/_validate_pyproject (vendored validate-pyproject, compiled by fastjsonschema)",
+  "limits": [
+    "Shows which schema setuptools 84.2.1 checks a field against, and that it does not check tool tables of other tools. It does not show what the specification documents say: their sites are not reachable from this environment and are not retained.",
+    "schema_url is the $id the compiled function is named after, matched to a URL found literally in the compiled module; it is not fetched.",
+    "Each field gets one wrong-typed value; other malformed values may be caught by other rules. For packages.find.* the message names the enclosing packages key, because packages accepts either a list or a find directive.",
+    "Under -I the validator cannot import a standalone packaging and says so on stderr; it then falls back to simpler format checks (license expressions, requirement strings). Every value here fails on type first, so no result depends on that.",
+    "A real build runs this validator from setuptools.config.pyprojecttoml; this probe calls it directly, so it does not show build-time messages or warnings."
+  ],
+  "records": [
+    {
+      "id": "owner-build-system.requires",
+      "field": "build-system.requires",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"build-system\", \"requires\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.build-system.requires must be array\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/\", \"field_description\": \"List of dependencies in the :pep:`508` format required to execute the build system. Please notice that the resulting dependency graph **MUST NOT contain cycles**\", \"document\": {\"build-system\": {\"requires\": 5, \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.build-system.requires must be array",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/",
+        "field_description": "List of dependencies in the :pep:`508` format required to execute the build system. Please notice that the resulting dependency graph **MUST NOT contain cycles**",
+        "document": {
+          "build-system": {
+            "requires": 5,
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-build-system.build-backend",
+      "field": "build-system.build-backend",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"build-system\", \"build-backend\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.build-system.build-backend must be string\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/\", \"field_description\": \"Python object that will be used to perform the build according to :pep:`517`\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": 5}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.build-system.build-backend must be string",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/",
+        "field_description": "Python object that will be used to perform the build according to :pep:`517`",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": 5
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-build-system.backend-path",
+      "field": "build-system.backend-path",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"build-system\", \"backend-path\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.build-system.backend-path must be array\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/\", \"field_description\": \"List of directories to be prepended to ``sys.path`` when loading the back-end, and running its hooks\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\", \"backend-path\": 5}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.build-system.backend-path must be array",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/",
+        "field_description": "List of directories to be prepended to ``sys.path`` when loading the back-end, and running its hooks",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta",
+            "backend-path": 5
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.name",
+      "field": "project.name",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"name\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.name must be string\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"The name (primary identifier) of the project. MUST be statically defined.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": 5, \"version\": \"1\"}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.name must be string",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "The name (primary identifier) of the project. MUST be statically defined.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": 5,
+            "version": "1"
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.version",
+      "field": "project.version",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"version\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.version must be string\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"The version of the project as supported by :pep:`440`.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.version must be string",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "The version of the project as supported by :pep:`440`.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.description",
+      "field": "project.description",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"description\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.description must be string\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"The `summary description of the project <https://packaging.python.org/specifications/core-metadata/#summary>`_\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"description\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.description must be string",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "The `summary description of the project <https://packaging.python.org/specifications/core-metadata/#summary>`_",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "description": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.readme",
+      "field": "project.readme",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"readme\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.readme must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"`Full/detailed description of the project in the form of a README <https://peps.python.org/pep-0621/#readme>`_ with meaning similar to the one defined in `core metadata's Description <https://packaging.python.org/specifications/core-metadata/#description>`_\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"readme\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.readme must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "`Full/detailed description of the project in the form of a README <https://peps.python.org/pep-0621/#readme>`_ with meaning similar to the one defined in `core metadata's Description <https://packaging.python.org/specifications/core-metadata/#description>`_",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "readme": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.requires-python",
+      "field": "project.requires-python",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"requires-python\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.requires-python must be string\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"`The Python version requirements of the project <https://packaging.python.org/specifications/core-metadata/#requires-python>`_.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"requires-python\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.requires-python must be string",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "`The Python version requirements of the project <https://packaging.python.org/specifications/core-metadata/#requires-python>`_.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "requires-python": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.dependencies",
+      "field": "project.dependencies",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"dependencies\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.dependencies must be array\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Project (mandatory) dependencies.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"dependencies\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.dependencies must be array",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Project (mandatory) dependencies.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "dependencies": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.optional-dependencies",
+      "field": "project.optional-dependencies",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"optional-dependencies\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.optional-dependencies must be object\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Optional dependency for the project\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"optional-dependencies\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.optional-dependencies must be object",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Optional dependency for the project",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "optional-dependencies": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.dynamic",
+      "field": "project.dynamic",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"dynamic\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.dynamic must be array\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Specifies which fields are intentionally unspecified and expected to be dynamically provided by build tools\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"dynamic\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.dynamic must be array",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Specifies which fields are intentionally unspecified and expected to be dynamically provided by build tools",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "dynamic": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.scripts",
+      "field": "project.scripts",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"scripts\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.scripts must be object\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"scripts\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.scripts must be object",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "scripts": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.gui-scripts",
+      "field": "project.gui-scripts",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"gui-scripts\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.gui-scripts must be object\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"gui-scripts\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.gui-scripts must be object",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "gui-scripts": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-project.entry-points",
+      "field": "project.entry-points",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"entry-points\", \"group\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project.entry-points.group must be object\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"entry-points\": {\"group\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project.entry-points.group must be object",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml___definitions_entry_point_group",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Entry-points are grouped together to indicate what sort of capabilities they provide. See the `packaging guides <https://packaging.python.org/specifications/entry-points/>`_ and `setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "entry-points": {
+              "group": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.package-dir",
+      "field": "tool.setuptools.package-dir",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"package-dir\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.package-dir must be object\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \":class:`dict`-like structure mapping from package names to directories where their code can be found. The empty string (as key) means that all packages are contained inside the given directory will be included in the distribution.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"package-dir\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.package-dir must be object",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": ":class:`dict`-like structure mapping from package names to directories where their code can be found. The empty string (as key) means that all packages are contained inside the given directory will be included in the distribution.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "package-dir": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.packages",
+      "field": "tool.setuptools.packages",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"packages\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"packages\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "packages": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.packages.find.where",
+      "field": "tool.setuptools.packages.find.where",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"packages\", \"find\", \"where\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"packages\": {\"find\": {\"where\": 5}}}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "packages": {
+                "find": {
+                  "where": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.packages.find.include",
+      "field": "tool.setuptools.packages.find.include",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"packages\", \"find\", \"include\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"packages\": {\"find\": {\"include\": 5}}}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "packages": {
+                "find": {
+                  "include": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.packages.find.exclude",
+      "field": "tool.setuptools.packages.find.exclude",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"packages\", \"find\", \"exclude\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"packages\": {\"find\": {\"exclude\": 5}}}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "packages": {
+                "find": {
+                  "exclude": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.packages.find.namespaces",
+      "field": "tool.setuptools.packages.find.namespaces",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"packages\", \"find\", \"namespaces\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"packages\": {\"find\": {\"namespaces\": 5}}}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.packages must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Packages that should be included in the distribution. It can be given either as a list of package identifiers or as a ``dict``-like structure with a single key ``find`` which corresponds to a dynamic call to ``setuptools.config.expand.find_packages`` function. The ``find`` key is associated with a n",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "packages": {
+                "find": {
+                  "namespaces": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.package-data",
+      "field": "tool.setuptools.package-data",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"package-data\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.package-data must be object\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Mapping from package names to lists of glob patterns. Usually this option is not needed when using ``include-package-data = true`` For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"package-data\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.package-data must be object",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Mapping from package names to lists of glob patterns. Usually this option is not needed when using ``include-package-data = true`` For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "package-data": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.include-package-data",
+      "field": "tool.setuptools.include-package-data",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"include-package-data\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.include-package-data must be boolean\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Automatically include any data files inside the package directories that are specified by ``MANIFEST.in`` For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"include-package-data\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.include-package-data must be boolean",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Automatically include any data files inside the package directories that are specified by ``MANIFEST.in`` For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "include-package-data": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.exclude-package-data",
+      "field": "tool.setuptools.exclude-package-data",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"exclude-package-data\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.exclude-package-data must be object\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"Mapping from package names to lists of glob patterns that should be excluded For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"exclude-package-data\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.exclude-package-data must be object",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "Mapping from package names to lists of glob patterns that should be excluded For more information on how to include data files, check ``setuptools`` `docs <https://setuptools.pypa.io/en/latest/userguide/datafiles.html>`_.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "exclude-package-data": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.setuptools.dynamic.version",
+      "field": "tool.setuptools.dynamic.version",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"dynamic\", \"version\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools.dynamic.version must be valid exactly by one definition (0 matches found)\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"A version dynamically loaded via either the ``attr:`` or ``file:`` directives. Please make sure the given file or attribute respects :pep:`440`. Also ensure to set ``project.dynamic`` accordingly.\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"dynamic\": {\"version\": 5}}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools.dynamic.version must be valid exactly by one definition (0 matches found)",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "A version dynamically loaded via either the ``attr:`` or ``file:`` directives. Please make sure the given file or attribute respects :pep:`440`. Also ensure to set ``project.dynamic`` accordingly.",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "dynamic": {
+                "version": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.pytest.ini_options",
+      "field": "tool.pytest.ini_options",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"pytest\", \"ini_options\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"accepted\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"pytest\": {\"ini_options\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "accepted",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "pytest": {
+              "ini_options": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.mypy",
+      "field": "tool.mypy",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"mypy\", \"strict\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"accepted\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"mypy\": {\"strict\": 5}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "accepted",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "mypy": {
+              "strict": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-tool.ruff",
+      "field": "tool.ruff",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"ruff\", \"line-length\"]",
+        "\"wide\""
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"accepted\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"ruff\": {\"line-length\": \"wide\"}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "accepted",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "ruff": {
+              "line-length": "wide"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "owner-dependency-groups",
+      "field": "dependency-groups",
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"dependency-groups\", \"test\"]",
+        "5"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.dependency-groups.test must be array\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/\", \"field_description\": \"\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"dependency-groups\": {\"test\": 5}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.dependency-groups.test must be array",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_declaring_build_dependencies",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/",
+        "field_description": "",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "dependency-groups": {
+            "test": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-key-project",
+      "field": null,
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"project\", \"not-a-field\"]",
+        "\"x\""
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.project must not contain {'not-a-field'} properties\", \"rejected_in\": \"validate_https___packaging_python_org_en_latest_specifications_pyproject_toml\", \"schema_url\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/\", \"field_description\": \"Data structure for the **project** table inside ``pyproject.toml`` (as initially defined in :pep:`621`)\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\", \"not-a-field\": \"x\"}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.project must not contain {'not-a-field'} properties",
+        "rejected_in": "validate_https___packaging_python_org_en_latest_specifications_pyproject_toml",
+        "schema_url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+        "field_description": "Data structure for the **project** table inside ``pyproject.toml`` (as initially defined in :pep:`621`)",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1",
+            "not-a-field": "x"
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-key-tool-setuptools",
+      "field": null,
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"setuptools\", \"not-a-field\"]",
+        "\"x\""
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"rejected\", \"message\": \"data.tool.setuptools must not contain {'not-a-field'} properties\", \"rejected_in\": \"validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html\", \"schema_url\": \"https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html\", \"field_description\": \"``setuptools``-specific configurations that can be set by users that require customization. These configurations are completely optional and probably can be skipped when creating simple packages. They are equivalent to some of the `Keywords <https://setuptools.pypa.io/en/latest/references/keywords.h\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"setuptools\": {\"not-a-field\": \"x\"}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "rejected",
+        "message": "data.tool.setuptools must not contain {'not-a-field'} properties",
+        "rejected_in": "validate_https___setuptools_pypa_io_en_latest_userguide_pyproject_config_html",
+        "schema_url": "https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html",
+        "field_description": "``setuptools``-specific configurations that can be set by users that require customization. These configurations are completely optional and probably can be skipped when creating simple packages. They are equivalent to some of the `Keywords <https://setuptools.pypa.io/en/latest/references/keywords.h",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "setuptools": {
+              "not-a-field": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-key-tool-pytest",
+      "field": null,
+      "bullets": [
+        "E23",
+        "E24"
+      ],
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "<tmp>/probe_child.py",
+        "<tmp>/setuptools-84.2.1",
+        "[\"tool\", \"pytest\", \"not-a-field\"]",
+        "\"x\""
+      ],
+      "exit_code": 0,
+      "stdout": "{\"result\": \"accepted\", \"document\": {\"build-system\": {\"requires\": [\"setuptools\"], \"build-backend\": \"setuptools.build_meta\"}, \"project\": {\"name\": \"probe\", \"version\": \"1\"}, \"tool\": {\"pytest\": {\"not-a-field\": \"x\"}}}}\n",
+      "stderr": "Could not find an up-to-date installation of `packaging`. License expressions might not be validated. To enforce validation, please install `packaging>=24.2`.\n",
+      "observations": {
+        "result": "accepted",
+        "document": {
+          "build-system": {
+            "requires": [
+              "setuptools"
+            ],
+            "build-backend": "setuptools.build_meta"
+          },
+          "project": {
+            "name": "probe",
+            "version": "1"
+          },
+          "tool": {
+            "pytest": {
+              "not-a-field": "x"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

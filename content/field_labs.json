@@ -13,7 +13,13 @@
       "Captured provisioning stderr/status",
       "Hook transcript not reached"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-build-system.requires"
+      }
+    ]
   },
   {
     "field": "build-system.build-backend",
@@ -35,6 +41,10 @@
       {
         "file": "evidence/hook-exchange.json",
         "record": "pip24-wheel-no-build-system"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-build-system.build-backend"
       }
     ]
   },
@@ -53,7 +63,13 @@
       "Wheel members",
       "Installed import origin"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-build-system.backend-path"
+      }
+    ]
   },
   {
     "field": "project.name",
@@ -71,7 +87,13 @@
       "Module origin"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.name"
+      }
+    ]
   },
   {
     "field": "project.version",
@@ -93,6 +115,10 @@
       {
         "file": "evidence/gap-probes.json",
         "record": "omit-version"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.version"
       }
     ]
   },
@@ -111,7 +137,13 @@
       "Unchanged import files"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.description"
+      }
+    ]
   },
   {
     "field": "project.readme",
@@ -128,7 +160,13 @@
       "Description content type/body",
       "sdist member list"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.readme"
+      }
+    ]
   },
   {
     "field": "project.requires-python",
@@ -145,7 +183,13 @@
       "Requires-Python",
       "Installer status"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.requires-python"
+      }
+    ]
   },
   {
     "field": "project.dependencies",
@@ -163,7 +207,13 @@
       "pip check"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.dependencies"
+      }
+    ]
   },
   {
     "field": "project.optional-dependencies",
@@ -180,7 +230,13 @@
       "Conditional Requires-Dist",
       "Installed distribution set"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.optional-dependencies"
+      }
+    ]
   },
   {
     "field": "project.dynamic",
@@ -197,7 +253,13 @@
       "Backend exception",
       "Generated metadata"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.dynamic"
+      }
+    ]
   },
   {
     "field": "project.scripts",
@@ -215,7 +277,13 @@
       "CLI exit status"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.scripts"
+      }
+    ]
   },
   {
     "field": "project.gui-scripts",
@@ -232,7 +300,13 @@
       "Platform limitation"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.gui-scripts"
+      }
+    ]
   },
   {
     "field": "project.entry-points",
@@ -249,7 +323,13 @@
       "Controlled load result if executed"
     ],
     "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
-    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-project.entry-points"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.package-dir",
@@ -266,7 +346,13 @@
       "Wheel member names",
       "Clean installed import"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.package-dir"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.packages",
@@ -283,7 +369,13 @@
       "Backend discovery",
       "Archive members"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.packages"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.packages.find.where",
@@ -309,6 +401,10 @@
       {
         "file": "evidence/gap-probes.json",
         "record": "discovery-empty-root"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.packages.find.where"
       }
     ]
   },
@@ -326,7 +422,13 @@
       "Parent/subpackage members",
       "Pattern list"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.packages.find.include"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.packages.find.exclude",
@@ -342,7 +444,13 @@
       "Archive file difference",
       "Runtime child import"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.packages.find.exclude"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.packages.find.namespaces",
@@ -359,7 +467,13 @@
       "Namespace path",
       "Installed child import"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.packages.find.namespaces"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.package-data",
@@ -376,7 +490,13 @@
       "Resource bytes",
       "Clean test"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.package-data"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.include-package-data",
@@ -393,7 +513,13 @@
       "sdist members",
       "Wheel members"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.include-package-data"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.exclude-package-data",
@@ -410,7 +536,13 @@
       "Clean resource failure",
       "Editable comparison"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.exclude-package-data"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.dynamic.version",
@@ -427,7 +559,13 @@
       "Prepared/final METADATA",
       "Installed snapshot"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.setuptools.dynamic.version"
+      }
+    ]
   },
   {
     "field": "tool.pytest.ini_options",
@@ -453,6 +591,10 @@
       {
         "file": "evidence/packaging-matrix.json",
         "record": "pytest no matching configured testpaths"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.pytest.ini_options"
       }
     ],
     "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
@@ -485,6 +627,10 @@
       {
         "file": "evidence/packaging-matrix.json",
         "record": "CPython does not enforce mypy/Ruff settings"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.mypy"
       }
     ],
     "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
@@ -517,6 +663,10 @@
       {
         "file": "evidence/packaging-matrix.json",
         "record": "CPython does not enforce mypy/Ruff settings"
+      },
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-tool.ruff"
       }
     ],
     "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
@@ -536,6 +686,12 @@
       "Built METADATA",
       "Exact tool group command"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/field-owners.json",
+        "record": "owner-dependency-groups"
+      }
+    ]
   }
 ]

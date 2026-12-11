@@ -131,6 +131,19 @@ There are four separate decisions to inspect: whether the bytes parse, whether t
 
 This map determines where to look when a field appears ignored. Running Python does not invoke all these consumers. Building a wheel does not automatically run pytest or mypy. A static checker can read a field successfully without imposing any runtime validation on application input.
 
+#### Which schema the backend checks each field against, measured
+
+`experiments/field_owners.py` gives setuptools 84.2.1's own validator (`setuptools/config/_validate_pyproject`, from the retained wheel) a document that is valid except for one field with a wrong-typed value, once per field in the field reference ([field-owners.json](../evidence/field-owners.json), ASSISTANT_RUN). fastjsonschema names each compiled check after its schema's `$id`, so the rejecting function shows which schema owns the field:
+
+| Fields | Rejected by the schema with `$id` | What that says about ownership |
+| --- | --- | --- |
+| `build-system.requires`, `build-backend`, `backend-path`, `dependency-groups` | `https://packaging.python.org/en/latest/specifications/declaring-build-dependencies/` | The schema for the whole file; `[dependency-groups]` has no schema of its own here and is checked at the top level |
+| every `[project]` field in the reference | `https://packaging.python.org/en/latest/specifications/pyproject-toml/` | The standardized `[project]` table, described in the schema as "as initially defined in PEP 621" |
+| every `[tool.setuptools]` field in the reference | `https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html` | Setuptools' own documentation: tool-specific |
+| `tool.pytest.ini_options`, `tool.mypy`, `tool.ruff` | none: the document is accepted | The backend does not validate other tools' tables; pytest, mypy and Ruff read them later |
+
+The counterexamples are the unknown keys. `project.not-a-field` and `tool.setuptools.not-a-field` are rejected ("must not contain {'not-a-field'} properties"), because both schemas list their keys. `tool.pytest.not-a-field` is accepted. A standardized table is closed; another tool's table is opaque to the backend. The URLs are the schemas' identifiers as compiled into setuptools, not documents fetched or retained here.
+
 ## E2 — The build-system table in detail
 
 ### `requires`: distributions needed before the backend can work
