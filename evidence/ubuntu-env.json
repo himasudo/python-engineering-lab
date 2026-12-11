@@ -1,0 +1,1098 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-11T10:43:35Z",
+  "interpreter": "/usr/bin/python3.12",
+  "host": {
+    "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+    "os_release": "Ubuntu 24.04.5 LTS"
+  },
+  "evidence_kinds": {
+    "Measured execution": "command run by tools/experiments on the capture host; stdout/stderr kept",
+    "Unverified": "prerequisite missing; nothing claimed"
+  },
+  "records": [
+    {
+      "id": "identity",
+      "question": "Which interpreter is measured, and which stdlib directory does it use?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport json, sys, sysconfig, platform\nprint(json.dumps({\"version\": sys.version, \"executable\": sys.executable, \"prefix\": sys.prefix,\n                  \"base_prefix\": sys.base_prefix, \"stdlib\": sysconfig.get_path(\"stdlib\"),\n                  \"platlibdir\": sys.platlibdir, \"WHEEL_PKG_DIR\": sysconfig.get_config_var(\"WHEEL_PKG_DIR\")}))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"version\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\", \"executable\": \"/usr/bin/python3.12\", \"prefix\": \"/usr\", \"base_prefix\": \"/usr\", \"stdlib\": \"/usr/lib/python3.12\", \"platlibdir\": \"lib\", \"WHEEL_PKG_DIR\": \"/usr/share/python-wheels/\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3.12",
+        "prefix": "/usr",
+        "base_prefix": "/usr",
+        "stdlib": "/usr/lib/python3.12",
+        "platlibdir": "lib",
+        "WHEEL_PKG_DIR": "/usr/share/python-wheels/"
+      }
+    },
+    {
+      "id": "installed-equals-patched",
+      "evidence": "Measured execution",
+      "question": "Are the installed site/sysconfig/venv/ensurepip/importlib files byte-identical to the retained patched copies?",
+      "files": {
+        "site.py": {
+          "installed": "/usr/lib/python3.12/site.py",
+          "installed_sha256": "619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55",
+          "retained_sha256": "619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55",
+          "equal": true
+        },
+        "sysconfig.py": {
+          "installed": "/usr/lib/python3.12/sysconfig.py",
+          "installed_sha256": "e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d",
+          "retained_sha256": "e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d",
+          "equal": true
+        },
+        "venv/__init__.py": {
+          "installed": "/usr/lib/python3.12/venv/__init__.py",
+          "installed_sha256": "cddaaaf2e6c4251f0235dbdbad6bb76e79240008dce0015ac69d689f2db61420",
+          "retained_sha256": "cddaaaf2e6c4251f0235dbdbad6bb76e79240008dce0015ac69d689f2db61420",
+          "equal": true
+        },
+        "venv/scripts/common/activate": {
+          "installed": "/usr/lib/python3.12/venv/scripts/common/activate",
+          "installed_sha256": "286793b9580172afc5fe5007fe998949e43538fefbf1bb8042c3a1db5e8d3d7c",
+          "retained_sha256": "286793b9580172afc5fe5007fe998949e43538fefbf1bb8042c3a1db5e8d3d7c",
+          "equal": true
+        },
+        "ensurepip/__init__.py": {
+          "installed": "/usr/lib/python3.12/ensurepip/__init__.py",
+          "installed_sha256": "dbdc767f9d0316511cf0055db7b53ac17f80d227ec1e930e8d568b9c27d98d94",
+          "retained_sha256": "dbdc767f9d0316511cf0055db7b53ac17f80d227ec1e930e8d568b9c27d98d94",
+          "equal": true
+        },
+        "importlib/_bootstrap_external.py": {
+          "installed": "/usr/lib/python3.12/importlib/_bootstrap_external.py",
+          "installed_sha256": "97c6211750d63067712ad2cd74d50be33337f1fb1cd2c769022ced9b401edd92",
+          "retained_sha256": "97c6211750d63067712ad2cd74d50be33337f1fb1cd2c769022ced9b401edd92",
+          "equal": true
+        }
+      },
+      "bundled_wheels_dir_exists": false,
+      "packages": {
+        "libpython3.12-stdlib": "3.12.3-1ubuntu0.18",
+        "python3-pip": "24.0+dfsg-1ubuntu1.3",
+        "python3-pip-whl": "24.0+dfsg-1ubuntu1.3",
+        "python3-setuptools-whl": "68.1.2-2ubuntu1.2",
+        "python3.12": "3.12.3-1ubuntu0.18",
+        "python3.12-venv": "3.12.3-1ubuntu0.18"
+      }
+    },
+    {
+      "id": "system-paths",
+      "question": "Where does the system interpreter look for and install third-party code?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport json, site, sys, sysconfig\nprint(json.dumps({\"getsitepackages\": site.getsitepackages(), \"ENABLE_USER_SITE\": site.ENABLE_USER_SITE,\n                  \"user_site\": site.getusersitepackages(), \"sys_path\": sys.path,\n                  \"preferred_prefix_scheme\": sysconfig.get_preferred_scheme(\"prefix\"),\n                  \"default_scheme\": sysconfig.get_default_scheme(),\n                  \"scheme_names\": sysconfig.get_scheme_names(),\n                  \"paths\": sysconfig.get_paths(),\n                  \"posix_prefix_purelib\": sysconfig.get_paths(\"posix_prefix\")[\"purelib\"]}))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"getsitepackages\": [\"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"], \"ENABLE_USER_SITE\": true, \"user_site\": \"/root/.local/lib/python3.12/site-packages\", \"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"preferred_prefix_scheme\": \"posix_local\", \"default_scheme\": \"posix_local\", \"scheme_names\": [\"deb_system\", \"nt\", \"nt_user\", \"nt_venv\", \"osx_framework_user\", \"posix_home\", \"posix_local\", \"posix_prefix\", \"posix_user\", \"posix_venv\", \"venv\"], \"paths\": {\"stdlib\": \"/usr/lib/python3.12\", \"platstdlib\": \"/usr/lib/python3.12\", \"purelib\": \"/usr/local/lib/python3.12/dist-packages\", \"platlib\": \"/usr/local/lib/python3.12/dist-packages\", \"include\": \"/usr/include/python3.12\", \"platinclude\": \"/usr/include/python3.12\", \"scripts\": \"/usr/local/bin\", \"data\": \"/usr/local\"}, \"posix_prefix_purelib\": \"/usr/lib/python3.12/site-packages\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "getsitepackages": [
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages",
+          "/usr/lib/python3.12/dist-packages"
+        ],
+        "ENABLE_USER_SITE": true,
+        "user_site": "/root/.local/lib/python3.12/site-packages",
+        "sys_path": [
+          "",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "preferred_prefix_scheme": "posix_local",
+        "default_scheme": "posix_local",
+        "scheme_names": [
+          "deb_system",
+          "nt",
+          "nt_user",
+          "nt_venv",
+          "osx_framework_user",
+          "posix_home",
+          "posix_local",
+          "posix_prefix",
+          "posix_user",
+          "posix_venv",
+          "venv"
+        ],
+        "paths": {
+          "stdlib": "/usr/lib/python3.12",
+          "platstdlib": "/usr/lib/python3.12",
+          "purelib": "/usr/local/lib/python3.12/dist-packages",
+          "platlib": "/usr/local/lib/python3.12/dist-packages",
+          "include": "/usr/include/python3.12",
+          "platinclude": "/usr/include/python3.12",
+          "scripts": "/usr/local/bin",
+          "data": "/usr/local"
+        },
+        "posix_prefix_purelib": "/usr/lib/python3.12/site-packages"
+      }
+    },
+    {
+      "id": "system-paths-deb-layout",
+      "question": "What changes when a Debian package build sets DEB_PYTHON_INSTALL_LAYOUT=deb?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport json, site, sys, sysconfig\nprint(json.dumps({\"getsitepackages\": site.getsitepackages(), \"ENABLE_USER_SITE\": site.ENABLE_USER_SITE,\n                  \"user_site\": site.getusersitepackages(), \"sys_path\": sys.path,\n                  \"preferred_prefix_scheme\": sysconfig.get_preferred_scheme(\"prefix\"),\n                  \"default_scheme\": sysconfig.get_default_scheme(),\n                  \"scheme_names\": sysconfig.get_scheme_names(),\n                  \"paths\": sysconfig.get_paths(),\n                  \"posix_prefix_purelib\": sysconfig.get_paths(\"posix_prefix\")[\"purelib\"]}))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"getsitepackages\": [\"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"], \"ENABLE_USER_SITE\": true, \"user_site\": \"/root/.local/lib/python3.12/site-packages\", \"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"preferred_prefix_scheme\": \"deb_system\", \"default_scheme\": \"deb_system\", \"scheme_names\": [\"deb_system\", \"nt\", \"nt_user\", \"nt_venv\", \"osx_framework_user\", \"posix_home\", \"posix_local\", \"posix_prefix\", \"posix_user\", \"posix_venv\", \"venv\"], \"paths\": {\"stdlib\": \"/usr/lib/python3.12\", \"platstdlib\": \"/usr/lib/python3.12\", \"purelib\": \"/usr/lib/python3/dist-packages\", \"platlib\": \"/usr/lib/python3/dist-packages\", \"include\": \"/usr/include/python3.12\", \"platinclude\": \"/usr/include/python3.12\", \"scripts\": \"/usr/bin\", \"data\": \"/usr\"}, \"posix_prefix_purelib\": \"/usr/lib/python3.12/site-packages\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "getsitepackages": [
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages",
+          "/usr/lib/python3.12/dist-packages"
+        ],
+        "ENABLE_USER_SITE": true,
+        "user_site": "/root/.local/lib/python3.12/site-packages",
+        "sys_path": [
+          "",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "preferred_prefix_scheme": "deb_system",
+        "default_scheme": "deb_system",
+        "scheme_names": [
+          "deb_system",
+          "nt",
+          "nt_user",
+          "nt_venv",
+          "osx_framework_user",
+          "posix_home",
+          "posix_local",
+          "posix_prefix",
+          "posix_user",
+          "posix_venv",
+          "venv"
+        ],
+        "paths": {
+          "stdlib": "/usr/lib/python3.12",
+          "platstdlib": "/usr/lib/python3.12",
+          "purelib": "/usr/lib/python3/dist-packages",
+          "platlib": "/usr/lib/python3/dist-packages",
+          "include": "/usr/include/python3.12",
+          "platinclude": "/usr/include/python3.12",
+          "scripts": "/usr/bin",
+          "data": "/usr"
+        },
+        "posix_prefix_purelib": "/usr/lib/python3.12/site-packages"
+      }
+    },
+    {
+      "id": "system-path-entries",
+      "question": "Which sys.path entries exist, and which path_importer_cache value does each get?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport json, os, sys\nprint(json.dumps([{\"entry\": e, \"exists\": os.path.isdir(e) if e else True,\n                   \"cache\": None if sys.path_importer_cache.get(e if e else os.getcwd(), \"absent\") is None\n                            else type(sys.path_importer_cache.get(e if e else os.getcwd(), \"absent\")).__name__}\n                  for e in sys.path]))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "[{\"entry\": \"\", \"exists\": true, \"cache\": \"FileFinder\"}, {\"entry\": \"/usr/lib/python312.zip\", \"exists\": false, \"cache\": null}, {\"entry\": \"/usr/lib/python3.12\", \"exists\": true, \"cache\": \"FileFinder\"}, {\"entry\": \"/usr/lib/python3.12/lib-dynload\", \"exists\": true, \"cache\": \"FileFinder\"}, {\"entry\": \"/usr/local/lib/python3.12/dist-packages\", \"exists\": true, \"cache\": \"FileFinder\"}, {\"entry\": \"/usr/lib/python3/dist-packages\", \"exists\": true, \"cache\": \"FileFinder\"}]\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": [
+        {
+          "entry": "",
+          "exists": true,
+          "cache": "FileFinder"
+        },
+        {
+          "entry": "/usr/lib/python312.zip",
+          "exists": false,
+          "cache": null
+        },
+        {
+          "entry": "/usr/lib/python3.12",
+          "exists": true,
+          "cache": "FileFinder"
+        },
+        {
+          "entry": "/usr/lib/python3.12/lib-dynload",
+          "exists": true,
+          "cache": "FileFinder"
+        },
+        {
+          "entry": "/usr/local/lib/python3.12/dist-packages",
+          "exists": true,
+          "cache": "FileFinder"
+        },
+        {
+          "entry": "/usr/lib/python3/dist-packages",
+          "exists": true,
+          "cache": "FileFinder"
+        }
+      ]
+    },
+    {
+      "id": "system-dist-info",
+      "question": "Which installed distributions in the system directories lack RECORD, and who installed them?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport json, importlib.metadata as md\nrows = []\nfor d in md.distributions():\n    p = str(d._path)\n    if not (p.startswith(\"/usr/lib/python3/dist-packages\") or p.startswith(\"/usr/local/lib/python3.12\")):\n        continue\n    rows.append({\"name\": d.metadata[\"Name\"], \"version\": d.version, \"path\": p,\n                 \"kind\": \"egg-info\" if p.endswith(\".egg-info\") else \"dist-info\",\n                 \"has_RECORD\": d.read_text(\"RECORD\") is not None,\n                 \"files_is_None\": d.files is None,\n                 \"INSTALLER\": (d.read_text(\"INSTALLER\") or \"\").strip() or None})\nrows.sort(key=lambda r: r[\"name\"].lower())\nprint(json.dumps(rows))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "[{\"name\": \"argcomplete\", \"version\": \"3.1.4\", \"path\": \"/usr/lib/python3/dist-packages/argcomplete-3.1.4.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"blinker\", \"version\": \"1.7.0\", \"path\": \"/usr/lib/python3/dist-packages/blinker-1.7.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"cryptography\", \"version\": \"41.0.7\", \"path\": \"/usr/lib/python3/dist-packages/cryptography-41.0.7.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"cryptography\", \"version\": \"41.0.7\", \"path\": \"/usr/lib/python3/dist-packages/cryptography.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"dbus-python\", \"version\": \"1.3.2\", \"path\": \"/usr/lib/python3/dist-packages/dbus_python-1.3.2.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"distro\", \"version\": \"1.9.0\", \"path\": \"/usr/lib/python3/dist-packages/distro-1.9.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"httplib2\", \"version\": \"0.20.4\", \"path\": \"/usr/lib/python3/dist-packages/httplib2-0.20.4.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"launchpadlib\", \"version\": \"1.11.0\", \"path\": \"/usr/lib/python3/dist-packages/launchpadlib-1.11.0.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"lazr.restfulclient\", \"version\": \"0.14.6\", \"path\": \"/usr/lib/python3/dist-packages/lazr.restfulclient-0.14.6.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"lazr.uri\", \"version\": \"1.0.6\", \"path\": \"/usr/lib/python3/dist-packages/lazr.uri-1.0.6.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"oauthlib\", \"version\": \"3.2.2\", \"path\": \"/usr/lib/python3/dist-packages/oauthlib-3.2.2.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"packaging\", \"version\": \"24.0\", \"path\": \"/usr/lib/python3/dist-packages/packaging-24.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"pip\", \"version\": \"24.0\", \"path\": \"/usr/lib/python3/dist-packages/pip-24.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"PyGObject\", \"version\": \"3.48.2\", \"path\": \"/usr/lib/python3/dist-packages/PyGObject-3.48.2.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"PyJWT\", \"version\": \"2.7.0\", \"path\": \"/usr/lib/python3/dist-packages/PyJWT-2.7.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"pyparsing\", \"version\": \"3.1.1\", \"path\": \"/usr/lib/python3/dist-packages/pyparsing-3.1.1.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"python-apt\", \"version\": \"2.7.7+ubuntu5.3\", \"path\": \"/usr/lib/python3/dist-packages/python_apt-2.7.7+ubuntu5.3.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"PyYAML\", \"version\": \"6.0.1\", \"path\": \"/usr/lib/python3/dist-packages/PyYAML-6.0.1.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"setuptools\", \"version\": \"68.1.2\", \"path\": \"/usr/lib/python3/dist-packages/setuptools-68.1.2.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"six\", \"version\": \"1.16.0\", \"path\": \"/usr/lib/python3/dist-packages/six-1.16.0.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"toml\", \"version\": \"0.10.2\", \"path\": \"/usr/lib/python3/dist-packages/toml-0.10.2.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"wadllib\", \"version\": \"1.3.6\", \"path\": \"/usr/lib/python3/dist-packages/wadllib-1.3.6.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"wheel\", \"version\": \"0.42.0\", \"path\": \"/usr/lib/python3/dist-packages/wheel-0.42.0.dist-info\", \"kind\": \"dist-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": \"debian\"}, {\"name\": \"xmltodict\", \"version\": \"0.13.0\", \"path\": \"/usr/lib/python3/dist-packages/xmltodict-0.13.0.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}, {\"name\": \"yq\", \"version\": \"3.1.0\", \"path\": \"/usr/lib/python3/dist-packages/yq-3.1.0.egg-info\", \"kind\": \"egg-info\", \"has_RECORD\": false, \"files_is_None\": true, \"INSTALLER\": null}]\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": [
+        {
+          "name": "argcomplete",
+          "version": "3.1.4",
+          "path": "/usr/lib/python3/dist-packages/argcomplete-3.1.4.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "blinker",
+          "version": "1.7.0",
+          "path": "/usr/lib/python3/dist-packages/blinker-1.7.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "cryptography",
+          "version": "41.0.7",
+          "path": "/usr/lib/python3/dist-packages/cryptography-41.0.7.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "cryptography",
+          "version": "41.0.7",
+          "path": "/usr/lib/python3/dist-packages/cryptography.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "dbus-python",
+          "version": "1.3.2",
+          "path": "/usr/lib/python3/dist-packages/dbus_python-1.3.2.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "distro",
+          "version": "1.9.0",
+          "path": "/usr/lib/python3/dist-packages/distro-1.9.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "httplib2",
+          "version": "0.20.4",
+          "path": "/usr/lib/python3/dist-packages/httplib2-0.20.4.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "launchpadlib",
+          "version": "1.11.0",
+          "path": "/usr/lib/python3/dist-packages/launchpadlib-1.11.0.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "lazr.restfulclient",
+          "version": "0.14.6",
+          "path": "/usr/lib/python3/dist-packages/lazr.restfulclient-0.14.6.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "lazr.uri",
+          "version": "1.0.6",
+          "path": "/usr/lib/python3/dist-packages/lazr.uri-1.0.6.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "oauthlib",
+          "version": "3.2.2",
+          "path": "/usr/lib/python3/dist-packages/oauthlib-3.2.2.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "packaging",
+          "version": "24.0",
+          "path": "/usr/lib/python3/dist-packages/packaging-24.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "pip",
+          "version": "24.0",
+          "path": "/usr/lib/python3/dist-packages/pip-24.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "PyGObject",
+          "version": "3.48.2",
+          "path": "/usr/lib/python3/dist-packages/PyGObject-3.48.2.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "PyJWT",
+          "version": "2.7.0",
+          "path": "/usr/lib/python3/dist-packages/PyJWT-2.7.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.1.1",
+          "path": "/usr/lib/python3/dist-packages/pyparsing-3.1.1.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "python-apt",
+          "version": "2.7.7+ubuntu5.3",
+          "path": "/usr/lib/python3/dist-packages/python_apt-2.7.7+ubuntu5.3.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.1",
+          "path": "/usr/lib/python3/dist-packages/PyYAML-6.0.1.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "setuptools",
+          "version": "68.1.2",
+          "path": "/usr/lib/python3/dist-packages/setuptools-68.1.2.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "six",
+          "version": "1.16.0",
+          "path": "/usr/lib/python3/dist-packages/six-1.16.0.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "toml",
+          "version": "0.10.2",
+          "path": "/usr/lib/python3/dist-packages/toml-0.10.2.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "wadllib",
+          "version": "1.3.6",
+          "path": "/usr/lib/python3/dist-packages/wadllib-1.3.6.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "wheel",
+          "version": "0.42.0",
+          "path": "/usr/lib/python3/dist-packages/wheel-0.42.0.dist-info",
+          "kind": "dist-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": "debian"
+        },
+        {
+          "name": "xmltodict",
+          "version": "0.13.0",
+          "path": "/usr/lib/python3/dist-packages/xmltodict-0.13.0.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        },
+        {
+          "name": "yq",
+          "version": "3.1.0",
+          "path": "/usr/lib/python3/dist-packages/yq-3.1.0.egg-info",
+          "kind": "egg-info",
+          "has_RECORD": false,
+          "files_is_None": true,
+          "INSTALLER": null
+        }
+      ]
+    },
+    {
+      "id": "pip-version",
+      "question": "Which pip runs as `python3.12 -m pip`?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-blocked",
+      "question": "What does `pip install` do on the system interpreter, even as --dry-run?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "--ignore-installed",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stdout": "",
+      "stderr": "error: externally-managed-environment\n\n\u00d7 This environment is externally managed\n\u2570\u2500> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.\n",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-report-exemption",
+      "question": "Does `--dry-run --report` skip the check, as pip 24.0 install.py says?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "install",
+        "--report",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/report.json",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "--ignore-installed",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Processing /usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl\nWould install setuptools-68.1.2\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-target-exemption",
+      "question": "Does --target skip the check?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "install",
+        "--target",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/target",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "--ignore-installed",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Processing /usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl\nWould install setuptools-68.1.2\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-override-flag",
+      "question": "Does --break-system-packages skip the check? (dry run only)",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "install",
+        "--break-system-packages",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "--ignore-installed",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Processing /usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl\nWould install setuptools-68.1.2\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-override-env",
+      "question": "Does PIP_BREAK_SYSTEM_PACKAGES=1 skip the check? (dry run only)",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "--ignore-installed",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Processing /usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl\nWould install setuptools-68.1.2\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pep668-uninstall",
+      "question": "Is uninstall checked too? (a name that is not installed)",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "pip",
+        "uninstall",
+        "-y",
+        "lab-not-installed-xyz"
+      ],
+      "cwd": null,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stdout": "",
+      "stderr": "error: externally-managed-environment\n\n\u00d7 This environment is externally managed\n\u2570\u2500> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.\n",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "ensurepip-system",
+      "question": "What does `python3.12 -m ensurepip` do on the system interpreter? (--root is a temporary directory)",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "ensurepip",
+        "--root",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/ensurepip-root"
+      ],
+      "cwd": null,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stdout": "ensurepip is disabled in Debian/Ubuntu for the system python.\n\nPython modules for the system python are usually handled by dpkg and apt-get.\n\n    apt install python3-<module name>\n\nInstall the python3-pip package to use pip itself.  Using pip together\nwith the system python might have unexpected results for any system installed\nmodule, so use it on your own risk, or make sure to only use it in virtual\nenvironments.\n\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "root_created": false
+    },
+    {
+      "id": "venv-with-pip",
+      "question": "How does `python3.12 -m venv` seed pip without a bundled wheel or a download?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "venv",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "tree": [
+        "bin/",
+        "include/",
+        "lib/",
+        "lib64 -> lib",
+        "pyvenv.cfg"
+      ],
+      "pyvenv_cfg": "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /usr/bin/python3.12\ncommand = /usr/bin/python3.12 -m venv /tmp/lab-ubuntu-env-2pu9k0kz/with-pip\n",
+      "installed": [
+        "pip",
+        "pip-24.0.dist-info"
+      ]
+    },
+    {
+      "id": "venv-ensurepip-source",
+      "question": "Which wheel would ensurepip use inside the venv?",
+      "command": [
+        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "-c",
+        "\nimport ensurepip, json, sys\nprint(json.dumps({k: v._asdict() for k, v in ensurepip._get_packages().items()}))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"pip\": {\"version\": \"24.0\", \"wheel_name\": null, \"wheel_path\": \"/usr/share/python-wheels/pip-24.0-py3-none-any.whl\"}}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "pip": {
+          "version": "24.0",
+          "wheel_name": null,
+          "wheel_path": "/usr/share/python-wheels/pip-24.0-py3-none-any.whl"
+        }
+      }
+    },
+    {
+      "id": "venv-paths",
+      "question": "Inside the venv: site directories, scheme and sys.path.",
+      "command": [
+        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "-c",
+        "\nimport json, site, sys, sysconfig\nprint(json.dumps({\"getsitepackages\": site.getsitepackages(), \"ENABLE_USER_SITE\": site.ENABLE_USER_SITE,\n                  \"user_site\": site.getusersitepackages(), \"sys_path\": sys.path,\n                  \"preferred_prefix_scheme\": sysconfig.get_preferred_scheme(\"prefix\"),\n                  \"default_scheme\": sysconfig.get_default_scheme(),\n                  \"scheme_names\": sysconfig.get_scheme_names(),\n                  \"paths\": sysconfig.get_paths(),\n                  \"posix_prefix_purelib\": sysconfig.get_paths(\"posix_prefix\")[\"purelib\"]}))"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"getsitepackages\": [\"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/dist-packages\"], \"ENABLE_USER_SITE\": false, \"user_site\": \"/root/.local/lib/python3.12/site-packages\", \"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\"], \"preferred_prefix_scheme\": \"venv\", \"default_scheme\": \"venv\", \"scheme_names\": [\"deb_system\", \"nt\", \"nt_user\", \"nt_venv\", \"osx_framework_user\", \"posix_home\", \"posix_local\", \"posix_prefix\", \"posix_user\", \"posix_venv\", \"venv\"], \"paths\": {\"stdlib\": \"/usr/lib/python3.12\", \"platstdlib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12\", \"purelib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"platlib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"include\": \"/usr/include/python3.12\", \"platinclude\": \"/usr/include/python3.12\", \"scripts\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin\", \"data\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip\"}, \"posix_prefix_purelib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\"}\n",
+      "stderr": "",
+      "data": {
+        "getsitepackages": [
+          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/local/lib/python3.12/dist-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3/dist-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/dist-packages"
+        ],
+        "ENABLE_USER_SITE": false,
+        "user_site": "/root/.local/lib/python3.12/site-packages",
+        "sys_path": [
+          "",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages"
+        ],
+        "preferred_prefix_scheme": "venv",
+        "default_scheme": "venv",
+        "scheme_names": [
+          "deb_system",
+          "nt",
+          "nt_user",
+          "nt_venv",
+          "osx_framework_user",
+          "posix_home",
+          "posix_local",
+          "posix_prefix",
+          "posix_user",
+          "posix_venv",
+          "venv"
+        ],
+        "paths": {
+          "stdlib": "/usr/lib/python3.12",
+          "platstdlib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12",
+          "purelib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
+          "platlib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
+          "include": "/usr/include/python3.12",
+          "platinclude": "/usr/include/python3.12",
+          "scripts": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin",
+          "data": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip"
+        },
+        "posix_prefix_purelib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages"
+      },
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-pip-not-blocked",
+      "question": "Does PEP 668 apply inside the venv?",
+      "command": [
+        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--no-index",
+        "--no-deps",
+        "/usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Processing /usr/share/python-wheels/setuptools-68.1.2-py3-none-any.whl\nWould install setuptools-68.1.2\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-system-site",
+      "question": "What does --system-site-packages add to sys.path?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "venv",
+        "--without-pip",
+        "--system-site-packages",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/system-site"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-system-site-path",
+      "question": "sys.path and getsitepackages inside a --system-site-packages venv",
+      "command": [
+        "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/bin/python",
+        "-c",
+        "\nimport json, site, sys\nprint(json.dumps({\"sys_path\": sys.path, \"getsitepackages\": site.getsitepackages()}))"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"getsitepackages\": [\"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/dist-packages\", \"/usr/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"]}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "sys_path": [
+          "",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "getsitepackages": [
+          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/local/lib/python3.12/dist-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3/dist-packages",
+          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/dist-packages",
+          "/usr/lib/python3.12/site-packages",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages",
+          "/usr/lib/python3.12/dist-packages"
+        ]
+      }
+    },
+    {
+      "id": "activate-patched",
+      "question": "Ubuntu venv at a path containing `$(touch PWNED)`: what does activate contain, and does sourcing it run the substitution?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "venv",
+        "--without-pip",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "activate_lines": [
+        "        PS1=\"${_OLD_VIRTUAL_PS1:-}\"",
+        "    export VIRTUAL_ENV=$(cygpath '/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x')",
+        "    export VIRTUAL_ENV='/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x'",
+        "PATH=\"$VIRTUAL_ENV/\"bin\":$PATH\"",
+        "    _OLD_VIRTUAL_PS1=\"${PS1:-}\"",
+        "    PS1='(env $(touch PWNED) x) '\"${PS1:-}\""
+      ]
+    },
+    {
+      "id": "activate-patched-source",
+      "question": "Source the Ubuntu-generated activate in a clean bash and report VIRTUAL_ENV.",
+      "command": [
+        "bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        ". '/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x/bin/activate'; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
+      ],
+      "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/work-patched",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "marker_created": false
+    },
+    {
+      "id": "activate-upstream-source",
+      "question": "The same path through upstream 3.12.3 text substitution (template reconstructed by reversing the CVE patch hunk): does sourcing run it?",
+      "command": [
+        "bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        ". /tmp/lab-ubuntu-env-2pu9k0kz/activate-upstream; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
+      ],
+      "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/work-upstream",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "/tmp/lab-ubuntu-env-2pu9k0kz/env  x\nPWNED\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "note": "Upstream template from `patch -R` of the activate hunk of patches/CVE-2024-9287.patch applied to the retained patched copy; substitution reproduces upstream replace_variables (str.replace, no quoting). The venv builder itself was not run unpatched.",
+      "marker_created": true,
+      "activate_lines": [
+        "    export VIRTUAL_ENV=$(cygpath \"/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\")",
+        "    export VIRTUAL_ENV=\"/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\""
+      ]
+    },
+    {
+      "id": "sys-path0",
+      "evidence": "Measured execution",
+      "question": "What does sys.path[0] become for a script, -c, -m and stdin, with -P and -I?",
+      "launches": {
+        "script": {
+          "command": [
+            "/usr/bin/python3.12",
+            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+            "safe_path": false,
+            "isolated": 0
+          },
+          "stderr": ""
+        },
+        "script-P": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-P",
+            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "/usr/lib/python312.zip",
+            "safe_path": true,
+            "isolated": 0
+          },
+          "stderr": ""
+        },
+        "script-I": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-I",
+            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "/usr/lib/python312.zip",
+            "safe_path": true,
+            "isolated": 1
+          },
+          "stderr": ""
+        },
+        "c": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-c",
+            "import json,sys;print(json.dumps({\"path0\":sys.path[0],\"safe_path\":sys.flags.safe_path,\"isolated\":sys.flags.isolated}))"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "",
+            "safe_path": false,
+            "isolated": 0
+          },
+          "stderr": ""
+        },
+        "c-P": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-P",
+            "-c",
+            "import json,sys;print(json.dumps({\"path0\":sys.path[0],\"safe_path\":sys.flags.safe_path,\"isolated\":sys.flags.isolated}))"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "/usr/lib/python312.zip",
+            "safe_path": true,
+            "isolated": 0
+          },
+          "stderr": ""
+        },
+        "m": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-m",
+            "show"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+          "exit_code": 0,
+          "result": {
+            "path0": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+            "safe_path": false,
+            "isolated": 0
+          },
+          "stderr": ""
+        },
+        "m-P": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-P",
+            "-m",
+            "show"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+          "exit_code": 1,
+          "result": null,
+          "stderr": "/usr/bin/python3.12: No module named show\n"
+        },
+        "stdin": {
+          "command": [
+            "/usr/bin/python3.12",
+            "-"
+          ],
+          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "exit_code": 0,
+          "result": {
+            "path0": "",
+            "safe_path": false,
+            "isolated": 0
+          },
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "id": "pyc-unwritable",
+      "question": "An unprivileged user imports a module from a root-owned directory: does import fail, and is a pyc written?",
+      "command": [
+        "runuser",
+        "-u",
+        "nobody",
+        "--",
+        "/usr/bin/python3.12",
+        "-c",
+        "import sys,json;sys.path.insert(0,sys.argv[1]);import leaf;print(json.dumps({\"value\":leaf.VALUE,\"cached\":leaf.__cached__}))",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/readonly"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-2pu9k0kz/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "pycache_exists_after": false
+    },
+    {
+      "id": "pyc-writable-root",
+      "question": "The same import as root: is a pyc written?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "import sys,json;sys.path.insert(0,sys.argv[1]);import leaf;print(json.dumps({\"value\":leaf.VALUE,\"cached\":leaf.__cached__}))",
+        "/tmp/lab-ubuntu-env-2pu9k0kz/readonly"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-2pu9k0kz/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "pycache_after": [
+        "leaf.cpython-312.pyc"
+      ]
+    }
+  ],
+  "limits": [
+    "Captured on Ubuntu 24.04 (container). Linux Mint 22 uses the same noble python3.12 packages, but this capture is not from Mint.",
+    "Temporary paths in the records no longer exist.",
+    "pip calls are dry runs or target temporary directories; the system was not changed.",
+    "The upstream activate case reconstructs upstream text substitution; it did not run an unpatched venv builder."
+  ]
+}
