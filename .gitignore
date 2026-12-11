@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.research/
+.lab-venv/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+artifacts/python-sources/*.tar.xz
+artifacts/research-tools/*.whl
+uv-cache/
