@@ -157,8 +157,9 @@ def inspect_runtime():
                 maps=maps.read_text() if maps.exists() else 'Unavailable on this OS',
                 limitation='This is the app server process, not your course venv. CPython source baseline: 3.12.3.')
 
-def analyze_toml(text):
+def analyze_toml(text,tree='src-layout',build_wheel=False):
     if not isinstance(text,str):raise ValueError('text must be a TOML string')
+    if not isinstance(build_wheel,bool):raise ValueError('build must be true or false')
     try:data=tomllib.loads(text)
     except tomllib.TOMLDecodeError as e:
         return dict(ok=False,parse_error=str(e),evidence='Measured execution: Python tomllib')
@@ -201,40 +202,36 @@ def analyze_toml(text):
                 if not spec.contains(platform.python_version()):warnings.append('requires-python excludes the app server interpreter.')
             except Exception as e:errors.append('Invalid requires-python: '+str(e))
     except ImportError:warnings.append('packaging not installed; requirement grammar not validated.')
-    found=[];discovery='not run'
+    found=[];discovery='not run';setuptools_result=None
     if isinstance(build,dict) and build.get('build-backend')=='setuptools.build_meta':
         tool=data.get('tool',{})
         if not isinstance(tool,dict):raise ValueError('tool must be a table')
         settings=tool.get('setuptools',{})
         if not isinstance(settings,dict):raise ValueError('tool.setuptools must be a table')
-        packages=settings.get('packages',{})
-        if isinstance(packages,list):
-            warnings.append('Explicit package lists are parsed but not validated by the discovery preview.')
-        elif isinstance(packages,dict):
+        packages=settings.get('packages')
+        if isinstance(packages,dict):
             finder=packages.get('find',{})
             if not isinstance(finder,dict):raise ValueError('packages.find must be a table')
-            where=finder.get('where',['.']);include=finder.get('include',['*']);exclude=finder.get('exclude',[])
-            for key,value in [('where',where),('include',include),('exclude',exclude)]:
+            for key in ('where','include','exclude'):
+                value=finder.get(key,[])
                 if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError(key+' must be an array of strings')
-            if any(p not in ('src','.','lib') for p in where):raise ValueError('Preview roots are restricted to src, . and lib in the fixed specimen')
+            if any(p not in ('src','.','lib') for p in finder.get('where',['.'])):raise ValueError('Preview roots are restricted to src, . and lib in the fixed specimen')
             if 'namespaces' in finder and not isinstance(finder['namespaces'],bool):raise ValueError('namespaces must be a boolean')
-            if settings.get('package-dir'):warnings.append('package-dir mapping is parsed but not applied by this bounded finder preview.')
-            try:
-                from setuptools import find_namespace_packages, find_packages
-                fn=find_namespace_packages if finder.get('namespaces',True) else find_packages
-                # A deterministic tree prevents build leftovers influencing the preview.
-                with tempfile.TemporaryDirectory(prefix='lab-find-') as tmp:
-                    root=Path(tmp)
-                    for p in ['src/trace_probe/__init__.py','src/trace_probe/cli.py','src/acme/metrics/core.py','tests/test_probe.py']:
-                        f=root/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('')
-                    for p in where:found.extend(fn(str(root/p),include=include,exclude=exclude))
-                discovery='Measured execution: setuptools '+metadata.version('setuptools')+' finder on fixed tree (not a full backend build)'
-            except ImportError:discovery='Unavailable: install setuptools to enable real finder inspection'
-            if not found:warnings.append('No packages found in the fixed tree. A real backend build may still produce metadata; test imports separately.')
-    return dict(ok=not errors,parsed=data,errors=errors,warnings=warnings,packages=sorted(set(found)),discovery=discovery,
+        elif packages is None and 'py-modules' not in settings:
+            warnings.append('No [tool.setuptools.packages] and no py-modules: setuptools runs automatic discovery (src-layout or flat-layout rules), not find_namespace_packages on the project root.')
+        from workbench import discovery as real_discovery
+        setuptools_result=real_discovery.run(data,tree,build=build_wheel)
+        warnings.extend(setuptools_result.get('notes',[]))
+        if setuptools_result.get('discovery'):
+            found=setuptools_result['discovery']['packages'];discovery=setuptools_result['evidence']
+            if not found and not setuptools_result['discovery']['py_modules']:warnings.append('setuptools found no packages or modules in the fixed tree: the wheel would hold metadata only.')
+        elif setuptools_result.get('discovery_error'):
+            e=setuptools_result['discovery_error'];errors.append('setuptools '+e['type']+': '+e['message'].split('\n')[0]);discovery=setuptools_result.get('evidence',discovery)
+        else:discovery='Unavailable: '+str(setuptools_result.get('reason') or setuptools_result.get('child_error','setuptools did not report'))
+    return dict(ok=not errors,parsed=data,errors=errors,warnings=warnings,packages=sorted(set(found)),discovery=discovery,setuptools=setuptools_result,
                 metadata_preview={k:project.get(k) for k in ['name','version','requires-python','dependencies','optional-dependencies','scripts']},
                 evidence='Measured TOML parsing; bounded schema checks; metadata is an illustrative mapping, not generated METADATA',
-                limitation='No backend hooks, installation, dependency resolution or network access. Not a complete pyproject schema validator.')
+                limitation='Discovery and the optional wheel build run real setuptools 84.2.1 on a fixed tree in a temporary directory; configuration that would import project code (tool.setuptools.dynamic, cmdclass) is not passed on. No installation, dependency resolution or network access. Not a complete pyproject schema validator.')
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'web'),**kwargs)
@@ -280,7 +277,9 @@ class Handler(SimpleHTTPRequestHandler):
             body=target.read_bytes();self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
         if path=='/api/chapters':return self.respond(chapters())
         if path=='/api/runtime':return self.respond(inspect_runtime())
-        if path=='/api/specimen':return self.respond({'toml':(ROOT/'specimen/pyproject.toml').read_text()})
+        if path=='/api/specimen':
+            from workbench.discovery import TREES
+            return self.respond({'toml':(ROOT/'specimen/pyproject.toml').read_text(),'trees':{k:{'title':v['title'],'files':sorted(v['files']),'question':v['question']} for k,v in TREES.items()}})
         files={'/api/sources':'content/sources.json','/api/fields':'content/fields.json','/api/failures':'content/failures.json','/api/traces':'content/traces.json','/api/references':'content/references.json','/api/wheels':'evidence/wheels.json','/api/evidence':'evidence/summary.json'}
         if path in files:
             p=ROOT/files[path]
@@ -299,7 +298,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0<size<=MAX_BODY:raise ValueError('Body must be 1–65536 bytes')
             payload=json.loads(self.rfile.read(size))
             if not isinstance(payload,dict):raise ValueError('JSON request must be an object')
-            if route=='/api/toml':result=analyze_toml(payload.get('text'))
+            if route=='/api/toml':result=analyze_toml(payload.get('text'),payload.get('tree','src-layout'),payload.get('build',False))
             elif route=='/api/resolve':
                 from workbench.resolution import solve
                 result=solve(payload)
