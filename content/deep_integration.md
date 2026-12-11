@@ -42,6 +42,17 @@ Use the actual `target_identity` and hook identities to determine how the fronte
 
 The source walkthroughs explain where pip reads pyproject, provisions build requirements, obtains metadata and delegates wheel construction. The source has branches; the UI's selected walk is an explanatory path, not a universal native call stack.
 
+### The hook exchange inside an install, measured
+
+Evidence: measured execution, ASSISTANT_RUN, records `pip24-install` and `pip24-editable` in [the hook-exchange run](#experiments/hook-exchange) (Ubuntu python3.12, Ubuntu pip 24.0, setuptools 84.2.1 from the offline wheelhouse, default build isolation).
+
+- **Separate processes:** pip never imported the backend. Each hook ran as its own child: the venv's `python`, then `pip/_vendor/pyproject_hooks/_in_process/_in_process.py`, the hook name and a new temporary directory.
+- **What crossed the boundary:** the backend name travelled in one environment variable, `PEP517_BUILD_BACKEND=setuptools.build_meta`. The hook's arguments went in `input.json` and its result came back in `output.json`; those were the only two files in the directory afterwards.
+- **Capability check:** before the editable hooks, pip 24.0 ran a `_supported_features` child. Its `output.json` was `{'unsupported': False, 'return_val': ['build_editable']}`, so pip went on to `get_requires_for_build_editable` rather than falling back.
+- **Regular install:** `get_requires_for_build_wheel` returned `[]`, `prepare_metadata_for_build_wheel` returned `trace_probe_lab-0.1.0.dist-info` and `build_wheel` returned `trace_probe_lab-0.1.0-py3-none-any.whl`. A nested `pip install` into a temporary prefix had installed `setuptools>=77` before the first hook.
+
+The [execution explorer](#execution) now shows these values beside the schematic state for the operations `pip install .` and `pip install -e .`, at the step "Run each hook in a child process". Stepping does not run pip; the values come from the recorded run.
+
 ## H04 — Compare source, archive and installed state
 
 The [regular wheel case](#workbench/metadata-static) retains generated wheel members and installed metadata. Expand METADATA, WHEEL, RECORD and entry_points.txt. Then inspect the generated wrapper and installed direct_url.json/INSTALLER/RECORD. Some installation artifacts were generated or rewritten by the installer and were never present as identical bytes inside the original wheel.
@@ -63,6 +74,15 @@ After installation, a fresh process initializes paths/site state, asks import ma
 Compare [strict editable](#workbench/strict-editable) and [import-hook editable](#workbench/hook-editable). In strict mode, existing linked source changes can become visible while a newly added file remains outside the linked exposure tree. In the remapped layout, setuptools generates a finder strategy that you can inspect as installed source. The simple src-layout editable wheel in the original archive explorer instead demonstrates a path-based mechanism. These are separate measured strategies; the editable contract does not require one universal implementation.
 
 Reinstallation regenerates installed metadata and entry wrappers. Restarting the process refreshes ordinary import execution. Invalidating finder caches refreshes finder state. These operations solve different stale-state problems. Choose the operation that owns the stale object rather than repeat all three until something appears to work.
+
+### Phase order and module origin, measured
+
+Evidence: measured execution, ASSISTANT_RUN. Two separate runs are used, and each value names its run.
+
+- **Order inside one regular install** (`pip24-install` in [hook-exchange](#experiments/hook-exchange)): pip's output shows metadata preparation finishing, then `Processing <lab>/artifacts/packaging-26.4-py3-none-any.whl (from trace-probe-lab==0.1.0)`, then the wheel build starting. The runtime dependency named in the prepared metadata was found before the project's wheel existed. Both distributions were installed in one final step.
+- **Where the import came from** ([lifecycle-python312](#experiments/lifecycle-python312), records 9, 17 and 18): after the regular install, a fresh interpreter reported `trace_probe.__file__` under the target venv's `site-packages`. After the editable install it reported the checkout's `src/trace_probe/__init__.py`, and `sys.path` held the checkout's `src` directory, which matches the one line in `__editable__.trace_probe_lab-0.1.0.pth`.
+
+These two runs used different temporary directories and are not one continuous session. The lifecycle paths still show their original `/tmp/python-engineering-…` names.
 
 ## H06 — Diagnose the earliest violated contract
 
@@ -92,6 +112,23 @@ The dependency collection provides original wheel candidates with real PEP 440 v
 The loopback index experiment observes real Simple-index HTTP requests and pip's cache state without relying on a public package service. Separate empty download destinations prevent an existing output file from masquerading as a cache hit. Index-page revalidation and wheel-body reuse are separate operations; use the request log and pip output rather than infer one from elapsed time. No universal performance claim follows from those two passes.
 
 To investigate a different target, change its Python/platform marker fields and supplied compatibility tags, then state whether you performed only resolution or actually executed a compatible artifact. A Windows-target resolution on Linux does not demonstrate Windows execution. A debug CPython 3.12.3 structure measurement does not imply every release build has identical allocator overhead. These distinctions allow deep investigation without fabricated certainty.
+
+### Why one source gave three wheel hashes, measured
+
+The lab holds three builds of the unchanged specimen, all 2,663 bytes, with three different SHA-256 values (the retained lifecycle wheel, the lifecycle `pip wheel` run and the `pip24-install` build). [The wheel reproducibility run](#experiments/wheel-reproducibility) (measured execution, ASSISTANT_RUN; Ubuntu python3.12, pip 24.0, setuptools 84.2.1) rebuilt the specimen seven times and compared every zip member.
+
+| Pair compared | Same SHA-256 | Member bytes that differ | Zip timestamps that differ |
+| --- | --- | --- | --- |
+| same copy, rebuilt 2 s later | no | none | the five dist-info files |
+| copy with `__init__.py` touched | no | none | dist-info files and `__init__.py` |
+| both with `SOURCE_DATE_EPOCH=315532800` | yes | none | none |
+| touched copy, `SOURCE_DATE_EPOCH` set | yes | none | none |
+| `message.txt` edited, `SOURCE_DATE_EPOCH` set | no | `message.txt`, `RECORD` | none |
+| retained lifecycle wheel and a new build | no | none | the five dist-info files |
+
+- **Cause:** every member's contents matched. The hash changed because each zip entry stores a timestamp: source members carry the file's modification time and the generated dist-info files carry the time they were written.
+- **Fix measured here:** with `SOURCE_DATE_EPOCH` set, every member was stamped 1980-01-01 00:00:00 and repeated builds were byte-identical. A real content change still changed the hash.
+- **Limit:** one backend, one pip and one archive format were measured. A hash lock pins the exact bytes you accepted; it does not mean a rebuild from source will reproduce them unless the build is made reproducible.
 
 ## H08 — Practise independent explanations using changed conditions
 

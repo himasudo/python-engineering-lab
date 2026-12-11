@@ -8,7 +8,8 @@
     "The probe is a separate process started with the same interpreter, cwd and environment as the hook; it is not the hook process.",
     "The cases share one venv in order: pip24-editable-noiso runs after pip24-editable installed the project editable, so its sys.path includes the specimen src directory from that install's .pth file.",
     "pip 26.2.2 is imported from its wheel file, which changes the script path (a temporary copy of _in_process.py) and the nested pip command (the archive path instead of __pip-runner__.py). An installed pip 26.2.2 was not measured.",
-    "Temporary paths are written as <tmp> and the checkout as <lab>; they no longer exist. The PATH inherited from the container is written as <inherited PATH>, so only the entries pip prepends are shown."
+    "Temporary paths are written as <tmp> and the checkout as <lab>; they no longer exist. The PATH inherited from the container is written as <inherited PATH>, so only the entries pip prepends are shown.",
+    "Records pip24-install were captured in a later run (2026-12-11T11:42:34Z, record_captured_utc) with the same script; the other records are from 2026-12-11T11:25:44Z."
   ],
   "records": [
     {
@@ -1718,6 +1719,283 @@
         ]
       },
       "evidence": "Measured execution, ASSISTANT_RUN"
+    },
+    {
+      "id": "pip24-install",
+      "command": [
+        "<tmp>/venv-regular/bin/python",
+        "-I",
+        "-c",
+        "<DRIVER in experiments/hook_exchange.py>",
+        "",
+        "<out>",
+        "install",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "<tmp>/specimen"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./specimen\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nProcessing <lab>/artifacts/packaging-26.4-py3-none-any.whl (from trace-probe-lab==0.1.0)\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=0f3eeb5c299ed1fce4ab16fad19b9adf353aca36e7b31526d6cc5b819f4e73cb\n  Stored in directory: /tmp/pip-ephem-wheel-cache-5psq6o1s/wheels/dd/69/17/71d6561b202cf8660bab6a3df52e58589f427994356de55bfd\nSuccessfully built trace-probe-lab\nInstalling collected packages: packaging, trace-probe-lab\nSuccessfully installed packaging-26.4 trace-probe-lab-0.1.0",
+      "stderr_tail": "",
+      "data": {
+        "pip_version": "24.0",
+        "pip_file": "<tmp>/venv-regular/lib/python3.12/site-packages/pip/__init__.py",
+        "hooks": [
+          {
+            "hook": "get_requires_for_build_wheel",
+            "build_backend": "setuptools.build_meta",
+            "backend_path": [],
+            "python_executable": "<tmp>/venv-regular/bin/python",
+            "source_dir": "<tmp>/specimen",
+            "input_json": {
+              "kwargs": {
+                "config_settings": null
+              }
+            },
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "get_requires_for_build_wheel",
+              "/tmp/tmpr7m5zk0c"
+            ],
+            "cwd": "<tmp>/specimen",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            },
+            "environ": {
+              "PATH": "/tmp/pip-build-env-7jx0xvl7/overlay/bin:/tmp/pip-build-env-7jx0xvl7/normal/bin:<inherited PATH>",
+              "PYTHONPATH": "/tmp/pip-build-env-7jx0xvl7/site",
+              "PYTHONNOUSERSITE": "1",
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta",
+              "PEP517_BACKEND_PATH": null
+            },
+            "runner": "runner_with_spinner_message.<locals>.runner",
+            "sitecustomize_py": "\nimport os, site, sys\n\n# First, drop system-sites related paths.\noriginal_sys_path = sys.path[:]\nknown_paths = set()\nfor path in {'<tmp>/venv-regular/lib/python3/dist-packages', '<tmp>/venv-regular/lib/python3.12/site-packages', '<tmp>/venv-regular/lib/python3.12/dist-packages', '<tmp>/venv-regular/local/lib/python3.12/dist-packages'}:\n    site.addsitedir(path, known_paths=known_paths)\nsystem_paths = set(\n    os.path.normcase(path)\n    for path in sys.path[len(original_sys_path):]\n)\noriginal_sys_path = [\n    path for path in original_sys_path\n    if os.path.normcase(path) not in system_paths\n]\nsys.path = original_sys_path\n\n# Second, add lib directories.\n# ensuring .pth file are processed.\nfor path in ['/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages', '/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages']:\n    assert not path in sys.path\n    site.addsitedir(path)\n",
+            "probe": {
+              "executable": "<tmp>/venv-regular/bin/python",
+              "prefix": "<tmp>/venv-regular",
+              "base_prefix": "/usr",
+              "no_user_site": 1,
+              "enable_user_site": false,
+              "path": [
+                "",
+                "/tmp/pip-build-env-7jx0xvl7/site",
+                "/usr/lib/python312.zip",
+                "/usr/lib/python3.12",
+                "/usr/lib/python3.12/lib-dynload",
+                "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages",
+                "/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages"
+              ],
+              "setuptools_origin": "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages/setuptools/__init__.py",
+              "setuptools_version": "84.2.1",
+              "sitecustomize": "/tmp/pip-build-env-7jx0xvl7/site/sitecustomize.py"
+            },
+            "output_json": {
+              "unsupported": false,
+              "return_val": []
+            },
+            "exchange_dir_files": [
+              "input.json",
+              "output.json"
+            ],
+            "returned": []
+          },
+          {
+            "hook": "prepare_metadata_for_build_wheel",
+            "build_backend": "setuptools.build_meta",
+            "backend_path": [],
+            "python_executable": "<tmp>/venv-regular/bin/python",
+            "source_dir": "<tmp>/specimen",
+            "input_json": {
+              "kwargs": {
+                "metadata_directory": "/tmp/pip-modern-metadata-v2uwkfif",
+                "config_settings": null,
+                "_allow_fallback": true
+              }
+            },
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "prepare_metadata_for_build_wheel",
+              "/tmp/tmpz7vg11z7"
+            ],
+            "cwd": "<tmp>/specimen",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            },
+            "environ": {
+              "PATH": "/tmp/pip-build-env-7jx0xvl7/overlay/bin:/tmp/pip-build-env-7jx0xvl7/normal/bin:<inherited PATH>",
+              "PYTHONPATH": "/tmp/pip-build-env-7jx0xvl7/site",
+              "PYTHONNOUSERSITE": "1",
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta",
+              "PEP517_BACKEND_PATH": null
+            },
+            "runner": "runner_with_spinner_message.<locals>.runner",
+            "sitecustomize_py": "\nimport os, site, sys\n\n# First, drop system-sites related paths.\noriginal_sys_path = sys.path[:]\nknown_paths = set()\nfor path in {'<tmp>/venv-regular/lib/python3/dist-packages', '<tmp>/venv-regular/lib/python3.12/site-packages', '<tmp>/venv-regular/lib/python3.12/dist-packages', '<tmp>/venv-regular/local/lib/python3.12/dist-packages'}:\n    site.addsitedir(path, known_paths=known_paths)\nsystem_paths = set(\n    os.path.normcase(path)\n    for path in sys.path[len(original_sys_path):]\n)\noriginal_sys_path = [\n    path for path in original_sys_path\n    if os.path.normcase(path) not in system_paths\n]\nsys.path = original_sys_path\n\n# Second, add lib directories.\n# ensuring .pth file are processed.\nfor path in ['/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages', '/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages']:\n    assert not path in sys.path\n    site.addsitedir(path)\n",
+            "probe": {
+              "executable": "<tmp>/venv-regular/bin/python",
+              "prefix": "<tmp>/venv-regular",
+              "base_prefix": "/usr",
+              "no_user_site": 1,
+              "enable_user_site": false,
+              "path": [
+                "",
+                "/tmp/pip-build-env-7jx0xvl7/site",
+                "/usr/lib/python312.zip",
+                "/usr/lib/python3.12",
+                "/usr/lib/python3.12/lib-dynload",
+                "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages",
+                "/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages"
+              ],
+              "setuptools_origin": "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages/setuptools/__init__.py",
+              "setuptools_version": "84.2.1",
+              "sitecustomize": "/tmp/pip-build-env-7jx0xvl7/site/sitecustomize.py"
+            },
+            "output_json": {
+              "unsupported": false,
+              "return_val": "trace_probe_lab-0.1.0.dist-info"
+            },
+            "exchange_dir_files": [
+              "input.json",
+              "output.json"
+            ],
+            "returned": "trace_probe_lab-0.1.0.dist-info"
+          },
+          {
+            "hook": "build_wheel",
+            "build_backend": "setuptools.build_meta",
+            "backend_path": [],
+            "python_executable": "<tmp>/venv-regular/bin/python",
+            "source_dir": "<tmp>/specimen",
+            "input_json": {
+              "kwargs": {
+                "wheel_directory": "/tmp/pip-wheel-omfpwk63",
+                "config_settings": null,
+                "metadata_directory": "/tmp/pip-modern-metadata-v2uwkfif/trace_probe_lab-0.1.0.dist-info"
+              }
+            },
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "build_wheel",
+              "/tmp/tmpf5t5o4ts"
+            ],
+            "cwd": "<tmp>/specimen",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            },
+            "environ": {
+              "PATH": "/tmp/pip-build-env-7jx0xvl7/overlay/bin:/tmp/pip-build-env-7jx0xvl7/normal/bin:<inherited PATH>",
+              "PYTHONPATH": "/tmp/pip-build-env-7jx0xvl7/site",
+              "PYTHONNOUSERSITE": "1",
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta",
+              "PEP517_BACKEND_PATH": null
+            },
+            "runner": "runner_with_spinner_message.<locals>.runner",
+            "sitecustomize_py": "\nimport os, site, sys\n\n# First, drop system-sites related paths.\noriginal_sys_path = sys.path[:]\nknown_paths = set()\nfor path in {'<tmp>/venv-regular/lib/python3/dist-packages', '<tmp>/venv-regular/lib/python3.12/site-packages', '<tmp>/venv-regular/lib/python3.12/dist-packages', '<tmp>/venv-regular/local/lib/python3.12/dist-packages'}:\n    site.addsitedir(path, known_paths=known_paths)\nsystem_paths = set(\n    os.path.normcase(path)\n    for path in sys.path[len(original_sys_path):]\n)\noriginal_sys_path = [\n    path for path in original_sys_path\n    if os.path.normcase(path) not in system_paths\n]\nsys.path = original_sys_path\n\n# Second, add lib directories.\n# ensuring .pth file are processed.\nfor path in ['/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages', '/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages']:\n    assert not path in sys.path\n    site.addsitedir(path)\n",
+            "probe": {
+              "executable": "<tmp>/venv-regular/bin/python",
+              "prefix": "<tmp>/venv-regular",
+              "base_prefix": "/usr",
+              "no_user_site": 1,
+              "enable_user_site": false,
+              "path": [
+                "",
+                "/tmp/pip-build-env-7jx0xvl7/site",
+                "/usr/lib/python312.zip",
+                "/usr/lib/python3.12",
+                "/usr/lib/python3.12/lib-dynload",
+                "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages",
+                "/tmp/pip-build-env-7jx0xvl7/normal/lib/python3.12/site-packages"
+              ],
+              "setuptools_origin": "/tmp/pip-build-env-7jx0xvl7/overlay/lib/python3.12/site-packages/setuptools/__init__.py",
+              "setuptools_version": "84.2.1",
+              "sitecustomize": "/tmp/pip-build-env-7jx0xvl7/site/sitecustomize.py"
+            },
+            "output_json": {
+              "unsupported": false,
+              "return_val": "trace_probe_lab-0.1.0-py3-none-any.whl"
+            },
+            "exchange_dir_files": [
+              "input.json",
+              "output.json"
+            ],
+            "returned": "trace_probe_lab-0.1.0-py3-none-any.whl"
+          }
+        ],
+        "nested": [
+          {
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/__pip-runner__.py",
+              "install",
+              "--ignore-installed",
+              "--no-user",
+              "--prefix",
+              "/tmp/pip-build-env-7jx0xvl7/overlay",
+              "--no-warn-script-location",
+              "--no-binary",
+              ":none:",
+              "--only-binary",
+              ":none:",
+              "--no-index",
+              "--find-links",
+              "<lab>/artifacts",
+              "--",
+              "setuptools>=77"
+            ],
+            "kind": null,
+            "command_desc": "pip subprocess to install build dependencies",
+            "extra_environ": {
+              "_PIP_STANDALONE_CERT": "/etc/ssl/certs/ca-certificates.crt"
+            }
+          },
+          {
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "get_requires_for_build_wheel",
+              "/tmp/tmpr7m5zk0c"
+            ],
+            "kind": null,
+            "command_desc": "Getting requirements to build wheel",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            }
+          },
+          {
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "prepare_metadata_for_build_wheel",
+              "/tmp/tmpz7vg11z7"
+            ],
+            "kind": null,
+            "command_desc": "Preparing metadata (pyproject.toml)",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            }
+          },
+          {
+            "argv": [
+              "<tmp>/venv-regular/bin/python",
+              "<tmp>/venv-regular/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+              "build_wheel",
+              "/tmp/tmpf5t5o4ts"
+            ],
+            "kind": null,
+            "command_desc": "Building wheel for trace-probe-lab (pyproject.toml)",
+            "extra_environ": {
+              "PEP517_BUILD_BACKEND": "setuptools.build_meta"
+            }
+          }
+        ]
+      },
+      "evidence": "Measured execution, ASSISTANT_RUN",
+      "record_captured_utc": "2026-12-11T11:42:34Z"
     }
   ]
 }

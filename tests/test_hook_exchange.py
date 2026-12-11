@@ -15,7 +15,7 @@ RECORDS = {r['id']: r for r in EVIDENCE['records']}
 PIP26 = ROOT / 'artifacts/pip-26.2.2-py3-none-any.whl'
 RETAINED26 = ROOT / 'sources/pip-26.2.2'
 RETAINED24 = ROOT / 'sources/pip-24.0-debian'
-SUCCESS = ['pip24-wheel', 'pip26-wheel', 'pip26-wheel-venviso', 'pip24-editable', 'pip24-editable-noiso']
+SUCCESS = ['pip24-wheel', 'pip26-wheel', 'pip26-wheel-venviso', 'pip24-editable', 'pip24-editable-noiso', 'pip24-install']
 
 
 def hook(record, name):
@@ -142,6 +142,22 @@ class HookExchange(unittest.TestCase):
         self.assertEqual(RECORDS['pip26-wheel-missing-backend']['data']['hooks'][0]['output_json']['backend_error'],
                          "Cannot import 'setuptools.build_meta_missing'")
         self.assertNotIn('backend_error', RECORDS['pip24-wheel-missing-backend']['data']['hooks'][0]['output_json'])
+
+    def test_regular_install_builds_through_the_wheel_hooks_then_installs(self):
+        record = RECORDS['pip24-install']
+        self.assertEqual(record['command'][-1], '<tmp>/specimen')
+        self.assertNotIn('--no-deps', record['command'])
+        self.assertEqual([h['hook'] for h in record['data']['hooks']],
+                         ['get_requires_for_build_wheel', 'prepare_metadata_for_build_wheel', 'build_wheel'])
+        self.assertEqual([n['command_desc'] for n in record['data']['nested']],
+                         ['pip subprocess to install build dependencies', 'Getting requirements to build wheel',
+                          'Preparing metadata (pyproject.toml)', 'Building wheel for trace-probe-lab (pyproject.toml)'])
+        self.assertIn('Successfully installed packaging-26.4 trace-probe-lab-0.1.0', record['stdout_tail'])
+        self.assertEqual(hook('pip24-install', 'build_wheel')['returned'], 'trace_probe_lab-0.1.0-py3-none-any.whl')
+        # Captured later with --only; the earlier records keep their own capture.
+        self.assertIn('record_captured_utc', record)
+        self.assertTrue(any(x.startswith('Records pip24-install were captured in a later run') for x in EVIDENCE['limits']))
+        self.assertNotIn('record_captured_utc', RECORDS['pip24-wheel'])
 
     def test_retained_pip26_files_are_wheel_members(self):
         with zipfile.ZipFile(PIP26) as wheel:

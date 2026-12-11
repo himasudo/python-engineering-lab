@@ -266,7 +266,7 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 
 ## 17. pip's hook subprocess and build isolation (measured, ASSISTANT_RUN)
 
-**Command:** `python3 experiments/hook_exchange.py [--python /usr/bin/python3.12]` writes `evidence/hook-exchange.json` (7 records). Offline: every install uses `--no-index --find-links artifacts`.
+**Command:** `python3 experiments/hook_exchange.py [--python /usr/bin/python3.12] [--only pip24-install]` writes `evidence/hook-exchange.json` (8 records). `--only` reruns the named cases and keeps every other record unchanged; rerun records carry `record_captured_utc`, and the file's limits name them. `pip24-install` (a regular `pip install .` with its runtime dependency, in a separate fresh venv) was added that way. Offline: every install uses `--no-index --find-links artifacts`.
 
 **Observe/why:** for each hook pip runs, the `input.json` it wrote, the child argv and cwd, the environment the child received, the `sitecustomize.py` that default isolation generates, the `output.json` the child wrote and the value pip returned; every nested pip command and its description. A probe started with the hook's interpreter, cwd and environment shows `sys.path`, the prefix, the user-site state and where setuptools is imported from. Compare Ubuntu's pip 24.0 with pip 26.2.2, default isolation with `--use-feature venv-isolation` and with `--no-build-isolation`, and the two missing-backend counterexamples (exit 2, `no_backend` in `output.json`).
 
@@ -279,3 +279,11 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** for each preset in `content/dependency_examples.json`, pip's rounds, the requirement and parent behind every criterion, each pin and rejection, every preference tuple, pip 26's narrowing, each backjump with the state stack before and after, and pip 26's save and rollback of the stack. Compare Ubuntu's pip 24.0 with pip 26.2.2, and both with the teaching search (`model`). `summary` is derived from the events; `repeat` reports a second identical run.
 
 **Limits:** resolution only; the Windows/Python 3.13 preset is skipped because pip evaluates markers for its own interpreter; pip 26.2.2 is imported from its wheel file; the wrappers record Python-level calls and time nothing.
+
+## 19. Wheel reproducibility (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/wheel_reproducibility.py [--python /usr/bin/python3.12]` writes `evidence/wheel-reproducibility.json`. Offline, pip 24.0 from ensurepip in a temporary venv, default build isolation. About 30 seconds.
+
+**Observe/why:** seven `pip wheel` builds of the specimen: twice unchanged, once with a touched source file, three times with `SOURCE_DATE_EPOCH=315532800` and once with an edited resource. Every pair is compared member by member (name, CRC-32 and size, zip `date_time`), and the retained lifecycle wheel is compared with a new build.
+
+**Limits:** one backend (setuptools 84.2.1), wheels only; sdists were not compared. The source copies keep the checkout's mtimes, so source timestamps in plain builds reflect when the checkout was written.

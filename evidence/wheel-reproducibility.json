@@ -1,0 +1,1170 @@
+{
+  "experiment": "wheel-reproducibility",
+  "evidence": "Measured execution, ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T11:48:28+00:00",
+  "python": "/usr/bin/python3.12",
+  "pip_version": "24.0",
+  "source_date_epoch": "315532800",
+  "records": [
+    {
+      "id": "plain-1",
+      "note": "first build, no SOURCE_DATE_EPOCH",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/plain-1",
+        "./src-a"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "started_utc": "2026-12-11T11:47:58+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-a\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=013921a12d8c3ab0b581c7952480499dc38af7e8b31887e436b947769586a7bd\n  Stored in directory: /tmp/pip-ephem-wheel-cache-7czdtkd1/wheels/bc/f8/9d/de8bab88191ce52e88ca0e99abb60b09944d9b26e6b09171bd\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "013921a12d8c3ab0b581c7952480499dc38af7e8b31887e436b947769586a7bd",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            0
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            0
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            0
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            0
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            0
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "plain-2",
+      "note": "same source copy rebuilt later",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/plain-2",
+        "./src-a"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "started_utc": "2026-12-11T11:48:02+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-a\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=8ae9b946047ea58d3dc9dfdf6fdbd010d3db2c6d180fd88877e24182c59305d1\n  Stored in directory: /tmp/pip-ephem-wheel-cache-ku5dzry9/wheels/bc/f8/9d/de8bab88191ce52e88ca0e99abb60b09944d9b26e6b09171bd\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "8ae9b946047ea58d3dc9dfdf6fdbd010d3db2c6d180fd88877e24182c59305d1",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            4
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            4
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            4
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            4
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            4
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "touched",
+      "note": "__init__.py has identical bytes and a new mtime",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/touched",
+        "./src-b"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "started_utc": "2026-12-11T11:48:06+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-b\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=a2c6cd205f074f228fd736ca2428fcf90a43c3683c25b4acde976229529ab009\n  Stored in directory: /tmp/pip-ephem-wheel-cache-gwqbaak_/wheels/ad/b9/3b/e77615fc9331e5ae77b50baa55a8c34fe12c55dfe06b6e732e\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "a2c6cd205f074f228fd736ca2428fcf90a43c3683c25b4acde976229529ab009",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            6
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            9,
+            38,
+            40
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            8
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            8
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            8
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            8
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            2026,
+            12,
+            11,
+            11,
+            48,
+            8
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "epoch-1",
+      "note": "SOURCE_DATE_EPOCH set",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/epoch-1",
+        "./src-a"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "SOURCE_DATE_EPOCH": "315532800"
+      },
+      "started_utc": "2026-12-11T11:48:11+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-a\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069\n  Stored in directory: /tmp/pip-ephem-wheel-cache-zje2hkif/wheels/bc/f8/9d/de8bab88191ce52e88ca0e99abb60b09944d9b26e6b09171bd\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "epoch-2",
+      "note": "SOURCE_DATE_EPOCH set, rebuilt later",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/epoch-2",
+        "./src-a"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "SOURCE_DATE_EPOCH": "315532800"
+      },
+      "started_utc": "2026-12-11T11:48:15+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-a\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069\n  Stored in directory: /tmp/pip-ephem-wheel-cache-j6thzzzk/wheels/bc/f8/9d/de8bab88191ce52e88ca0e99abb60b09944d9b26e6b09171bd\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "epoch-touched",
+      "note": "touched copy, SOURCE_DATE_EPOCH set",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/epoch-touched",
+        "./src-b"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "SOURCE_DATE_EPOCH": "315532800"
+      },
+      "started_utc": "2026-12-11T11:48:19+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-b\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069\n  Stored in directory: /tmp/pip-ephem-wheel-cache-krnkwx4e/wheels/ad/b9/3b/e77615fc9331e5ae77b50baa55a8c34fe12c55dfe06b6e732e\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "9bbf08a8092796d8162c4644f99d331777956d4ce7709a880f2efb6a42833069",
+      "size": 2663,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "8ac55c5a",
+          "size": 64
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "672e3ce2",
+          "size": 663
+        }
+      ]
+    },
+    {
+      "id": "epoch-edited",
+      "note": "message.txt bytes changed, SOURCE_DATE_EPOCH set",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "-w",
+        "<tmp>/out/epoch-edited",
+        "./src-edit"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "SOURCE_DATE_EPOCH": "315532800"
+      },
+      "started_utc": "2026-12-11T11:48:24+00:00",
+      "exit_code": 0,
+      "stdout_tail": "Looking in links: <lab>/artifacts\nProcessing ./src-edit\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2667 sha256=baa4dc66bf3986f0baccdd9471b39939b3ca6385235bc6df6464948d5fb7061c\n  Stored in directory: /tmp/pip-ephem-wheel-cache-vz9m_duc/wheels/a2/f3/d2/5d2075237bbd6ebf2762f43b7ac54c5a471c8831e28916acab\nSuccessfully built trace-probe-lab\n",
+      "stderr_tail": "",
+      "wheel": "trace_probe_lab-0.1.0-py3-none-any.whl",
+      "sha256": "baa4dc66bf3986f0baccdd9471b39939b3ca6385235bc6df6464948d5fb7061c",
+      "size": 2667,
+      "generator": "Generator: setuptools (84.2.1)",
+      "members": [
+        {
+          "name": "trace_probe/__init__.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f3eb2831",
+          "size": 362
+        },
+        {
+          "name": "trace_probe/cli.py",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "6217e9f0",
+          "size": 321
+        },
+        {
+          "name": "trace_probe/message.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "5758d270",
+          "size": 71
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "3ab9b3b2",
+          "size": 835
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "f8d111c9",
+          "size": 91
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "790b2a1b",
+          "size": 53
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "b4f342f1",
+          "size": 12
+        },
+        {
+          "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+          "date_time": [
+            1980,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "crc": "21d41008",
+          "size": 663
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "first": "plain-1",
+      "second": "plain-2",
+      "same_sha256": false,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": [
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ]
+    },
+    {
+      "first": "plain-1",
+      "second": "touched",
+      "same_sha256": false,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": [
+        "trace_probe/__init__.py",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ]
+    },
+    {
+      "first": "epoch-1",
+      "second": "epoch-2",
+      "same_sha256": true,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": []
+    },
+    {
+      "first": "epoch-1",
+      "second": "epoch-touched",
+      "same_sha256": true,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": []
+    },
+    {
+      "first": "epoch-1",
+      "second": "epoch-edited",
+      "same_sha256": false,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [
+        "trace_probe/message.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ],
+      "date_time_differs": []
+    },
+    {
+      "first": "plain-1",
+      "second": "epoch-1",
+      "same_sha256": false,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": [
+        "trace_probe/__init__.py",
+        "trace_probe/cli.py",
+        "trace_probe/message.txt",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ]
+    },
+    {
+      "first": "retained-lifecycle-wheel",
+      "second": "plain-1",
+      "same_sha256": false,
+      "only_in_first": [],
+      "only_in_second": [],
+      "content_differs": [],
+      "date_time_differs": [
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt"
+      ]
+    }
+  ],
+  "retained": {
+    "file": "evidence/lifecycle-python312/trace_probe_lab-0.1.0-py3-none-any.whl",
+    "sha256": "ea9eb4f73c6abf881aa184250c8cd794f61c2c5200c4d64277efe886162d4e1d",
+    "size": 2663,
+    "members": [
+      {
+        "name": "trace_probe/__init__.py",
+        "date_time": [
+          2026,
+          12,
+          11,
+          9,
+          38,
+          40
+        ],
+        "crc": "f3eb2831",
+        "size": 362
+      },
+      {
+        "name": "trace_probe/cli.py",
+        "date_time": [
+          2026,
+          12,
+          11,
+          9,
+          38,
+          40
+        ],
+        "crc": "6217e9f0",
+        "size": 321
+      },
+      {
+        "name": "trace_probe/message.txt",
+        "date_time": [
+          2026,
+          12,
+          11,
+          9,
+          38,
+          40
+        ],
+        "crc": "8ac55c5a",
+        "size": 64
+      },
+      {
+        "name": "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "date_time": [
+          2026,
+          12,
+          11,
+          11,
+          13,
+          48
+        ],
+        "crc": "3ab9b3b2",
+        "size": 835
+      },
+      {
+        "name": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "date_time": [
+          2026,
+          12,
+          11,
+          11,
+          13,
+          48
+        ],
+        "crc": "f8d111c9",
+        "size": 91
+      },
+      {
+        "name": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "date_time": [
+          2026,
+          12,
+          11,
+          11,
+          13,
+          48
+        ],
+        "crc": "790b2a1b",
+        "size": 53
+      },
+      {
+        "name": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "date_time": [
+          2026,
+          12,
+          11,
+          11,
+          13,
+          48
+        ],
+        "crc": "b4f342f1",
+        "size": 12
+      },
+      {
+        "name": "trace_probe_lab-0.1.0.dist-info/RECORD",
+        "date_time": [
+          2026,
+          12,
+          11,
+          11,
+          13,
+          48
+        ],
+        "crc": "672e3ce2",
+        "size": 663
+      }
+    ]
+  },
+  "epoch_member_date_times": [
+    [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "limits": [
+    "Only setuptools (the version named in each record's generator line) via pip 24.0 on Ubuntu python3.12 was measured. Other backends and archive formats (sdists) can embed other varying data.",
+    "The source copies keep the checkout's file mtimes (copy2), so source-member timestamps in plain builds reflect when this checkout was written, not when the build ran."
+  ]
+}

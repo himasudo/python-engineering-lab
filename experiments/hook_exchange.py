@@ -23,8 +23,13 @@ system interpreter):
   pip26-wheel-venviso  same with --use-feature venv-isolation
   pip24-editable       venv (pip 24.0 from ensurepip): pip install -e (default isolation)
   pip24-editable-noiso venv with setuptools 84.2.1: pip install -e --no-build-isolation
+  pip24-install        separate fresh venv (pip 24.0 from ensurepip): regular pip install . with its
+                       runtime dependency (default isolation)
 
-    python3 experiments/hook_exchange.py [--python /usr/bin/python3.12] [--output evidence/hook-exchange.json]
+--only id[,id] reruns just those cases and keeps every other record of --output unchanged; rerun
+records carry record_captured_utc and a limit note names them.
+
+    python3 experiments/hook_exchange.py [--python /usr/bin/python3.12] [--output evidence/hook-exchange.json] [--only pip24-install]
 """
 from __future__ import annotations
 
@@ -171,7 +176,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--python', default='/usr/bin/python3.12')
     parser.add_argument('--output', default='evidence/hook-exchange.json')
+    parser.add_argument('--only', default='', help='comma-separated case ids; rerun these and keep every other record of --output unchanged')
     args = parser.parse_args()
+    only = [x for x in args.only.split(',') if x]
     records = []
     with tempfile.TemporaryDirectory(prefix='lab-hooks-') as tmp_name:
         tmp = Path(tmp_name)
@@ -188,6 +195,11 @@ def main() -> None:
         if made.returncode:
             raise SystemExit(made.stderr)
         vpy = venv / 'bin/python'
+        # pip install . gets its own fresh venv, so it does not depend on the order of the other cases.
+        venv_regular = tmp / 'venv-regular'
+        made = run([args.python, '-m', 'venv', venv_regular], tmp, home)
+        if made.returncode:
+            raise SystemExit(made.stderr)
         find = ['--no-index', '--find-links', str(ARTIFACTS)]
         cases = [
             ('pip24-wheel', args.python, '', ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'w24'), str(project)]),
@@ -195,11 +207,15 @@ def main() -> None:
             ('pip26-wheel-venviso', args.python, str(PIP26), ['wheel', *find, '--no-deps', '--use-feature', 'venv-isolation', '--wheel-dir', str(tmp / 'w26v'), str(project)]),
             ('pip24-editable', vpy, '', ['install', *find, '--editable', str(project)]),
             ('pip24-editable-noiso', vpy, '', ['install', *find, '--no-deps', '--no-build-isolation', '--editable', str(project)]),
+            # A regular install of the local project: build through the hooks, resolve the runtime requirement, install.
+            ('pip24-install', venv_regular / 'bin/python', '', ['install', *find, str(project)]),
             # Counterexamples: the backend named in pyproject.toml cannot be imported.
             ('pip24-wheel-missing-backend', args.python, '', ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'wb24'), str(broken)]),
             ('pip26-wheel-missing-backend', args.python, str(PIP26), ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'wb26'), str(broken)]),
         ]
         for ident, python, pip_path, pip_args in cases:
+            if only and ident not in only:
+                continue
             # BackendUnavailable is not a pip error class, so the command's catch-all
             # handler returns UNKNOWN_ERROR (2): cli/base_command.py in both versions.
             expected = 2 if ident.endswith('missing-backend') else 0
@@ -217,6 +233,7 @@ def main() -> None:
                 'passed': p.returncode == expected and bool(captured.get('hooks')),
                 'stdout_tail': tail(p.stdout), 'stderr_tail': tail(p.stderr),
                 'data': captured, 'evidence': 'Measured execution, ASSISTANT_RUN',
+                **({'record_captured_utc': _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')} if only else {}),
             }, tmp_name))
             print(ident, p.returncode, [h['hook'] for h in captured.get('hooks', [])], len(captured.get('nested', [])))
     identity = subprocess.run([args.python, '-I', '-c', 'import sys; print(sys.version)'], capture_output=True, text=True).stdout.strip()
@@ -230,6 +247,15 @@ def main() -> None:
                    'Temporary paths are written as <tmp> and the checkout as <lab>; they no longer exist. The PATH inherited from the container is written as <inherited PATH>, so only the entries pip prepends are shown.'],
         'records': records,
     }
+    if only:
+        # Keep the earlier capture: replace or append only the rerun records.
+        previous = json.loads((ROOT / args.output).read_text())
+        kept = [r for r in previous['records'] if r['id'] not in only]
+        note = (f"Records {', '.join(only)} were captured in a later run ({result['captured_utc']}, record_captured_utc) with the same script; "
+                f"the other records are from {previous['captured_utc']}.")
+        previous['limits'] = [x for x in previous['limits'] if not x.startswith('Records ' + ', '.join(only))] + [note]
+        previous['records'] = kept + records
+        result = previous
     (ROOT / args.output).write_text(json.dumps(result, indent=2) + '\n')
 
 

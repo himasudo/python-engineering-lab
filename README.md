@@ -33,7 +33,7 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 
 | Tool | What it lets you inspect |
 | --- | --- |
-| **Deep reader** | Five modules, 81 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 41,000 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
+| **Deep reader** | Five modules, 81 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 42,000 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
 | **Execution** | Six reversible schematic operation traces, operand-stack model and links into measured refcount/frame/code/specialization/allocation/layout observations. |
 | **Imports** | Virtual filesystem and launch mode (script, `-c`, `-m`, `-I`, `-P`, `-S`, `PYTHONPATH`, `.pth` files): the page shows sys.path being built, each `meta_path` finder consulted, `path_importer_cache` and `sys.modules`. Lists and rules are measured on Ubuntu python3.12. |
 | **TOML** | Real parsing and real setuptools 84.2.1 discovery (optionally a wheel build) on five fixed trees, per-field ownership/default/failure references and transfer of supported edits into a real fixed-specimen build. |

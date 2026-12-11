@@ -192,7 +192,97 @@
         "additional_requires": "backend hook may add more"
       },
       "source": "pip-base",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "nested",
+            {
+              "command_desc": "pip subprocess to install build dependencies"
+            },
+            "argv"
+          ],
+          "label": "Nested pip install of the build requirements, pip 24.0"
+        }
+      ]
+    },
+    {
+      "title": "Run each hook in a child process",
+      "actor": "pyproject_hooks \u2192 child interpreter",
+      "detail": "pip does not import the backend. For every hook it writes input.json into a fresh temporary directory, starts the target interpreter on _in_process.py with the hook name and that directory, and reads output.json back. Before the editable hooks, pip asks the child which optional hooks the backend implements.",
+      "state": {
+        "control_dir": [
+          "input.json (written by pip)",
+          "output.json (written by the child)"
+        ],
+        "child_argv": [
+          "python",
+          "_in_process.py",
+          "<hook name>",
+          "<control dir>"
+        ],
+        "environment": "backend name passed in an environment variable",
+        "isolation": "build requirements reach the child through a temporary prefix on sys.path"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "_supported_features"
+            },
+            "argv"
+          ],
+          "label": "Child argv for the _supported_features hook, pip 24.0"
+        },
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "_supported_features"
+            },
+            "output_json"
+          ],
+          "label": "output.json: the backend implements build_editable"
+        },
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "get_requires_for_build_editable"
+            },
+            "extra_environ"
+          ],
+          "label": "Environment pip added for the child"
+        },
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "get_requires_for_build_editable"
+            },
+            "exchange_dir_files"
+          ],
+          "label": "Files in the control directory after the hook"
+        }
+      ]
     },
     {
       "title": "Load backend and metadata",
@@ -211,7 +301,22 @@
         ]
       },
       "source": "setuptools-build_meta",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "prepare_metadata_for_build_editable"
+            },
+            "output_json"
+          ],
+          "label": "output.json of prepare_metadata_for_build_editable"
+        }
+      ]
     },
     {
       "title": "Discover packages",
@@ -256,7 +361,22 @@
         "source": "stays in project tree"
       },
       "source": "setuptools-editable_wheel",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "build_editable"
+            },
+            "output_json"
+          ],
+          "label": "output.json of build_editable"
+        }
+      ]
     },
     {
       "title": "Install artifact",
@@ -271,7 +391,33 @@
         "target_env": "changed by installation"
       },
       "source": "pip-wheel",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-editable",
+          "pointer": [
+            "stdout_tail"
+          ],
+          "label": "pip 24.0 output: metadata, dependency selection, build, install"
+        },
+        {
+          "file": "evidence/lifecycle-python312/lifecycle.json",
+          "record": 18,
+          "pointer": [
+            "stdout"
+          ],
+          "label": ".pth files after the lifecycle editable install"
+        },
+        {
+          "file": "evidence/lifecycle-python312/lifecycle.json",
+          "record": 22,
+          "pointer": [
+            "stdout"
+          ],
+          "label": "direct_url.json and RECORD of the lifecycle editable install"
+        }
+      ]
     },
     {
       "title": "Start fresh interpreter",
@@ -283,7 +429,17 @@
         "module_origin": "source or backend link tree"
       },
       "source": "site",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/lifecycle-python312/lifecycle.json",
+          "record": 17,
+          "pointer": [
+            "stdout"
+          ],
+          "label": "Fresh interpreter after the lifecycle editable install: module origin and sys.path entry"
+        }
+      ]
     }
   ],
   "pip install .": [
@@ -310,7 +466,84 @@
         "backend": "setuptools.build_meta"
       },
       "source": "pip-base",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "nested",
+            {
+              "command_desc": "pip subprocess to install build dependencies"
+            },
+            "argv"
+          ],
+          "label": "Nested pip install of the build requirements, pip 24.0"
+        }
+      ]
+    },
+    {
+      "title": "Run each hook in a child process",
+      "actor": "pyproject_hooks \u2192 child interpreter",
+      "detail": "pip does not import the backend. For every hook it writes input.json into a fresh temporary directory, starts the target interpreter on _in_process.py with the hook name and that directory, and reads output.json back.",
+      "state": {
+        "control_dir": [
+          "input.json (written by pip)",
+          "output.json (written by the child)"
+        ],
+        "child_argv": [
+          "python",
+          "_in_process.py",
+          "<hook name>",
+          "<control dir>"
+        ],
+        "environment": "backend name passed in an environment variable",
+        "isolation": "build requirements reach the child through a temporary prefix on sys.path"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "get_requires_for_build_wheel"
+            },
+            "argv"
+          ],
+          "label": "Child argv for get_requires_for_build_wheel, pip 24.0"
+        },
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "get_requires_for_build_wheel"
+            },
+            "output_json"
+          ],
+          "label": "output.json: no extra build requirements"
+        },
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "get_requires_for_build_wheel"
+            },
+            "extra_environ"
+          ],
+          "label": "Environment pip added for the child"
+        }
+      ]
     },
     {
       "title": "Prepare metadata",
@@ -324,7 +557,22 @@
         ]
       },
       "source": "setuptools-build_meta",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "prepare_metadata_for_build_wheel"
+            },
+            "output_json"
+          ],
+          "label": "output.json of prepare_metadata_for_build_wheel"
+        }
+      ]
     },
     {
       "title": "Resolve runtime requirements",
@@ -335,7 +583,17 @@
         "runtime_graph": "distinct from build requirements"
       },
       "source": "pip-wheel",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "stdout_tail"
+          ],
+          "label": "pip 24.0 output: packaging is selected after metadata and before the wheel build"
+        }
+      ]
     },
     {
       "title": "Build regular wheel",
@@ -349,7 +607,22 @@
         ]
       },
       "source": "setuptools-build_meta",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/hook-exchange.json",
+          "record": "pip24-install",
+          "pointer": [
+            "data",
+            "hooks",
+            {
+              "hook": "build_wheel"
+            },
+            "output_json"
+          ],
+          "label": "output.json of build_wheel"
+        }
+      ]
     },
     {
       "title": "Install wheel",
@@ -363,7 +636,17 @@
         ]
       },
       "source": "pip-wheel",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/lifecycle-python312/lifecycle.json",
+          "record": 8,
+          "pointer": [
+            "stdout"
+          ],
+          "label": "Lifecycle install of the regular wheel into a fresh venv"
+        }
+      ]
     },
     {
       "title": "Import installed copy",
@@ -374,7 +657,17 @@
         "sys.modules": "cache populated"
       },
       "source": "imports",
-      "evidence": "Simplified simulation / schematic state"
+      "evidence": "Simplified simulation / schematic state",
+      "observed": [
+        {
+          "file": "evidence/lifecycle-python312/lifecycle.json",
+          "record": 9,
+          "pointer": [
+            "stdout"
+          ],
+          "label": "Fresh interpreter imports the installed copy from site-packages"
+        }
+      ]
     }
   ],
   "python -m build": [

@@ -1,5 +1,20 @@
 # Change log
 
+## 2026-12-11 — the integrated lifecycle with recorded hook processes and wheel bytes (milestone 7)
+
+Base: `644a115`. Audit rows R22 to R24 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- Execution explorer: the operations `pip install .` and `pip install -e .` gain the step "Run each hook in a child process", and 13 of their 18 steps now show values from recorded runs under the schematic state (child argv, the environment pip added, the control-directory files, each hook's `output.json`, pip's output, the `.pth` file, `direct_url.json` and the module origin in a fresh interpreter). Each value names its run and links to it; the existing steps, wording and "Simplified simulation" label are kept. `/api/traces` now resolves these pointers on the server, the same way walks do. `tests/test_lifecycle_observed.py` (6) and `tests/lifecycle_observed.test.mjs` (4).
+- `experiments/hook_exchange.py`: case `pip24-install`, a regular `pip install .` with its runtime dependency into a separate fresh venv, and `--only`, which reruns named cases and keeps every other record. `evidence/hook-exchange.json` now has 8 records; the 7 earlier ones are byte-identical to the previous capture and the new one carries `record_captured_utc`.
+- `experiments/wheel_reproducibility.py` and `evidence/wheel-reproducibility.json` (ASSISTANT_RUN): seven builds of the specimen compared member by member. Without `SOURCE_DATE_EPOCH` only zip timestamps differ; with it repeated builds are byte-identical and a content edit still shows. `tests/test_wheel_reproducibility.py` (4).
+- deep_integration: measured subsections in H03 (the hook exchange inside an install), H05 (phase order and module origin) and H07 (why one source gave three wheel hashes).
+
+### Still limited
+
+- The explorer's recorded values come from two separate runs (hook-exchange and lifecycle-python312), not one continuous session; each value names its run. Only pip 24.0 with setuptools 84.2.1 and wheels were measured for reproducibility. No manual browser check was done.
+
 ## 2026-12-11 — pip's resolver loop, measured for two pip versions (milestone 6)
 
 Base: `aacbf48`. Audit rows R19 to R21 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
