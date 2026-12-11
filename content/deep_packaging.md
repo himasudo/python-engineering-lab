@@ -387,6 +387,30 @@ The virtual-prefix implementation in inspected pip manages temporary prefixes, w
 
 `--no-build-isolation` asks the caller to supply the required build environment. It is useful for a controlled experiment with known installed tools, but can conceal an undeclared requirement if the author's environment happens to contain it. Compare isolated and no-isolation builds in fresh contexts. If only the latter succeeds, inspect what was inherited before treating isolation as the bug.
 
+### Build isolation and the hook process, measured
+
+`evidence/hook-exchange.json` (Measured execution, ASSISTANT_RUN, Ubuntu python3.12 3.12.3) runs `pip wheel` and `pip install --editable` on the specimen with Ubuntu's pip 24.0 and with pip 26.2.2, offline against the lab's artifacts. A driver wraps pyproject_hooks and pip's subprocess helper to record what crosses each process boundary; the wrappers change nothing. The walks [Hook call (pip 26.2.2, pyproject_hooks 1.2.0)](#walks/packaging-hook-exchange) and [Ubuntu pip 24.0 (python3-pip): build environment and hook child](#walks/packaging-build-env-ubuntu-pip24) show each source step next to its recorded value.
+
+Each hook is one child process. pip writes `{"kwargs": …}` to `input.json` in a new temporary directory, runs `[python, _in_process.py, hook_name, control_dir]` with the project as its working directory, and reads `output.json` when the child exits. The control directory held exactly those two files after every successful hook. The backend name travels only as an environment variable: `PEP517_BUILD_BACKEND` in the pyproject_hooks 1.0.0 that Ubuntu's pip 24.0 vendors, `_PYPROJECT_HOOKS_BUILD_BACKEND` in the 1.2.0 that pip 26.2.2 vendors. A backend that reads the old name therefore cannot rely on it.
+
+| Case | Hook interpreter | PYTHONPATH / PYTHONNOUSERSITE | Where setuptools was found | Nested build-requirement install |
+| --- | --- | --- | --- | --- |
+| Ubuntu pip 24.0, system python3.12 | `/usr/bin/python3.12` | pip's `site` directory / `1` | `overlay/local/lib/python3.12/dist-packages` (Debian's local scheme) | `python3.12 …/pip/__pip-runner__.py install --ignore-installed --no-user --prefix …/overlay` |
+| pip 26.2.2, default (virtual) | `/usr/bin/python3.12` | pip's `site` directory / `1` | `overlay/local/lib/python3.12/dist-packages` | `python3.12 <wheel>/pip install --prefix …/overlay … --target "" --ignore-installed` |
+| pip 26.2.2, `--use-feature venv-isolation` | `<build venv>/bin/python3.12` | empty / unset | `<build venv>/lib/python3.12/site-packages` | `<build venv>/bin/python3.12 <wheel>/pip install --prefix <build venv>`, without `--ignore-installed` |
+| Ubuntu pip 24.0 in a venv, editable | `<venv>/bin/python` | pip's `site` directory / `1` | `overlay/lib/python3.12/site-packages` | `__pip-runner__.py` from the venv's pip |
+| same venv, `--no-build-isolation` | `<venv>/bin/python` | unset / unset | the venv's own `site-packages` | none |
+
+The default isolation is not a separate interpreter. It is a generated `sitecustomize.py` on `PYTHONPATH`: the child starts with the normal `sys.path`, `site` imports the helper, and the helper removes the paths that `site` added for the interpreter's site directories and adds the overlay and normal prefixes with `site.addsitedir`, so `.pth` files there are processed. A probe started with the same environment had pip's site directory at `sys.path[1]` and imported setuptools 84.2.1 from the overlay. Inside a venv, the "system" directories the helper removes are the venv's own, so the project's other dependencies are not visible to the backend there either. pip 26.2.2's helper first clears `sys.path` before calling `addsitedir`, with a comment that Python 3.15 no longer re-runs `.pth` files for known paths; pip 24.0's does not.
+
+`--use-feature venv-isolation` creates a real venv with `venv.EnvBuilder` and runs the hook with that venv's interpreter. `PYTHONPATH` is set to an empty string, `PYTHONNOUSERSITE` is not set, and the probe still reported `site.ENABLE_USER_SITE` as False, because a venv whose `pyvenv.cfg` excludes system site-packages turns the user site off in `site.venv()` (CPython `Lib/site.py`, line 547).
+
+`--no-build-isolation` changes what the backend can see, and also which hooks run. pip skipped `get_requires_for_build_editable` and installed nothing, so a requirement that the backend would ask for at that step is not installed by pip. The child imported the venv's own setuptools, and its `sys.path` ended with the specimen's `src` directory, which an earlier editable install in the same venv had added through a `.pth` file. A backend running without isolation can therefore import the project it is building from a previous install.
+
+Counterexample: with `build-backend = "setuptools.build_meta_missing"`, the first hook's child cannot import the backend. `_build_backend` turns the ImportError into `BackendUnavailable`, `main` writes `{"no_backend": true, "traceback": …}` (pyproject_hooks 1.2.0 adds `backend_error`), and pip raises in the parent. That exception is not one of pip's own error classes, so both pip versions reach the catch-all handler in `cli/base_command.py` and exit with status 2 (`UNKNOWN_ERROR`), not 1. Status 2 from pip during "Getting requirements to build wheel" points at the backend name or `backend-path`, not at the project's dependencies.
+
+Two artefacts of the setup are recorded as limits. pip 26.2.2 was imported from its wheel file, so `importlib.resources.as_file` gave the child a temporary copy of `_in_process.py`, and `get_runnable_pip` returned the archive path instead of `__pip-runner__.py`; an installed pip 26.2.2 passes the real paths, as Ubuntu's pip 24.0 does. The probe is a second process with the hook's interpreter, working directory and environment, not the hook process itself.
+
 ## F2 — Hook negotiation through real setuptools source
 
 ### Requirements, metadata and wheel hooks

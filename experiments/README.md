@@ -264,3 +264,10 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 
 **Limits:** `pip wheel` writes only to a temporary wheel directory; nothing is installed into the system interpreter. `HOME` is a temporary directory and the pip cache is off. The script refuses to write into `evidence/` itself; the inherited files there come from an earlier runtime.
 
+## 17. pip's hook subprocess and build isolation (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/hook_exchange.py [--python /usr/bin/python3.12]` writes `evidence/hook-exchange.json` (7 records). Offline: every install uses `--no-index --find-links artifacts`.
+
+**Observe/why:** for each hook pip runs, the `input.json` it wrote, the child argv and cwd, the environment the child received, the `sitecustomize.py` that default isolation generates, the `output.json` the child wrote and the value pip returned; every nested pip command and its description. A probe started with the hook's interpreter, cwd and environment shows `sys.path`, the prefix, the user-site state and where setuptools is imported from. Compare Ubuntu's pip 24.0 with pip 26.2.2, default isolation with `--use-feature venv-isolation` and with `--no-build-isolation`, and the two missing-backend counterexamples (exit 2, `no_backend` in `output.json`).
+
+**Limits:** pip 26.2.2 is imported from its wheel file, so its hook script is a temporary copy and its nested install runs the archive path. The cases share one venv in order, so the no-isolation case sees the editable install made just before it. The probe is a separate process. The inherited container PATH is written as `<inherited PATH>`.

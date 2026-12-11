@@ -73,7 +73,7 @@
         "excerpt": "\n    backend = build_system.get(\"build-backend\")\n    backend_path = build_system.get(\"backend-path\", [])\n    check: list[str] = []\n    if backend is None:\n        # If the user didn't specify a backend, we assume they want to use\n        # the setuptools backend. But we can't be sure they have included\n        # a version of setuptools which supplies the backend. So we\n        # make a note to check that this requirement is present once\n        # we have set up the environment.\n        # This is quite a lot of work to check for a very specific case. But\n        # the problem is, that case is potentially quite common - projects that\n        # adopted PEP 518 early for the ability to specify requirements to\n        # execute setup.py, but never considered needing to mention the build\n        # tools themselves. The original PEP 518 code had a similar check (but\n        # implemented in a different way).\n        backend = \"setuptools.build_meta:__legacy__\"\n        check = [\"setuptools>=40.8.0\"]\n\n    return BuildSystemDetails(requires, backend, check, backend_path)"
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/pyproject.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/pyproject.py"
   },
   {
     "id": "packaging-frontend-provision",
@@ -83,7 +83,7 @@
     "path": "pip/_internal/distributions/sdist.py",
     "source_file": "sources/pip-26.2.2/pip/_internal/distributions/sdist.py",
     "callable": "SourceDistribution.prepare_distribution_metadata",
-    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "evidence": "Source-code inspection of retained files; values at marked steps come from a measured run (evidence/hook-exchange.json, ASSISTANT_RUN)",
     "sha256": "8687fce556ee5dafcdc9dbc5663eb33ad9f1b8f635e6db2e089562acbb8d4fe5",
     "steps": [
       {
@@ -136,10 +136,25 @@
         "state": "Compare returned requirements with installed build distributions.",
         "outputs": "Missing backend requirements installed or conflicts raised.",
         "next": "req.prepare_metadata",
-        "excerpt": "\n    def _install_build_reqs(\n        self,\n        build_env_installer: BuildEnvironmentInstaller,\n        build_isolation: BuildIsolationMode,\n        allow_editables: bool,\n    ) -> None:\n        # Install any extra build dependencies that the backend requests.\n        # This must be done in a second pass, as the pyproject.toml\n        # dependencies must be installed before we can call the backend.\n        if (\n            self.req.editable\n            and allow_editables\n            and self.req.supports_pyproject_editable\n        ):\n            build_reqs = self._get_build_requires_editable()\n        else:\n            build_reqs = self._get_build_requires_wheel()\n        conflicting, missing = self.req.build_env.check_requirements(build_reqs)\n        if conflicting:\n            self._raise_conflicts(\"the backend dependencies\", conflicting)"
+        "excerpt": "\n    def _install_build_reqs(\n        self,\n        build_env_installer: BuildEnvironmentInstaller,\n        build_isolation: BuildIsolationMode,\n        allow_editables: bool,\n    ) -> None:\n        # Install any extra build dependencies that the backend requests.\n        # This must be done in a second pass, as the pyproject.toml\n        # dependencies must be installed before we can call the backend.\n        if (\n            self.req.editable\n            and allow_editables\n            and self.req.supports_pyproject_editable\n        ):\n            build_reqs = self._get_build_requires_editable()\n        else:\n            build_reqs = self._get_build_requires_wheel()\n        conflicting, missing = self.req.build_env.check_requirements(build_reqs)\n        if conflicting:\n            self._raise_conflicts(\"the backend dependencies\", conflicting)",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "nested",
+              {
+                "command_desc": "installing build dependencies"
+              },
+              "argv"
+            ],
+            "label": "Nested install argv pip 26.2.2 ran"
+          }
+        ]
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/distributions/sdist.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/distributions/sdist.py"
   },
   {
     "id": "packaging-isolation-virtual",
@@ -149,7 +164,7 @@
     "path": "pip/_internal/build_env/virtual.py",
     "source_file": "sources/pip-26.2.2/pip/_internal/build_env/virtual.py",
     "callable": "VirtualBuildEnvironment",
-    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "evidence": "Source-code inspection of retained files; values at marked steps come from a measured run (evidence/hook-exchange.json, ASSISTANT_RUN)",
     "sha256": "1ec551cf3860046cb2d3a0d90683b43d6ff790811a732f52e132391f5abbd879",
     "steps": [
       {
@@ -187,7 +202,22 @@
         "state": "Writes helper Python into a temporary site directory.",
         "outputs": "Future backend startup can honor controlled paths/.pth.",
         "next": "__enter__",
-        "excerpt": "\n        self._site_dir = os.path.join(temp_dir.path, \"site\")\n        if not os.path.exists(self._site_dir):\n            os.mkdir(self._site_dir)\n        with open(\n            os.path.join(self._site_dir, \"sitecustomize.py\"), \"w\", encoding=\"utf-8\"\n        ) as fp:\n            fp.write(textwrap.dedent(\"\"\"\n                import os, site, sys\n\n                # First, discover all system-sites related paths.\n                original_sys_path = sys.path[:]\n                # Clear sys.path so addsitedir() will add system site paths and paths\n                # added by contained .pth files to sys.path reliably. This is necessary\n                # since Python 3.15, which notably no longer re-executes .pth files for\n                # known paths.\n                sys.path = []\n                known_paths = set()\n                for path in {system_sites!r}:\n                    site.addsitedir(path, known_paths=known_paths)\n                system_paths = set(os.path.normcase(path) for path in sys.path)"
+        "excerpt": "\n        self._site_dir = os.path.join(temp_dir.path, \"site\")\n        if not os.path.exists(self._site_dir):\n            os.mkdir(self._site_dir)\n        with open(\n            os.path.join(self._site_dir, \"sitecustomize.py\"), \"w\", encoding=\"utf-8\"\n        ) as fp:\n            fp.write(textwrap.dedent(\"\"\"\n                import os, site, sys\n\n                # First, discover all system-sites related paths.\n                original_sys_path = sys.path[:]\n                # Clear sys.path so addsitedir() will add system site paths and paths\n                # added by contained .pth files to sys.path reliably. This is necessary\n                # since Python 3.15, which notably no longer re-executes .pth files for\n                # known paths.\n                sys.path = []\n                known_paths = set()\n                for path in {system_sites!r}:\n                    site.addsitedir(path, known_paths=known_paths)\n                system_paths = set(os.path.normcase(path) for path in sys.path)",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "sitecustomize_py"
+            ],
+            "label": "sitecustomize.py pip 26.2.2 wrote"
+          }
+        ]
       },
       {
         "symbol": "def __enter__(",
@@ -199,7 +229,36 @@
         "state": "_save_env and process environment changed.",
         "outputs": "Backend subprocess receives build environment.",
         "next": "__exit__",
-        "excerpt": "\n    def __enter__(self) -> None:\n        self._save_env = {\n            name: os.environ.get(name, None)\n            for name in (\"PATH\", \"PYTHONNOUSERSITE\", \"PYTHONPATH\")\n        }\n\n        path = self._bin_dirs[:]\n        old_path = self._save_env[\"PATH\"]\n        if old_path:\n            path.extend(old_path.split(os.pathsep))\n\n        pythonpath = [self._site_dir]\n\n        os.environ.update(\n            {\n                \"PATH\": os.pathsep.join(path),\n                \"PYTHONNOUSERSITE\": \"1\",\n                \"PYTHONPATH\": os.pathsep.join(pythonpath),\n            }\n        )"
+        "excerpt": "\n    def __enter__(self) -> None:\n        self._save_env = {\n            name: os.environ.get(name, None)\n            for name in (\"PATH\", \"PYTHONNOUSERSITE\", \"PYTHONPATH\")\n        }\n\n        path = self._bin_dirs[:]\n        old_path = self._save_env[\"PATH\"]\n        if old_path:\n            path.extend(old_path.split(os.pathsep))\n\n        pythonpath = [self._site_dir]\n\n        os.environ.update(\n            {\n                \"PATH\": os.pathsep.join(path),\n                \"PYTHONNOUSERSITE\": \"1\",\n                \"PYTHONPATH\": os.pathsep.join(pythonpath),\n            }\n        )",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "environ"
+            ],
+            "label": "Environment the hook child received"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "probe",
+              "path"
+            ],
+            "label": "sys.path of a probe started with that environment"
+          }
+        ]
       },
       {
         "symbol": "def __exit__(",
@@ -214,7 +273,7 @@
         "excerpt": "\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:\n        for varname, old_value in self._save_env.items():\n            if old_value is None:\n                os.environ.pop(varname, None)\n            else:\n                os.environ[varname] = old_value\n\n    def install_requirements(\n        self,\n        requirements: Iterable[str],\n        prefix_as_string: str,\n        *,\n        kind: str,\n        for_req: InstallRequirement | None = None,\n    ) -> None:"
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/build_env/virtual.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/build_env/virtual.py"
   },
   {
     "id": "packaging-isolation-venv",
@@ -224,7 +283,7 @@
     "path": "pip/_internal/build_env/venv.py",
     "source_file": "sources/pip-26.2.2/pip/_internal/build_env/venv.py",
     "callable": "VenvBuildEnvironment",
-    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "evidence": "Source-code inspection of retained files; values at marked steps come from a measured run (evidence/hook-exchange.json, ASSISTANT_RUN)",
     "sha256": "3ec0e5d0fa6607d8d135a21ac21cba5e4f51f16718a00a202d2d9a7e667d0107",
     "steps": [
       {
@@ -261,7 +320,22 @@
         "state": "python_executable assigned.",
         "outputs": "Hook runner can use this interpreter.",
         "next": "__enter__",
-        "excerpt": "        try:\n            self.python_executable = context.env_exec_cmd\n        except AttributeError:\n            try:\n                self.python_executable = context.env_exe\n            except AttributeError:\n                executable_name = \"python.exe\" if os.name == \"nt\" else \"python\"\n                self.python_executable = os.path.join(self._bin_path, executable_name)\n\n        self._save_env: dict[str, str | None] = {}\n        self._installer = installer\n\n        if not os.path.exists(self.python_executable):\n            # This error is only likely on Windows due to interference from AV software.\n            raise VenvCreationError(\n                f\"Python executable failed to copy to {self.python_executable}\"\n            )\n\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\"."
+        "excerpt": "        try:\n            self.python_executable = context.env_exec_cmd\n        except AttributeError:\n            try:\n                self.python_executable = context.env_exe\n            except AttributeError:\n                executable_name = \"python.exe\" if os.name == \"nt\" else \"python\"\n                self.python_executable = os.path.join(self._bin_path, executable_name)\n\n        self._save_env: dict[str, str | None] = {}\n        self._installer = installer\n\n        if not os.path.exists(self.python_executable):\n            # This error is only likely on Windows due to interference from AV software.\n            raise VenvCreationError(\n                f\"Python executable failed to copy to {self.python_executable}\"\n            )\n\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\".",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-venviso",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "argv"
+            ],
+            "label": "Hook child argv: the build venv's python"
+          }
+        ]
       },
       {
         "symbol": "def __enter__(",
@@ -273,10 +347,715 @@
         "state": "Selected variables saved; backend process inputs changed.",
         "outputs": "Controlled backend launch environment.",
         "next": "__exit__",
-        "excerpt": "\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\".\n        self._save_env = {\n            name: os.environ.get(name, None) for name in (\"PATH\", \"PYTHONPATH\")\n        }\n\n        new_path = [self._bin_path]\n        if old_path := self._save_env[\"PATH\"]:\n            new_path.extend(old_path.split(os.pathsep))\n        # However, we don't want a pre-existing PYTHONPATH to influence the\n        # backend calls.\n        os.environ.update({\"PATH\": os.pathsep.join(new_path), \"PYTHONPATH\": \"\"})\n\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:"
+        "excerpt": "\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\".\n        self._save_env = {\n            name: os.environ.get(name, None) for name in (\"PATH\", \"PYTHONPATH\")\n        }\n\n        new_path = [self._bin_path]\n        if old_path := self._save_env[\"PATH\"]:\n            new_path.extend(old_path.split(os.pathsep))\n        # However, we don't want a pre-existing PYTHONPATH to influence the\n        # backend calls.\n        os.environ.update({\"PATH\": os.pathsep.join(new_path), \"PYTHONPATH\": \"\"})\n\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-venviso",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "environ"
+            ],
+            "label": "Environment the hook child received: PYTHONPATH empty, no PYTHONNOUSERSITE"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-venviso",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "probe"
+            ],
+            "label": "Probe in that environment: prefix is the build venv, no pip sitecustomize"
+          }
+        ]
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/build_env/venv.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/build_env/venv.py"
+  },
+  {
+    "id": "packaging-build-env-ubuntu-pip24",
+    "title": "Ubuntu pip 24.0 (python3-pip): build environment and hook child",
+    "project": "pip",
+    "version": "24.0+dfsg-1ubuntu1.3",
+    "path": "pip/_internal/build_env.py",
+    "source_file": "sources/pip-24.0-debian/pip/_internal/build_env.py",
+    "callable": "BuildEnvironment",
+    "evidence": "Source-code inspection of retained Ubuntu files, with values from a measured run (evidence/hook-exchange.json, ASSISTANT_RUN)",
+    "scope": "These are the files that run when python3-pip from Ubuntu 24.04 builds a project with build isolation. The upstream 24.0 files may differ by Debian patches, so no upstream link is given. Compare packaging-isolation-virtual, which is the pip 26.2.2 descendant of this class.",
+    "steps": [
+      {
+        "symbol": "system_sites = _get_system_sitepackages()",
+        "line": 100,
+        "path": "pip/_internal/build_env.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/build_env.py",
+        "sha256": "d444a9ab0d22ba94bf2bba6164ae73b21544e42cf2f41b462c55385ba127bdaf",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "        system_sites = _get_system_sitepackages()\n\n        self._site_dir = os.path.join(temp_dir.path, \"site\")\n        if not os.path.exists(self._site_dir):\n            os.mkdir(self._site_dir)\n        with open(\n            os.path.join(self._site_dir, \"sitecustomize.py\"), \"w\", encoding=\"utf-8\"",
+        "explanation": "Isolation is a generated sitecustomize.py, not a separate interpreter. It removes the paths that site added for the system site directories and adds the overlay and normal prefixes with site.addsitedir, so .pth files there are honoured. In a venv the \"system\" directories it removes are the venv's own site-packages.",
+        "inputs": [
+          "site.getsitepackages()",
+          "self._prefixes"
+        ],
+        "state": "temp_dir/site/sitecustomize.py on disk.",
+        "outputs": "A site directory to put on PYTHONPATH.",
+        "next": "__enter__",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "sitecustomize_py"
+            ],
+            "label": "sitecustomize.py, system python3.12"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-editable",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_editable"
+              },
+              "sitecustomize_py"
+            ],
+            "label": "sitecustomize.py, inside a venv"
+          }
+        ]
+      },
+      {
+        "symbol": "def __enter__(self) -> None:",
+        "line": 137,
+        "path": "pip/_internal/build_env.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/build_env.py",
+        "sha256": "d444a9ab0d22ba94bf2bba6164ae73b21544e42cf2f41b462c55385ba127bdaf",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "    def __enter__(self) -> None:\n        self._save_env = {\n            name: os.environ.get(name, None)\n            for name in (\"PATH\", \"PYTHONNOUSERSITE\", \"PYTHONPATH\")\n        }\n\n        path = self._bin_dirs[:]\n        old_path = self._save_env[\"PATH\"]\n        if old_path:\n            path.extend(old_path.split(os.pathsep))\n\n        pythonpath = [self._site_dir]\n\n        os.environ.update(\n            {\n                \"PATH\": os.pathsep.join(path),\n                \"PYTHONNOUSERSITE\": \"1\",\n                \"PYTHONPATH\": os.pathsep.join(pythonpath),\n            }\n        )",
+        "explanation": "Entering the context changes pip's own os.environ: the prefixes' bin directories go before PATH, PYTHONNOUSERSITE is 1 and PYTHONPATH is only the site directory. Every child started inside the block inherits this. On the system interpreter the prefixes use Debian's local scheme, so the paths contain local/lib/python3.12/dist-packages.",
+        "inputs": [
+          "self._bin_dirs",
+          "self._site_dir",
+          "os.environ"
+        ],
+        "state": "os.environ is changed until __exit__ restores the saved values.",
+        "outputs": "Nothing returned.",
+        "next": "_install_requirements",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "environ"
+            ],
+            "label": "Environment the hook child received"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "probe",
+              "path"
+            ],
+            "label": "sys.path of a probe started with that environment"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "probe",
+              "setuptools_origin"
+            ],
+            "label": "setuptools the probe imports"
+          }
+        ]
+      },
+      {
+        "symbol": "def get_runnable_pip() -> str:",
+        "line": 44,
+        "path": "pip/_internal/build_env.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/build_env.py",
+        "sha256": "d444a9ab0d22ba94bf2bba6164ae73b21544e42cf2f41b462c55385ba127bdaf",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "def get_runnable_pip() -> str:\n    \"\"\"Get a file to pass to a Python executable, to run the currently-running pip.\n\n    This is used to run a pip subprocess, for installing requirements into the build\n    environment.\n    \"\"\"\n    source = pathlib.Path(pip_location).resolve().parent\n\n    if not source.is_dir():\n        # This would happen if someone is using pip from inside a zip file. In that\n        # case, we can use that directly.\n        return str(source)\n\n    return os.fsdecode(source / \"__pip-runner__.py\")",
+        "explanation": "Build requirements are installed by a second pip process. A pip installed as a directory runs __pip-runner__.py; a pip imported from a zip runs the archive path directly, which is the form pip 26.2.2 used in this experiment.",
+        "inputs": [
+          "pip_location"
+        ],
+        "state": "None.",
+        "outputs": "A path to pass to the interpreter.",
+        "next": "_install_requirements",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "nested",
+              {
+                "command_desc": "pip subprocess to install build dependencies"
+              },
+              "argv"
+            ],
+            "label": "Nested install argv, Ubuntu pip 24.0"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "nested",
+              {
+                "command_desc": "installing build dependencies"
+              },
+              "argv"
+            ],
+            "label": "Nested install argv, pip 26.2.2 from its wheel file"
+          }
+        ]
+      },
+      {
+        "symbol": "def _install_requirements(",
+        "line": 226,
+        "path": "pip/_internal/build_env.py",
+        "source_file": "sources/pip-24.0-debian/pip/_internal/build_env.py",
+        "sha256": "d444a9ab0d22ba94bf2bba6164ae73b21544e42cf2f41b462c55385ba127bdaf",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "    def _install_requirements(\n        pip_runnable: str,\n        finder: \"PackageFinder\",\n        requirements: Iterable[str],\n        prefix: _Prefix,\n        *,\n        kind: str,\n    ) -> None:\n        args: List[str] = [\n            sys.executable,\n            pip_runnable,\n            \"install\",\n            \"--ignore-installed\",\n            \"--no-user\",\n            \"--prefix\",\n            prefix.path,",
+        "explanation": "The nested install uses --prefix, --ignore-installed and --no-user, so the requirements land in the overlay prefix even if the same distribution is already installed for the interpreter. The finder's index options, here --no-index and --find-links, are copied onto the command line.",
+        "inputs": [
+          "finder",
+          "requirements",
+          "prefix"
+        ],
+        "state": "The overlay prefix gains setuptools.",
+        "outputs": "A completed child process.",
+        "next": "_call_hook",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-editable",
+            "pointer": [
+              "data",
+              "nested",
+              {
+                "command_desc": "pip subprocess to install build dependencies"
+              },
+              "argv"
+            ],
+            "label": "Nested install argv from a venv"
+          }
+        ]
+      },
+      {
+        "symbol": "def _call_hook(self, hook_name, kwargs):",
+        "line": 297,
+        "path": "pip/_vendor/pyproject_hooks/_impl.py",
+        "source_file": "sources/pip-24.0-debian/pip/_vendor/pyproject_hooks/_impl.py",
+        "sha256": "eb5189c73422a742089e1b8eebd648e466cd43cd97103501ff51a0e7f2ad5287",
+        "version": "24.0+dfsg-1ubuntu1.3",
+        "excerpt": "    def _call_hook(self, hook_name, kwargs):\n        extra_environ = {'PEP517_BUILD_BACKEND': self.build_backend}\n\n        if self.backend_path:\n            backend_path = os.pathsep.join(self.backend_path)\n            extra_environ['PEP517_BACKEND_PATH'] = backend_path\n\n        with tempfile.TemporaryDirectory() as td:\n            hook_input = {'kwargs': kwargs}\n            write_json(hook_input, pjoin(td, 'input.json'), indent=2)\n\n            # Run the hook in a subprocess\n            with _in_proc_script_path() as script:\n                python = self.python_executable\n                self._subprocess_runner(\n                    [python, abspath(str(script)), hook_name, td],\n                    cwd=self.source_dir,\n                    extra_environ=extra_environ\n                )\n\n            data = read_json(pjoin(td, 'output.json'))\n            if data.get('unsupported'):\n                raise UnsupportedOperation(data.get('traceback', ''))\n            if data.get('no_backend'):\n                raise BackendUnavailable(data.get('traceback', ''))",
+        "explanation": "pyproject_hooks 1.0.0 has the same exchange as 1.2.0, with PEP517_BUILD_BACKEND as the variable name and the in-tree _in_process.py path as the script.",
+        "inputs": [
+          "hook_name",
+          "kwargs"
+        ],
+        "state": "A temporary control directory.",
+        "outputs": "return_val or an exception.",
+        "next": null,
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "argv"
+            ],
+            "label": "Child argv"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel-missing-backend",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "get_requires_for_build_wheel"
+              },
+              "output_json",
+              "no_backend"
+            ],
+            "label": "Counterexample: no_backend flag (1.0.0 writes no backend_error field)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "packaging-hook-exchange",
+    "title": "Hook call (pip 26.2.2, pyproject_hooks 1.2.0): input.json, a subprocess, output.json",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_vendor/pyproject_hooks/_impl.py",
+    "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+    "callable": "BuildBackendHookCaller._call_hook",
+    "evidence": "Source-code inspection of retained files, with values from a measured run (evidence/hook-exchange.json, ASSISTANT_RUN)",
+    "scope": "Values come from experiments/hook_exchange.py, which runs pip in a driver that wraps pyproject_hooks and pip's subprocess helper to record what crosses the process boundary; the wrappers change no argument, environment or result. In that run pip 26.2.2 was imported from its wheel file, so importlib.resources copied _in_process.py to a temporary file; a pip installed as a directory passes its own _in_process.py path, as the Ubuntu pip 24.0 records show. The probe values come from a second process started with the same interpreter, cwd and environment as the hook, not from the hook process itself.",
+    "steps": [
+      {
+        "symbol": "def _call_hook(",
+        "line": 378,
+        "path": "pip/_vendor/pyproject_hooks/_impl.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+        "sha256": "8d8fab6b19e6c91c81e7baee022b6b25153311ec6e021193a6033282ac7aed9e",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L378",
+        "excerpt": "    def _call_hook(self, hook_name: str, kwargs: Mapping[str, Any]) -> Any:\n        extra_environ = {\"_PYPROJECT_HOOKS_BUILD_BACKEND\": self.build_backend}\n\n        if self.backend_path:\n            backend_path = os.pathsep.join(self.backend_path)\n            extra_environ[\"_PYPROJECT_HOOKS_BACKEND_PATH\"] = backend_path",
+        "explanation": "Every hook goes through this one method. The backend is not imported in pip's process: its name travels to the child only as an environment variable. pyproject_hooks 1.2.0 calls it _PYPROJECT_HOOKS_BUILD_BACKEND; 1.0.0, vendored in Ubuntu's pip 24.0, called it PEP517_BUILD_BACKEND.",
+        "inputs": [
+          "hook_name",
+          "kwargs",
+          "self.build_backend",
+          "self.backend_path"
+        ],
+        "state": "extra_environ is a new dict for each call.",
+        "outputs": "extra_environ with the backend name, and the backend path when pyproject.toml sets backend-path.",
+        "next": "write_json input.json",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "extra_environ"
+            ],
+            "label": "extra_environ, pip 26.2.2"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "extra_environ"
+            ],
+            "label": "extra_environ, Ubuntu pip 24.0"
+          }
+        ]
+      },
+      {
+        "symbol": "with tempfile.TemporaryDirectory() as td:",
+        "line": 385,
+        "path": "pip/_vendor/pyproject_hooks/_impl.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+        "sha256": "8d8fab6b19e6c91c81e7baee022b6b25153311ec6e021193a6033282ac7aed9e",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L385",
+        "excerpt": "        with tempfile.TemporaryDirectory() as td:\n            hook_input = {\"kwargs\": kwargs}\n            write_json(hook_input, pjoin(td, \"input.json\"), indent=2)",
+        "explanation": "The keyword arguments are serialised to input.json in a fresh temporary directory. Only JSON values cross the boundary, so a hook argument must be a string, number, list, dict or null; config_settings arrives as null when no --config-settings is given.",
+        "inputs": [
+          "kwargs"
+        ],
+        "state": "A control directory that exists only for this call.",
+        "outputs": "td/input.json",
+        "next": "_in_proc_script_path",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "prepare_metadata_for_build_wheel"
+              },
+              "input_json"
+            ],
+            "label": "input.json for prepare_metadata_for_build_wheel"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "input_json"
+            ],
+            "label": "input.json for build_wheel: metadata_directory points at the earlier result"
+          }
+        ]
+      },
+      {
+        "symbol": "def _in_proc_script_path():",
+        "line": 18,
+        "path": "pip/_vendor/pyproject_hooks/_in_process/__init__.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_in_process/__init__.py",
+        "sha256": "30934fa5f23170ef85821c6905bc641b5ac58907fa1ce51b5785399aad07167b",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/__init__.py#L18",
+        "excerpt": "    def _in_proc_script_path():\n        return resources.as_file(\n            resources.files(__package__).joinpath(\"_in_process.py\")\n        )",
+        "explanation": "The child runs a script file, not an import of pip. as_file returns the real path when the package is a directory and extracts a temporary copy when it is inside a zip. Running pip from its wheel file is what produced the tmp…_in_process.py names in the pip 26.2.2 records.",
+        "inputs": [
+          "__package__"
+        ],
+        "state": "A context manager; a temporary copy lives only while it is open.",
+        "outputs": "A filesystem path to _in_process.py.",
+        "next": "subprocess runner",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "get_requires_for_build_wheel"
+              },
+              "argv"
+            ],
+            "label": "Child argv, pip 26.2.2 run from its wheel file"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "get_requires_for_build_wheel"
+              },
+              "argv"
+            ],
+            "label": "Child argv, Ubuntu pip 24.0 installed as a directory"
+          }
+        ]
+      },
+      {
+        "symbol": "with _in_proc_script_path() as script:",
+        "line": 390,
+        "path": "pip/_vendor/pyproject_hooks/_impl.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+        "sha256": "8d8fab6b19e6c91c81e7baee022b6b25153311ec6e021193a6033282ac7aed9e",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L390",
+        "excerpt": "            with _in_proc_script_path() as script:\n                python = self.python_executable\n                self._subprocess_runner(\n                    [python, abspath(str(script)), hook_name, td],\n                    cwd=self.source_dir,\n                    extra_environ=extra_environ,\n                )",
+        "explanation": "The child command is [python, script, hook_name, control_dir], run with cwd set to the project. python is the build environment's interpreter: sys.executable for the default isolation, the build venv's python with venv isolation.",
+        "inputs": [
+          "self.python_executable",
+          "script",
+          "hook_name",
+          "td",
+          "self.source_dir"
+        ],
+        "state": "Blocks until the child exits.",
+        "outputs": "A finished child process; its result is only on disk.",
+        "next": "runner_with_spinner_message.runner",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-venviso",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "argv"
+            ],
+            "label": "Child argv with --use-feature venv-isolation"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "cwd"
+            ],
+            "label": "Child cwd"
+          }
+        ]
+      },
+      {
+        "symbol": "def runner(",
+        "line": 235,
+        "path": "pip/_internal/utils/subprocess.py",
+        "source_file": "sources/pip-26.2.2/pip/_internal/utils/subprocess.py",
+        "sha256": "9ea373da9dc6e1000d08205c68992a210bd0518039d13c23667a188e2c8fc6cf",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/utils/subprocess.py#L235",
+        "excerpt": "    def runner(\n        cmd: list[str],\n        cwd: str | None = None,\n        extra_environ: Mapping[str, Any] | None = None,\n    ) -> None:\n        with open_spinner(message) as spinner:\n            call_subprocess(\n                cmd,\n                command_desc=message,\n                cwd=cwd,\n                extra_environ=extra_environ,\n                spinner=spinner,\n            )",
+        "explanation": "pip supplies the runner. It wraps call_subprocess with a spinner and a description, and call_subprocess merges extra_environ into a copy of os.environ. That copy already holds the PATH and PYTHONPATH the build environment set in __enter__, which is how isolation reaches the child.",
+        "inputs": [
+          "cmd",
+          "cwd",
+          "extra_environ"
+        ],
+        "state": "os.environ at the time of the call, as changed by the active build environment.",
+        "outputs": "A child process with the merged environment.",
+        "next": "_in_process.main",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "runner"
+            ],
+            "label": "Runner pip passed to pyproject_hooks"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "nested",
+              {
+                "command_desc": "Building wheel for trace-probe-lab (pyproject.toml)"
+              },
+              "argv"
+            ],
+            "label": "call_subprocess argv for the build_wheel hook"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "environ"
+            ],
+            "label": "Environment the child received (inherited PATH shortened)"
+          }
+        ]
+      },
+      {
+        "symbol": "def main():",
+        "line": 353,
+        "path": "pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+        "sha256": "a9c5cc866c7ffcc209ab5d201875b7980e1397c772f18cc731c7309cda0a970d",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/_in_process.py#L353",
+        "excerpt": "def main():\n    if len(sys.argv) < 3:\n        sys.exit(\"Needs args: hook_name, control_dir\")\n    hook_name = sys.argv[1]\n    control_dir = sys.argv[2]\n    if hook_name not in HOOK_NAMES:\n        sys.exit(\"Unknown hook: %s\" % hook_name)\n\n    # Remove the parent directory from sys.path to avoid polluting the backend\n    # import namespace with this directory.\n    here = os.path.dirname(__file__)\n    if here in sys.path:\n        sys.path.remove(here)\n\n    hook = globals()[hook_name]\n\n    hook_input = read_json(pjoin(control_dir, \"input.json\"))\n\n    json_out = {\"unsupported\": False, \"return_val\": None}\n    try:\n        json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n    except BackendUnavailable as e:\n        json_out[\"no_backend\"] = True\n        json_out[\"traceback\"] = e.traceback\n        json_out[\"backend_error\"] = e.message\n    except GotUnsupportedOperation as e:\n        json_out[\"unsupported\"] = True\n        json_out[\"traceback\"] = e.traceback\n    except HookMissing as e:\n        json_out[\"hook_missing\"] = True\n        json_out[\"missing_hook_name\"] = e.hook_name or hook_name\n\n    write_json(json_out, pjoin(control_dir, \"output.json\"), indent=2)",
+        "explanation": "The child reads input.json, calls the named hook with its kwargs and always writes output.json. A backend that cannot be imported or a hook that raises an unsupported-operation error does not crash the protocol: it becomes a flag in output.json. Any other exception from the backend ends the child with a traceback and no output.json.",
+        "inputs": [
+          "sys.argv[1:3]",
+          "control_dir/input.json"
+        ],
+        "state": "The child's own sys.path, built by site and, under the default isolation, by pip's sitecustomize.py.",
+        "outputs": "control_dir/output.json",
+        "next": "_build_backend",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "output_json"
+            ],
+            "label": "output.json after build_wheel"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "exchange_dir_files"
+            ],
+            "label": "Control directory contents after the child exited"
+          }
+        ]
+      },
+      {
+        "symbol": "def _build_backend():",
+        "line": 58,
+        "path": "pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+        "sha256": "a9c5cc866c7ffcc209ab5d201875b7980e1397c772f18cc731c7309cda0a970d",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/_in_process.py#L58",
+        "excerpt": "def _build_backend():\n    \"\"\"Find and load the build backend\"\"\"\n    backend_path = os.environ.get(\"_PYPROJECT_HOOKS_BACKEND_PATH\")\n    ep = os.environ[\"_PYPROJECT_HOOKS_BUILD_BACKEND\"]\n    mod_path, _, obj_path = ep.partition(\":\")\n\n    if backend_path:\n        # Ensure in-tree backend directories have the highest priority when importing.\n        extra_pathitems = backend_path.split(os.pathsep)\n        sys.meta_path.insert(0, _BackendPathFinder(extra_pathitems, mod_path))\n\n    try:\n        obj = import_module(mod_path)\n    except ImportError:\n        msg = f\"Cannot import {mod_path!r}\"\n        raise BackendUnavailable(msg, traceback.format_exc())",
+        "explanation": "The backend object is resolved inside the child from the environment variable, so the import uses the child's sys.path. In the counterexample the module name does not exist; ImportError becomes BackendUnavailable and is written to output.json as no_backend.",
+        "inputs": [
+          "_PYPROJECT_HOOKS_BUILD_BACKEND",
+          "_PYPROJECT_HOOKS_BACKEND_PATH"
+        ],
+        "state": "sys.meta_path gains a finder only when backend-path is set.",
+        "outputs": "The backend module or object.",
+        "next": "read_json output.json",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "probe",
+              "setuptools_origin"
+            ],
+            "label": "Where the child-equivalent probe finds setuptools"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-missing-backend",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "get_requires_for_build_wheel"
+              },
+              "output_json",
+              "backend_error"
+            ],
+            "label": "Counterexample: backend_error written by the child"
+          }
+        ]
+      },
+      {
+        "symbol": "data = read_json(pjoin(td, \"output.json\"))",
+        "line": 398,
+        "path": "pip/_vendor/pyproject_hooks/_impl.py",
+        "source_file": "sources/pip-26.2.2/pip/_vendor/pyproject_hooks/_impl.py",
+        "sha256": "8d8fab6b19e6c91c81e7baee022b6b25153311ec6e021193a6033282ac7aed9e",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_impl.py#L398",
+        "excerpt": "            data = read_json(pjoin(td, \"output.json\"))\n            if data.get(\"unsupported\"):\n                raise UnsupportedOperation(data.get(\"traceback\", \"\"))\n            if data.get(\"no_backend\"):\n                raise BackendUnavailable(\n                    data.get(\"traceback\", \"\"),\n                    message=data.get(\"backend_error\", \"\"),\n                    backend_name=self.build_backend,\n                    backend_path=self.backend_path,\n                )\n            if data.get(\"hook_missing\"):\n                raise HookMissing(data.get(\"missing_hook_name\") or hook_name)",
+        "explanation": "Back in pip, the flags in output.json are turned into exceptions in the parent. return_val is what the caller sees: a list of requirements, a directory name or a wheel file name. The control directory is deleted when the with block ends.",
+        "inputs": [
+          "td/output.json"
+        ],
+        "state": "None kept; the directory is removed.",
+        "outputs": "return_val or an exception: UnsupportedOperation, BackendUnavailable or HookMissing.",
+        "next": "BaseCommand handler",
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "build_wheel"
+              },
+              "returned"
+            ],
+            "label": "Value _call_hook returned to pip"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-missing-backend",
+            "pointer": [
+              "data",
+              "hooks",
+              {
+                "hook": "get_requires_for_build_wheel"
+              },
+              "output_json",
+              "no_backend"
+            ],
+            "label": "Counterexample: no_backend flag"
+          }
+        ]
+      },
+      {
+        "symbol": "except BaseException:",
+        "line": 164,
+        "path": "pip/_internal/cli/base_command.py",
+        "source_file": "sources/pip-26.2.2/pip/_internal/cli/base_command.py",
+        "sha256": "c85e7f990108acb1b61b49efca6652d272e18838380744fcf56e625fbf07e79f",
+        "version": "26.2.2",
+        "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/cli/base_command.py#L164",
+        "excerpt": "        except BaseException:\n            logger.critical(\"Exception:\", exc_info=True)\n\n            return UNKNOWN_ERROR",
+        "explanation": "BackendUnavailable is not one of pip's own error classes, so it falls through to the catch-all handler: pip logs the traceback and exits 2, not 1. Ubuntu's pip 24.0 behaves the same way at its line 221.",
+        "inputs": [
+          "the exception"
+        ],
+        "state": "None.",
+        "outputs": "Exit status UNKNOWN_ERROR (2).",
+        "next": null,
+        "observed": [
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip26-wheel-missing-backend",
+            "pointer": [
+              "exit_code"
+            ],
+            "label": "Exit status, pip 26.2.2"
+          },
+          {
+            "file": "evidence/hook-exchange.json",
+            "record": "pip24-wheel-missing-backend",
+            "pointer": [
+              "exit_code"
+            ],
+            "label": "Exit status, Ubuntu pip 24.0"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "packaging-requirements-hook",
@@ -1068,7 +1847,7 @@
         "excerpt": "\n    rows = get_csv_rows_for_installed(\n        record_rows,\n        installed=installed,\n        changed=changed,\n        generated=generated,\n        lib_dir=lib_dir,\n    )\n\n    # Record details of all files installed\n    record_path = os.path.join(dest_info_dir, \"RECORD\")\n\n    with _generate_file(record_path, **csv_io_kwargs(\"w\")) as record_file:\n        # Explicitly cast to typing.IO[str] as a workaround for the mypy error:\n        # \"writer\" has incompatible type \"BinaryIO\"; expected \"_Writer\"\n        writer = csv.writer(cast(\"IO[str]\", record_file))\n        writer.writerows(_normalized_outrows(rows))\n\n\n@contextlib.contextmanager\ndef req_error_context(req_description: str) -> Generator[None, None, None]:"
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/operations/install/wheel.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/operations/install/wheel.py"
   },
   {
     "id": "packaging-uninstall",
@@ -1143,6 +1922,6 @@
         "excerpt": "\n    def commit(self) -> None:\n        \"\"\"Remove temporary save dir: rollback will no longer be possible.\"\"\"\n        self._moved_paths.commit()\n\n    @classmethod\n    def from_dist(cls, dist: BaseDistribution) -> UninstallPathSet:\n        dist_location = dist.location\n        info_location = dist.info_location\n        if dist_location is None:\n            logger.info(\n                \"Not uninstalling %s since it is not installed\",\n                dist.canonical_name,\n            )\n            return cls(dist)\n\n        normalized_dist_location = normalize_path(dist_location)\n        if not dist.local:\n            logger.info(\n                \"Not uninstalling %s at %s, outside environment %s\",\n                dist.canonical_name,"
       }
     ],
-    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/req/req_uninstall.py"
+    "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/req/req_uninstall.py"
   }
 ]

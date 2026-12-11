@@ -1381,7 +1381,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1395,7 +1396,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1409,7 +1411,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1423,7 +1426,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1437,7 +1441,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1451,7 +1456,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1465,7 +1471,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1479,7 +1486,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1493,7 +1501,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1507,7 +1516,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1521,7 +1531,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1535,7 +1546,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1549,7 +1561,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1563,7 +1576,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1577,7 +1591,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1591,7 +1606,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1605,7 +1621,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1619,7 +1636,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1633,7 +1651,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1647,7 +1666,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1661,7 +1681,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
     },
@@ -1675,7 +1696,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1689,7 +1711,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1703,7 +1726,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1717,7 +1741,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1731,7 +1756,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1745,7 +1771,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1759,7 +1786,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1773,7 +1801,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1787,7 +1816,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1801,7 +1831,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1815,7 +1846,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1829,7 +1861,8 @@
         "evidence/workbench/verification.json",
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
-        "evidence/wheel-provenance.json"
+        "evidence/wheel-provenance.json",
+        "evidence/hook-exchange.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },

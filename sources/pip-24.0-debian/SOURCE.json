@@ -9,6 +9,18 @@
       "copied_from": "/usr/share/doc/python3-pip/copyright",
       "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a"
     },
+    "pip/_internal/build_env.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/build_env.py",
+      "sha256": "d444a9ab0d22ba94bf2bba6164ae73b21544e42cf2f41b462c55385ba127bdaf"
+    },
+    "pip/_internal/cli/base_command.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/cli/base_command.py",
+      "sha256": "8ae55619ada84eaee00517a8d1eaf7674b57276a2a0480ba4230c77270e12976"
+    },
+    "pip/_internal/cli/status_codes.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/cli/status_codes.py",
+      "sha256": "b0414751a5096eabfc880acbdc702d733b5666618e157d358537ac4b2b43121d"
+    },
     "pip/_internal/commands/install.py": {
       "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/commands/install.py",
       "sha256": "5710ddf810f76b6ec0a5e13638adf8adf0574ba668db0b5e98af7e1c2c0fab13"
@@ -25,9 +37,25 @@
       "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/misc.py",
       "sha256": "7cd5f069e7a292f9d4b7808f30520be3e2106d90f1c638f88c3a730a2e19b0ec"
     },
+    "pip/_internal/utils/subprocess.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/subprocess.py",
+      "sha256": "cf376299bef98d52c4d465385a54d9d39e60733843ee7d72d714dc35ceef3594"
+    },
     "pip/_internal/utils/virtualenv.py": {
       "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/virtualenv.py",
       "sha256": "4ba7fb72c628ad1a620fa72f9f78c849961cdc8f0f242e371f988c1694401035"
+    },
+    "pip/_vendor/pyproject_hooks/_impl.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/pyproject_hooks/_impl.py",
+      "sha256": "eb5189c73422a742089e1b8eebd648e466cd43cd97103501ff51a0e7f2ad5287"
+    },
+    "pip/_vendor/pyproject_hooks/_in_process/__init__.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/pyproject_hooks/_in_process/__init__.py",
+      "sha256": "f604004e9b5b1647a5908cb439f5851000b3ab15c93100d6087f6b04e0195704"
+    },
+    "pip/_vendor/pyproject_hooks/_in_process/_in_process.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py",
+      "sha256": "9b66f7e1cf75ec85b9a3e43fe936081e5b0af6549494d8b2ac84d3507ff3c1ec"
     }
   }
 }

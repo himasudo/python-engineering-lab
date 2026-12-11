@@ -23,6 +23,8 @@ for walk in server.source_walks():
   ids.add(ident)
   version=step.get('version',walk.get('version'));project='CPython' if version=='v3.12.3' else walk.get('project','pip')
   start=text[:text.index(excerpt)].count('\n')+1
-  upstream='https://github.com/python/cpython/blob/v3.12.3/' if project=='CPython' else f'https://github.com/pypa/{project}/blob/{version}/'
-  records.append({'id':ident,'project':project,'version':version,'path':relative,'symbol':step.get('symbol',step.get('callable')),'start':start,'excerpt':excerpt,'sha256':hashlib.sha256(body).hexdigest(),'url':step.get('url',step.get('source_url',upstream+relative+'#L'+str(step['line']))),'retained_file':str(retained.relative_to(ROOT)),'evidence':'Source-code inspection; literal retained file/hash','walk_id':walk['id']})
+  # pip keeps its package under src/ upstream. A Debian-patched copy has no upstream file of the same bytes, so it gets no link.
+  upstream='https://github.com/python/cpython/blob/v3.12.3/' if project=='CPython' else f'https://github.com/pypa/{project}/blob/{version}/'+('src/' if project=='pip' else '')
+  fallback=None if 'ubuntu' in str(version) else upstream+relative+'#L'+str(step['line'])
+  records.append({'id':ident,'project':project,'version':version,'path':relative,'symbol':step.get('symbol',step.get('callable')),'start':start,'excerpt':excerpt,'sha256':hashlib.sha256(body).hexdigest(),'url':step.get('url',step.get('source_url',fallback)),'retained_file':str(retained.relative_to(ROOT)),'evidence':'Source-code inspection; literal retained file/hash','walk_id':walk['id']})
 path.write_text(json.dumps(records,indent=2));print('Indexed',len(records),'unique source locations')

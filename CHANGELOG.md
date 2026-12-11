@@ -1,5 +1,24 @@
 # Change log
 
+## 2026-12-11 — pip's hook subprocess and build isolation, measured (milestone 5)
+
+Base: `07bfd17`. Audit rows R16 to R18 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- `experiments/hook_exchange.py` and `evidence/hook-exchange.json` (7 records, ASSISTANT_RUN on Ubuntu python3.12 3.12.3): `pip wheel` and `pip install --editable` on the specimen with Ubuntu's pip 24.0 and with pip 26.2.2 (default isolation and `--use-feature venv-isolation`), an editable install with `--no-build-isolation`, and two counterexamples whose `build-backend` cannot be imported. A driver wraps pyproject_hooks and pip's `call_subprocess` and records, for every hook, `input.json`, `output.json`, the child argv, cwd, the environment it received, pip's `sitecustomize.py`, a probe of `sys.path` and setuptools in that environment, and every nested pip command. `tests/test_hook_exchange.py` (15).
+- Source walks "Hook call (pip 26.2.2, pyproject_hooks 1.2.0): input.json, a subprocess, output.json" (9 steps) and "Ubuntu pip 24.0 (python3-pip): build environment and hook child" (5 steps), each step with recorded values. The virtual and venv isolation walks and the build-requirement step of the provisioning walk now show measured values too.
+- Retained pyproject_hooks `_impl.py`, `_in_process/__init__.py` and `_in_process/_in_process.py`, `utils/subprocess.py`, `cli/base_command.py` and `cli/status_codes.py` for both pip versions, Ubuntu's `build_env.py`, and pip 26.2.2's `build_env/installer.py`. The Ubuntu copies are hashed in `SOURCE.json`; the pip 26.2.2 copies are checked against the wheel's bytes.
+- deep_packaging F1 "Build isolation and the hook process, measured".
+
+### Corrected
+
+- Generated upstream links for pip pointed at `pip/...` in the pip repository; the package lives under `src/pip/...` there. Links are now built with `src/`, and walk steps that use the Debian-patched copies carry no upstream link, because no upstream file has their bytes.
+
+### Still limited
+
+- pip 26.2.2 was imported from its wheel file, which changes the hook script path and the nested pip command; an installed pip 26.2.2 was not measured. Upstream links were not opened from this session. No manual browser check was done.
+
 ## 2026-12-11 — setuptools hook internals and an Ubuntu lifecycle run (milestone 4)
 
 Base: `b4f7ca4`. Audit rows R13 to R15 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).

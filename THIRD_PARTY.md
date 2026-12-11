@@ -6,7 +6,7 @@ All application code, supplementary explanations, the specimen and tests were wr
 | --- | --- | --- | --- |
 | CPython | v3.12.3 | Selected literal source files, excerpts and SHA-256 | sources/cpython-3.12.3/LICENSE |
 | pip | installed 26.2.2 | Build-environment/build/install implementation files | sources/pip-26.2.2/licenses/ |
-| pip (Debian/Ubuntu) | python3-pip 24.0+dfsg-1ubuntu1.3 | `utils/misc.py`, `utils/virtualenv.py`, `commands/install.py`, `commands/uninstall.py`, `req/req_uninstall.py`, `exceptions.py` copied from the installed package (PEP 668 and uninstall walkthroughs); hashes in `SOURCE.json` | sources/pip-24.0-debian/licenses/copyright |
+| pip (Debian/Ubuntu) | python3-pip 24.0+dfsg-1ubuntu1.3 | `utils/misc.py`, `utils/virtualenv.py`, `commands/install.py`, `commands/uninstall.py`, `req/req_uninstall.py`, `exceptions.py`, `build_env.py`, `utils/subprocess.py`, `cli/base_command.py`, `cli/status_codes.py` and the vendored pyproject_hooks 1.0.0 `_impl.py` and `_in_process/` copied from the installed package (PEP 668, uninstall, build-environment and hook-exchange walkthroughs); hashes in `SOURCE.json` | sources/pip-24.0-debian/licenses/copyright |
 | setuptools | installed 84.2.1 | Build hooks, discovery and editable-wheel implementation | sources/setuptools-84.2.1/licenses/ |
 
 Full provenance is in content/sources.json. Installed-tool upstream tag URLs are navigational and not independently matched byte for byte; local retained files and hashes are authoritative for what was inspected. Most official-documentation links are living references; not every link was independently opened.
