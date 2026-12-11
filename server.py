@@ -54,7 +54,7 @@ def depth_documents():
         result.append({'id':ident,'title':title,'parts':parts,'source':str(path.relative_to(ROOT)),'intro':'\n'.join(intro),'sections':sections})
     return result
 
-EXPERIMENT_FILES=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json'),('native-trace','Release/debug CPython 3.12.3: strace, GDB, allocator and GIL','evidence/native-trace.json'),('native-trials','Repeated native trials and GIL futex attribution','evidence/native-trials.json'),('ubuntu-env','Ubuntu python3.12: PEP 668, ensurepip, dist-packages, activate quoting','evidence/ubuntu-env.json'),('import-machinery','Ubuntu python3.12 import state: meta_path, finder cache, startup modules, .pth rules','evidence/import-machinery.json'),('backend-internals','setuptools 84.2.1 hooks: egg-info to dist-info and editable strategy selection','evidence/backend-internals.json'),('lifecycle-python312','Ubuntu python3.12 + pip 24.0: build, isolated pip wheel, venv install, editable install','evidence/lifecycle-python312/lifecycle.json'),('wheel-provenance','Lab wheels compared byte for byte with PyPI','evidence/wheel-provenance.json'),('hook-exchange','pip 24.0 and 26.2.2: build environment, hook subprocess, input.json and output.json','evidence/hook-exchange.json'),('resolver-trace','pip 24.0 and 26.2.2 resolver: rounds, preferences, conflicts and backjumps','evidence/resolver-trace.json'),('wheel-reproducibility','Repeated wheel builds: what changes the SHA-256 and what SOURCE_DATE_EPOCH fixes','evidence/wheel-reproducibility.json')]
+EXPERIMENT_FILES=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json'),('native-trace','Release/debug CPython 3.12.3: strace, GDB, allocator and GIL','evidence/native-trace.json'),('native-trials','Repeated native trials and GIL futex attribution','evidence/native-trials.json'),('ubuntu-env','Ubuntu python3.12: PEP 668, ensurepip, dist-packages, activate quoting','evidence/ubuntu-env.json'),('import-machinery','Ubuntu python3.12 import state: meta_path, finder cache, startup modules, .pth rules','evidence/import-machinery.json'),('backend-internals','setuptools 84.2.1 hooks: egg-info to dist-info and editable strategy selection','evidence/backend-internals.json'),('lifecycle-python312','Ubuntu python3.12 + pip 24.0: build, isolated pip wheel, venv install, editable install','evidence/lifecycle-python312/lifecycle.json'),('wheel-provenance','Lab wheels compared byte for byte with PyPI','evidence/wheel-provenance.json'),('hook-exchange','pip 24.0 and 26.2.2: build environment, hook subprocess, input.json and output.json','evidence/hook-exchange.json'),('resolver-trace','pip 24.0 and 26.2.2 resolver: rounds, preferences, conflicts and backjumps','evidence/resolver-trace.json'),('wheel-reproducibility','Repeated wheel builds: what changes the SHA-256 and what SOURCE_DATE_EPOCH fixes','evidence/wheel-reproducibility.json'),('gap-probes','Probes for import paths, shell exec, memory maps, sdist fallback, pip config, lock files and venv limits','evidence/gap-probes.json')]
 
 def resolve_observation(spec):
     """Read one value from a recorded evidence file; the walk stores only a pointer, never a copy."""
@@ -254,35 +254,46 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
                 limitation='Discovery and the optional wheel build run real setuptools 84.2.1 on a fixed tree in a temporary directory; configuration that would import project code (tool.setuptools.dynamic, cmdclass) is not passed on. No installation, dependency resolution or network access. Not a complete pyproject schema validator.')
 
 
-ASSISTANT_RUN_FILES={'evidence/ubuntu-env.json','evidence/import-machinery.json','evidence/backend-internals.json','evidence/lifecycle-python312/lifecycle.json','evidence/wheel-provenance.json','evidence/hook-exchange.json','evidence/resolver-trace.json','evidence/wheel-reproducibility.json'}
+ASSISTANT_RUN_FILES={'evidence/ubuntu-env.json','evidence/import-machinery.json','evidence/backend-internals.json','evidence/lifecycle-python312/lifecycle.json','evidence/wheel-provenance.json','evidence/hook-exchange.json','evidence/resolver-trace.json','evidence/wheel-reproducibility.json','evidence/gap-probes.json'}
 def _tail(text,width=240):
     """First 3 and last 6 lines: the error header and the final message both stay visible."""
     rows=[l[:width] for l in (text or '').rstrip().splitlines()]
     if len(rows)>10:rows=rows[:3]+[f'… {len(rows)-9} lines omitted …']+rows[-6:]
     return '\n'.join(rows)
+def measured_runs(links):
+    """Resolve `measured` links ({file, record}) to the recorded command, exit status, output tail and provenance."""
+    runs=[]
+    for link in links:
+        path=ROOT/link['file']
+        try:d=json.loads(path.read_text())
+        except (OSError,ValueError):runs.append({'file':link['file'],'error':'evidence file missing'});continue
+        if link['file'].startswith('evidence/workbench/'):
+            cmds=d.get('commands',[]);rec=next((c for c in cmds if c.get('phase')==link['record']),None) if link.get('record') else (cmds[-1] if cmds else None)
+            versions=d.get('versions') or {}
+            provenance=f"Captured historical evidence, inherited (Python {str(versions.get('python','?')).split()[0]}, pip {versions.get('pip','?')}, setuptools {versions.get('setuptools','?')})"
+        else:
+            rec=next((r for r in d.get('records',[]) if r.get('id')==link['record']),None)
+            provenance=(f"Measured execution, ASSISTANT_RUN on Ubuntu python3.12 ({d.get('captured_utc','?')})" if link['file'] in ASSISTANT_RUN_FILES
+                        else f"Captured historical evidence, inherited (interpreter {d.get('interpreter') or 'recorded in the file'})")
+        if rec is None:runs.append({'file':link['file'],'record':link.get('record'),'error':'record not found'});continue
+        cmd=rec.get('command');cmd=' '.join(map(str,cmd)) if isinstance(cmd,list) else str(cmd)
+        runs.append({'file':link['file'],'record':link.get('record') or rec.get('phase'),'command':cmd[:400],'exit_code':rec.get('exit_code'),
+                     'stdout_tail':_tail(rec.get('stdout') or rec.get('stdout_tail')),'stderr_tail':_tail(rec.get('stderr') or rec.get('stderr_tail')),'provenance':provenance})
+    return runs
 def failures_with_evidence():
     """Attach the measured command, exit status and output tail named by each failure's `measured` links."""
     failures=json.loads((ROOT/'content/failures.json').read_text())
     for f in failures:
-        runs=[]
-        for link in f.get('measured',[]):
-            path=ROOT/link['file']
-            try:d=json.loads(path.read_text())
-            except (OSError,ValueError):runs.append({'file':link['file'],'error':'evidence file missing'});continue
-            if link['file'].startswith('evidence/workbench/'):
-                cmds=d.get('commands',[]);rec=next((c for c in cmds if c.get('phase')==link['record']),None) if link.get('record') else (cmds[-1] if cmds else None)
-                versions=d.get('versions') or {}
-                provenance=f"Captured historical evidence, inherited (Python {str(versions.get('python','?')).split()[0]}, pip {versions.get('pip','?')}, setuptools {versions.get('setuptools','?')})"
-            else:
-                rec=next((r for r in d.get('records',[]) if r.get('id')==link['record']),None)
-                provenance=(f"Measured execution, ASSISTANT_RUN on Ubuntu python3.12 ({d.get('captured_utc','?')})" if link['file'] in ASSISTANT_RUN_FILES
-                            else f"Captured historical evidence, inherited (interpreter {d.get('interpreter') or 'recorded in the file'})")
-            if rec is None:runs.append({'file':link['file'],'record':link.get('record'),'error':'record not found'});continue
-            cmd=rec.get('command');cmd=' '.join(map(str,cmd)) if isinstance(cmd,list) else str(cmd)
-            runs.append({'file':link['file'],'record':link.get('record') or rec.get('phase'),'command':cmd[:400],'exit_code':rec.get('exit_code'),
-                         'stdout_tail':_tail(rec.get('stdout')),'stderr_tail':_tail(rec.get('stderr')),'provenance':provenance})
+        runs=measured_runs(f.get('measured',[]))
         if runs:f['measured_runs']=runs
     return failures
+def field_labs_with_evidence():
+    """Field investigations with any `measured` links resolved, as for failures."""
+    labs=json.loads((ROOT/'content/field_labs.json').read_text())
+    for lab in labs:
+        runs=measured_runs(lab.get('measured',[]))
+        if runs:lab['measured_runs']=runs
+    return labs
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'web'),**kwargs)
@@ -296,7 +307,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path=urlsplit(self.path).path
         if path=='/api/depth':return self.respond(depth_documents())
-        if path=='/api/field-labs':return self.respond(json.loads((ROOT/'content/field_labs.json').read_text()))
+        if path=='/api/field-labs':return self.respond(field_labs_with_evidence())
         if path=='/api/walks':return self.respond(source_walks())
         if path=='/api/experiments':return self.respond(experiment_index())
         if path=='/api/dependency-examples':return self.respond(json.loads((ROOT/'content/dependency_examples.json').read_text()))

@@ -29,7 +29,8 @@ class FailureLab(unittest.TestCase):
 
     def test_the_failure_runs_actually_failed(self):
         contrast = {'venv-pip-not-blocked', 'venv-ensurepip-source', 'uninstall-outside-env', 'relocated-direct',
-                    'relocated-activation', 'shadow-script-dir-repr'}
+                    'relocated-activation', 'shadow-script-dir-repr',
+                    'discovery-empty-root'}  # the build succeeds; the failure is the missing package, shown by its wheel members
         for f in FAILURES:
             for r in f.get('measured_runs', []):
                 if r['record'] in contrast:

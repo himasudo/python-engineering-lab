@@ -4,7 +4,7 @@ Revision 2, 11 December 2026. Supersedes the first version retained under report
 
 ## Measured runtimes and versions
 
-- CPython source: exact v3.12.3 selected files plus retained official full source archive.
+- CPython source: exact v3.12.3 selected files. The official full source archive is not in this repository; `research/omitted-downloads.json` records its filename, size and SHA-256 (REPOSITORY_DISTRIBUTION.md). Headers outside the selection, such as `Include/cpython/object.h`, are therefore not available to cite.
 - Deep execution/import probes: an actual privately compiled **CPython3.12.3, 64-bit Py_DEBUG=1**, GCC14.2.0. Build commands/archive digest and identity are retained. Debug-layout/allocator observations are not silently treated as release-build byte counts.
 - App server, packaging and dependency probes: **CPython3.12.16** in this execution workspace, not the learner's laptop. Each target venv's actual executable/prefix/tool versions are recorded separately from host versions.
 - Source-inspected/captured main tools: pip26.2.2, setuptools84.2.1, wheel0.48.0, packaging26.4; build1.6.1 and pyproject_hooks1.3.3; uv0.13.13; pytest9.2.0, mypy2.4.1 and Ruff0.17.7.
@@ -65,3 +65,8 @@ All companion code/content/probes are assistant-authored. They do not prove lear
 ### Retained-evidence tests and live execution tests
 
 `tests/test_native_trace.py` and `tests/test_native_trials.py` read retained files only; they pass on any machine and say nothing about whether the experiments still run. `tests/test_native_live.py` runs short versions of the GIL, futex, `switch_number` and startup experiments on the current machine and checks invariants (no CPU ÷ wall above 1.5 for two threads, futex traffic only with a second thread, most futex calls from `ceval_gil.c`, `switch_number` rising only with competing threads, `-S` < default < `frozen_modules=off`). Each test is skipped with the missing tool named; `LAB_SKIP_LIVE=1` skips them all.
+
+### Gap probes (milestone 8)
+
+`evidence/gap-probes.json` (29 records, ASSISTANT_RUN) measures one variant per probe on Ubuntu's `/usr/bin/python3.12` in a container running as root; each record's note names the variant. The shell trace is bash only. The memory-map probe places five addresses in one run; addresses change with ASLR. The disassembly matches only the `ob_type` load to a known offset, because the header that defines `PyTypeObject` is not retained. The lock-file probes use uv 0.11.32, not the uv 0.13.13 that wrote the files. `public-pypi-download` needs network access. No implementation other than CPython was run: PyPy downloads come from `downloads.python.org`, which this environment cannot reach, so A25's comparison is documentation only.
+

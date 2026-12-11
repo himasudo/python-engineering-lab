@@ -59,7 +59,7 @@
     "phase": "Metadata generation / install",
     "meaning": "Long description from a file or a text/file table with content type.",
     "omitted": "No long description declared.",
-    "failure": "Missing file or conflicting table inputs can fail backend processing.",
+    "failure": "setuptools 84.2.1 only warns when the file is missing (\"cannot be found\") and builds a wheel with no description body (workbench readme-missing); other backends may reject it. A text/file table with both keys is invalid.",
     "verify": "Build from sdist and inspect Description-Content-Type and body in METADATA."
   },
   {
@@ -140,7 +140,7 @@
     "phase": "Discovery / artifact construction",
     "meaning": "Roots where setuptools package discovery searches.",
     "omitted": "Common explicit finder default is project root; auto-discovery can behave differently.",
-    "failure": "Wrong root can produce a metadata-only or incorrectly named package artifact.",
+    "failure": "In setuptools 84.2.1 a root that does not exist stops the build (\"'egg_base' option: 'lib' does not exist\", workbench wrong-root); a root that exists but holds no package builds a wheel with only dist-info files (gap-probes discovery-empty-root), which installs while the import fails.",
     "verify": "Compare actual finder output and wheel archive paths; test import outside checkout."
   },
   {

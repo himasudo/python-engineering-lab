@@ -1,5 +1,28 @@
 # Change log
 
+## 2026-12-11 — measured probes for the requirements that were only explained, and corrections they forced (milestone 8)
+
+Base: `145b6fd`. Audit rows R25 to R31 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)). A requirement-by-requirement audit of milestone 7 found 14 bullets only partly covered, 2 explained without a run and 1 shown by inspection only; this milestone measures what can be measured here.
+
+### Added
+
+- `experiments/gap_probes.py` and `evidence/gap-probes.json` (29 records, ASSISTANT_RUN, Ubuntu python3.12 3.12.3): imports from two working directories (B21); bash's PATH lookup, `clone` and `execve` under strace (A01 to A03); one process's memory map with five addresses placed (A07, A08); `PyNumber_Add` disassembled from the release binary (A10); thread-state and interpreter ids through the C API (A12); sdist fallback, wheel preference and `--only-binary` (F22); pip's config file, environment and command-line precedence (F08); the `pip` script and `python -m pip` start-up (F06); installing from the committed `pylock.pip.toml` and `uv.lock` as committed, relocated and with a wrong hash (G16); `[project]` without `version`, `[build-system]` without `requires`, no `packages.find`, an empty discovery root (E28, D13); a download from public PyPI compared with the lab's wheel (D06); namespaces, cgroup and user shared by a venv and its base interpreter (C14, C15). `tests/test_gap_probes.py`.
+- `hook-exchange.json` case `pip24-wheel-no-build-system`: with no `[build-system]` table pip 24.0 uses `setuptools.build_meta:__legacy__` and installs `setuptools>=40.8.0`. The `--only` notes now name every later run by its capture time.
+- Source walk **thread-state** (7 steps, `pylifecycle.c` and `pystate.c`) and deep_execution sections A23 (shell, map, machine code, measured), A24 (interpreter and thread state, measured) and A25 (other implementations, documentation only). Measured subsections in deep_imports_env (the same import from two directories; what a venv shares with the host), deep_packaging (omitted fields; F6 on pip start-up, configuration, sdist fallback and public PyPI) and deep_dependencies (installing from the committed locks).
+- Field reference: investigations can link measured records; the server resolves them like failure runs. `tests/test_field_labs.py`. `tests/test_scope.py` checks that the tree has no Note Store implementation (H05).
+
+### Corrected
+
+- The wrong-root failure card, the `packages.find.where` field and chapter text said a wrong root gives a metadata-only wheel. The recorded run stops the build (`'lib' does not exist`); a metadata-only wheel comes from an empty root, now recorded (`discovery-empty-root`).
+- The `project.readme` field said a missing file can fail the build; setuptools 84.2.1 warns and builds (workbench `readme-missing`).
+- `project.scripts`, `gui-scripts` and `entry-points` linked to `metadata-static`, which declares none of them; they now link to `entry-points`. The pytest, mypy and Ruff tables link to their `packaging-matrix.json` runs; name, description and dependencies say that the change itself is not recorded.
+- `tools/build_content.py` regenerated `content/traces.json` and would have erased milestone 7's recorded values; it no longer writes that file.
+- LIMITATIONS.md and THIRD_PARTY.md said the full CPython source archive is retained; REPOSITORY_DISTRIBUTION.md says it is omitted, which is what the tree shows.
+
+### Still limited
+
+- One variant per probe. No implementation other than CPython was run: the PyPy download host is not reachable from this environment. The disassembly ties only the `ob_type` load to a known offset. No manual browser check was done.
+
 ## 2026-12-11 — the integrated lifecycle with recorded hook processes and wheel bytes (milestone 7)
 
 Base: `644a115`. Audit rows R22 to R24 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).

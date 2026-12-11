@@ -15,7 +15,7 @@ The artifact fixtures retain upstream distribution license files when present. R
 
 ## Revision2 additions
 
-Additional exact CPython v3.12.3 files and the official full source archive are retained for source-correlated experiments. Their PSF/upstream notices remain in the included archive and selected-source LICENSE. Additional pip26.2.2/setuptools84.2.1 and packaging26.4 source snapshots are attributed in the walkthrough/index records and artifacts/dependency-lab/source, with their retained license notices.
+Additional exact CPython v3.12.3 files are retained for source-correlated experiments, with the PSF license in `sources/cpython-3.12.3/LICENSE`. The official full source archive is not in this repository (REPOSITORY_DISTRIBUTION.md, `research/omitted-downloads.json`). Additional pip26.2.2/setuptools84.2.1 and packaging26.4 source snapshots are attributed in the walkthrough/index records and artifacts/dependency-lab/source, with their retained license notices.
 
 Research-tool wheels downloaded through pip retain their own distribution license metadata. This includes build1.6.1, pyproject_hooks1.3.3, pytest9.2.0, mypy2.4.1, Ruff0.17.7 and supporting requirements. No license is inferred from a filename or from a hash. The downloaded pip26.2.2 wheel is distinct from the initial reconstructed setuptools/packaging fixtures.
 

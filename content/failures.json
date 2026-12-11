@@ -3,14 +3,18 @@
     "title": "Wrong discovery root",
     "predict": "Can installation succeed while import fails? Which artifact would prove it?",
     "change": "Change where to [\"lib\"] in a disposable specimen.",
-    "mechanism": "TOML parses, but discovery finds no intended Python package. Metadata success does not imply code inclusion.",
+    "mechanism": "TOML parses, but discovery has nothing to find under the configured root. In the recorded setuptools 84.2.1 run, a root that does not exist stops the wheel build with \"error in 'egg_base' option: 'lib' does not exist or is not a directory\". A root that exists but holds no package builds a wheel with only dist-info files, which pip installs while `import trace_probe` fails. Metadata success does not imply code inclusion.",
     "commands": "python -m pip wheel --no-build-isolation --no-deps . -w dist\npython -m zipfile -l dist/<actual-wheel-name>.whl",
-    "limitation": "Replace the placeholder with the produced filename. Some backend configurations reject no-package projects instead of building metadata-only wheels.",
+    "limitation": "Replace the placeholder with the produced filename. Both outcomes were recorded with setuptools 84.2.1; other backends or versions can differ.",
     "evidence": "Recipe to run in a disposable copy (not run by the lab as written); a measured run of the same failure is attached",
     "measured": [
       {
         "file": "evidence/workbench/wrong-root.json",
         "record": "build wheel"
+      },
+      {
+        "file": "evidence/gap-probes.json",
+        "record": "discovery-empty-root"
       }
     ]
   },

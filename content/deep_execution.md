@@ -775,3 +775,53 @@ Two statements in the first version of this section are withdrawn: "two threads 
 - This is the default GIL build. The free-threaded build of 3.13 and later replaces this mechanism and is outside this module. Code that releases the GIL (blocking I/O, `time.sleep`, many C extensions) is not covered by this measurement.
 
 Reproduce: `sudo apt install python3.12-dbg strace gdb binutils`, then `python3 experiments/native_trials.py --out /tmp/native-trials.json` (about 75 s on the capture machine). Probes whose tool is missing are recorded as skipped with the reason. `python3 -m unittest tests.test_native_live` runs a short version and checks the invariants above on your machine.
+
+### A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured
+
+These three probes come from `experiments/gap_probes.py` (records `shell-exec`, `process-maps` and `disassemble-number-add` in `evidence/gap-probes.json`; Measured execution, ASSISTANT_RUN on Ubuntu `/usr/bin/python3.12`). They measure what A01, A04 and A17 otherwise explain from source or show for the lab's own C program.
+
+**PATH lookup, fork and exec.** `strace -f -e trace=execve,clone,clone3,vfork,newfstatat bash -c 'python3.12 script.py; true'` ran with `PATH=/nonexistent:/usr/bin:/bin`. In the recorded order, bash (one PID) calls `newfstatat("/nonexistent/python3.12")`, which fails with `ENOENT`, then finds `/usr/bin/python3.12`, then calls `clone(... SIGCHLD)`. The new PID, not bash's, calls `execve("/usr/bin/python3.12", ["python3.12", "script.py"], ...)`. The trailing `; true` keeps bash from replacing itself with Python, which bash does for a lone last command; without it there would be no `clone`. After `execve`, the child's own path calculation repeats the PATH walk, then looks for its landmark `os.py` under `/usr/bin/lib/python3.12` (absent) before `/usr/lib/python3.12`: this is `getpath` deriving the prefix from the executable's directory (A05).
+
+**One process's mappings.** The probe reads `/proc/self/maps` (60 mappings in the recorded run) and places five addresses:
+
+| Address | Mapping | Permissions |
+| --- | --- | --- |
+| `id()` of a new small object | anonymous | `rw-p` |
+| buffer of an 8 MiB `bytearray` | its own anonymous mapping of 8196 KiB | `rw-p` |
+| `PyNumber_Add`, through `ctypes.pythonapi` | `/usr/bin/python3.12` | `r-xp` |
+| libc `printf` | `/usr/lib/x86_64-linux-gnu/libc.so.6` | `r-xp` |
+| start of the main stack, field 28 of `/proc/self/stat` | `[stack]` | `rw-p` |
+
+The interpreter's own code is inside the executable's file mapping, not in a shared `libpython`: Ubuntu's `python3.12` links the interpreter statically (A18). The 8 MiB buffer sits in an anonymous mapping 4 KiB larger than itself, the shape glibc gives an allocation it serves with `mmap`; A21 traces that path call by call. Addresses change with each run (ASLR); the region names and permissions are the observation.
+
+**CPython's machine code.** `gdb -batch -ex 'disassemble /r PyNumber_Add' /usr/bin/python3.12` disassembles the release binary from its dynamic symbol table, without debug information: 161 instructions at `0x53bd50`. After the prologue, `48 8b 77 08  mov 0x8(%rdi),%rsi` loads the first argument's `ob_type`, at offset 8 of `PyObject` (`Include/object.h`, after the 8-byte `ob_refcnt`), and `mov 0x60(%rsi),%rax` then reads a pointer field of that type object. `BINARY_OP` reaches this function for `+` when no specialised instruction applies (`binary_ops[oparg]`, `Python/bytecodes.c:3382`, with `[NB_ADD] = PyNumber_Add` in `Python/ceval.c:288`), and `PyNumber_Add` first calls `binary_op1`, whose first type read is `Py_TYPE(v)->tp_as_number` (`Objects/abstract.c:855`). That field's offset in `PyTypeObject` was not checked, because `Include/cpython/object.h` is not among the retained sources; only the `ob_type` load is matched to a known offset.
+
+Limits: `strace` adds a ptrace stop to each traced call, so no timings are recorded. The probe ran as root in a container; the mapping names and the PATH walk do not depend on that.
+
+### A24 — Interpreter and thread state as objects with ids, measured
+
+`pycore_create_interpreter` (`Python/pylifecycle.c:623`) builds the runtime's first interpreter: `PyInterpreterState_New` (`Python/pystate.c:719`) takes `id` from `interpreters->next_id` under `HEAD_LOCK`, and for the first interpreter uses the statically allocated `runtime->_main_interpreter` (id 0) rather than allocating. It then copies the configuration into `interp->config`, creates the first thread state with `_PyThreadState_New(interp)` (`pylifecycle.c:653`), binds it to the OS thread with `_PyThreadState_Bind` and creates the GIL. `new_threadstate` (`pystate.c:1385`) increments `interp->threads.next_unique_id`; the first thread state is the interpreter's embedded `_initial_thread` (id 1), later ones are allocated and pushed on the front of `interp->threads.head` (`add_threadstate`, `:1381`). `init_threadstate` (`:1330`) copies the interpreter's recursion limit and points `cframe` at the thread's `root_cframe`; `bind_tstate` (`:241`) records `thread_id = PyThread_get_thread_ident()` and `native_thread_id = PyThread_get_thread_native_id()`. The walk **thread-state** in the Execution walks steps through these lines.
+
+Record `thread-states` in `evidence/gap-probes.json` (Measured execution, ASSISTANT_RUN, `/usr/bin/python3.12`) reads the same fields through the public C API (`PyThreadState_GetID`, `PyThreadState_GetInterpreter`, `PyInterpreterState_GetID`) from the main thread and from two threads started one after the other:
+
+| Thread | thread-state id | interpreter id | `threading.get_native_id()` |
+| --- | --- | --- | --- |
+| main | 1 | 0 (the main interpreter) | equal to the process ID |
+| first worker | 2 | 0 | a new kernel thread ID, listed in `/proc/self/task` |
+| second worker, started after the first ended | 3 | 0 | another new kernel thread ID |
+
+Thread-state ids are not reused after a thread ends, because `next_unique_id` only grows. In this run the second worker's `threading.get_ident()` (glibc's `pthread_t`, the address of its thread control block) equalled the first worker's, which is consistent with glibc reusing the finished thread's stack and control block; only the native ID shows that they were different kernel threads. A subinterpreter created afterwards with the 3.12 private module `_xxsubinterpreters` got interpreter id 1. `sys.getrecursionlimit()` returned 1000, the value `init_threadstate` copies into `py_recursion_limit`.
+
+### A25 — Other implementations of the language: what carries over, not executed here
+
+Everything this module measures is CPython 3.12.3. The language reference marks many behaviours as "CPython implementation detail", and those are the ones that change between implementations. The table records what each project documents; none of these implementations was run here. PyPy builds are served from `downloads.python.org`, which this environment cannot reach (attempted with `uv python install pypy@3.11`, refused by the network proxy), so no PyPy measurement exists in the lab.
+
+| Behaviour measured in this module for CPython | What the language guarantees | Other implementations (documentation, not measured) |
+| --- | --- | --- |
+| Objects freed when the reference count reaches zero; `__del__` runs at that moment (A11–A13) | Only that unreachable objects may be collected; when is unspecified | PyPy and GraalPy use tracing garbage collectors without reference counts, so finalisation happens at a later collection |
+| `id()` is the object's address (A11) | A unique integer for the object's lifetime | PyPy's moving collector means addresses are not stable; it computes ids separately |
+| Bytecode in `.pyc` files, evaluated by `_PyEval_EvalFrameDefault` (A09, A17) | No bytecode format is part of the language | PyPy compiles hot loops with a tracing JIT; GraalPy runs on the GraalVM Truffle framework; MicroPython has its own compact bytecode |
+| C extensions use the CPython C API and ABI tag `cp312` (A10, F5) | Nothing about native extensions | PyPy and GraalPy emulate much of the C API and need wheels built for their own tags (`pp…`, `graalpy…`); MicroPython has its own native-module interface |
+| One GIL per interpreter in the default build (A22) | Nothing about threads and parallelism | PyPy also has a GIL; CPython 3.13+ offers a separate free-threaded build |
+
+`sys.implementation.name` (`cpython` in every record here) and the `implementation_name` marker (deep_dependencies) are how code and installers tell these apart.

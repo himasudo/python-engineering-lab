@@ -2,7 +2,7 @@
 
 11 December 2026, Asia/Kolkata. This report supersedes the first implementation's report, retained under reports/v1/. It describes the original supplementary Python Engineering Lab, not the paid course or learner mastery.
 
-The initial module now has five deep-reader modules covering Parts A–H, 81 navigable sections, approximately 42,000 words of deep material, 34 source walkthroughs with 204 verified locations, and 231 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
+The initial module now has five deep-reader modules covering Parts A–H, 86 navigable sections, approximately 44,600 words of deep material, 35 source walkthroughs with 211 verified locations, and 238 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
 
 [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) maps 162 technical bullets/integration requirements to explanatory modules and retained experiment collections. Each cited collection specifies the exact variant and runtime measured.
 
@@ -26,6 +26,9 @@ The initial module now has five deep-reader modules covering Parts A–H, 81 nav
 | G: pins/requirements/locks/hashes/cache/offline/target scope and pip-vs-uv | Intent versus plan versus artifact/environment explained with controlled changes | 32 actual pip/uv commands and 14 assertions; clean hash install, tamper rejection, missing offline wheel, pip/uv pylocks, uv project lock/compile/sync; actual Simple-index request/cache passes | No popularity, universal performance, public-index/yanked or cross-platform execution claims. |
 | H: original integrated src package, types/tests/runtime/dev/CLI/data and complete lifecycle | Eight integrated sections connect state owners, actual cases, source walks, failure diagnosis and independent transfer tasks | Full source, fixture artifacts, clean target tests/CLI/resource checks, filesystem changes and deliberate failures; full lifecycle re-run on Ubuntu python3.12 with pip 24.0 (`evidence/lifecycle-python312/`, 23 commands, ASSISTANT_RUN). Added: the execution explorer's install traces show recorded hook children, outputs and module origins (`hook-exchange.json`, `pip24-install`); repeated wheel builds compared member by member (`wheel-reproducibility.json`) | The learner's Note Store and course assignments are not implemented or accepted by this companion. |
 
+
+Milestone 8 added `evidence/gap-probes.json` (29 measured probes) across A to G; the requirement matrix lists it per part. A12 gained the thread-state walk and measured ids, A21 a documentation-only comparison (no other implementation could be run here). See CHANGELOG.md for the bullets each probe covers.
+
 ## Interaction coverage
 
 | Interaction | Current implementation |
@@ -36,9 +39,9 @@ The initial module now has five deep-reader modules covering Parts A–H, 81 nav
 | Pyproject explorer | Real tomllib parsing plus real setuptools 84.2.1 discovery on five fixed trees (src layout, flat layout, ambiguous flat layout, single module, missing `__init__.py`), with an optional real wheel build; settings that would import project code are dropped. Transfer into bounded actual build/install experiments. |
 | Dependency explorer | Editable real-version candidate metadata, requirements/constraints/target fields, explicit prerelease policy, active directed graph and reversible decision log; actual pip/uv evidence linked. |
 | Wheel explorer | Actual regular, editable and native artifact records, metadata/member hashes, binary identification; installed additions separately retained. |
-| Source explorer | 34 sequential walkthroughs, 204 exact symbol locations, full retained files and hashes; 231 excerpt catalog entries. |
+| Source explorer | 35 sequential walkthroughs, 211 exact symbol locations, full retained files and hashes; 238 excerpt catalog entries. |
 | Failure laboratory | 15 prediction/reveal entries (12 original plus PEP 668, disabled ensurepip, Debian uninstall). 11 show their recorded runs (command, exit status, output) with provenance: inherited capture or ASSISTANT_RUN on Ubuntu python3.12. 4 remain unverified recipes. |
-| Navigation/usability | Deep content split into 81 sections, searchable sidebar, semantic rendered tables/headings/code, light/dark themes, responsive CSS, copy controls and focus/skip behavior. |
+| Navigation/usability | Deep content split into 86 sections, searchable sidebar, semantic rendered tables/headings/code, light/dark themes, responsive CSS, copy controls and focus/skip behavior. |
 
 ## Verification scope
 

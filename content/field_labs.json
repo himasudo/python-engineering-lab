@@ -30,7 +30,13 @@
       "Build context versions",
       "Earliest exception"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/hook-exchange.json",
+        "record": "pip24-wheel-no-build-system"
+      }
+    ]
   },
   {
     "field": "build-system.backend-path",
@@ -64,7 +70,8 @@
       "Wheel filename",
       "Module origin"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
   },
   {
     "field": "project.version",
@@ -81,7 +88,13 @@
       "Final METADATA",
       "Installed metadata version"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/gap-probes.json",
+        "record": "omit-version"
+      }
+    ]
   },
   {
     "field": "project.description",
@@ -97,7 +110,8 @@
       "METADATA Summary",
       "Unchanged import files"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
   },
   {
     "field": "project.readme",
@@ -148,7 +162,8 @@
       "Installed versions",
       "pip check"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case shows this field as built into METADATA from the unchanged specimen. The controlled change itself is not recorded."
   },
   {
     "field": "project.optional-dependencies",
@@ -193,13 +208,14 @@
     "malformed": "Malformed reference may fail configuration; absent callable can fail at invocation.",
     "controlled_change": "Change the fixed specimen console-script mapping then reinstall.",
     "expected_observation": "Entry-point metadata and wrapper regeneration have install-time lifetime.",
-    "workbench_case": "metadata-static",
+    "workbench_case": "entry-points",
     "verify": [
       "entry_points.txt",
       "Installed script bytes",
       "CLI exit status"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
   },
   {
     "field": "project.gui-scripts",
@@ -210,12 +226,13 @@
     "malformed": "Reference and platform-specific launcher errors.",
     "controlled_change": "Inspect a supported GUI-script entry-point declaration as metadata.",
     "expected_observation": "Group differs from console_scripts; actual launcher behavior needs target-OS evidence.",
-    "workbench_case": "metadata-static",
+    "workbench_case": "entry-points",
     "verify": [
       "gui_scripts metadata",
       "Platform limitation"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
   },
   {
     "field": "project.entry-points",
@@ -226,12 +243,13 @@
     "malformed": "Reserved-group conflict or unsupported nested-table structure.",
     "controlled_change": "Declare one fixed plugin group and object reference.",
     "expected_observation": "Metadata discovery is separate from loading/importing the target object.",
-    "workbench_case": "metadata-static",
+    "workbench_case": "entry-points",
     "verify": [
       "entry-point group/value",
       "Controlled load result if executed"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "case_shows": "The linked case adds [project.gui-scripts] and a lab.inspectors entry-point group to the specimen, installs the wheel and records entry_points.txt and the generated console wrapper. It does not record a changed mapping."
   },
   {
     "field": "tool.setuptools.package-dir",
@@ -282,7 +300,17 @@
       "Backend result",
       "Wheel members/import"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/workbench/wrong-root.json",
+        "record": "build wheel"
+      },
+      {
+        "file": "evidence/gap-probes.json",
+        "record": "discovery-empty-root"
+      }
+    ]
   },
   {
     "field": "tool.setuptools.packages.find.include",
@@ -410,13 +438,24 @@
     "malformed": "Unknown option or invalid value can warn/fail by tool/version.",
     "controlled_change": "Change testpaths in a disposable specimen and compare collection.",
     "expected_observation": "Collection changes only when pytest is invoked; no wheel installation happens from config alone.",
-    "workbench_case": "metadata-static",
+    "workbench_case": null,
     "verify": [
       "Actual pytest command/version if executed",
       "Collection count",
       "Module origin"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "pytest consumes testpaths and addopts"
+      },
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "pytest no matching configured testpaths"
+      }
+    ],
+    "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
   },
   {
     "field": "tool.mypy",
@@ -427,13 +466,28 @@
     "malformed": "Unknown option/type/config-selection issue.",
     "controlled_change": "Compare strict check invocation and deliberate typed-error probe in disposable code.",
     "expected_observation": "Checker diagnostics change; runtime Python does not begin enforcing annotations.",
-    "workbench_case": "metadata-static",
+    "workbench_case": null,
     "verify": [
       "Actual mypy command/version if executed",
       "Exit code",
       "Runtime/static distinction"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "mypy consumes strict configuration"
+      },
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "mypy changed config changes diagnosis"
+      },
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "CPython does not enforce mypy/Ruff settings"
+      }
+    ],
+    "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
   },
   {
     "field": "tool.ruff",
@@ -444,13 +498,28 @@
     "malformed": "Unsupported key under tool version can fail config.",
     "controlled_change": "Change one recognized lint selection under recorded version.",
     "expected_observation": "Only invoked tool behavior changes; backend need not use this table.",
-    "workbench_case": "metadata-static",
+    "workbench_case": null,
     "verify": [
       "Ruff version/config selection if executed",
       "Diagnostics",
       "Wheel unchanged unless source edited"
     ],
-    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results.",
+    "measured": [
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "Ruff consumes selected rule"
+      },
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "Ruff changed config changes diagnosis"
+      },
+      {
+        "file": "evidence/packaging-matrix.json",
+        "record": "CPython does not enforce mypy/Ruff settings"
+      }
+    ],
+    "case_shows": "No workbench case runs this tool. The linked records in evidence/packaging-matrix.json run it with the configuration in experiments/packaging_matrix.py."
   },
   {
     "field": "dependency-groups",

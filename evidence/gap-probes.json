@@ -1,0 +1,1100 @@
+{
+  "schema": 1,
+  "experiment": "gap-probes",
+  "evidence": "Measured execution, ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T12:13:55Z",
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "limits": [
+    "Each probe measures one variant named in its note; it is not a survey of every configuration.",
+    "uv is the version in record uv-version, which differs from the uv used for the committed lock files (see dependencies-deep.json).",
+    "public-pypi-download needs network access; with --offline it is skipped.",
+    "Temporary paths are written as <tmp> and the checkout as <lab>; they no longer exist."
+  ],
+  "records": [
+    {
+      "id": "import-cwd-inside",
+      "bullets": [
+        "B21"
+      ],
+      "note": "-c: sys.path[0] is the empty string, so the working directory is searched",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "import sys; print(\"sys.path[0] =\", repr(sys.path[0])); import helper; print(\"helper from\", helper.__file__)"
+      ],
+      "cwd": "<tmp>/proj",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "sys_path_0": "''",
+        "helper_found": true
+      },
+      "stdout": "sys.path[0] = ''\nhelper from <tmp>/proj/helper.py\n",
+      "stderr": "",
+      "observations": {
+        "sys_path_0": "''",
+        "helper_found": true,
+        "error": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "import-cwd-outside",
+      "bullets": [
+        "B21"
+      ],
+      "note": "same command one directory up",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "import sys; print(\"sys.path[0] =\", repr(sys.path[0])); import helper; print(\"helper from\", helper.__file__)"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "helper_found": false,
+        "error": "ModuleNotFoundError: No module named 'helper'"
+      },
+      "stdout": "sys.path[0] = ''\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'helper'\n",
+      "observations": {
+        "sys_path_0": "''",
+        "helper_found": false,
+        "error": "ModuleNotFoundError: No module named 'helper'"
+      },
+      "passed": true
+    },
+    {
+      "id": "import-script-outside",
+      "bullets": [
+        "B21"
+      ],
+      "note": "a script: sys.path[0] is the script's directory, wherever the cwd is",
+      "command": [
+        "/usr/bin/python3.12",
+        "proj/app.py"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "sys_path_0": "'<tmp>/proj'",
+        "helper_found": true
+      },
+      "stdout": "sys.path[0] = '<tmp>/proj'\nhelper from <tmp>/proj/helper.py\n",
+      "stderr": "",
+      "observations": {
+        "sys_path_0": "'<tmp>/proj'",
+        "helper_found": true,
+        "error": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "import-m-outside",
+      "bullets": [
+        "B21"
+      ],
+      "note": "-m: sys.path[0] is the cwd, so app is not found",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "app"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "error": "/usr/bin/python3.12: No module named app"
+      },
+      "stdout": "",
+      "stderr": "/usr/bin/python3.12: No module named app\n",
+      "observations": {
+        "sys_path_0": null,
+        "helper_found": false,
+        "error": "/usr/bin/python3.12: No module named app"
+      },
+      "passed": true
+    },
+    {
+      "id": "import-m-inside",
+      "bullets": [
+        "B21"
+      ],
+      "note": "-m from the project directory; sys.path[0] is the absolute cwd",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "app"
+      ],
+      "cwd": "<tmp>/proj",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "sys_path_0": "'<tmp>/proj'",
+        "helper_found": true
+      },
+      "stdout": "sys.path[0] = '<tmp>/proj'\nhelper from <tmp>/proj/helper.py\n",
+      "stderr": "",
+      "observations": {
+        "sys_path_0": "'<tmp>/proj'",
+        "helper_found": true,
+        "error": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "shell-exec",
+      "bullets": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "note": "strace adds a ptrace stop per call; no timings are recorded",
+      "command": [
+        "strace",
+        "-f",
+        "-qq",
+        "-e",
+        "trace=execve,clone,clone3,vfork,newfstatat",
+        "-o",
+        "<tmp>/shell.strace",
+        "bash",
+        "-c",
+        "python3.12 script.py; true"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PATH": "/nonexistent:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "nonexistent_dir_tried_first": true,
+        "clone_then_execve": true
+      },
+      "stdout": "script ran\n",
+      "stderr": "",
+      "trace_excerpt": [
+        "28025 execve(\"/usr/bin/bash\", [\"bash\", \"-c\", \"python3.12 script.py; true\"], 0x7fffc9b8d7d0 /* 198 vars */) = 0",
+        "28025 newfstatat(AT_FDCWD, \"/nonexistent/python3.12\", 0x7ffeeffc9fa0, 0) = -1 ENOENT (No such file or directory)",
+        "28025 newfstatat(AT_FDCWD, \"/usr/bin/python3.12\", {st_mode=S_IFREG|0755, st_size=8025024, ...}, 0) = 0",
+        "28025 newfstatat(AT_FDCWD, \"/usr/bin/python3.12\", {st_mode=S_IFREG|0755, st_size=8025024, ...}, 0) = 0",
+        "28025 newfstatat(AT_FDCWD, \"/usr/bin/python3.12\", {st_mode=S_IFREG|0755, st_size=8025024, ...}, 0) = 0",
+        "28025 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x7fd8df61fa10) = 28026",
+        "28026 execve(\"/usr/bin/python3.12\", [\"python3.12\", \"script.py\"], 0x55ad71e77920 /* 198 vars */) = 0",
+        "28026 newfstatat(AT_FDCWD, \"/nonexistent/python3.12\", 0x7ffca35eba20, 0) = -1 ENOENT (No such file or directory)",
+        "28026 newfstatat(AT_FDCWD, \"/usr/bin/python3.12\", {st_mode=S_IFREG|0755, st_size=8025024, ...}, 0) = 0",
+        "28026 newfstatat(AT_FDCWD, \"/usr/bin/lib/python3.12/os.py\", 0x7ffca35eb840, 0) = -1 ENOENT (No such file or directory)",
+        "28026 newfstatat(AT_FDCWD, \"/usr/bin/lib/python3.12/os.pyc\", 0x7ffca35eb840, 0) = -1 ENOENT (No such file or directory)",
+        "28026 newfstatat(AT_FDCWD, \"/usr/lib/python3.12/os.py\", {st_mode=S_IFREG|0644, st_size=39786, ...}, 0) = 0",
+        "28026 newfstatat(AT_FDCWD, \"/usr/bin/lib/python3.12/lib-dynload\", 0x7ffca35eb840, 0) = -1 ENOENT (No such file or directory)",
+        "28026 newfstatat(AT_FDCWD, \"/usr/lib/python3.12/lib-dynload\", {st_mode=S_IFDIR|0755, st_size=12288, ...}, 0) = 0"
+      ],
+      "observations": {
+        "nonexistent_dir_tried_first": true,
+        "clone_then_execve": true
+      },
+      "passed": true
+    },
+    {
+      "id": "process-maps",
+      "bullets": [
+        "A07",
+        "A08"
+      ],
+      "note": "addresses vary per run (ASLR); region names and permissions are the observation",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "\nimport ctypes, json, sys\ndef regions():\n    out = []\n    for line in open('/proc/self/maps'):\n        parts = line.split(maxsplit=5)\n        lo, hi = (int(x, 16) for x in parts[0].split('-'))\n        out.append((lo, hi, parts[1], parts[5].strip() if len(parts) > 5 else ''))\n    return out\nsmall = object(); big = bytearray(8 * 1024 * 1024); local = ctypes.c_int(7)\nstack = int(open('/proc/self/stat').read().rsplit(')', 1)[1].split()[25])\nprobes = {'small object id()': id(small), '8 MiB bytearray buffer': ctypes.addressof((ctypes.c_char * 1).from_buffer(big)),\n          'PyNumber_Add (C function)': ctypes.cast(ctypes.pythonapi.PyNumber_Add, ctypes.c_void_p).value,\n          'libc printf': ctypes.cast(ctypes.CDLL(None).printf, ctypes.c_void_p).value, 'start of the main stack (/proc/self/stat)': stack}\nmaps = regions()\ndef where(addr):\n    for lo, hi, perm, name in maps:\n        if lo <= addr < hi: return {'perm': perm, 'name': name or '(anonymous)', 'size_kib': (hi - lo) // 1024}\nsummary = {}\nfor lo, hi, perm, name in maps:\n    key = name if name.startswith('[') or not name else name.rsplit('/', 1)[-1]\n    key = key or '(anonymous)'\n    s = summary.setdefault(key, {'mappings': 0, 'kib': 0, 'perms': set()}); s['mappings'] += 1; s['kib'] += (hi - lo) // 1024; s['perms'].add(perm)\nprint(json.dumps({'executable': sys.executable, 'mapping_count': len(maps), 'probes': {k: where(v) for k, v in probes.items()},\n                  'by_name': {k: {**v, 'perms': sorted(v['perms'])} for k, v in sorted(summary.items())}}, indent=1))\n"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "function_is_executable": true,
+        "stack_named": true
+      },
+      "stdout": "{\n \"executable\": \"/usr/bin/python3.12\",\n \"mapping_count\": 61,\n \"probes\": {\n  \"small object id()\": {\n   \"perm\": \"rw-p\",\n   \"name\": \"(anonymous)\",\n   \"size_kib\": 1416\n  },\n  \"8 MiB bytearray buffer\": {\n   \"perm\": \"rw-p\",\n   \"name\": \"(anonymous)\",\n   \"size_kib\": 8196\n  },\n  \"PyNumber_Add (C function)\": {\n   \"perm\": \"r-xp\",\n   \"name\": \"/usr/bin/python3.12\",\n   \"size_kib\": 2960\n  },\n  \"libc printf\": {\n   \"perm\": \"r-xp\",\n   \"name\": \"/usr/lib/x86_64-linux-gnu/libc.so.6\",\n   \"size_kib\": 1572\n  },\n  \"start of the main stack (/proc/self/stat)\": {\n   \"perm\": \"rw-p\",\n   \"name\": \"[stack]\",\n   \"size_kib\": 160\n  }\n },\n \"by_name\": {\n  \"(anonymous)\": {\n   \"mappings\": 8,\n   \"kib\": 10736,\n   \"perms\": [\n    \"rw-p\"\n   ]\n  },\n  \"LC_CTYPE\": {\n   \"mappings\": 1,\n   \"kib\": 356,\n   \"perms\": [\n    \"r--p\"\n   ]\n  },\n  \"[heap]\": {\n   \"mappings\": 1,\n   \"kib\": 1480,\n   \"perms\": [\n    \"rw-p\"\n   ]\n  },\n  \"[stack]\": {\n   \"mappings\": 1,\n   \"kib\": 160,\n   \"perms\": [\n    \"rw-p\"\n   ]\n  },\n  \"[vdso]\": {\n   \"mappings\": 1,\n   \"kib\": 8,\n   \"perms\": [\n    \"r-xp\"\n   ]\n  },\n  \"[vsyscall]\": {\n   \"mappings\": 1,\n   \"kib\": 4,\n   \"perms\": [\n    \"--xp\"\n   ]\n  },\n  \"[vvar]\": {\n   \"mappings\": 1,\n   \"kib\": 16,\n   \"perms\": [\n    \"r--p\"\n   ]\n  },\n  \"[vvar_vclock]\": {\n   \"mappings\": 1,\n   \"kib\": 8,\n   \"perms\": [\n    \"r--p\"\n   ]\n  },\n  \"_ctypes.cpython-312-x86_64-linux-gnu.so\": {\n   \"mappings\": 5,\n   \"kib\": 140,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"_json.cpython-312-x86_64-linux-gnu.so\": {\n   \"mappings\": 5,\n   \"kib\": 52,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"gconv-modules.cache\": {\n   \"mappings\": 1,\n   \"kib\": 28,\n   \"perms\": [\n    \"r--s\"\n   ]\n  },\n  \"ld-linux-x86-64.so.2\": {\n   \"mappings\": 5,\n   \"kib\": 232,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"libc.so.6\": {\n   \"mappings\": 5,\n   \"kib\": 2072,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"libexpat.so.1.9.1\": {\n   \"mappings\": 5,\n   \"kib\": 188,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"libffi.so.8.1.4\": {\n   \"mappings\": 5,\n   \"kib\": 48,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"libm.so.6\": {\n   \"mappings\": 5,\n   \"kib\": 932,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"libz.so.1.3\": {\n   \"mappings\": 5,\n   \"kib\": 112,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  },\n  \"python3.12\": {\n   \"mappings\": 5,\n   \"kib\": 7840,\n   \"perms\": [\n    \"r--p\",\n    \"r-xp\",\n    \"rw-p\"\n   ]\n  }\n }\n}\n",
+      "stderr": "",
+      "observations": {
+        "small_object_in": "(anonymous)",
+        "large_buffer_in": "(anonymous)",
+        "c_function_in": "/usr/bin/python3.12",
+        "libc_in": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "stack_in": "[stack]",
+        "function_is_executable": true,
+        "stack_named": true
+      },
+      "passed": true
+    },
+    {
+      "id": "disassemble-number-add",
+      "bullets": [
+        "A10"
+      ],
+      "note": "release binary, dynamic symbol table only; no debug info",
+      "command": [
+        "gdb",
+        "-batch",
+        "-ex",
+        "disassemble /r PyNumber_Add",
+        "/usr/bin/python3.12"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "loads_ob_type_at_offset_8": true
+      },
+      "stdout": "1f 80 00 00 00 00\tnopl   0x0(%rax)\n   0x000000000053be88 <+312>:\t48 8b 05 01 57 50 00\tmov    0x505701(%rip),%rax        # 0xa41590 <_Py_NotImplementedStruct>\n   0x000000000053be8f <+319>:\t85 c0              \ttest   %eax,%eax\n   0x000000000053be91 <+321>:\t79 5f              \tjns    0x53bef2 <PyNumber_Add+418>\n   0x000000000053be93 <+323>:\t89 c2              \tmov    %eax,%edx\n   0x000000000053be95 <+325>:\t85 d2              \ttest   %edx,%edx\n   0x000000000053be97 <+327>:\t0f 89 8d d6 ef ff  \tjns    0x43952a <PyNumber_Add.cold>\n   0x000000000053be9d <+333>:\t48 8b 73 08        \tmov    0x8(%rbx),%rsi\n   0x000000000053bea1 <+337>:\teb bc              \tjmp    0x53be5f <PyNumber_Add+271>\n   0x000000000053bea3 <+339>:\t4c 89 e6           \tmov    %r12,%rsi\n   0x000000000053bea6 <+342>:\t48 89 df           \tmov    %rbx,%rdi\n   0x000000000053bea9 <+345>:\t41 ff d6           \tcall   *%r14\n   0x000000000053beac <+348>:\t48 3d 90 15 a4 00  \tcmp    $0xa41590,%rax\n   0x000000000053beb2 <+354>:\t0f 85 e9 fe ff ff  \tjne    0x53bda1 <PyNumber_Add+81>\n   0x000000000053beb8 <+360>:\te9 e1 d6 ef ff     \tjmp    0x43959e <PyNumber_Add-1058738>\n   0x000000000053bebd <+365>:\t48 8b 05 cc 56 50 00\tmov    0x5056cc(%rip),%rax        # 0xa41590 <_Py_NotImplementedStruct>\n   0x000000000053bec4 <+372>:\teb cd              \tjmp    0x53be93 <PyNumber_Add+323>\n   0x000000000053bec6 <+374>:\t49 8b 44 24 08     \tmov    0x8(%r12),%rax\n   0x000000000053becb <+379>:\t48 8b 4e 18        \tmov    0x18(%rsi),%rcx\n   0x000000000053becf <+383>:\tba 43 59 71 00     \tmov    $0x715943,%edx\n   0x000000000053bed4 <+388>:\tbe 28 98 71 00     \tmov    $0x719828,%esi\n   0x000000000053bed9 <+393>:\t48 8b 3d 20 c3 4f 00\tmov    0x4fc320(%rip),%rdi        # 0xa38200 <PyExc_TypeError>\n   0x000000000053bee0 <+400>:\t4c 8b 40 18        \tmov    0x18(%rax),%r8\n   0x000000000053bee4 <+404>:\t31 c0              \txor    %eax,%eax\n   0x000000000053bee6 <+406>:\te8 e5 56 0b 00     \tcall   0x5f15d0 <PyErr_Format>\n   0x000000000053beeb <+411>:\t31 c0              \txor    %eax,%eax\n   0x000000000053beed <+413>:\te9 af fe ff ff     \tjmp    0x53bda1 <PyNumber_Add+81>\n   0x000000000053bef2 <+418>:\te9 49 d6 ef ff     \tjmp    0x439540 <PyNumber_Add-1058832>\n   0x000000000053bef7 <+423>:\te9 2e d6 ef ff     \tjmp    0x43952a <PyNumber_Add.cold>\nAddress range 0x43952a to 0x4395e8:\n   0x000000000043952a <-1058854>:\t48 83 e8 01        \tsub    $0x1,%rax\n   0x000000000043952e <-1058850>:\t48 89 05 5b 80 60 00\tmov    %rax,0x60805b(%rip)        # 0xa41590 <_Py_NotImplementedStruct>\n   0x0000000000439535 <-1058843>:\t74 1b              \tje     0x439552 <PyNumber_Add-1058814>\n   0x0000000000439537 <-1058841>:\t48 8b 73 08        \tmov    0x8(%rbx),%rsi\n   0x000000000043953b <-1058837>:\te9 1f 29 10 00     \tjmp    0x53be5f <PyNumber_Add+271>\n   0x0000000000439540 <-1058832>:\t48 83 e8 01        \tsub    $0x1,%rax\n   0x0000000000439544 <-1058828>:\t48 89 05 45 80 60 00\tmov    %rax,0x608045(%rip)        # 0xa41590 <_Py_NotImplementedStruct>\n   0x000000000043954b <-1058821>:\t74 18              \tje     0x439565 <PyNumber_Add-1058795>\n   0x000000000043954d <-1058819>:\te9 41 29 10 00     \tjmp    0x53be93 <PyNumber_Add+323>\n   0x0000000000439552 <-1058814>:\tbf 90 15 a4 00     \tmov    $0xa41590,%edi\n   0x0000000000439557 <-1058809>:\te8 a4 a9 14 00     \tcall   0x583f00 <_Py_Dealloc>\n   0x000000000043955c <-1058804>:\t48 8b 73 08        \tmov    0x8(%rbx),%rsi\n   0x0000000000439560 <-1058800>:\te9 fa 28 10 00     \tjmp    0x53be5f <PyNumber_Add+271>\n   0x0000000000439565 <-1058795>:\t45 31 f6           \txor    %r14d,%r14d\n   0x0000000000439568 <-1058792>:\tbf 90 15 a4 00     \tmov    $0xa41590,%edi\n   0x000000000043956d <-1058787>:\te8 8e a9 14 00     \tcall   0x583f00 <_Py_Dealloc>\n   0x0000000000439572 <-1058782>:\te9 81 28 10 00     \tjmp    0x53bdf8 <PyNumber_Add+168>\n   0x0000000000439577 <-1058777>:\t48 83 e8 01        \tsub    $0x1,%rax\n   0x000000000043957b <-1058773>:\t48 89 05 0e 80 60 00\tmov    %rax,0x60800e(%rip)        # 0xa41590 <_Py_NotImplementedStruct>\n   0x0000000000439582 <-1058766>:\t0f 85 70 28 10 00  \tjne    0x53bdf8 <PyNumber_Add+168>\n   0x0000000000439588 <-1058760>:\teb de              \tjmp    0x439568 <PyNumber_Add-1058792>\n   0x000000000043958a <-1058758>:\t48 83 e8 01        \tsub    $0x1,%rax\n   0x000000000043958e <-1058754>:\t48 89 05 fb 7f 60 00\tmov    %rax,0x607ffb(%rip)        # 0xa41590 <_Py_NotImplementedStruct>\n   0x0000000000439595 <-1058747>:\t74 39              \tje     0x4395d0 <PyNumber_Add-1058688>\n   0x0000000000439597 <-1058745>:\t89 c2              \tmov    %eax,%edx\n   0x0000000000439599 <-1058743>:\te9 f7 28 10 00     \tjmp    0x53be95 <PyNumber_Add+325>\n   0x000000000043959e <-1058738>:\t48 8b 05 eb 7f 60 00\tmov    0x607feb(%rip),%rax        # 0xa41590 <_Py_NotImplementedStruct>\n   0x00000000004395a5 <-1058731>:\t85 c0              \ttest   %eax,%eax\n   0x00000000004395a7 <-1058729>:\t0f 88 df 27 10 00  \tjs     0x53bd8c <PyNumber_Add+60>\n   0x00000000004395ad <-1058723>:\t48 83 e8 01        \tsub    $0x1,%rax\n   0x00000000004395b1 <-1058719>:\t48 89 05 d8 7f 60 00\tmov    %rax,0x607fd8(%rip)        # 0xa41590 <_Py_NotImplementedStruct>\n   0x00000000004395b8 <-1058712>:\t0f 85 ce 27 10 00  \tjne    0x53bd8c <PyNumber_Add+60>\n   0x00000000004395be <-1058706>:\tbf 90 15 a4 00     \tmov    $0xa41590,%edi\n   0x00000000004395c3 <-1058701>:\t45 31 f6           \txor    %r14d,%r14d\n   0x00000000004395c6 <-1058698>:\te8 35 a9 14 00     \tcall   0x583f00 <_Py_Dealloc>\n   0x00000000004395cb <-1058693>:\te9 08 28 10 00     \tjmp    0x53bdd8 <PyNumber_Add+136>\n   0x00000000004395d0 <-1058688>:\tbf 90 15 a4 00     \tmov    $0xa41590,%edi\n   0x00000000004395d5 <-1058683>:\te8 26 a9 14 00     \tcall   0x583f00 <_Py_Dealloc>\n   0x00000000004395da <-1058678>:\t48 8b 05 af 7f 60 00\tmov    0x607faf(%rip),%rax        # 0xa41590 <_Py_NotImplementedStruct>\n   0x00000000004395e1 <-1058671>:\t89 c2              \tmov    %eax,%edx\n   0x00000000004395e3 <-1058669>:\te9 ad 28 10 00     \tjmp    0x53be95 <PyNumber_Add+325>\nEnd of assembler dump.\n",
+      "stderr": "",
+      "first_instructions": [
+        "   0x000000000053bd50 <+0>:\tf3 0f 1e fa        \tendbr64",
+        "   0x000000000053bd54 <+4>:\t55                 \tpush   %rbp",
+        "   0x000000000053bd55 <+5>:\t48 89 e5           \tmov    %rsp,%rbp",
+        "   0x000000000053bd58 <+8>:\t41 56              \tpush   %r14",
+        "   0x000000000053bd5a <+10>:\t41 55              \tpush   %r13",
+        "   0x000000000053bd5c <+12>:\t41 54              \tpush   %r12",
+        "   0x000000000053bd5e <+14>:\t49 89 f4           \tmov    %rsi,%r12",
+        "   0x000000000053bd61 <+17>:\t53                 \tpush   %rbx",
+        "   0x000000000053bd62 <+18>:\t48 8b 77 08        \tmov    0x8(%rdi),%rsi",
+        "   0x000000000053bd66 <+22>:\t48 89 fb           \tmov    %rdi,%rbx",
+        "   0x000000000053bd69 <+25>:\t49 8b 7c 24 08     \tmov    0x8(%r12),%rdi",
+        "   0x000000000053bd6e <+30>:\t48 8b 46 60        \tmov    0x60(%rsi),%rax",
+        "   0x000000000053bd72 <+34>:\t48 85 c0           \ttest   %rax,%rax",
+        "   0x000000000053bd75 <+37>:\t0f 84 b5 00 00 00  \tje     0x53be30 <PyNumber_Add+224>",
+        "   0x000000000053bd7b <+43>:\t4c 8b 28           \tmov    (%rax),%r13",
+        "   0x000000000053bd7e <+46>:\t48 39 fe           \tcmp    %rdi,%rsi",
+        "   0x000000000053bd81 <+49>:\t75 2d              \tjne    0x53bdb0 <PyNumber_Add+96>",
+        "   0x000000000053bd83 <+51>:\t4d 85 ed           \ttest   %r13,%r13",
+        "   0x000000000053bd86 <+54>:\t0f 84 c4 00 00 00  \tje     0x53be50 <PyNumber_Add+256>",
+        "   0x000000000053bd8c <+60>:\t4c 89 e6           \tmov    %r12,%rsi",
+        "   0x000000000053bd8f <+63>:\t48 89 df           \tmov    %rbx,%rdi",
+        "   0x000000000053bd92 <+66>:\t41 ff d5           \tcall   *%r13",
+        "   0x000000000053bd95 <+69>:\t48 3d 90 15 a4 00  \tcmp    $0xa41590,%rax",
+        "   0x000000000053bd9b <+75>:\t0f 84 e7 00 00 00  \tje     0x53be88 <PyNumber_Add+312>"
+      ],
+      "observations": {
+        "instruction_count": 161,
+        "loads_ob_type_at_offset_8": true
+      },
+      "passed": true
+    },
+    {
+      "id": "thread-states",
+      "bullets": [
+        "A12"
+      ],
+      "note": "three threads one after another, then one subinterpreter created and destroyed; ids from PyThreadState_GetID and PyInterpreterState_GetID",
+      "command": [
+        "/usr/bin/python3.12",
+        "-c",
+        "import ctypes, json, os, sys, threading\napi = ctypes.pythonapi\napi.PyThreadState_Get.restype = ctypes.c_void_p\napi.PyThreadState_GetID.argtypes = [ctypes.c_void_p]; api.PyThreadState_GetID.restype = ctypes.c_uint64\napi.PyThreadState_GetInterpreter.argtypes = [ctypes.c_void_p]; api.PyThreadState_GetInterpreter.restype = ctypes.c_void_p\napi.PyInterpreterState_GetID.argtypes = [ctypes.c_void_p]; api.PyInterpreterState_GetID.restype = ctypes.c_int64\napi.PyInterpreterState_Main.restype = ctypes.c_void_p\ndef me():\n    ts = api.PyThreadState_Get(); interp = api.PyThreadState_GetInterpreter(ts)\n    return {'tstate_id': api.PyThreadState_GetID(ts), 'interp_id': api.PyInterpreterState_GetID(interp),\n            'interp_is_main': interp == api.PyInterpreterState_Main(), 'get_ident': threading.get_ident(),\n            'native_id': threading.get_native_id(), 'in_proc_task': str(threading.get_native_id()) in os.listdir('/proc/self/task')}\nrows = {'main': me()}\nfor name in ('worker-1', 'worker-2'):\n    t = threading.Thread(target=lambda n=name: rows.__setitem__(n, me())); t.start(); t.join()\nrows['recursion_limit'] = sys.getrecursionlimit(); rows['pid'] = os.getpid()\ntry:\n    import _xxsubinterpreters as sub\n    sid = sub.create(); rows['subinterpreter_id'] = int(sid); sub.destroy(sid)\nexcept Exception as e:\n    rows['subinterpreter_error'] = repr(e)\nprint(json.dumps(rows, indent=1))\n"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "main_tstate_id": 1,
+        "worker_tstate_ids": [
+          2,
+          3
+        ],
+        "one_interpreter": true,
+        "main_native_id_is_pid": true,
+        "native_ids_distinct": true,
+        "subinterpreter_id": 1
+      },
+      "stdout": "{\n \"main\": {\n  \"tstate_id\": 1,\n  \"interp_id\": 0,\n  \"interp_is_main\": true,\n  \"get_ident\": 139993256489088,\n  \"native_id\": 28034,\n  \"in_proc_task\": true\n },\n \"worker-1\": {\n  \"tstate_id\": 2,\n  \"interp_id\": 0,\n  \"interp_is_main\": true,\n  \"get_ident\": 139993250002624,\n  \"native_id\": 28035,\n  \"in_proc_task\": true\n },\n \"worker-2\": {\n  \"tstate_id\": 3,\n  \"interp_id\": 0,\n  \"interp_is_main\": true,\n  \"get_ident\": 139993250002624,\n  \"native_id\": 28036,\n  \"in_proc_task\": true\n },\n \"recursion_limit\": 1000,\n \"pid\": 28034,\n \"subinterpreter_id\": 1\n}\n",
+      "stderr": "",
+      "states": {
+        "main": {
+          "tstate_id": 1,
+          "interp_id": 0,
+          "interp_is_main": true,
+          "get_ident": 139993256489088,
+          "native_id": 28034,
+          "in_proc_task": true
+        },
+        "worker-1": {
+          "tstate_id": 2,
+          "interp_id": 0,
+          "interp_is_main": true,
+          "get_ident": 139993250002624,
+          "native_id": 28035,
+          "in_proc_task": true
+        },
+        "worker-2": {
+          "tstate_id": 3,
+          "interp_id": 0,
+          "interp_is_main": true,
+          "get_ident": 139993250002624,
+          "native_id": 28036,
+          "in_proc_task": true
+        },
+        "recursion_limit": 1000,
+        "pid": 28034,
+        "subinterpreter_id": 1
+      },
+      "observations": {
+        "main_tstate_id": 1,
+        "worker_tstate_ids": [
+          2,
+          3
+        ],
+        "one_interpreter": true,
+        "main_native_id_is_pid": true,
+        "native_ids_distinct": true,
+        "subinterpreter_id": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "sdist-only",
+      "bullets": [
+        "F22"
+      ],
+      "note": "only an sdist of trace-probe-lab is available",
+      "command": [
+        "<tmp>/t-sdist-only/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "<tmp>/only-sdist",
+        "--find-links",
+        "<tmp>/deps",
+        "trace-probe-lab"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "built_from_sdist": true,
+        "installed": true
+      },
+      "stdout": "Looking in links: <tmp>/only-sdist, <tmp>/deps\nProcessing ./only-sdist/trace_probe_lab-0.1.0.tar.gz\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nProcessing ./deps/packaging-26.4-py3-none-any.whl (from trace-probe-lab)\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=36ff6da4e19f7afcb07e9504e9e888b4fd5f61ff8d67cf4410ec6464364d10a6\n  Stored in directory: <pip-temp>/wheels/a9/1f/75/07a4f1423a4baf01a43a90a74bdff2d28dc3ccf2977c5b2961\nSuccessfully built trace-probe-lab\nInstalling collected packages: packaging, trace-probe-lab\nSuccessfully installed packaging-26.4 trace-probe-lab-0.1.0\n",
+      "stderr": "",
+      "observations": {
+        "built_from_sdist": true,
+        "installed": true
+      },
+      "passed": true
+    },
+    {
+      "id": "sdist-and-wheel",
+      "bullets": [
+        "F22"
+      ],
+      "note": "the sdist and the wheel are both available",
+      "command": [
+        "<tmp>/t-sdist-and-wheel/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "<tmp>/with-wheel",
+        "--find-links",
+        "<tmp>/deps",
+        "trace-probe-lab"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "built_from_sdist": false,
+        "installed": true
+      },
+      "stdout": "Looking in links: <tmp>/with-wheel, <tmp>/deps\nProcessing ./with-wheel/trace_probe_lab-0.1.0-py3-none-any.whl\nProcessing ./deps/packaging-26.4-py3-none-any.whl (from trace-probe-lab)\nInstalling collected packages: packaging, trace-probe-lab\nSuccessfully installed packaging-26.4 trace-probe-lab-0.1.0\n",
+      "stderr": "",
+      "observations": {
+        "built_from_sdist": false,
+        "installed": true
+      },
+      "passed": true
+    },
+    {
+      "id": "sdist-only-binary",
+      "bullets": [
+        "F22"
+      ],
+      "note": "only an sdist, and sdists are refused",
+      "command": [
+        "<tmp>/t-sdist-only-binary/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "<tmp>/only-sdist",
+        "--find-links",
+        "<tmp>/deps",
+        "--only-binary",
+        ":all:",
+        "trace-probe-lab"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "built_from_sdist": false,
+        "installed": false
+      },
+      "stdout": "Looking in links: <tmp>/only-sdist, <tmp>/deps\n",
+      "stderr": "ERROR: Could not find a version that satisfies the requirement trace-probe-lab (from versions: none)\nERROR: No matching distribution found for trace-probe-lab\n",
+      "observations": {
+        "built_from_sdist": false,
+        "installed": false
+      },
+      "passed": true
+    },
+    {
+      "id": "pip-config-debug",
+      "bullets": [
+        "F08"
+      ],
+      "note": "which files and environment variables pip reads, in order",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "config",
+        "debug"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PIP_CONFIG_FILE": "<tmp>/pip.conf"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {},
+      "stdout": "env_var:\n  PIP_CONFIG_FILE='<tmp>/pip.conf'\n  PIP_DISABLE_PIP_VERSION_CHECK='1'\n  PIP_NO_CACHE_DIR='1'\nenv:\n  <tmp>/pip.conf, exists: True\n    global.no-index: true\n    global.find-links: <lab>/artifacts/dependency-lab/wheelhouse\nglobal:\n  /etc/xdg/pip/pip.conf, exists: False\n  /etc/pip.conf, exists: False\nsite:\n  <tmp>/venv/pip.conf, exists: False\n",
+      "stderr": "",
+      "observations": {},
+      "passed": true
+    },
+    {
+      "id": "pip-config-file",
+      "bullets": [
+        "F08"
+      ],
+      "note": "find-links comes from the config file",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--quiet",
+        "--report",
+        "-",
+        "fde-app>=1"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PIP_CONFIG_FILE": "<tmp>/pip.conf"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "selected": [
+          "fde-app==2.0.0",
+          "fde-codec==3.2.0"
+        ]
+      },
+      "stdout": "{\n  \"version\": \"1\",\n  \"pip_version\": \"24.0\",\n  \"install\": [\n    {\n      \"download_info\": {\n        \"url\": \"file://<lab>/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\",\n        \"archive_info\": {\n          \"hash\": \"sha256=7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350\",\n          \"hashes\": {\n            \"sha256\": \"7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350\"\n          }\n        }\n      },\n      \"is_direct\": false,\n      \"is_yanked\": false,\n      \"requested\": true,\n      \"metadata\": {\n        \"metadata_version\": \"2.3\",\n        \"name\": \"fde-app\",\n        \"version\": \"2.0.0\",\n        \"summary\": \"Original synthetic fixture for dependency investigation\",\n        \"description\": \"Original generated teaching fixture.\\n\",\n        \"requires_dist\": [\n          \"fde-codec>=3,<4\"\n        ],\n        \"requires_python\": \">=3.10\"\n      }\n    },\n    {\n      \"download_info\": {\n        \"url\": \"file://<lab>/artifacts/dependency-lab/wheelhouse/fde_codec-3.2.0-py3-none-any.whl\",\n        \"archive_info\": {\n          \"hash\": \"sha256=3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79\",\n          \"hashes\": {\n            \"sha256\": \"3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79\"\n          }\n        }\n      },\n      \"is_direct\": false,\n      \"is_yanked\": false,\n      \"requested\": false,\n      \"metadata\": {\n        \"metadata_version\": \"2.3\",\n        \"name\": \"fde-codec\",\n        \"version\": \"3.2.0\",\n        \"summary\": \"Original synthetic fixture for dependency investigation\",\n        \"description\": \"Original generated teaching fixture.\\n\",\n        \"requires_python\": \">=3.10\"\n      }\n    }\n  ],\n  \"environment\": {\n    \"implementation_name\": \"cpython\",\n    \"implementation_version\": \"3.12.3\",\n    \"os_name\": \"posix\",\n    \"platform_machine\": \"x86_64\",\n    \"platform_release\": \"6.18.44-fc-v1523\",\n    \"platform_system\": \"Linux\",\n    \"platform_version\": \"#1 SMP PREEMPT_DYNAMIC @0\",\n    \"python_full_version\": \"3.12.3\",\n    \"platform_python_implementation\": \"CPython\",\n    \"python_version\": \"3.12\",\n    \"sys_platform\": \"linux\"\n  }\n}\n",
+      "stderr": "",
+      "observations": {
+        "selected": [
+          "fde-app==2.0.0",
+          "fde-codec==3.2.0"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "pip-config-env-overrides",
+      "bullets": [
+        "F08"
+      ],
+      "note": "PIP_FIND_LINKS points at an empty directory and replaces the file's value",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--dry-run",
+        "--quiet",
+        "--report",
+        "-",
+        "fde-app>=1"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PIP_CONFIG_FILE": "<tmp>/pip.conf",
+        "PIP_FIND_LINKS": "<tmp>/empty-links"
+      },
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {},
+      "stdout": "",
+      "stderr": "ERROR: Could not find a version that satisfies the requirement fde-app>=1 (from versions: none)\nERROR: No matching distribution found for fde-app>=1\n",
+      "observations": {},
+      "passed": true
+    },
+    {
+      "id": "pip-config-cli-overrides",
+      "bullets": [
+        "F08"
+      ],
+      "note": "the command-line option replaces the environment variable",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--find-links",
+        "<lab>/artifacts/dependency-lab/wheelhouse",
+        "--dry-run",
+        "--quiet",
+        "--report",
+        "-",
+        "fde-app>=1"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PIP_CONFIG_FILE": "<tmp>/pip.conf",
+        "PIP_FIND_LINKS": "<tmp>/empty-links"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "selected": [
+          "fde-app==2.0.0",
+          "fde-codec==3.2.0"
+        ]
+      },
+      "stdout": "{\n  \"version\": \"1\",\n  \"pip_version\": \"24.0\",\n  \"install\": [\n    {\n      \"download_info\": {\n        \"url\": \"file://<lab>/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\",\n        \"archive_info\": {\n          \"hash\": \"sha256=7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350\",\n          \"hashes\": {\n            \"sha256\": \"7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350\"\n          }\n        }\n      },\n      \"is_direct\": false,\n      \"is_yanked\": false,\n      \"requested\": true,\n      \"metadata\": {\n        \"metadata_version\": \"2.3\",\n        \"name\": \"fde-app\",\n        \"version\": \"2.0.0\",\n        \"summary\": \"Original synthetic fixture for dependency investigation\",\n        \"description\": \"Original generated teaching fixture.\\n\",\n        \"requires_dist\": [\n          \"fde-codec>=3,<4\"\n        ],\n        \"requires_python\": \">=3.10\"\n      }\n    },\n    {\n      \"download_info\": {\n        \"url\": \"file://<lab>/artifacts/dependency-lab/wheelhouse/fde_codec-3.2.0-py3-none-any.whl\",\n        \"archive_info\": {\n          \"hash\": \"sha256=3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79\",\n          \"hashes\": {\n            \"sha256\": \"3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79\"\n          }\n        }\n      },\n      \"is_direct\": false,\n      \"is_yanked\": false,\n      \"requested\": false,\n      \"metadata\": {\n        \"metadata_version\": \"2.3\",\n        \"name\": \"fde-codec\",\n        \"version\": \"3.2.0\",\n        \"summary\": \"Original synthetic fixture for dependency investigation\",\n        \"description\": \"Original generated teaching fixture.\\n\",\n        \"requires_python\": \">=3.10\"\n      }\n    }\n  ],\n  \"environment\": {\n    \"implementation_name\": \"cpython\",\n    \"implementation_version\": \"3.12.3\",\n    \"os_name\": \"posix\",\n    \"platform_machine\": \"x86_64\",\n    \"platform_release\": \"6.18.44-fc-v1523\",\n    \"platform_system\": \"Linux\",\n    \"platform_version\": \"#1 SMP PREEMPT_DYNAMIC @0\",\n    \"python_full_version\": \"3.12.3\",\n    \"platform_python_implementation\": \"CPython\",\n    \"python_version\": \"3.12\",\n    \"sys_platform\": \"linux\"\n  }\n}\n",
+      "stderr": "",
+      "observations": {
+        "selected": [
+          "fde-app==2.0.0",
+          "fde-codec==3.2.0"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "pip-start-script",
+      "bullets": [
+        "F06",
+        "C12"
+      ],
+      "note": "the console script the venv generated for pip",
+      "command": [
+        "<tmp>/venv/bin/pip",
+        "--version"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "shebang_is_venv_python": true
+      },
+      "stdout": "pip 24.0 from <tmp>/venv/lib/python3.12/site-packages/pip (python 3.12)\n",
+      "stderr": "",
+      "bin_pip": "#!<tmp>/venv/bin/python3.12\n# -*- coding: utf-8 -*-\nimport re\nimport sys\nfrom pip._internal.cli.main import main\nif __name__ == '__main__':\n    sys.argv[0] = re.sub(r'(-script\\.pyw|\\.exe)?$', '', sys.argv[0])\n    sys.exit(main())\n",
+      "observations": {
+        "shebang_is_venv_python": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pip-start-module",
+      "bullets": [
+        "F06"
+      ],
+      "note": "-X importtime lists modules as they are imported; pip/__main__.py itself is run by runpy as __main__, not imported, so it has no row",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-X",
+        "importtime",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "imports_cli_main": true
+      },
+      "stdout": "pip 24.0 from <tmp>/venv/lib/python3.12/site-packages/pip (python 3.12)\n",
+      "stderr": "",
+      "import_rows": [
+        "import time:        96 |       4522 | runpy",
+        "import time:       181 |       7581 | pip",
+        "import time:       105 |        105 |       pip._internal.utils",
+        "import time:       163 |       5635 |       pip._internal.utils._log",
+        "import time:       136 |       5874 |     pip._internal",
+        "import time:       126 |       5999 |   pip._internal.cli",
+        "import time:       166 |        570 |           pip._vendor",
+        "import time:       104 |      17100 |           pip._vendor.certifi.core",
+        "import time:       132 |      17801 |         pip._vendor.certifi",
+        "import time:       103 |        103 |             pip._vendor.packaging.__about__",
+        "import time:       108 |        211 |           pip._vendor.packaging",
+        "import time:       483 |        483 |             pip._vendor.pyparsing.util",
+        "import time:       438 |        438 |               pip._vendor.pyparsing.unicode",
+        "import time:      1542 |       1979 |             pip._vendor.pyparsing.exceptions",
+        "import time:       405 |        405 |             pip._vendor.pyparsing.actions",
+        "import time:       402 |       1354 |               pip._vendor.pyparsing.results",
+        "import time:      8638 |      10215 |             pip._vendor.pyparsing.core",
+        "import time:      2516 |       3948 |             pip._vendor.pyparsing.helpers",
+        "import time:       304 |        304 |             pip._vendor.pyparsing.testing",
+        "import time:      2918 |       3249 |             pip._vendor.pyparsing.common",
+        "import time:       713 |      21292 |           pip._vendor.pyparsing",
+        "import time:       382 |        577 |                   pip._vendor.packaging._manylinux",
+        "import time:       271 |        271 |                   pip._vendor.packaging._musllinux",
+        "import time:       578 |       1784 |                 pip._vendor.packaging.tags",
+        "import time:       101 |        101 |                   pip._vendor.packaging._structures",
+        "import time:      1766 |       1866 |                 pip._vendor.packaging.version",
+        "import time:       365 |       4014 |               pip._vendor.packaging.utils",
+        "import time:      2689 |       6702 |             pip._vendor.packaging.specifiers",
+        "import time:      1242 |       8528 |           pip._vendor.packaging.markers",
+        "import time:      4276 |      34305 |         pip._vendor.packaging.requirements",
+        "import time:       149 |        149 |           pip._internal.utils.compat",
+        "import time:       156 |        156 |                 pip._vendor.rich._extension",
+        "import time:       357 |        512 |               pip._vendor.rich",
+        "import time:       330 |        330 |               pip._vendor.rich._null_file",
+        "import time:       174 |        174 |               pip._vendor.rich.errors",
+        "import time:       286 |        286 |                           pip._vendor.rich.color_triplet",
+        "import time:       163 |        449 |                         pip._vendor.rich.palette",
+        "import time:       147 |        596 |                       pip._vendor.rich._palettes",
+        "import time:       258 |        258 |                       pip._vendor.rich.repr",
+        "import time:       143 |        143 |                       pip._vendor.rich.terminal_theme"
+      ],
+      "observations": {
+        "imports_runpy": true,
+        "imports_cli_main": true,
+        "pip_module_count": 249
+      },
+      "passed": true
+    },
+    {
+      "id": "uv-version",
+      "bullets": [
+        "G16"
+      ],
+      "note": "",
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {},
+      "stdout": "uv 0.11.32 (x86_64-unknown-linux-gnu)\n",
+      "stderr": "",
+      "observations": {},
+      "passed": true
+    },
+    {
+      "id": "lock-pylock-as-recorded",
+      "bullets": [
+        "G16",
+        "G17"
+      ],
+      "note": "pip's pylock.toml as committed: its wheel URLs are absolute paths on the machine that wrote it",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--preview-features",
+        "pylock",
+        "--python",
+        "<tmp>/t-lock-pylock-as-recorded/bin/python",
+        "--offline",
+        "--no-index",
+        "-r",
+        "<tmp>/lock-pylock-as-recorded/pylock.toml"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "installed": "[]"
+      },
+      "stdout": "",
+      "stderr": "Using Python 3.12.3 environment at: t-lock-pylock-as-recorded\n  \u00d7 Failed to download `fde-app==1.5.0`\n  \u251c\u2500\u25b6 Failed to read from the distribution cache\n  \u2570\u2500\u25b6 failed to query metadata of file\n      `/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl`:\n      No such file or directory (os error 2)\n",
+      "observations": {
+        "installed": "[]"
+      },
+      "passed": true
+    },
+    {
+      "id": "lock-pylock-relocated",
+      "bullets": [
+        "G16",
+        "G17"
+      ],
+      "note": "the same lock with the URLs rewritten to this checkout's wheelhouse",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--preview-features",
+        "pylock",
+        "--python",
+        "<tmp>/t-lock-pylock-relocated/bin/python",
+        "--offline",
+        "--no-index",
+        "-r",
+        "<tmp>/lock-pylock-relocated/pylock.toml"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "installed": "['fde-app==1.5.0', 'fde-codec==2.5.1', 'fde-db==2.0.0']"
+      },
+      "stdout": "",
+      "stderr": "Using Python 3.12.3 environment at: t-lock-pylock-relocated\nPrepared 3 packages in 7ms\nInstalled 3 packages in 3ms\n + fde-app==1.5.0\n + fde-codec==2.5.1\n + fde-db==2.0.0\n",
+      "observations": {
+        "installed": "['fde-app==1.5.0', 'fde-codec==2.5.1', 'fde-db==2.0.0']"
+      },
+      "passed": true
+    },
+    {
+      "id": "lock-pylock-wrong-hash",
+      "bullets": [
+        "G16",
+        "G17"
+      ],
+      "note": "relocated, with one sha256 changed",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--preview-features",
+        "pylock",
+        "--python",
+        "<tmp>/t-lock-pylock-wrong-hash/bin/python",
+        "--offline",
+        "--no-index",
+        "-r",
+        "<tmp>/lock-pylock-wrong-hash/pylock.toml"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "installed": "[]"
+      },
+      "stdout": "",
+      "stderr": "Using Python 3.12.3 environment at: t-lock-pylock-wrong-hash\n  \u00d7 Failed to download `fde-app==1.5.0`\n  \u2570\u2500\u25b6 Hash mismatch for `fde-app==1.5.0`\n\n      Expected:\n        sha256:0000000000000000000000000000000000000000000000000000000000000000\n\n      Computed:\n        sha256:508c4f5eb815823508fb4351cc175c929eaa1bc8741276bfa534a7e28d657198\n",
+      "observations": {
+        "installed": "[]"
+      },
+      "passed": true
+    },
+    {
+      "id": "lock-uv-sync-frozen",
+      "bullets": [
+        "G16"
+      ],
+      "note": "uv.lock as committed: registry and wheel paths are absolute on the machine that wrote it",
+      "command": [
+        "uv",
+        "sync",
+        "--frozen",
+        "--offline",
+        "--python",
+        "/usr/bin/python3.12"
+      ],
+      "cwd": "<tmp>/uv-project",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {},
+      "stdout": "",
+      "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\nCreating virtual environment at: .venv\n  \u00d7 Failed to download `fde-app==1.5.0`\n  \u251c\u2500\u25b6 Failed to read from the distribution cache\n  \u2570\u2500\u25b6 failed to query metadata of file\n      `/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl`:\n      No such file or directory (os error 2)\n\nhint: `fde-app` (v1.5.0) was included because `fde-resolution-project` (v1.0.0) depends on `fde-app`",
+      "observations": {},
+      "passed": true
+    },
+    {
+      "id": "discovery-empty-root",
+      "bullets": [
+        "D13",
+        "E17",
+        "F17"
+      ],
+      "note": "where = [\"lib\"] names an empty directory; workbench wrong-root names one that does not exist, which stops the build",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "--no-deps",
+        "-w",
+        "<tmp>/er",
+        "<tmp>/empty-root"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "wheel_built": true,
+        "only_metadata": true
+      },
+      "stdout": "Looking in links: <lab>/artifacts\nProcessing ./empty-root\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=1704 sha256=e639f2b8fc13c58fcb986a6908d9beb2237681a21126fb93431249ee3ae2d77b\n  Stored in directory: <pip-temp>/wheels/ee/e0/69/7d08800b03a4af061c6793361e54ecfd662875ecbf5103ee89\nSuccessfully built trace-probe-lab\n",
+      "stderr": "",
+      "wheel_members": [
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ],
+      "observations": {
+        "wheel_built": true,
+        "only_metadata": true
+      },
+      "passed": true
+    },
+    {
+      "id": "omit-build-requires",
+      "bullets": [
+        "E28"
+      ],
+      "note": "[build-system] keeps build-backend but has no requires",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "--no-deps",
+        "-w",
+        "<tmp>/w-omit-build-requires",
+        "<tmp>/omit-build-requires"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "mentions_requires": true
+      },
+      "stdout": "Looking in links: <lab>/artifacts\nProcessing ./omit-build-requires\n",
+      "stderr": "error: missing-pyproject-build-system-requires\n\n\u00d7 Can not process file://<tmp>/omit-build-requires\n\u2570\u2500> This package has an invalid pyproject.toml file.\n    The [build-system] table is missing the mandatory `requires` key.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See PEP 518 for the detailed specification.\n",
+      "wheel_members": [],
+      "observations": {
+        "mentions_requires": true,
+        "package_in_wheel": false
+      },
+      "passed": true
+    },
+    {
+      "id": "omit-packages-find",
+      "bullets": [
+        "E28"
+      ],
+      "note": "no [tool.setuptools.packages.find]: setuptools discovers the src layout by itself",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "--no-deps",
+        "-w",
+        "<tmp>/w-omit-packages-find",
+        "<tmp>/omit-packages-find"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "package_in_wheel": true
+      },
+      "stdout": "Looking in links: <lab>/artifacts\nProcessing ./omit-packages-find\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=42e61600d92da2b98757d65a9a8702bbf839d503e341662c8e335539438a7d81\n  Stored in directory: <pip-temp>/wheels/71/7e/2c/03fbde0b0ab1e9c7fb2873b38ca228ec53cec4ffd29b4e594b\nSuccessfully built trace-probe-lab\n",
+      "stderr": "",
+      "wheel_members": [
+        "trace_probe/__init__.py",
+        "trace_probe/cli.py",
+        "trace_probe/message.txt",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ],
+      "observations": {
+        "mentions_requires": false,
+        "package_in_wheel": true
+      },
+      "passed": true
+    },
+    {
+      "id": "omit-version",
+      "bullets": [
+        "E28",
+        "E07"
+      ],
+      "note": "[project] has no version and does not list it in dynamic",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--find-links",
+        "<lab>/artifacts",
+        "--no-deps",
+        "-w",
+        "<tmp>/nv",
+        "<tmp>/no-version"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {},
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_observations": {
+        "mentions_version": true
+      },
+      "stdout": "Looking in links: <lab>/artifacts\nProcessing ./no-version\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'error'\n",
+      "stderr": "  error: subprocess-exited-with-error\n  \n  \u00d7 Getting requirements to build wheel did not run successfully.\n  \u2502 exit code: 1\n  \u2570\u2500> [34 lines of output]\n      Traceback (most recent call last):\n        File \"<tmp>/venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 353, in <module>\n          main()\n        File \"<tmp>/venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 335, in main\n          json_out['return_val'] = hook(**hook_input['kwargs'])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<tmp>/venv/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 118, in get_requires_for_build_wheel\n          return hook(config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/build_meta.py\", line 333, in get_requires_for_build_wheel\n          return self._get_build_requires(config_settings, requirements=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/build_meta.py\", line 301, in _get_build_requires\n          self.run_setup()\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/build_meta.py\", line 317, in run_setup\n          exec(code, locals())  # noqa: S102 # exec is intentional here\n          ^^^^^^^^^^^^^^^^^^^^\n        File \"<string>\", line 1, in <module>\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/__init__.py\", line 117, in setup\n          return distutils.core.setup(**attrs)  # type: ignore[return-value]\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/_distutils/core.py\", line 142, in setup\n          dist.parse_config_files()\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/dist.py\", line 762, in parse_config_files\n          pyprojecttoml.apply_configuration(self, filename, ignore_option_errors)\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 72, in apply_configuration\n          config = read_configuration(filepath, True, ignore_option_errors, dist)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 149, in read_configuration\n          validate(subset, filepath)\n        File \"<pip-temp>/overlay/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 61, in validate\n          raise ValueError(f\"{error}\\n{summary}\") from None\n      ValueError: invalid pyproject.toml config: `project`.\n      configuration error: `project` must contain ['version'] properties\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: subprocess-exited-with-error\n\n\u00d7 Getting requirements to build wheel did not run successfully.\n\u2502 exit code: 1\n\u2570\u2500> See above for output.\n\nnote: This error originates from a subprocess, and is likely not a problem with pip.\n",
+      "observations": {
+        "mentions_version": true
+      },
+      "passed": true
+    },
+    {
+      "id": "public-pypi-download",
+      "bullets": [
+        "D06",
+        "D07",
+        "G20"
+      ],
+      "note": "reads the public index; the lab's packaging wheel is a local rebuild (see wheel-provenance.json), so its bytes are expected to differ",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-m",
+        "pip",
+        "download",
+        "-v",
+        "--no-deps",
+        "--index-url",
+        "https://pypi.org/simple/",
+        "packaging==26.4",
+        "-d",
+        "<tmp>/pypi"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PIP_CERT": "<home>/.ccr/ca-bundle.crt"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "same_bytes_as_lab_wheel": false
+      },
+      "stdout": "Looking in indexes: https://pypi.org/simple/\nCollecting packaging==26.4\n  Obtaining dependency information for packaging==26.4 from https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl.metadata\n  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 140.0/140.0 kB 5.9 MB/s eta 0:00:00\nSaved ./pypi/packaging-26.4-py3-none-any.whl\nSuccessfully downloaded packaging\n",
+      "stderr": "",
+      "index_lines": [
+        "Looking in indexes: https://pypi.org/simple/",
+        "  Obtaining dependency information for packaging==26.4 from https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl.metadata"
+      ],
+      "observations": {
+        "downloaded_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "lab_wheelhouse_sha256": "b5204adf1b62f2b0764ee83d28397b85e3cc892280ef827c94eebc2e866fd25b",
+        "same_bytes_as_lab_wheel": false
+      },
+      "passed": true
+    },
+    {
+      "id": "namespaces-venv-vs-host",
+      "bullets": [
+        "C14",
+        "C15"
+      ],
+      "note": "a venv interpreter and the base interpreter, started the same way",
+      "command": [
+        "<tmp>/venv/bin/python",
+        "-c",
+        "import os, sys, json; print(json.dumps({\"prefix\": sys.prefix, \"uid\": os.getuid(), \"ns\": {n: os.readlink(\"/proc/self/ns/\" + n) for n in (\"pid\", \"mnt\", \"net\", \"uts\", \"user\", \"ipc\", \"cgroup\")}, \"cgroup\": open(\"/proc/self/cgroup\").read().strip(), \"PYTHONPATH_on_sys_path\": \"/tmp/injected-by-env\" in sys.path}))"
+      ],
+      "cwd": "<tmp>",
+      "environment_overrides": {
+        "PYTHONPATH": "/tmp/injected-by-env"
+      },
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_observations": {
+        "same_namespaces_as_host": true,
+        "same_uid": true,
+        "same_cgroup": true,
+        "environment_reaches_venv": true,
+        "different_prefix": true
+      },
+      "stdout": "{\"prefix\": \"<tmp>/venv\", \"uid\": 0, \"ns\": {\"pid\": \"pid:[4026531836]\", \"mnt\": \"mnt:[4026531832]\", \"net\": \"net:[4026531833]\", \"uts\": \"uts:[4026531838]\", \"user\": \"user:[4026531837]\", \"ipc\": \"ipc:[4026531839]\", \"cgroup\": \"cgroup:[4026531835]\"}, \"cgroup\": \"9:name=systemd:/\\n8:pids:/process_api\\n7:blkio:/\\n6:freezer:/\\n5:devices:/\\n4:memory:/process_api/01a26494-1ce0-779d-936f-80037246a2ba/claude-code-bash\\n3:cpuset:/\\n2:cpuacct:/\\n1:cpu:/\\n0::/\", \"PYTHONPATH_on_sys_path\": true}",
+      "stderr": "",
+      "host": {
+        "prefix": "/usr",
+        "uid": 0,
+        "ns": {
+          "pid": "pid:[4026531836]",
+          "mnt": "mnt:[4026531832]",
+          "net": "net:[4026531833]",
+          "uts": "uts:[4026531838]",
+          "user": "user:[4026531837]",
+          "ipc": "ipc:[4026531839]",
+          "cgroup": "cgroup:[4026531835]"
+        },
+        "cgroup": "9:name=systemd:/\n8:pids:/process_api\n7:blkio:/\n6:freezer:/\n5:devices:/\n4:memory:/process_api/01a26494-1ce0-779d-936f-80037246a2ba/claude-code-bash\n3:cpuset:/\n2:cpuacct:/\n1:cpu:/\n0::/",
+        "PYTHONPATH_on_sys_path": true
+      },
+      "observations": {
+        "same_namespaces_as_host": true,
+        "same_uid": true,
+        "same_cgroup": true,
+        "environment_reaches_venv": true,
+        "different_prefix": true
+      },
+      "passed": true
+    }
+  ]
+}

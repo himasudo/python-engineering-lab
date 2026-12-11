@@ -13,7 +13,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -28,7 +29,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -43,7 +45,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -58,7 +61,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -73,7 +77,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -88,7 +93,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -103,7 +109,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -118,7 +125,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -133,7 +141,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -148,7 +157,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -163,7 +173,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -178,7 +189,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -193,7 +205,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -208,7 +221,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -223,7 +237,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -238,7 +253,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -253,7 +269,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -268,7 +285,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -283,7 +301,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -298,7 +317,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -313,7 +333,8 @@
         "evidence/cpython-build.json",
         "evidence/native.json",
         "evidence/native-trace.json",
-        "evidence/native-trials.json"
+        "evidence/native-trials.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Implementation comparison explained; only CPython was executed."
     },
@@ -326,7 +347,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -339,7 +361,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -352,7 +375,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -365,7 +389,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -378,7 +403,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -391,7 +417,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -404,7 +431,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -417,7 +445,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -430,7 +459,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -443,7 +473,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -456,7 +487,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -469,7 +501,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -482,7 +515,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -495,7 +529,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -508,7 +543,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -521,7 +557,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -534,7 +571,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -547,7 +585,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -560,7 +599,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -573,7 +613,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -586,7 +627,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/ubuntu-env.json",
-        "evidence/import-machinery.json"
+        "evidence/import-machinery.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -599,7 +641,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -612,7 +655,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -625,7 +669,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -638,7 +683,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -651,7 +697,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -664,7 +711,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -677,7 +725,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -690,7 +739,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -703,7 +753,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -716,7 +767,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -729,7 +781,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -742,7 +795,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -755,7 +809,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -768,7 +823,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -781,7 +837,8 @@
       "evidence": [
         "evidence/imports-deep.json",
         "evidence/execution-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -795,7 +852,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -809,7 +867,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -823,7 +882,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -837,7 +897,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -851,7 +912,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -865,7 +927,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Service/interface explained; real pip requests measured against a private Simple index, not public PyPI availability."
     },
@@ -879,7 +942,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -893,7 +957,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -907,7 +972,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -921,7 +987,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -935,7 +1002,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -949,7 +1017,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -963,7 +1032,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -977,7 +1047,8 @@
         "evidence/workbench/metadata-static.json",
         "evidence/ubuntu-env.json",
         "evidence/build-frontend.json",
-        "evidence/index-cache.json"
+        "evidence/index-cache.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -990,7 +1061,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1003,7 +1075,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1016,7 +1089,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1029,7 +1103,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1042,7 +1117,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1055,7 +1131,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1068,7 +1145,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1081,7 +1159,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1094,7 +1173,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1107,7 +1187,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1120,7 +1201,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1133,7 +1215,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1146,7 +1229,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1159,7 +1243,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1172,7 +1257,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1185,7 +1271,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1198,7 +1285,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1211,7 +1299,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1224,7 +1313,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1237,7 +1327,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1250,7 +1341,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1263,7 +1355,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1276,7 +1369,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1289,7 +1383,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1302,7 +1397,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1315,7 +1411,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1328,7 +1425,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1341,7 +1439,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1354,7 +1453,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1367,7 +1467,8 @@
       "evidence": [
         "evidence/workbench/verification.json",
         "evidence/packaging-matrix.json",
-        "evidence/backend-internals.json"
+        "evidence/backend-internals.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1382,7 +1483,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1397,7 +1499,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1412,7 +1515,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1427,7 +1531,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1442,7 +1547,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1457,7 +1563,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1472,7 +1579,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1487,7 +1595,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1502,7 +1611,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1517,7 +1627,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1532,7 +1643,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1547,7 +1659,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1562,7 +1675,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1577,7 +1691,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1592,7 +1707,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1607,7 +1723,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1622,7 +1739,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1637,7 +1755,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1652,7 +1771,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1667,7 +1787,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1682,7 +1803,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
     },
@@ -1697,7 +1819,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1712,7 +1835,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1727,7 +1851,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1742,7 +1867,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1757,7 +1883,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1772,7 +1899,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1787,7 +1915,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1802,7 +1931,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1817,7 +1947,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1832,7 +1963,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1847,7 +1979,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1862,7 +1995,8 @@
         "evidence/build-frontend.json",
         "evidence/backend-internals.json",
         "evidence/wheel-provenance.json",
-        "evidence/hook-exchange.json"
+        "evidence/hook-exchange.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1875,7 +2009,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1888,7 +2023,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1901,7 +2037,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1914,7 +2051,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1927,7 +2065,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1940,7 +2079,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1953,7 +2093,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1966,7 +2107,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1979,7 +2121,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -1992,7 +2135,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2005,7 +2149,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2018,7 +2163,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2031,7 +2177,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2044,7 +2191,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2057,7 +2205,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2070,7 +2219,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2083,7 +2233,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2096,7 +2247,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
     },
@@ -2109,7 +2261,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2122,7 +2275,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2135,7 +2289,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2148,7 +2303,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -2161,7 +2317,8 @@
       "evidence": [
         "evidence/dependencies-deep.json",
         "evidence/index-cache.json",
-        "evidence/resolver-trace.json"
+        "evidence/resolver-trace.json",
+        "evidence/gap-probes.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },

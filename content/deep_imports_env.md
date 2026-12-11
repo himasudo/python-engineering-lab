@@ -239,6 +239,10 @@ On a conventional POSIX layout, expect bin/, lib/pythonX.Y/site-packages, includ
 
 The probe intentionally uses --without-pip so its import/startup observations do not depend on network or a particular bundled pip. It records pyvenv.cfg, executable link status, resolved executable and file entries. Other lifecycle experiments install a backend into disposable environments when actual build/install behavior is under examination. This separation makes the prerequisites visible rather than silently relying on the assistant's global tools.
 
+### What a venv shares with the host, measured
+
+Record `namespaces-venv-vs-host` (`evidence/gap-probes.json`) starts the venv's `bin/python` and the base `/usr/bin/python3.12` the same way, each with `PYTHONPATH=/tmp/injected-by-env`, and reads `/proc/self/ns/*`, the user ID and `sys.path`. Both processes report the same `pid`, `mnt`, `net`, `uts`, `user`, `ipc` and `cgroup` namespace inodes, the same `/proc/self/cgroup` line and the same user ID; only `sys.prefix` differs. `PYTHONPATH` reaches both `sys.path`. A venv changes which interpreter configuration and site-packages directory a process uses. It does not give the process its own process table, filesystem view, network stack or user, which is what a container runtime arranges by creating new namespaces (and usually cgroups) before the program starts. Code in a venv can read and write anything its user can.
+
 ## 13. Prefixes, venv detection and the 3.12/3.14 boundary
 
 `sys.executable` describes the selected executable path as initialized for the runtime. `sys.prefix` and sys.exec_prefix identify installation prefixes used for the active environment; sys.base_prefix and sys.base_exec_prefix retain base installation prefixes. Comparing active and base prefixes is a useful recognized-venv test in the applicable startup mode. The shell variable VIRTUAL_ENV alone is insufficient because activation is optional.
@@ -364,6 +368,20 @@ The `sys-path0` record runs a probe from a directory that is not the script's di
 | `-P -m show` from `DIR` | `No module named show`, exit 1 |
 
 The last row is the counterexample to "`-m` finds modules in the current directory": it does so only because `-m` prepends the current directory, and `-P` removes that entry. These are upstream behaviours that Ubuntu does not patch; measuring them on `/usr/bin/python3.12` checks that the upstream table in section 10 holds for the learner's interpreter.
+
+### The same import from two directories, measured
+
+`experiments/gap_probes.py` records `import-cwd-*` and `import-script-outside` (`evidence/gap-probes.json`, Measured execution, ASSISTANT_RUN) put `helper.py` and `app.py` (which runs `import helper`) in `proj/` and start the system interpreter five ways:
+
+| Command | Working directory | `sys.path[0]` | Result |
+| --- | --- | --- | --- |
+| `python3.12 -c 'import helper'` | `proj/` | `''` | imports `proj/helper.py` |
+| `python3.12 -c 'import helper'` | parent of `proj/` | `''` | `ModuleNotFoundError: No module named 'helper'`, exit 1 |
+| `python3.12 proj/app.py` | parent | `'<tmp>/proj'` | imports `proj/helper.py` |
+| `python3.12 -m app` | parent | not reached | `No module named app`, exit 1 |
+| `python3.12 -m app` | `proj/` | `'<tmp>/proj'` | imports `proj/helper.py` |
+
+The same `import helper` line succeeds or fails depending on two inputs that are not in the source file: how the interpreter was started and where it was started. A script puts its own directory first, so its sibling modules are found from any working directory. `-c` and `-m` put the working directory first, so they find sibling modules only from that directory. The usual fix for code meant to run from anywhere is to install it (or run it with `-m` from the project root) rather than to rely on the working directory.
 
 ### Missing path entries and unwritable caches
 

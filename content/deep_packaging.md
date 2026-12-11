@@ -188,6 +188,10 @@ version = "0.1.0"
 
 Case `metadata-static` follows these values into METADATA and the wheel filename. Changing the installed source file later does not rewrite the installed distribution version. Application code that reads importlib.metadata.version observes installed metadata, which can intentionally differ from a development source constant after edits.
 
+Omitting `version` without listing it in `dynamic` is an error at the backend, not at pip. Record `omit-version` (`evidence/gap-probes.json`) removes the line from the specimen and runs `pip wheel`: pip installs the build requirements, then `get_requires_for_build_wheel` fails inside setuptools' validation with ``configuration error: `project` must contain ['version'] properties``, and pip exits 1 with "Getting requirements to build wheel did not run successfully". No metadata or wheel is produced.
+
+Two other omissions were measured the same way. With `requires` removed from a `[build-system]` table that still names `build-backend` (record `omit-build-requires`), pip 24.0 stops before creating any build environment: `error: missing-pyproject-build-system-requires`, "The [build-system] table is missing the mandatory `requires` key", exit 1; no hook runs. With the whole `[tool.setuptools.packages.find]` table removed (record `omit-packages-find`), the build succeeds and `trace_probe/__init__.py` is still in the wheel, because setuptools' automatic discovery recognises the `src` layout. Removing the entire `[build-system]` table is the third case: pip falls back to `setuptools.build_meta:__legacy__` with build requirement `setuptools>=40.8.0` (record `pip24-wheel-no-build-system` in `evidence/hook-exchange.json`).
+
 For dynamic versioning, declare the delegation explicitly. With setuptools, an attr directive can identify a source value:
 
 ```toml
@@ -325,7 +329,7 @@ namespaces = false
 
 In the inspected finder implementation, `_Finder.find` creates include/exclude filters, then `PackageFinder._find_iter` walks directories, derives a dotted name and tests eligibility. Regular-package discovery checks for __init__.py. PEP420PackageFinder changes that eligibility test for implicit namespaces. The configuration controls which finder path is used; Python runtime namespace semantics remain a separate later layer.
 
-A discovery root with no intended package can yield a failure or an artifact containing only metadata under some configurations. Success of metadata generation is not proof of an import package. Case `wrong-root` supplies a controlled root change; the correct evidence is the actual artifact or backend error followed by a clean import attempt, not a universal prediction of one backend error string.
+A discovery root with no intended package can yield a failure or an artifact containing only metadata under some configurations. Success of metadata generation is not proof of an import package. Case `wrong-root` supplies a controlled root change; the correct evidence is the actual artifact or backend error followed by a clean import attempt, not a universal prediction of one backend error string. With setuptools 84.2.1 both outcomes are recorded. `where = ["lib"]` with no `lib` directory stops the wheel build (`error in 'egg_base' option: 'lib' does not exist or is not a directory`, workbench `wrong-root`). The same setting with an empty `lib` directory exits 0 and produces a 1704-byte wheel whose five members are all under `trace_probe_lab-0.1.0.dist-info/` (record `discovery-empty-root` in `evidence/gap-probes.json`). That wheel installs; `import trace_probe` would then fail.
 
 ### Namespace discovery and accidental directories
 
@@ -565,6 +569,44 @@ The resulting install is regular unless editable mode was also requested. Instal
 For a new configuration variant, identify the original input, the reader/phase, the state mutation, the artifact difference, the installed difference and the runtime consequence. Then supply a controlled failure variant and explain the first violated contract. A configuration screenshot or a passing import alone cannot establish this entire lifecycle.
 
 The workbench and source walks divide this task into observable boundaries. They do not claim to implement every build backend, every legacy format or every possible target platform. The skill to transfer is to locate the consumer and inspect its actual inputs/outputs, with standards and implementation details labeled separately.
+
+## F6 — How pip starts, reads its configuration and falls back to an sdist, measured
+
+All records in this section are in `evidence/gap-probes.json` (Measured execution, ASSISTANT_RUN, Ubuntu python3.12 with the venv's pip 24.0), produced by `experiments/gap_probes.py`.
+
+### Two ways pip starts
+
+`pip-start-script` reads the venv's `bin/pip`. It is a generated console script: the shebang is the venv's own `bin/python3.12`, and the body imports `pip._internal.cli.main.main`, strips a `-script.py`/`.exe` suffix from `sys.argv[0]` and calls `sys.exit(main())`. Running `bin/pip` therefore selects the interpreter through the shebang (the kernel reads it at `execve`), not through `PATH`.
+
+`pip-start-module` runs `python -X importtime -m pip --version`. `runpy` is imported, then the `pip` package, then `pip._internal.cli.main`; 249 `pip*` modules appear for `--version` alone. `pip/__main__.py` has no row, because `runpy` executes it as `__main__` rather than importing it. Both routes reach the same `main()`; they differ in how the interpreter was chosen.
+
+### Configuration: file, then environment, then command line
+
+`pip-config-debug` runs `pip config debug` with `PIP_CONFIG_FILE` pointing at a file that sets `no-index = true` and `find-links` to the lab's dependency wheelhouse. pip reports the variable and the file it names (`global.no-index`, `global.find-links`), then the global files `/etc/xdg/pip/pip.conf` and `/etc/pip.conf` (absent) and the venv's `pip.conf` (absent). Three dry-run installs of `fde-app>=1` then show the precedence:
+
+| Record | Sources of `find-links` | Exit | Selected |
+| --- | --- | --- | --- |
+| `pip-config-file` | the config file only | 0 | `fde-app==2.0.0`, `fde-codec==3.2.0` |
+| `pip-config-env-overrides` | the file, and `PIP_FIND_LINKS` naming an empty directory | 1 | `No matching distribution found for fde-app>=1` |
+| `pip-config-cli-overrides` | the file, the variable, and `--find-links` naming the wheelhouse | 0 | `fde-app==2.0.0`, `fde-codec==3.2.0` |
+
+The environment variable replaced the file's value rather than adding to it, and the command-line option replaced the variable's. `experiments/gap_probes.py` sets `PIP_CONFIG_FILE=/dev/null` for its other probes so that no user or site file changes their results.
+
+### Source distribution fallback
+
+Three fresh venvs install `trace-probe-lab` with `--no-index` from local directories that also hold `setuptools` and `packaging` wheels:
+
+| Record | Available | Exit | What pip did |
+| --- | --- | --- | --- |
+| `sdist-only` | `trace_probe_lab-0.1.0.tar.gz` | 0 | installed build dependencies, ran the metadata and wheel hooks ("Building wheel for trace-probe-lab"), stored the built wheel in a temporary wheel cache (the cache was disabled), installed it |
+| `sdist-and-wheel` | the sdist and `trace_probe_lab-0.1.0-py3-none-any.whl` | 0 | installed the wheel; no build |
+| `sdist-only-binary` | the sdist, with `--only-binary :all:` | 1 | `No matching distribution found for trace-probe-lab`; the sdist is not a candidate |
+
+With both forms of the same version available, pip prefers the wheel. A fallback build needs the build requirements to be reachable too; here they were supplied as local wheels, which is why `--no-index` still succeeded.
+
+### The public index
+
+`public-pypi-download` runs `pip download -v --no-deps --index-url https://pypi.org/simple/ packaging==26.4`. pip reads the metadata file `packaging-26.4-py3-none-any.whl.metadata` from `files.pythonhosted.org` before it downloads the wheel (PEP 658 metadata served separately). The downloaded wheel's SHA-256 is `81383611…3ea2`, the value listed on PyPI and recorded in `evidence/wheel-provenance.json`; the lab's own `artifacts/packaging-26.4-py3-none-any.whl` has a different SHA-256 (`b5204adf…`) because it is a local rebuild whose `RECORD` differs (wheel-provenance). This is the one probe that needs network access.
 
 ## Primary source index for this module
 

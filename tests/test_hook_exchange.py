@@ -15,7 +15,8 @@ RECORDS = {r['id']: r for r in EVIDENCE['records']}
 PIP26 = ROOT / 'artifacts/pip-26.2.2-py3-none-any.whl'
 RETAINED26 = ROOT / 'sources/pip-26.2.2'
 RETAINED24 = ROOT / 'sources/pip-24.0-debian'
-SUCCESS = ['pip24-wheel', 'pip26-wheel', 'pip26-wheel-venviso', 'pip24-editable', 'pip24-editable-noiso', 'pip24-install']
+SUCCESS = ['pip24-wheel', 'pip26-wheel', 'pip26-wheel-venviso', 'pip24-editable', 'pip24-editable-noiso', 'pip24-install',
+           'pip24-wheel-no-build-system']
 
 
 def hook(record, name):
@@ -158,6 +159,16 @@ class HookExchange(unittest.TestCase):
         self.assertIn('record_captured_utc', record)
         self.assertTrue(any(x.startswith('Records pip24-install were captured in a later run') for x in EVIDENCE['limits']))
         self.assertNotIn('record_captured_utc', RECORDS['pip24-wheel'])
+
+    def test_project_without_build_system_table_uses_the_legacy_backend(self):
+        record = RECORDS['pip24-wheel-no-build-system']
+        self.assertEqual(record['command'][-1], '<tmp>/no-build-system')
+        self.assertEqual({h['build_backend'] for h in record['data']['hooks']}, {'setuptools.build_meta:__legacy__'})
+        self.assertEqual([h['hook'] for h in record['data']['hooks']],
+                         ['get_requires_for_build_wheel', 'prepare_metadata_for_build_wheel', 'build_wheel'])
+        self.assertEqual(record['data']['nested'][0]['argv'][-2:], ['--', 'setuptools>=40.8.0'])
+        self.assertEqual(hook('pip24-wheel-no-build-system', 'build_wheel')['returned'], 'trace_probe_lab-0.1.0-py3-none-any.whl')
+        self.assertTrue(any(x.startswith('Records pip24-wheel-no-build-system were captured in a later run') for x in EVIDENCE['limits']))
 
     def test_retained_pip26_files_are_wheel_members(self):
         with zipfile.ZipFile(PIP26) as wheel:

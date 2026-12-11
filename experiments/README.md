@@ -287,3 +287,13 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** seven `pip wheel` builds of the specimen: twice unchanged, once with a touched source file, three times with `SOURCE_DATE_EPOCH=315532800` and once with an edited resource. Every pair is compared member by member (name, CRC-32 and size, zip `date_time`), and the retained lifecycle wheel is compared with a new build.
 
 **Limits:** one backend (setuptools 84.2.1), wheels only; sdists were not compared. The source copies keep the checkout's mtimes, so source timestamps in plain builds reflect when the checkout was written.
+
+## 20. Gap probes (measured, ASSISTANT_RUN)
+
+**Command:** `python3 experiments/gap_probes.py [--python /usr/bin/python3.12] [--offline]` writes `evidence/gap-probes.json`. Needs `strace`, `gdb` and `uv` on PATH; `--offline` skips the one PyPI download. Everything else runs offline in a temporary directory with a temporary HOME and `PIP_CONFIG_FILE=/dev/null`. About 90 seconds.
+
+**Observe/why:** 29 small probes for requirements that were explained or modelled but not run: the same import from two directories; bash's PATH lookup, fork and exec under strace; one process's memory map; CPython's `PyNumber_Add` disassembled; thread-state and interpreter ids through the C API; pip given an sdist only, an sdist and a wheel, and `--only-binary`; pip's config file, environment variable and command-line precedence; how the `pip` script and `python -m pip` start; installing from the committed `pylock.pip.toml` and `uv.lock` as committed, relocated and with a wrong hash; `[project]` without `version`, `[build-system]` without `requires`, no `packages.find` table, an empty discovery root; a download from public PyPI; and the namespaces, cgroup and user a venv process shares with the host. Each record lists its command, working directory, environment overrides, exit code, expected exit code and the observations it must show.
+
+**Limits:** one variant per probe; see LIMITATIONS.md, "Gap probes".
+
+`experiments/hook_exchange.py` also gained the case `pip24-wheel-no-build-system` (a project without a `[build-system]` table); run it alone with `--only pip24-wheel-no-build-system`.

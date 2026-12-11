@@ -23,6 +23,7 @@ system interpreter):
   pip26-wheel-venviso  same with --use-feature venv-isolation
   pip24-editable       venv (pip 24.0 from ensurepip): pip install -e (default isolation)
   pip24-editable-noiso venv with setuptools 84.2.1: pip install -e --no-build-isolation
+  pip24-wheel-no-build-system  pip wheel on a copy whose pyproject.toml has no [build-system] table
   pip24-install        separate fresh venv (pip 24.0 from ensurepip): regular pip install . with its
                        runtime dependency (default isolation)
 
@@ -186,6 +187,13 @@ def main() -> None:
         home.mkdir()
         project = tmp / 'specimen'
         shutil.copytree(ROOT / 'specimen', project, ignore=shutil.ignore_patterns('build', 'dist', '*.egg-info', '__pycache__'))
+        # pyproject.toml without its [build-system] table: pip must choose the backend itself.
+        no_table = tmp / 'no-build-system'
+        shutil.copytree(project, no_table)
+        text = (no_table / 'pyproject.toml').read_text()
+        table = '[build-system]\nrequires = ["setuptools>=77"]\nbuild-backend = "setuptools.build_meta"\n\n'
+        assert table in text
+        (no_table / 'pyproject.toml').write_text(text.replace(table, '', 1))
         broken = tmp / 'broken-backend'
         shutil.copytree(project, broken)
         text = (broken / 'pyproject.toml').read_text()
@@ -209,6 +217,8 @@ def main() -> None:
             ('pip24-editable-noiso', vpy, '', ['install', *find, '--no-deps', '--no-build-isolation', '--editable', str(project)]),
             # A regular install of the local project: build through the hooks, resolve the runtime requirement, install.
             ('pip24-install', venv_regular / 'bin/python', '', ['install', *find, str(project)]),
+            # No [build-system] table: pip's own fallback requirements and backend.
+            ('pip24-wheel-no-build-system', args.python, '', ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'wn24'), str(no_table)]),
             # Counterexamples: the backend named in pyproject.toml cannot be imported.
             ('pip24-wheel-missing-backend', args.python, '', ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'wb24'), str(broken)]),
             ('pip26-wheel-missing-backend', args.python, str(PIP26), ['wheel', *find, '--no-deps', '--wheel-dir', str(tmp / 'wb26'), str(broken)]),
@@ -251,10 +261,16 @@ def main() -> None:
         # Keep the earlier capture: replace or append only the rerun records.
         previous = json.loads((ROOT / args.output).read_text())
         kept = [r for r in previous['records'] if r['id'] not in only]
-        note = (f"Records {', '.join(only)} were captured in a later run ({result['captured_utc']}, record_captured_utc) with the same script; "
-                f"the other records are from {previous['captured_utc']}.")
-        previous['limits'] = [x for x in previous['limits'] if not x.startswith('Records ' + ', '.join(only))] + [note]
         previous['records'] = kept + records
+        # One note per later run, rebuilt from the records themselves, plus the base capture time.
+        later = {}
+        for r in previous['records']:
+            if r.get('record_captured_utc'):
+                later.setdefault(r['record_captured_utc'], []).append(r['id'])
+        notes = [f"Records {', '.join(ids)} were captured in a later run ({when}, record_captured_utc) with the same script."
+                 for when, ids in sorted(later.items())]
+        notes.append(f"Records without record_captured_utc are from {previous['captured_utc']}.")
+        previous['limits'] = [x for x in previous['limits'] if not (x.startswith('Records ') and ('later run' in x or 'without record_captured_utc' in x))] + notes
         result = previous
     (ROOT / args.output).write_text(json.dumps(result, indent=2) + '\n')
 

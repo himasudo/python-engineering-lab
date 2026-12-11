@@ -310,6 +310,19 @@ The uv suite uses `uv pip compile` to emit both a hash-bearing requirements file
 
 The files retain local paths or URLs from the experiment. Those source locations are historical or checkout-specific; copying the lock to another machine without adjusting a deliberately local artifact source can make it unusable. A portable fixture recipe regenerates the wheelhouse and plan together. This is not a reason to discard origin information; it is a reason to distinguish a local teaching lock from a deployment lock whose sources are intentionally stable.
 
+### Installing from the committed locks in a new checkout, measured
+
+Records `lock-*` in `evidence/gap-probes.json` (Measured execution, ASSISTANT_RUN; uv 0.11.32 from record `uv-version`, not the uv 0.13.13 that wrote the files) test the previous paragraph instead of asserting it. Each install targets a fresh venv with `--offline --no-index`.
+
+| Record | Input | Exit | Result |
+| --- | --- | --- | --- |
+| `lock-pylock-as-recorded` | `pylock.pip.toml` as committed | 1 | uv cannot read `/workspace/scratch/.../wheelhouse/fde_app-1.5.0-py3-none-any.whl`: `No such file or directory`. Nothing installed. |
+| `lock-pylock-relocated` | the same file with that directory rewritten to this checkout's wheelhouse | 0 | `fde-app==1.5.0`, `fde-codec==2.5.1`, `fde-db==2.0.0` installed, the versions the lock pins |
+| `lock-pylock-wrong-hash` | relocated, with `fde-app`'s sha256 replaced by zeros | 1 | `Hash mismatch for fde-app==1.5.0`, showing the expected zeros and the computed `508c4f5e…`. Nothing installed. |
+| `lock-uv-sync-frozen` | the committed `uv-project` with `uv sync --frozen` | 1 | the same missing-file error: `uv.lock` also names the wheelhouse by absolute path |
+
+The lock is checked by content as well as by location: once the path is fixed, uv still compares every file with its recorded hash and refuses the whole install on one mismatch. uv reads `pylock.toml` only behind `--preview-features pylock` in this version and only from a file whose name starts with `pylock.` and ends with `.toml`; the committed name `pylock.pip.toml` qualifies.
+
 A universal lock workflow can consider multiple marker environments and preserve conditional branches. That does not guarantee every possible wheel for every platform exists or that arbitrary native binaries work there. The official uv documentation distinguishes marker-based universality from wheel-tag support. For this module, cross-target conditional compilation is measured with pure-Python fixtures; a full multi-platform binary test matrix is not claimed.
 
 ### Offline operation and caches answer different questions
