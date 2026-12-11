@@ -1,0 +1,88 @@
+{
+  "packaging": "26.4",
+  "ordered": [
+    "1.0.dev1",
+    "1.0a1",
+    "1.0b1",
+    "1.0rc1",
+    "1.0",
+    "1.0+local.1",
+    "1.0.post1",
+    "2.0",
+    "1!0.1"
+  ],
+  "specifier_cases": [
+    {
+      "specifier": "~=2.5",
+      "contains_default": {
+        "2.5": true,
+        "2.5.1": true,
+        "2.9": true,
+        "3.0": false
+      },
+      "contains_pre_opt_in": {
+        "2.5": true,
+        "2.5.1": true,
+        "2.9": true,
+        "3.0": false
+      }
+    },
+    {
+      "specifier": "~=2.5.0",
+      "contains_default": {
+        "2.5": true,
+        "2.5.1": true,
+        "2.6": false
+      },
+      "contains_pre_opt_in": {
+        "2.5": true,
+        "2.5.1": true,
+        "2.6": false
+      }
+    },
+    {
+      "specifier": "==1.0",
+      "contains_default": {
+        "1.0": true,
+        "1.0+gpu.1": true,
+        "1.0.post1": false
+      },
+      "contains_pre_opt_in": {
+        "1.0": true,
+        "1.0+gpu.1": true,
+        "1.0.post1": false
+      }
+    },
+    {
+      "specifier": "==1.0.*",
+      "contains_default": {
+        "1.0": true,
+        "1.0.5": true,
+        "1.1": false
+      },
+      "contains_pre_opt_in": {
+        "1.0": true,
+        "1.0.5": true,
+        "1.1": false
+      }
+    },
+    {
+      "specifier": "<2.5",
+      "contains_default": {
+        "2.4.0rc1": true,
+        "2.4": true,
+        "2.5rc1": false
+      },
+      "contains_pre_opt_in": {
+        "2.4.0rc1": true,
+        "2.4": true,
+        "2.5rc1": false
+      }
+    }
+  ],
+  "parsed_requirement": "FDE_Feature[fast]>=1; python_version < \"3.13\"",
+  "markers": {
+    "3.12": true,
+    "3.13": false
+  }
+}

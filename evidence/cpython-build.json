@@ -1,0 +1,39 @@
+{
+  "archive": {
+    "source_url": "https://www.python.org/ftp/python/3.12.3/Python-3.12.3.tar.xz",
+    "sha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+    "bytes": 20625068,
+    "label": "Official source archive fetched; digest records bytes, not independent signature verification"
+  },
+  "steps": [
+    {
+      "command": [
+        "./configure",
+        "--with-pydebug",
+        "--without-ensurepip"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3",
+      "exit_code": 0,
+      "log": "evidence/cpython-configure.log"
+    },
+    {
+      "command": [
+        "make",
+        "-j6"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3",
+      "exit_code": 0,
+      "log": "evidence/cpython-make.log"
+    },
+    {
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "import sys,sysconfig,json; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"Py_DEBUG\":sysconfig.get_config_var(\"Py_DEBUG\"),\"CONFIG_ARGS\":sysconfig.get_config_var(\"CONFIG_ARGS\")}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3",
+      "exit_code": 0,
+      "log": "evidence/cpython-identity.log"
+    }
+  ]
+}

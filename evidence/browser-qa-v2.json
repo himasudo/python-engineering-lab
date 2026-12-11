@@ -1,0 +1,41 @@
+{
+  "schema": "observed-browser-qa-v2",
+  "date": "2026-12-11 Asia/Kolkata",
+  "observer": "ASSISTANT_RUN via browser UI",
+  "environment": "Managed local preview, desktop Chromium",
+  "observations": [
+    {
+      "check": "Deep reader navigation and authored Markdown",
+      "result": "Observed rendered sections, headings and tables."
+    },
+    {
+      "check": "Live fixed packaging experiment",
+      "result": "Clicked Run local experiment for metadata-static; observed completion and seven successful phase statuses with a fresh temporary path."
+    },
+    {
+      "check": "Source walkthrough",
+      "result": "Next-step control changed the displayed source/state step."
+    },
+    {
+      "check": "Windows CPython3.13 marker preset",
+      "result": "Observed fde-target1.0, fde-win-helper1.0, fde-codec3.2 selection."
+    },
+    {
+      "check": "Captured ownership and frames",
+      "result": "Alias added displayed captured getrefcount3; cycle weakrefs changed true/true to false/false; another invocation displayed x11 with shared code identity."
+    },
+    {
+      "check": "Native wheel inspector",
+      "result": "Selected trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl; observed .so member25056bytes and SHA256 instead of decoded binary."
+    },
+    {
+      "check": "Target resolver backtracking and graph",
+      "result": "Resolved default fde-app>=1 plus fde-db>=2 to app1.5.0/db2.0.0/codec2.5.1; observed decision navigation and one rendered SVG graph."
+    }
+  ],
+  "limits": [
+    "Observed UI checks, not an automated end-to-end suite.",
+    "Desktop viewport inspected; no full mobile-device or assistive-technology audit.",
+    "Software verification does not establish learner mastery."
+  ]
+}

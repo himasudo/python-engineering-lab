@@ -1,0 +1,584 @@
+{
+  "schema": "fde-pep440-catalog-v1",
+  "label": "Original synthetic teaching fixture catalog",
+  "candidates": [
+    {
+      "name": "fde-app",
+      "version": "3.0.0",
+      "requires_python": ">=99",
+      "requires_dist": [
+        "fde-codec>=4"
+      ],
+      "filename": "fde_app-3.0.0-py3-none-any.whl",
+      "sha256": "867a302a6ef68ce667957af41dd2fb9b79bb1143a5545a44a58ee8a9bde16d16",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-app",
+      "version": "2.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-codec>=3,<4"
+      ],
+      "filename": "fde_app-2.0.0-py3-none-any.whl",
+      "sha256": "7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-app",
+      "version": "1.5.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-codec>=2,<3"
+      ],
+      "filename": "fde_app-1.5.0-py3-none-any.whl",
+      "sha256": "508c4f5eb815823508fb4351cc175c929eaa1bc8741276bfa534a7e28d657198",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-db",
+      "version": "2.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-codec>=2,<3"
+      ],
+      "filename": "fde_db-2.0.0-py3-none-any.whl",
+      "sha256": "51b3f36a2ea5550e009d86026ee4e2b3c9cfa63829d3bd2609bc07af1c3c7329",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-db",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-codec>=1,<4"
+      ],
+      "filename": "fde_db-1.0.0-py3-none-any.whl",
+      "sha256": "adea683950a027aea93396510770060c7a30c1ff5c965e77ad726caf67c1b52b",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "3.2.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-3.2.0-py3-none-any.whl",
+      "sha256": "3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "2.5.1",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-2.5.1-py3-none-any.whl",
+      "sha256": "66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "2.5.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-2.5.0-py3-none-any.whl",
+      "sha256": "0ba0c80519ef2b815edd2952bad89a6e7f9faf16ed4586ee1e2fda8976f26228",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "2.4.0rc1",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-2.4.0rc1-py3-none-any.whl",
+      "sha256": "223ab3477d0140a4f96cab1460d6086b11fb61234b881976b0b25794bfc05a5e",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "2.3.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-2.3.0-py3-none-any.whl",
+      "sha256": "a866008796526f57325cd151cad5e85331544e02a70fef22318878e0c5cde805",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-codec",
+      "version": "1.9.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_codec-1.9.0-py3-none-any.whl",
+      "sha256": "27ad2fe1b96a7cd604cd4af49b3fa35412ebfe48454399a775e50f1df040f0d9",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-cycle-a",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-cycle-b==1.0.0"
+      ],
+      "filename": "fde_cycle_a-1.0.0-py3-none-any.whl",
+      "sha256": "2b02f6c817bc6cd3f03e4dd63d6db179eb4b6c452e812221dce9cadea9f5366d",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-cycle-b",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-cycle-a==1.0.0"
+      ],
+      "filename": "fde_cycle_b-1.0.0-py3-none-any.whl",
+      "sha256": "276d7bed59e4e8bf54301243c7466f23f72359135773d58f6629c5835a9b04c5",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-feature",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-codec>=2,<3",
+        "fde-accelerator>=1; extra == \"fast\""
+      ],
+      "provides_extra": [
+        "fast"
+      ],
+      "filename": "fde_feature-1.0.0-py3-none-any.whl",
+      "sha256": "d92a776be739506c66a2835968b3f76f68af524f0898756f53a65c4fff28d0b0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-accelerator",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_accelerator-1.0.0-py3-none-any.whl",
+      "sha256": "a4341d67a4b2b3840cd195c8bd78a360819a679aa423214e965219ba67483e07",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-target",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "fde-linux-helper==1.0.0; sys_platform == \"linux\"",
+        "fde-win-helper==1.0.0; sys_platform == \"win32\"",
+        "fde-codec<3; python_version < \"3.13\"",
+        "fde-codec>=3; python_version >= \"3.13\""
+      ],
+      "filename": "fde_target-1.0.0-py3-none-any.whl",
+      "sha256": "77fa6b114e27c1350b98e465609674b459b6e9f1e4ae8a29f62dcf622c650d05",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-linux-helper",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_linux_helper-1.0.0-py3-none-any.whl",
+      "sha256": "ef6001bd81d4e0da5d4de1ff44d4a9af5985db8c7ec209fec6a0d73bf178e38f",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-win-helper",
+      "version": "1.0.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [],
+      "filename": "fde_win_helper-1.0.0-py3-none-any.whl",
+      "sha256": "583a231600b6f562bf28751026c48f5b8997d6d3e472b7cdcf6746af1c39b76e",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    },
+    {
+      "name": "fde-impossible-python",
+      "version": "1.0.0",
+      "requires_python": ">=99",
+      "requires_dist": [],
+      "filename": "fde_impossible_python-1.0.0-py3-none-any.whl",
+      "sha256": "47c696252532f571ba36932a40b455e3f3efb0475f242bc421bb9488d36d5558",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "kind": "Original synthetic teaching fixture"
+    }
+  ],
+  "examples": [
+    {
+      "id": "backtrack",
+      "title": "Newest app conflicts with required database",
+      "requirements": [
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux",
+        "implementation_name": "cpython"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.5.1"
+      }
+    },
+    {
+      "id": "conflict",
+      "title": "Explicit incompatible roots",
+      "requirements": [
+        "fde-app==2.0.0",
+        "fde-db>=2"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux"
+      },
+      "expected": null
+    },
+    {
+      "id": "cycle",
+      "title": "A consistent dependency cycle",
+      "requirements": [
+        "fde-cycle-a==1.0.0"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux"
+      },
+      "expected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      }
+    },
+    {
+      "id": "extra",
+      "title": "The fast extra activates an edge",
+      "requirements": [
+        "fde-feature[fast]==1.0.0"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux"
+      },
+      "expected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      }
+    },
+    {
+      "id": "marker312",
+      "title": "Linux CPython 3.12 target",
+      "requirements": [
+        "fde-target==1.0.0"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux"
+      },
+      "expected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      }
+    },
+    {
+      "id": "marker313win",
+      "title": "Windows CPython 3.13 target",
+      "requirements": [
+        "fde-target==1.0.0"
+      ],
+      "constraints": [],
+      "environment": {
+        "python_version": "3.13",
+        "python_full_version": "3.13.0",
+        "sys_platform": "win32"
+      },
+      "expected": {
+        "fde-target": "1.0.0",
+        "fde-win-helper": "1.0.0",
+        "fde-codec": "3.2.0"
+      }
+    },
+    {
+      "id": "constraint",
+      "title": "A constraints file narrows an indirect dependency",
+      "requirements": [
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "constraints": [
+        "fde-codec<2.5"
+      ],
+      "environment": {
+        "python_version": "3.12",
+        "python_full_version": "3.12.3",
+        "sys_platform": "linux"
+      },
+      "expected": {
+        "fde-app": "1.5.0",
+        "fde-db": "2.0.0",
+        "fde-codec": "2.3.0"
+      }
+    }
+  ],
+  "source_locations": [
+    {
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/resolver.py",
+      "symbol": "def resolve(",
+      "start": 79,
+      "excerpt": "        self.upgrade_strategy = upgrade_strategy\n        self._result: Result | None = None\n\n    def resolve(\n        self, root_reqs: list[InstallRequirement], check_supported_wheels: bool\n    ) -> RequirementSet:\n        collected = self.factory.collect_root_requirements(root_reqs)\n        provider = PipProvider(\n            factory=self.factory,\n            constraints=collected.constraints,\n            ignore_dependencies=self.ignore_dependencies,\n            only_dependencies=self.only_dependencies,\n            upgrade_strategy=self.upgrade_strategy,\n            user_requested=collected.user_requested,\n        )\n        if \"PIP_RESOLVER_DEBUG\" in os.environ:\n            reporter: BaseReporter[Requirement, Candidate, str] = PipDebuggingReporter()\n        else:\n            reporter = PipReporter(constraints=provider.constraints)\n\n        resolver: RLResolver[Requirement, Candidate, str] = RLResolver(\n            provider,\n            reporter,\n        )\n\n        try:\n            limit_how_complex_resolution_can_be = 200000\n            result = self._result = resolver.resolve(\n                collected.requirements, max_rounds=limit_how_complex_resolution_can_be\n            )\n\n        except ResolutionImpossible as e:\n            error = self.factory.get_installation_error(\n                cast(\"ResolutionImpossible[Requirement, Candidate]\", e),\n                collected.constraints,\n            )\n            raise error from e\n        except ResolutionTooDeep:\n            raise ResolutionTooDeepError from None\n",
+      "sha256": "c0cdc27114d83dd8e74356a2dd83fa86d166904df6a35c71d9182353eca40237",
+      "snapshot": "artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/resolver.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/provider.py",
+      "symbol": "def get_preference(",
+      "start": 179,
+      "excerpt": "\n        return identifiers\n\n    def get_preference(\n        self,\n        identifier: str,\n        resolutions: Mapping[str, Candidate],\n        candidates: Mapping[str, Iterator[Candidate]],\n        information: Mapping[str, Iterable[PreferenceInformation]],\n        backtrack_causes: Sequence[PreferenceInformation],\n    ) -> Preference:\n        \"\"\"Produce a sort key for given requirement based on preference.\n\n        The lower the return value is, the more preferred this group of\n        arguments is.\n\n        Currently pip considers the following in order:\n\n        * Any requirement that is \"direct\", e.g., points to an explicit URL.\n        * Any requirement that is \"pinned\", i.e., contains the operator ``===``\n          or ``==`` without a wildcard.\n        * Any requirement that imposes an upper version limit, i.e., contains the\n          operator ``<``, ``<=``, ``~=``, or ``==`` with a wildcard. Because\n          pip prioritizes the latest version, preferring explicit upper bounds\n          can rule out infeasible candidates sooner. This does not imply that\n          upper bounds are good practice; they can make dependency management\n          and resolution harder.\n        * Order user-specified requirements as they are specified, placing\n          other requirements afterward.\n        * Any \"non-free\" requirement, i.e., one that contains at least one\n          operator, such as ``>=`` or ``!=``.\n        * Alphabetical order for consistency (aids debuggability).\n        \"\"\"\n        try:\n            next(iter(information[identifier]))\n        except StopIteration:\n            # There is no information for this identifier, so there's no known\n            # candidates.\n            has_information = False\n        else:",
+      "sha256": "364c78035e8c380c630a3f63166f309a5324e5c6d687560adbe518593284242c",
+      "snapshot": "artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/provider.py",
+      "symbol": "def find_matches(",
+      "start": 259,
+      "excerpt": "            identifier,\n        )\n\n    def find_matches(\n        self,\n        identifier: str,\n        requirements: Mapping[str, Iterator[Requirement]],\n        incompatibilities: Mapping[str, Iterator[Candidate]],\n    ) -> Iterable[Candidate]:\n        def _eligible_for_upgrade(identifier: str) -> bool:\n            \"\"\"Are upgrades allowed for this project?\n\n            This checks the upgrade strategy, and whether the project was one\n            that the user specified in the command line, in order to decide\n            whether we should upgrade if there's a newer version available.\n\n            (Note that we don't need access to the `--upgrade` flag, because\n            an upgrade strategy of \"to-satisfy-only\" means that `--upgrade`\n            was not specified).\n            \"\"\"\n            if self._upgrade_strategy == \"eager\":\n                return True\n            elif self._upgrade_strategy == \"only-if-needed\":\n                user_order = _get_with_identifier(\n                    self._user_requested,\n                    identifier,\n                    default=None,\n                )\n                return user_order is not None\n            return False\n\n        constraint = _get_with_identifier(\n            self._constraints,\n            identifier,\n            default=Constraint.empty(),\n        )\n        return self._factory.find_candidates(\n            identifier=identifier,\n            requirements=requirements,\n            constraint=constraint,",
+      "sha256": "364c78035e8c380c630a3f63166f309a5324e5c6d687560adbe518593284242c",
+      "snapshot": "artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/provider.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/candidates.py",
+      "symbol": "class ExtrasCandidate",
+      "start": 434,
+      "excerpt": "        return None\n\n\nclass ExtrasCandidate(Candidate):\n    \"\"\"A candidate that has 'extras', indicating additional dependencies.\n\n    Requirements can be for a project with dependencies, something like\n    foo[extra].  The extras don't affect the project/version being installed\n    directly, but indicate that we need additional dependencies. We model that\n    by having an artificial ExtrasCandidate that wraps the \"base\" candidate.\n\n    The ExtrasCandidate differs from the base in the following ways:\n\n    1. It has a unique name, of the form foo[extra]. This causes the resolver\n       to treat it as a separate node in the dependency graph.\n    2. When we're getting the candidate's dependencies,\n       a) We specify that we want the extra dependencies as well.\n       b) We add a dependency on the base candidate.\n          See below for why this is needed.\n    3. We return None for the underlying InstallRequirement, as the base\n       candidate will provide it, and we don't want to end up with duplicates.\n\n    The dependency on the base candidate is needed so that the resolver can't\n    decide that it should recommend foo[extra1] version 1.0 and foo[extra2]\n    version 2.0. Having those candidates depend on foo=1.0 and foo=2.0\n    respectively forces the resolver to recognise that this is a conflict.\n    \"\"\"\n\n    def __init__(\n        self,\n        base: BaseCandidate,\n        extras: frozenset[str],\n        *,\n        comes_from: InstallRequirement | None = None,\n    ) -> None:\n        \"\"\"\n        :param comes_from: the InstallRequirement that led to this candidate if it\n            differs from the base's InstallRequirement. This will often be the\n            case in the sense that this candidate's requirement has the extras\n            while the base's does not. Unlike the InstallRequirement backed",
+      "sha256": "484929107e93eb397b55eec3c3da084bab674448fed54feae14fb6c441f42127",
+      "snapshot": "artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/resolution/resolvelib/candidates.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/index/package_finder.py",
+      "symbol": "def _sort_key(",
+      "start": 516,
+      "excerpt": "\n        return sorted(filtered_applicable_candidates, key=self._sort_key)\n\n    def _sort_key(self, candidate: InstallationCandidate) -> CandidateSortingKey:\n        \"\"\"\n        Function to pass as the `key` argument to a call to sorted() to sort\n        InstallationCandidates by preference.\n\n        Returns a tuple such that tuples sorting as greater using Python's\n        default comparison operator are more preferred.\n\n        The preference is as follows:\n\n        First and foremost, candidates with allowed (matching) hashes are\n        always preferred over candidates without matching hashes. This is\n        because e.g. if the only candidate with an allowed hash is yanked,\n        we still want to use that candidate.\n\n        Second, excepting hash considerations, candidates that have been\n        yanked (in the sense of PEP 592) are always less preferred than\n        candidates that haven't been yanked. Then:\n\n        If not finding wheels, they are sorted by version only.\n        If finding wheels, then the sort order is by version, then:\n          1. existing installs\n          2. wheels ordered via Wheel.support_index_min(self._supported_tags)\n          3. source archives\n        If prefer_binary was set, then all wheels are sorted above sources.\n\n        Note: it was considered to embed this logic into the Link\n              comparison operators, but then different sdist links\n              with the same version, would have to be considered equal\n        \"\"\"\n        valid_tags = self._supported_tags\n        support_num = len(valid_tags)\n        build_tag: BuildTag = ()\n        binary_preference = 0\n        link = candidate.link\n        if link.is_wheel:\n            # can raise InvalidWheelFilename",
+      "sha256": "46858ae6b3e439c98e7625845e19e4f5a6850e06a3e10104ef415e42892a65fe",
+      "snapshot": "artifacts/dependency-lab/source/pip-26.2.2/pip/_internal/index/package_finder.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "packaging",
+      "version": "26.4",
+      "path": "packaging/version.py",
+      "symbol": "class Version",
+      "start": 355,
+      "excerpt": "    local: LocalType | None\n\n\nclass Version(_BaseVersion):\n    \"\"\"This class abstracts handling of a project's versions.\n\n    A :class:`Version` instance is comparison aware and can be compared and\n    sorted using the standard Python interfaces.\n\n    >>> v1 = Version(\"1.0a5\")\n    >>> v2 = Version(\"1.0\")\n    >>> v1\n    <Version('1.0a5')>\n    >>> v2\n    <Version('1.0')>\n    >>> v1 < v2\n    True\n    >>> v1 == v2\n    False\n    >>> v1 > v2\n    False\n    >>> v1 >= v2\n    False\n    >>> v1 <= v2\n    True\n\n    :class:`Version` is immutable; use :meth:`__replace__` to change\n    part of a version.\n\n    Instances are safe to serialize with :mod:`pickle`. They use a stable\n    format so the same pickle can be loaded in future packaging releases.\n\n    .. versionchanged:: 26.2\n\n        Added a stable pickle format. Pickles created with packaging 26.2+ can\n        be unpickled with future releases.  Backward compatibility with pickles\n        from packaging < 26.2 is supported but may be removed in a future\n        release.\n    \"\"\"\n",
+      "sha256": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859",
+      "snapshot": "artifacts/dependency-lab/source/packaging-26.4/packaging/version.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "packaging",
+      "version": "26.4",
+      "path": "packaging/specifiers.py",
+      "symbol": "def contains(",
+      "start": 202,
+      "excerpt": "        \"\"\"\n\n    @abc.abstractmethod\n    def contains(self, item: str, prereleases: bool | None = None) -> bool:\n        \"\"\"\n        Determines if the given item is contained within this specifier.\n        \"\"\"\n\n    @typing.overload\n    def filter(\n        self,\n        iterable: Iterable[UnparsedVersionVar],\n        prereleases: bool | None = None,\n        key: None = ...,\n    ) -> Iterator[UnparsedVersionVar]: ...\n\n    @typing.overload\n    def filter(\n        self,\n        iterable: Iterable[T],\n        prereleases: bool | None = None,\n        key: Callable[[T], UnparsedVersion] = ...,\n    ) -> Iterator[T]: ...\n\n    @abc.abstractmethod\n    def filter(\n        self,\n        iterable: Iterable[Any],\n        prereleases: bool | None = None,\n        key: Callable[[Any], UnparsedVersion] | None = None,\n    ) -> Iterator[Any]:\n        \"\"\"\n        Takes an iterable of items and filters them so that only items which\n        are contained within this specifier are allowed in it.\n        \"\"\"\n\n\nclass Specifier(BaseSpecifier):\n    \"\"\"This class abstracts handling of version specifiers.\n",
+      "sha256": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+      "snapshot": "artifacts/dependency-lab/source/packaging-26.4/packaging/specifiers.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "packaging",
+      "version": "26.4",
+      "path": "packaging/markers.py",
+      "symbol": "def evaluate(",
+      "start": 655,
+      "excerpt": "            return NotImplemented\n        return self._from_markers(_join_markers(self._markers, \"or\", other._markers))\n\n    def evaluate(\n        self,\n        environment: Mapping[str, str | AbstractSet[str]] | None = None,\n        context: EvaluateContext = \"metadata\",\n    ) -> bool:\n        \"\"\"Evaluate a marker.\n\n        Return the boolean from evaluating this marker against the environment.\n        The environment is determined from the current Python process unless\n        passed in explicitly. This is equivalent to passing the same arguments\n        to :func:`prepare_environment` and the result to\n        :meth:`evaluate_prepared`.\n\n        :param environment: Mapping containing keys and values to override the\n           detected environment.\n        :param EvaluateContext context: The context in which the marker is\n            evaluated, which influences what marker names are considered valid.\n            Accepted values are ``\"metadata\"`` (for core metadata; default),\n            ``\"lock_file\"``, and ``\"requirement\"`` (i.e. all other situations).\n        :raises UndefinedComparison: If the marker uses a comparison on values\n            that are not valid versions per the :ref:`specification of version\n            specifiers <pypug:version-specifiers>`, or a set-valued marker is\n            given a string.\n        :raises UndefinedEnvironmentName: If the marker references a value that\n            is missing from the evaluation environment.\n        :returns: ``True`` if the marker matches, otherwise ``False``.\n\n        .. versionchanged:: 25.0\n            Added the ``context`` parameter, which influences which marker names\n            are considered valid.\n\n        .. versionchanged:: 26.4\n            ``environment`` may map ``\"extra\"`` to a set of extra names to\n            evaluate ``extra`` markers against the whole selected set.\n        \"\"\"\n        # Keep single evaluations free of a preparation helper call.\n        current_environment = cast(",
+      "sha256": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+      "snapshot": "artifacts/dependency-lab/source/packaging-26.4/packaging/markers.py",
+      "evidence": "Source-code inspection of installed distribution"
+    },
+    {
+      "project": "packaging",
+      "version": "26.4",
+      "path": "packaging/requirements.py",
+      "symbol": "class Requirement",
+      "start": 79,
+      "excerpt": "        return super().__str__()\n\n\nclass Requirement:\n    \"\"\"Represent a requirement for a project.\n\n    Parse a given requirement string into its parts, such as name, specifier,\n    URL, and extras, according to the specification.\n\n    .. versionadded:: 16.1\n\n    .. versionchanged:: 22.0\n        Added equality (``__eq__``) and hashing (``__hash__``) so requirements\n        can be compared and stored in sets / dicts.\n\n    .. versionchanged:: 23.2\n        Equality and hashing began canonicalizing requirement names, so\n        requirements whose names differ only by normalization (e.g.\n        ``Requirement(\"Foo\")`` vs ``Requirement(\"foo\")``) now compare and hash\n        equal.\n\n    Instances are safe to serialize with :mod:`pickle`. They use a stable\n    format so the same pickle can be loaded in future packaging releases.\n\n    .. versionchanged:: 26.2\n\n        Added a stable pickle format. Pickles created with packaging 26.2+ can\n        be unpickled with future releases.  Backward compatibility with pickles\n        from packaging < 26.2 is supported but may be removed in a future\n        release.\n\n    .. versionchanged:: 26.3\n\n        The dedicated pickle support introduced in 26.2 did not preserve the\n        specifier's explicit :attr:`~packaging.specifiers.SpecifierSet.prereleases`\n        override; it is now included again.\n\n        Equality and hashing normalize requirement names, extras, and\n        equivalent specifiers. The string representation still preserves the\n        parsed name and extras spelling.",
+      "sha256": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+      "snapshot": "artifacts/dependency-lab/source/packaging-26.4/packaging/requirements.py",
+      "evidence": "Source-code inspection of installed distribution"
+    }
+  ],
+  "model_limits": [
+    "Finite in-memory candidate catalog; no index/download/metadata build execution.",
+    "Use packaging.Requirement, Version and SpecifierSet rather than lexical/integer version comparison.",
+    "Prerelease filtering policy must be explicit; matching a specifier and candidate preference are distinct.",
+    "Candidate eligibility requires Requires-Python and active marker/extra edges."
+  ],
+  "source_walkthroughs": [
+    {
+      "title": "Pip root requirements become a resolver candidate mapping",
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/resolver.py",
+      "callable": "Resolver.resolve",
+      "steps": [
+        {
+          "symbol": "self.factory.collect_root_requirements",
+          "explanation": "Collect active user requirements, constraints and request order before creating the provider."
+        },
+        {
+          "symbol": "PipProvider",
+          "explanation": "Construct the pip-specific protocol adapter using factory, constraints, dependency policy and upgrade strategy."
+        },
+        {
+          "symbol": "RLResolver",
+          "explanation": "Create the general resolvelib resolver with the provider and reporter; candidate semantics stay in the pip adapter."
+        },
+        {
+          "symbol": "resolver.resolve",
+          "explanation": "Search over collected requirements with a bounded maximum round count; catch impossible/depth errors and translate them."
+        },
+        {
+          "symbol": "result.mapping.values",
+          "explanation": "Convert selected candidates into installation requirements, handling base candidates before extra-qualified representations."
+        }
+      ]
+    },
+    {
+      "title": "Pip chooses which requirement identity to resolve next",
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/provider.py",
+      "callable": "PipProvider.get_preference",
+      "steps": [
+        {
+          "symbol": "information[identifier]",
+          "explanation": "Read the requirements currently contributing information to one candidate identity."
+        },
+        {
+          "symbol": "operators",
+          "explanation": "Collect version operators to recognize pinned, upper-bounded and otherwise constrained requirements."
+        },
+        {
+          "symbol": "requested_order",
+          "explanation": "Look up user request position as one preference component; it is not the entire resolution order."
+        },
+        {
+          "symbol": "conflict_promoted",
+          "explanation": "Previously relevant conflicts can promote an identity for earlier reconsideration."
+        },
+        {
+          "symbol": "return",
+          "explanation": "Return a preference tuple ordered by conflict promotion, directness, pinnedness, upper bound, request order, constrainedness and identifier in this installed version."
+        }
+      ]
+    },
+    {
+      "title": "An extra remains tied to exactly one base candidate",
+      "project": "pip",
+      "version": "26.2.2",
+      "path": "pip/_internal/resolution/resolvelib/candidates.py",
+      "callable": "ExtrasCandidate.iter_dependencies",
+      "steps": [
+        {
+          "symbol": "self.base",
+          "explanation": "The extra-qualified candidate wraps an already identified base candidate rather than selecting independent code."
+        },
+        {
+          "symbol": "factory.make_requirement_from_candidate",
+          "explanation": "Yield a requirement on that exact base, preventing different extras from choosing incompatible base versions."
+        },
+        {
+          "symbol": "iter_provided_extras",
+          "explanation": "Compare requested extras with the extras actually advertised by this distribution; report unsupported names."
+        },
+        {
+          "symbol": "self.base.dist.iter_dependencies",
+          "explanation": "Evaluate dependencies with the valid selected extra set and create resolver requirements for active edges."
+        },
+        {
+          "symbol": "get_install_requirement",
+          "explanation": "Return None for the wrapper itself; the base candidate supplies the installation requirement, avoiding duplicate installation."
+        }
+      ]
+    }
+  ]
+}

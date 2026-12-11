@@ -1,0 +1,59 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-O0",
+      "-g",
+      "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/experiments/native.c",
+      "-o",
+      "/tmp/fde-native-czzjsnt4/native"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/fde-native-czzjsnt4/native"
+    ],
+    "exit_code": 0,
+    "stdout": "pid=13 global=0x5610bcb58030 stack=0x7ffddc238254 allocation=0x5610ed72b2a0\n",
+    "stderr": "",
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "readelf",
+      "-l",
+      "/tmp/fde-native-czzjsnt4/native"
+    ],
+    "exit_code": 0,
+    "stdout": "\nElf file type is DYN (Position-Independent Executable file)\nEntry point 0x1080\nThere are 14 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x0000000000000040 0x0000000000000040\n                 0x0000000000000310 0x0000000000000310  R      0x8\n  INTERP         0x0000000000000394 0x0000000000000394 0x0000000000000394\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x00000000000006d0 0x00000000000006d0  R      0x1000\n  LOAD           0x0000000000001000 0x0000000000001000 0x0000000000001000\n                 0x00000000000001e5 0x00000000000001e5  R E    0x1000\n  LOAD           0x0000000000002000 0x0000000000002000 0x0000000000002000\n                 0x000000000000012c 0x000000000000012c  R      0x1000\n  LOAD           0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0\n                 0x0000000000000264 0x0000000000000268  RW     0x1000\n  DYNAMIC        0x0000000000002de0 0x0000000000003de0 0x0000000000003de0\n                 0x00000000000001e0 0x00000000000001e0  RW     0x8\n  NOTE           0x0000000000000350 0x0000000000000350 0x0000000000000350\n                 0x0000000000000020 0x0000000000000020  R      0x8\n  NOTE           0x0000000000000370 0x0000000000000370 0x0000000000000370\n                 0x0000000000000024 0x0000000000000024  R      0x4\n  NOTE           0x000000000000210c 0x000000000000210c 0x000000000000210c\n                 0x0000000000000020 0x0000000000000020  R      0x4\n  GNU_PROPERTY   0x0000000000000350 0x0000000000000350 0x0000000000000350\n                 0x0000000000000020 0x0000000000000020  R      0x8\n  GNU_EH_FRAME   0x0000000000002034 0x0000000000002034 0x0000000000002034\n                 0x000000000000002c 0x000000000000002c  R      0x4\n  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x10\n  GNU_RELRO      0x0000000000002dd0 0x0000000000003dd0 0x0000000000003dd0\n                 0x0000000000000230 0x0000000000000230  R      0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .note.gnu.property .note.gnu.build-id .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .plt.got .text .fini \n   04     .rodata .eh_frame_hdr .eh_frame .note.ABI-tag \n   05     .init_array .fini_array .dynamic .got .got.plt .data .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id \n   09     .note.ABI-tag \n   10     .note.gnu.property \n   11     .eh_frame_hdr \n   12     \n   13     .init_array .fini_array .dynamic .got \n",
+    "stderr": "",
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "readelf",
+      "-S",
+      "/tmp/fde-native-czzjsnt4/native"
+    ],
+    "exit_code": 0,
+    "stdout": "There are 37 section headers, starting at offset 0x3c50:\n\nSection Headers:\n  [Nr] Name              Type             Address           Offset\n       Size              EntSize          Flags  Link  Info  Align\n  [ 0]                   NULL             0000000000000000  00000000\n       0000000000000000  0000000000000000           0     0     0\n  [ 1] .note.gnu.pr[...] NOTE             0000000000000350  00000350\n       0000000000000020  0000000000000000   A       0     0     8\n  [ 2] .note.gnu.bu[...] NOTE             0000000000000370  00000370\n       0000000000000024  0000000000000000   A       0     0     4\n  [ 3] .interp           PROGBITS         0000000000000394  00000394\n       000000000000001c  0000000000000000   A       0     0     1\n  [ 4] .gnu.hash         GNU_HASH         00000000000003b0  000003b0\n       0000000000000024  0000000000000000   A       5     0     8\n  [ 5] .dynsym           DYNSYM           00000000000003d8  000003d8\n       00000000000000f0  0000000000000018   A       6     1     8\n  [ 6] .dynstr           STRTAB           00000000000004c8  000004c8\n       00000000000000a2  0000000000000000   A       0     0     1\n  [ 7] .gnu.version      VERSYM           000000000000056a  0000056a\n       0000000000000014  0000000000000002   A       5     0     2\n  [ 8] .gnu.version_r    VERNEED          0000000000000580  00000580\n       0000000000000030  0000000000000000   A       6     1     8\n  [ 9] .rela.dyn         RELA             00000000000005b0  000005b0\n       00000000000000c0  0000000000000018   A       5     0     8\n  [10] .rela.plt         RELA             0000000000000670  00000670\n       0000000000000060  0000000000000018  AI       5    24     8\n  [11] .init             PROGBITS         0000000000001000  00001000\n       0000000000000017  0000000000000000  AX       0     0     4\n  [12] .plt              PROGBITS         0000000000001020  00001020\n       0000000000000050  0000000000000010  AX       0     0     16\n  [13] .plt.got          PROGBITS         0000000000001070  00001070\n       0000000000000008  0000000000000008  AX       0     0     8\n  [14] .text             PROGBITS         0000000000001080  00001080\n       000000000000015a  0000000000000000  AX       0     0     16\n  [15] .fini             PROGBITS         00000000000011dc  000011dc\n       0000000000000009  0000000000000000  AX       0     0     4\n  [16] .rodata           PROGBITS         0000000000002000  00002000\n       0000000000000032  0000000000000000   A       0     0     8\n  [17] .eh_frame_hdr     PROGBITS         0000000000002034  00002034\n       000000000000002c  0000000000000000   A       0     0     4\n  [18] .eh_frame         PROGBITS         0000000000002060  00002060\n       00000000000000ac  0000000000000000   A       0     0     8\n  [19] .note.ABI-tag     NOTE             000000000000210c  0000210c\n       0000000000000020  0000000000000000   A       0     0     4\n  [20] .init_array       INIT_ARRAY       0000000000003dd0  00002dd0\n       0000000000000008  0000000000000008  WA       0     0     8\n  [21] .fini_array       FINI_ARRAY       0000000000003dd8  00002dd8\n       0000000000000008  0000000000000008  WA       0     0     8\n  [22] .dynamic          DYNAMIC          0000000000003de0  00002de0\n       00000000000001e0  0000000000000010  WA       6     0     8\n  [23] .got              PROGBITS         0000000000003fc0  00002fc0\n       0000000000000028  0000000000000008  WA       0     0     8\n  [24] .got.plt          PROGBITS         0000000000003fe8  00002fe8\n       0000000000000038  0000000000000008  WA       0     0     8\n  [25] .data             PROGBITS         0000000000004020  00003020\n       0000000000000014  0000000000000000  WA       0     0     8\n  [26] .bss              NOBITS           0000000000004034  00003034\n       0000000000000004  0000000000000000  WA       0     0     1\n  [27] .comment          PROGBITS         0000000000000000  00003034\n       000000000000001f  0000000000000001  MS       0     0     1\n  [28] .debug_aranges    PROGBITS         0000000000000000  00003053\n       0000000000000030  0000000000000000           0     0     1\n  [29] .debug_info       PROGBITS         0000000000000000  00003083\n       0000000000000134  0000000000000000           0     0     1\n  [30] .debug_abbrev     PROGBITS         0000000000000000  000031b7\n       00000000000000ca  0000000000000000           0     0     1\n  [31] .debug_line       PROGBITS         0000000000000000  00003281\n       000000000000008f  0000000000000000           0     0     1\n  [32] .debug_str        PROGBITS         0000000000000000  00003310\n       00000000000000db  0000000000000001  MS       0     0     1\n  [33] .debug_line_str   PROGBITS         0000000000000000  000033eb\n       0000000000000118  0000000000000001  MS       0     0     1\n  [34] .symtab           SYMTAB           0000000000000000  00003508\n       00000000000003c0  0000000000000018          35    19     8\n  [35] .strtab           STRTAB           0000000000000000  000038c8\n       000000000000021d  0000000000000000           0     0     1\n  [36] .shstrtab         STRTAB           0000000000000000  00003ae5\n       000000000000016a  0000000000000000           0     0     1\nKey to Flags:\n  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),\n  L (link order), O (extra OS processing required), G (group), T (TLS),\n  C (compressed), x (unknown), o (OS specific), E (exclude),\n  D (mbind), l (large), p (processor specific)\n",
+    "stderr": "",
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "objdump",
+      "-d",
+      "--disassemble=main",
+      "/tmp/fde-native-czzjsnt4/native"
+    ],
+    "exit_code": 0,
+    "stdout": "\n/tmp/fde-native-czzjsnt4/native:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .plt.got:\n\nDisassembly of section .text:\n\n0000000000001169 <main>:\n    1169:\t55                   \tpush   %rbp\n    116a:\t48 89 e5             \tmov    %rsp,%rbp\n    116d:\t48 83 ec 10          \tsub    $0x10,%rsp\n    1171:\tc7 45 f4 03 00 00 00 \tmovl   $0x3,-0xc(%rbp)\n    1178:\tbf 40 00 00 00       \tmov    $0x40,%edi\n    117d:\te8 de fe ff ff       \tcall   1060 <malloc@plt>\n    1182:\t48 89 45 f8          \tmov    %rax,-0x8(%rbp)\n    1186:\t48 83 7d f8 00       \tcmpq   $0x0,-0x8(%rbp)\n    118b:\t75 07                \tjne    1194 <main+0x2b>\n    118d:\tb8 01 00 00 00       \tmov    $0x1,%eax\n    1192:\teb 44                \tjmp    11d8 <main+0x6f>\n    1194:\te8 a7 fe ff ff       \tcall   1040 <getpid@plt>\n    1199:\t48 98                \tcltq\n    119b:\t48 8b 4d f8          \tmov    -0x8(%rbp),%rcx\n    119f:\t48 8d 55 f4          \tlea    -0xc(%rbp),%rdx\n    11a3:\t49 89 c8             \tmov    %rcx,%r8\n    11a6:\t48 89 d1             \tmov    %rdx,%rcx\n    11a9:\t48 8d 15 80 2e 00 00 \tlea    0x2e80(%rip),%rdx        # 4030 <counter>\n    11b0:\t48 89 c6             \tmov    %rax,%rsi\n    11b3:\t48 8d 05 4e 0e 00 00 \tlea    0xe4e(%rip),%rax        # 2008 <_IO_stdin_used+0x8>\n    11ba:\t48 89 c7             \tmov    %rax,%rdi\n    11bd:\tb8 00 00 00 00       \tmov    $0x0,%eax\n    11c2:\te8 89 fe ff ff       \tcall   1050 <printf@plt>\n    11c7:\t48 8b 45 f8          \tmov    -0x8(%rbp),%rax\n    11cb:\t48 89 c7             \tmov    %rax,%rdi\n    11ce:\te8 5d fe ff ff       \tcall   1030 <free@plt>\n    11d3:\tb8 00 00 00 00       \tmov    $0x0,%eax\n    11d8:\tc9                   \tleave\n    11d9:\tc3                   \tret\n\nDisassembly of section .fini:\n",
+    "stderr": "",
+    "evidence": "Measured execution"
+  }
+]

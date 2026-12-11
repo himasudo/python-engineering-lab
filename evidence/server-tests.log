@@ -1,0 +1,45 @@
+test_artifact_contains_resource_and_entrypoint (test_server.ContentTests.test_artifact_contains_resource_and_entrypoint) ... ok
+test_fenced_comment_does_not_become_heading (test_server.ContentTests.test_fenced_comment_does_not_become_heading) ... ok
+test_source_hashes_are_real (test_server.ContentTests.test_source_hashes_are_real) ... ok
+test_trace_source_targets_exist_or_explicit_native_explanation (test_server.ContentTests.test_trace_source_targets_exist_or_explicit_native_explanation) ... ok
+test_wheel_records_match_archive_bytes (test_server.ContentTests.test_wheel_records_match_archive_bytes) ... ok
+test_all_data_and_static_routes (test_server.HTTPTests.test_all_data_and_static_routes) ... 127.0.0.1 - - [10/Dec/2026 11:53:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /app.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /core.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/chapters HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/runtime HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/sources HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/fields HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/failures HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/traces HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/references HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/wheels HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "GET /api/evidence HTTP/1.1" 200 -
+ok
+test_bounded_and_malformed_requests (test_server.HTTPTests.test_bounded_and_malformed_requests) ... 127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 400 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 400 -
+ok
+test_json_dates_serializable (test_server.HTTPTests.test_json_dates_serializable) ... 127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 200 -
+ok
+test_post_actual_parser (test_server.HTTPTests.test_post_actual_parser) ... 127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 200 -
+ok
+test_rejects_cross_origin_and_bad_content (test_server.HTTPTests.test_rejects_cross_origin_and_bad_content) ... 127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 403 -
+127.0.0.1 - - [10/Dec/2026 11:53:27] "POST /api/toml HTTP/1.1" 415 -
+ok
+test_dynamic_conflict_and_backend_path (test_server.TomlTests.test_dynamic_conflict_and_backend_path) ... ok
+test_exclude_changes_packages (test_server.TomlTests.test_exclude_changes_packages) ... ok
+test_handles_structural_errors (test_server.TomlTests.test_handles_structural_errors) ... ok
+test_missing_build_table_tool_only_is_valid (test_server.TomlTests.test_missing_build_table_tool_only_is_valid) ... ok
+test_parse_actual_specimen (test_server.TomlTests.test_parse_actual_specimen) ... ok
+test_parse_error_is_not_schema_error (test_server.TomlTests.test_parse_error_is_not_schema_error) ... ok
+test_refuses_arbitrary_paths (test_server.TomlTests.test_refuses_arbitrary_paths) ... ok
+test_unknown_backend_is_not_loaded (test_server.TomlTests.test_unknown_backend_is_not_loaded) ... ok
+test_wrong_root_and_namespace (test_server.TomlTests.test_wrong_root_and_namespace) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.603s
+
+OK

@@ -1,0 +1,519 @@
+[
+  {
+    "id": "import-module-lifecycle",
+    "title": "From cache lookup to executable module namespace",
+    "path": "Lib/importlib/_bootstrap.py",
+    "version": "v3.12.3",
+    "callable": "_find_and_load",
+    "scope": "Ordinary uncached imports; custom/frozen/builtin paths can differ.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "def _find_and_load(name, import_):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1349,
+        "version": "v3.12.3",
+        "explanation": "Check sys.modules using a sentinel, distinguish an absent or initializing object, and coordinate loading using the module lock.",
+        "excerpt": "\n\ndef _find_and_load(name, import_):\n    \"\"\"Find and load the module.\"\"\"\n\n    # Optimization: we avoid unneeded module locking if the module\n    # already exists in sys.modules and is fully initialized.\n    module = sys.modules.get(name, _NEEDS_LOADING)\n    if (module is _NEEDS_LOADING or\n        getattr(getattr(module, \"__spec__\", None), \"_initializing\", False)):\n        with _ModuleLockManager(name):\n            module = sys.modules.get(name, _NEEDS_LOADING)\n            if module is _NEEDS_LOADING:\n                return _find_and_load_unlocked(name, import_)\n\n        # Optimization: only call _bootstrap._lock_unlock_module() if\n        # module.__spec__._initializing is True.\n        # NOTE: because of this, initializing must be set *before*\n        # putting the new module in sys.modules.\n        _lock_unlock_module(name)\n",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1349"
+      },
+      {
+        "symbol": "def _find_and_load_unlocked(name, import_):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1304,
+        "version": "v3.12.3",
+        "explanation": "Ensure a dotted parent is imported, recheck whether parent side effects already loaded the child, then obtain the parent package path.",
+        "excerpt": "_ERR_MSG = _ERR_MSG_PREFIX + '{!r}'\n\ndef _find_and_load_unlocked(name, import_):\n    path = None\n    parent = name.rpartition('.')[0]\n    parent_spec = None\n    if parent:\n        if parent not in sys.modules:\n            _call_with_frames_removed(import_, parent)\n        # Crazy side-effects!\n        if name in sys.modules:\n            return sys.modules[name]\n        parent_module = sys.modules[parent]\n        try:\n            path = parent_module.__path__\n        except AttributeError:\n            msg = f'{_ERR_MSG_PREFIX}{name!r}; {parent!r} is not a package'\n            raise ModuleNotFoundError(msg, name=name) from None\n        parent_spec = parent_module.__spec__\n        child = name.rpartition('.')[2]\n    spec = _find_spec(name, path)",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1304"
+      },
+      {
+        "symbol": "def _find_spec(name, path, target=None):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1240,
+        "version": "v3.12.3",
+        "explanation": "Ask meta-path finders for a ModuleSpec. A non-None result determines the loading implementation.",
+        "excerpt": "\n\ndef _find_spec(name, path, target=None):\n    \"\"\"Find a module's spec.\"\"\"\n    meta_path = sys.meta_path\n    if meta_path is None:\n        # PyImport_Cleanup() is running or has been called.\n        raise ImportError(\"sys.meta_path is None, Python is likely \"\n                          \"shutting down\")\n\n    if not meta_path:\n        _warnings.warn('sys.meta_path is empty', ImportWarning)\n\n    # We check sys.modules here for the reload case.  While a passed-in\n    # target will usually indicate a reload there is no guarantee, whereas\n    # sys.modules provides one.\n    is_reload = name in sys.modules\n    for finder in meta_path:\n        with _ImportLockContext():\n            try:\n                find_spec = finder.find_spec",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1240"
+      },
+      {
+        "symbol": "def module_from_spec(spec):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 806,
+        "version": "v3.12.3",
+        "explanation": "Let the loader create an object or return None for ordinary creation; initialize import-related attributes.",
+        "excerpt": "\n\ndef module_from_spec(spec):\n    \"\"\"Create a module based on the provided spec.\"\"\"\n    # Typically loaders will not implement create_module().\n    module = None\n    if hasattr(spec.loader, 'create_module'):\n        # If create_module() returns `None` then it means default\n        # module creation should be used.\n        module = spec.loader.create_module(spec)\n    elif hasattr(spec.loader, 'exec_module'):\n        raise ImportError('loaders that define exec_module() '\n                          'must also define create_module()')\n    if module is None:\n        module = _new_module(spec.name)\n    _init_module_attrs(spec, module)\n    return module\n\n\ndef _module_repr_from_spec(spec):\n    \"\"\"Return the repr to use for the module.\"\"\"",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L806"
+      },
+      {
+        "symbol": "def _init_module_attrs(spec, module, *, override=False):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 733,
+        "version": "v3.12.3",
+        "explanation": "Install name, package, loader, spec and location/package-search attributes according to the spec.",
+        "excerpt": "\n\ndef _init_module_attrs(spec, module, *, override=False):\n    # The passed-in module may be not support attribute assignment,\n    # in which case we simply don't set the attributes.\n    # __name__\n    if (override or getattr(module, '__name__', None) is None):\n        try:\n            module.__name__ = spec.name\n        except AttributeError:\n            pass\n    # __loader__\n    if override or getattr(module, '__loader__', None) is None:\n        loader = spec.loader\n        if loader is None:\n            # A backward compatibility hack.\n            if spec.submodule_search_locations is not None:\n                if _bootstrap_external is None:\n                    raise NotImplementedError\n                NamespaceLoader = _bootstrap_external.NamespaceLoader\n",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L733"
+      },
+      {
+        "symbol": "def _load_unlocked(spec):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 911,
+        "version": "v3.12.3",
+        "explanation": "Mark initialization, cache the object before exec_module, remove a failed entry and clear initialization state in finally.",
+        "excerpt": "    return module\n\ndef _load_unlocked(spec):\n    # A helper for direct use by the import system.\n    if spec.loader is not None:\n        # Not a namespace package.\n        if not hasattr(spec.loader, 'exec_module'):\n            msg = (f\"{_object_name(spec.loader)}.exec_module() not found; \"\n                    \"falling back to load_module()\")\n            _warnings.warn(msg, ImportWarning)\n            return _load_backward_compatible(spec)\n\n    module = module_from_spec(spec)\n\n    # This must be done before putting the module in sys.modules\n    # (otherwise an optimization shortcut in import.c becomes\n    # wrong).\n    spec._initializing = True\n    try:\n        sys.modules[spec.name] = module\n        try:",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L911"
+      },
+      {
+        "symbol": "setattr(parent_module, child, module)",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1339,
+        "version": "v3.12.3",
+        "explanation": "After a successful child load, bind the child object on the parent package; this namespace binding differs from the caller statement binding.",
+        "excerpt": "        parent_module = sys.modules[parent]\n        try:\n            setattr(parent_module, child, module)\n        except AttributeError:\n            msg = f\"Cannot set an attribute on {parent!r} for child module {child!r}\"\n            _warnings.warn(msg, ImportWarning)\n    return module\n\n\n_NEEDS_LOADING = object()\n\n\ndef _find_and_load(name, import_):\n    \"\"\"Find and load the module.\"\"\"\n\n    # Optimization: we avoid unneeded module locking if the module\n    # already exists in sys.modules and is fully initialized.\n    module = sys.modules.get(name, _NEEDS_LOADING)\n    if (module is _NEEDS_LOADING or\n        getattr(getattr(module, \"__spec__\", None), \"_initializing\", False)):\n        with _ModuleLockManager(name):",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1339"
+      }
+    ]
+  },
+  {
+    "id": "import-path-protocol",
+    "title": "Meta-path delegation into path hooks and filesystem candidates",
+    "path": "Lib/importlib/_bootstrap_external.py",
+    "version": "v3.12.3",
+    "callable": "PathFinder.find_spec",
+    "scope": "Path-based search only; earlier meta-path finders may satisfy the import.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "class PathFinder:",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1434,
+        "version": "v3.12.3",
+        "explanation": "PathFinder is a meta-path finder, not the directory scanner itself.",
+        "excerpt": "# Finders #####################################################################\n\nclass PathFinder:\n\n    \"\"\"Meta path finder for sys.path and package __path__ attributes.\"\"\"\n\n    @staticmethod\n    def invalidate_caches():\n        \"\"\"Call the invalidate_caches() method on all path entry finders\n        stored in sys.path_importer_caches (where implemented).\"\"\"\n        for name, finder in list(sys.path_importer_cache.items()):\n            # Drop entry if finder name is a relative path. The current\n            # working directory may have changed.\n            if finder is None or not _path_isabs(name):\n                del sys.path_importer_cache[name]\n            elif hasattr(finder, 'invalidate_caches'):\n                finder.invalidate_caches()\n        # Also invalidate the caches of _NamespacePaths\n        # https://bugs.python.org/issue45703\n        _NamespacePath._epoch += 1\n",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1434"
+      },
+      {
+        "symbol": "def find_spec(cls, fullname, path=None, target=None):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1521,
+        "version": "v3.12.3",
+        "explanation": "Use sys.path when no package path is supplied, then inspect the collected result.",
+        "excerpt": "\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n\n        The search is based on sys.path_hooks and sys.path_importer_cache.\n        \"\"\"\n        if path is None:\n            path = sys.path\n        spec = cls._get_spec(fullname, path, target)\n        if spec is None:\n            return None\n        elif spec.loader is None:\n            namespace_path = spec.submodule_search_locations\n            if namespace_path:\n                # We found at least one namespace path.  Return a spec which\n                # can create the namespace package.\n                spec.origin = None\n                spec.submodule_search_locations = _NamespacePath(fullname, namespace_path, cls._get_spec)\n                return spec\n            else:",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1521"
+      },
+      {
+        "symbol": "def _get_spec(cls, fullname, path, target=None):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1492,
+        "version": "v3.12.3",
+        "explanation": "Walk ordered string path entries; immediately accept loader-bearing specs and accumulate provisional namespace portions.",
+        "excerpt": "\n    @classmethod\n    def _get_spec(cls, fullname, path, target=None):\n        \"\"\"Find the loader or namespace_path for this module/package name.\"\"\"\n        # If this ends up being a namespace package, namespace_path is\n        #  the list of paths that will become its __path__\n        namespace_path = []\n        for entry in path:\n            if not isinstance(entry, str):\n                continue\n            finder = cls._path_importer_cache(entry)\n            if finder is not None:\n                spec = finder.find_spec(fullname, target)\n                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1492"
+      },
+      {
+        "symbol": "def _path_importer_cache(cls, path):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1470,
+        "version": "v3.12.3",
+        "explanation": "Resolve an empty entry through cwd, reuse a cached finder or ask path hooks, then cache even a None outcome.",
+        "excerpt": "\n    @classmethod\n    def _path_importer_cache(cls, path):\n        \"\"\"Get the finder for the path entry from sys.path_importer_cache.\n\n        If the path entry is not in the cache, find the appropriate finder\n        and cache it. If no finder is available, store None.\n\n        \"\"\"\n        if path == '':\n            try:\n                path = _os.getcwd()\n            except FileNotFoundError:\n                # Don't cache the failure as the cwd can easily change to\n                # a valid directory later on.\n                return None\n        try:\n            finder = sys.path_importer_cache[path]\n        except KeyError:\n            finder = cls._path_hooks(path)\n            sys.path_importer_cache[path] = finder",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1470"
+      },
+      {
+        "symbol": "def _path_hooks(path):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1457,
+        "version": "v3.12.3",
+        "explanation": "Ask hooks in order; ImportError declines an entry, while a returned finder accepts it.",
+        "excerpt": "\n    @staticmethod\n    def _path_hooks(path):\n        \"\"\"Search sys.path_hooks for a finder for 'path'.\"\"\"\n        if sys.path_hooks is not None and not sys.path_hooks:\n            _warnings.warn('sys.path_hooks is empty', ImportWarning)\n        for hook in sys.path_hooks:\n            try:\n                return hook(path)\n            except ImportError:\n                continue\n        else:\n            return None\n\n    @classmethod\n    def _path_importer_cache(cls, path):\n        \"\"\"Get the finder for the path entry from sys.path_importer_cache.\n\n        If the path entry is not in the cache, find the appropriate finder\n        and cache it. If no finder is available, store None.\n",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1457"
+      },
+      {
+        "symbol": "class FileFinder:",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1558,
+        "version": "v3.12.3",
+        "explanation": "FileFinder stores directory/suffix loader state for a filesystem path.",
+        "excerpt": "\n\nclass FileFinder:\n\n    \"\"\"File-based finder.\n\n    Interactions with the file system are cached for performance, being\n    refreshed when the directory the finder is handling has been modified.\n\n    \"\"\"\n\n    def __init__(self, path, *loader_details):\n        \"\"\"Initialize with the path to search on and a variable number of\n        2-tuples containing the loader and the file suffixes the loader\n        recognizes.\"\"\"\n        loaders = []\n        for loader, suffixes in loader_details:\n            loaders.extend((suffix, loader) for suffix in suffixes)\n        self._loaders = loaders\n        # Base (directory) path\n        if not path or path == '.':",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1558"
+      },
+      {
+        "symbol": "def find_spec(self, fullname, target=None):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1593,
+        "version": "v3.12.3",
+        "explanation": "Refresh directory candidates as needed; probe package initializers, then module suffixes, then return a namespace portion.",
+        "excerpt": "                                       submodule_search_locations=smsl)\n\n    def find_spec(self, fullname, target=None):\n        \"\"\"Try to find a spec for the specified module.\n\n        Returns the matching spec, or None if not found.\n        \"\"\"\n        is_namespace = False\n        tail_module = fullname.rpartition('.')[2]\n        try:\n            mtime = _path_stat(self.path or _os.getcwd()).st_mtime\n        except OSError:\n            mtime = -1\n        if mtime != self._path_mtime:\n            self._fill_cache()\n            self._path_mtime = mtime\n        # tail_module keeps the original casing, for __file__ and friends\n        if _relax_case():\n            cache = self._relaxed_path_cache\n            cache_module = tail_module.lower()\n        else:",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1593"
+      },
+      {
+        "symbol": "def path_hook(cls, *loader_details):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1676,
+        "version": "v3.12.3",
+        "explanation": "Construct a hook accepting directory entries and returning a FileFinder with its supported loader associations.",
+        "excerpt": "\n    @classmethod\n    def path_hook(cls, *loader_details):\n        \"\"\"A class method which returns a closure to use on sys.path_hook\n        which will return an instance using the specified loaders and the path\n        called on the closure.\n\n        If the path called on the closure is not a directory, ImportError is\n        raised.\n\n        \"\"\"\n        def path_hook_for_FileFinder(path):\n            \"\"\"Path hook for importlib.machinery.FileFinder.\"\"\"\n            if not _path_isdir(path):\n                raise ImportError('only directories are supported', path=path)\n            return cls(path, *loader_details)\n\n        return path_hook_for_FileFinder\n\n    def __repr__(self):\n        return f'FileFinder({self.path!r})'",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1676"
+      }
+    ]
+  },
+  {
+    "id": "import-namespace-precedence",
+    "title": "Why a later regular package wins over earlier namespace portions",
+    "path": "Lib/importlib/_bootstrap_external.py",
+    "version": "v3.12.3",
+    "callable": "PathFinder._get_spec",
+    "scope": "Implicit namespace behavior under the path-based finder.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "namespace_path = []",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1496,
+        "version": "v3.12.3",
+        "explanation": "Initialize a list of provisional portions for the fullname.",
+        "excerpt": "        # If this ends up being a namespace package, namespace_path is\n        #  the list of paths that will become its __path__\n        namespace_path = []\n        for entry in path:\n            if not isinstance(entry, str):\n                continue\n            finder = cls._path_importer_cache(entry)\n            if finder is not None:\n                spec = finder.find_spec(fullname, target)\n                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.\n                #  Remember these path entries (if any) for when we\n                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1496"
+      },
+      {
+        "symbol": "if spec.loader is not None:",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1505,
+        "version": "v3.12.3",
+        "explanation": "A finder result with an actual loader returns immediately, including a regular package later in search order.",
+        "excerpt": "                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.\n                #  Remember these path entries (if any) for when we\n                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)\n        else:\n            spec = _bootstrap.ModuleSpec(fullname, None)\n            spec.submodule_search_locations = namespace_path\n            return spec\n\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1505"
+      },
+      {
+        "symbol": "namespace_path.extend(portions)",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1514,
+        "version": "v3.12.3",
+        "explanation": "Only no-loader package portions are accumulated while the search continues.",
+        "excerpt": "                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)\n        else:\n            spec = _bootstrap.ModuleSpec(fullname, None)\n            spec.submodule_search_locations = namespace_path\n            return spec\n\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n\n        The search is based on sys.path_hooks and sys.path_importer_cache.\n        \"\"\"\n        if path is None:\n            path = sys.path\n        spec = cls._get_spec(fullname, path, target)\n        if spec is None:\n            return None\n        elif spec.loader is None:\n            namespace_path = spec.submodule_search_locations",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1514"
+      },
+      {
+        "symbol": "spec.submodule_search_locations = _NamespacePath",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1537,
+        "version": "v3.12.3",
+        "explanation": "After search finds only portions, create namespace path machinery rather than executing an __init__.py.",
+        "excerpt": "                # can create the namespace package.\n                spec.origin = None\n                spec.submodule_search_locations = _NamespacePath(fullname, namespace_path, cls._get_spec)\n                return spec\n            else:\n                return None\n        else:\n            return spec\n\n    @staticmethod\n    def find_distributions(*args, **kwargs):\n        \"\"\"\n        Find distributions.\n\n        Return an iterable of all Distribution instances capable of\n        loading the metadata for packages matching ``context.name``\n        (or all names if ``None`` indicated) along the paths in the list\n        of directories ``context.path``.\n        \"\"\"\n        from importlib.metadata import MetadataPathFinder\n        return MetadataPathFinder.find_distributions(*args, **kwargs)",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1537"
+      },
+      {
+        "symbol": "module = sys.modules.get(name, _NEEDS_LOADING)",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1354,
+        "version": "v3.12.3",
+        "explanation": "An already cached module is considered before a new filesystem search; changing __init__.py alone need not change the next import object.",
+        "excerpt": "    # Optimization: we avoid unneeded module locking if the module\n    # already exists in sys.modules and is fully initialized.\n    module = sys.modules.get(name, _NEEDS_LOADING)\n    if (module is _NEEDS_LOADING or\n        getattr(getattr(module, \"__spec__\", None), \"_initializing\", False)):\n        with _ModuleLockManager(name):\n            module = sys.modules.get(name, _NEEDS_LOADING)\n            if module is _NEEDS_LOADING:\n                return _find_and_load_unlocked(name, import_)\n\n        # Optimization: only call _bootstrap._lock_unlock_module() if\n        # module.__spec__._initializing is True.\n        # NOTE: because of this, initializing must be set *before*\n        # putting the new module in sys.modules.\n        _lock_unlock_module(name)\n\n    if module is None:\n        message = f'import of {name} halted; None in sys.modules'\n        raise ModuleNotFoundError(message, name=name)\n\n    return module",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1354"
+      }
+    ]
+  },
+  {
+    "id": "import-bytecode-validation",
+    "title": "Read cache policy before reading serialized code",
+    "path": "Lib/importlib/_bootstrap_external.py",
+    "version": "v3.12.3",
+    "callable": "SourceLoader.get_code",
+    "scope": "Source-associated .pyc validation, not every sourceless loader case.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "def get_code(self, fullname):",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1062,
+        "version": "v3.12.3",
+        "explanation": "Begin the SourceLoader path by finding source and candidate cache paths.",
+        "excerpt": "                                        dont_inherit=True, optimize=_optimize)\n\n    def get_code(self, fullname):\n        \"\"\"Concrete implementation of InspectLoader.get_code.\n\n        Reading of bytecode requires path_stats to be implemented. To write\n        bytecode, set_data must also be implemented.\n\n        \"\"\"\n        source_path = self.get_filename(fullname)\n        source_mtime = None\n        source_bytes = None\n        source_hash = None\n        hash_based = False\n        check_source = True\n        try:\n            bytecode_path = cache_from_source(source_path)\n        except NotImplementedError:\n            bytecode_path = None\n        else:\n            try:",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1062"
+      },
+      {
+        "symbol": "flags = _classify_pyc(data, fullname, exc_details)",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1096,
+        "version": "v3.12.3",
+        "explanation": "Classify header; the code payload starts after 16 bytes.",
+        "excerpt": "                    }\n                    try:\n                        flags = _classify_pyc(data, fullname, exc_details)\n                        bytes_data = memoryview(data)[16:]\n                        hash_based = flags & 0b1 != 0\n                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1096"
+      },
+      {
+        "symbol": "hash_based = flags & 0b1 != 0",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1098,
+        "version": "v3.12.3",
+        "explanation": "Select hash versus timestamp validation based on flag bits.",
+        "excerpt": "                        flags = _classify_pyc(data, fullname, exc_details)\n                        bytes_data = memoryview(data)[16:]\n                        hash_based = flags & 0b1 != 0\n                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1098"
+      },
+      {
+        "symbol": "if (_imp.check_hash_based_pycs != 'never'",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1101,
+        "version": "v3.12.3",
+        "explanation": "Combine cache checkedness with the interpreter policy. If required, hash current source bytes and compare.",
+        "excerpt": "                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,\n                                exc_details,\n                            )\n                    except (ImportError, EOFError):",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1101"
+      },
+      {
+        "symbol": "_validate_timestamp_pyc(",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1112,
+        "version": "v3.12.3",
+        "explanation": "Timestamp mode compares source mtime and size; same-size preserved-mtime changes are a controlled stale-cache counterexample.",
+        "excerpt": "                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,\n                                exc_details,\n                            )\n                    except (ImportError, EOFError):\n                        pass\n                    else:\n                        _bootstrap._verbose_message('{} matches {}', bytecode_path,\n                                                    source_path)\n                        return _compile_bytecode(bytes_data, name=fullname,\n                                                 bytecode_path=bytecode_path,\n                                                 source_path=source_path)\n        if source_bytes is None:\n            source_bytes = self.get_data(source_path)\n        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1112"
+      },
+      {
+        "symbol": "code_object = self.source_to_code(source_bytes, source_path)",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1129,
+        "version": "v3.12.3",
+        "explanation": "If no acceptable cached code was obtained, compile actual source bytes.",
+        "excerpt": "        if source_bytes is None:\n            source_bytes = self.get_data(source_path)\n        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)\n        if (not sys.dont_write_bytecode and bytecode_path is not None and\n                source_mtime is not None):\n            if hash_based:\n                if source_hash is None:\n                    source_hash = _imp.source_hash(_RAW_MAGIC_NUMBER,\n                                                   source_bytes)\n                data = _code_to_hash_pyc(code_object, source_hash, check_source)\n            else:\n                data = _code_to_timestamp_pyc(code_object, source_mtime,\n                                              len(source_bytes))\n            try:\n                self._cache_bytecode(source_path, bytecode_path, data)\n            except NotImplementedError:\n                pass\n        return code_object\n\n",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1129"
+      },
+      {
+        "symbol": "if (not sys.dont_write_bytecode",
+        "path": "Lib/importlib/_bootstrap_external.py",
+        "line": 1131,
+        "version": "v3.12.3",
+        "explanation": "A source code object can be produced even when cache writing is suppressed; optional writing is a later operation.",
+        "excerpt": "        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)\n        if (not sys.dont_write_bytecode and bytecode_path is not None and\n                source_mtime is not None):\n            if hash_based:\n                if source_hash is None:\n                    source_hash = _imp.source_hash(_RAW_MAGIC_NUMBER,\n                                                   source_bytes)\n                data = _code_to_hash_pyc(code_object, source_hash, check_source)\n            else:\n                data = _code_to_timestamp_pyc(code_object, source_mtime,\n                                              len(source_bytes))\n            try:\n                self._cache_bytecode(source_path, bytecode_path, data)\n            except NotImplementedError:\n                pass\n        return code_object\n\n\nclass FileLoader:\n",
+        "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1131"
+      }
+    ]
+  },
+  {
+    "id": "import-relative-and-fromlist",
+    "title": "Resolve relative names separately from binding requested attributes",
+    "path": "Lib/importlib/_bootstrap.py",
+    "version": "v3.12.3",
+    "callable": "_resolve_name / _handle_fromlist",
+    "scope": "Real from-import attribute execution is intentionally outside the small browser model.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "def _sanity_check(name, package, level):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1285,
+        "version": "v3.12.3",
+        "explanation": "Reject missing/invalid relative package context before ordinary name discovery.",
+        "excerpt": "\n\ndef _sanity_check(name, package, level):\n    \"\"\"Verify arguments are \"sane\".\"\"\"\n    if not isinstance(name, str):\n        raise TypeError(f'module name must be str, not {type(name)}')\n    if level < 0:\n        raise ValueError('level must be >= 0')\n    if level > 0:\n        if not isinstance(package, str):\n            raise TypeError('__package__ not set to a string')\n        elif not package:\n            raise ImportError('attempted relative import with no known parent '\n                              'package')\n    if not name and level == 0:\n        raise ValueError('Empty module name')\n\n\n_ERR_MSG_PREFIX = 'No module named '\n_ERR_MSG = _ERR_MSG_PREFIX + '{!r}'\n",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1285"
+      },
+      {
+        "symbol": "def _resolve_name(name, package, level):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1231,
+        "version": "v3.12.3",
+        "explanation": "Use the package and level to construct an absolute module name; reject beyond-top-level resolution.",
+        "excerpt": "\n\ndef _resolve_name(name, package, level):\n    \"\"\"Resolve a relative module name to an absolute one.\"\"\"\n    bits = package.rsplit('.', level - 1)\n    if len(bits) < level:\n        raise ImportError('attempted relative import beyond top-level package')\n    base = bits[0]\n    return f'{base}.{name}' if name else base\n\n\ndef _find_spec(name, path, target=None):\n    \"\"\"Find a module's spec.\"\"\"\n    meta_path = sys.meta_path\n    if meta_path is None:\n        # PyImport_Cleanup() is running or has been called.\n        raise ImportError(\"sys.meta_path is None, Python is likely \"\n                          \"shutting down\")\n\n    if not meta_path:\n        _warnings.warn('sys.meta_path is empty', ImportWarning)",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1231"
+      },
+      {
+        "symbol": "def _gcd_import(name, package=None, level=0):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1375,
+        "version": "v3.12.3",
+        "explanation": "Validate, resolve a relative name if requested, then call the shared find/load operation.",
+        "excerpt": "\n\ndef _gcd_import(name, package=None, level=0):\n    \"\"\"Import and return the module based on its name, the package the call is\n    being made from, and the level adjustment.\n\n    This function represents the greatest common denominator of functionality\n    between import_module and __import__. This includes setting __package__ if\n    the loader did not.\n\n    \"\"\"\n    _sanity_check(name, package, level)\n    if level > 0:\n        name = _resolve_name(name, package, level)\n    return _find_and_load(name, _gcd_import)\n\n\ndef _handle_fromlist(module, fromlist, import_, *, recursive=False):\n    \"\"\"Figure out what __import__ should return.\n\n    The import_ parameter is a callable which takes the name of module to",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1375"
+      },
+      {
+        "symbol": "def _handle_fromlist(module, fromlist, import_, *, recursive=False):",
+        "path": "Lib/importlib/_bootstrap.py",
+        "line": 1390,
+        "version": "v3.12.3",
+        "explanation": "Inspect requested names, __all__ and existing attributes; missing attributes can trigger child imports, so from-import is not simply an unconditional dotted-file lookup.",
+        "excerpt": "\n\ndef _handle_fromlist(module, fromlist, import_, *, recursive=False):\n    \"\"\"Figure out what __import__ should return.\n\n    The import_ parameter is a callable which takes the name of module to\n    import. It is required to decouple the function from assuming importlib's\n    import implementation is desired.\n\n    \"\"\"\n    # The hell that is fromlist ...\n    # If a package was imported, try to import stuff from fromlist.\n    for x in fromlist:\n        if not isinstance(x, str):\n            if recursive:\n                where = module.__name__ + '.__all__'\n            else:\n                where = \"``from list''\"\n            raise TypeError(f\"Item in {where} must be str, \"\n                            f\"not {type(x).__name__}\")\n        elif x == '*':",
+        "sha256": "9653944363a4773cc32bbb34426024597a9d2ee4cd42e7912b4daf8cadfb53ed",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap.py#L1390"
+      }
+    ]
+  },
+  {
+    "id": "site-pth-processing",
+    "title": "How an installed .pth changes interpreter startup",
+    "path": "Lib/site.py",
+    "version": "v3.12.3",
+    "callable": "addsitedir / addpackage",
+    "scope": "Startup executes controlled installed .pth inputs under normal process permissions.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "def main():",
+        "path": "Lib/site.py",
+        "line": 592,
+        "version": "v3.12.3",
+        "explanation": "Run the site initialization phases when automatic site startup is enabled.",
+        "excerpt": "\n\ndef main():\n    \"\"\"Add standard site-specific directories to the module search path.\n\n    This function is called automatically when this module is imported,\n    unless the python interpreter was started with the -S flag.\n    \"\"\"\n    global ENABLE_USER_SITE\n\n    orig_path = sys.path[:]\n    known_paths = removeduppaths()\n    if orig_path != sys.path:\n        # removeduppaths() might make sys.path absolute.\n        # fix __file__ and __cached__ of already imported modules too.\n        abs_paths()\n\n    known_paths = venv(known_paths)\n    if ENABLE_USER_SITE is None:\n        ENABLE_USER_SITE = check_enableusersite()\n    known_paths = addusersitepackages(known_paths)",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L592"
+      },
+      {
+        "symbol": "known_paths = venv(known_paths)",
+        "path": "Lib/site.py",
+        "line": 607,
+        "version": "v3.12.3",
+        "explanation": "Process the applicable virtual environment before later user/system site phases.",
+        "excerpt": "        abs_paths()\n\n    known_paths = venv(known_paths)\n    if ENABLE_USER_SITE is None:\n        ENABLE_USER_SITE = check_enableusersite()\n    known_paths = addusersitepackages(known_paths)\n    known_paths = addsitepackages(known_paths)\n    setquit()\n    setcopyright()\n    sethelper()\n    if not sys.flags.isolated:\n        enablerlcompleter()\n    execsitecustomize()\n    if ENABLE_USER_SITE:\n        execusercustomize()\n\n# Prevent extending of sys.path when python was started with -S and\n# site is imported later.\nif not sys.flags.no_site:\n    main()\n",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L607"
+      },
+      {
+        "symbol": "def addsitedir(sitedir, known_paths=None):",
+        "path": "Lib/site.py",
+        "line": 216,
+        "version": "v3.12.3",
+        "explanation": "Add the site directory, list eligible .pth files and process them in sorted order.",
+        "excerpt": "\n\ndef addsitedir(sitedir, known_paths=None):\n    \"\"\"Add 'sitedir' argument to sys.path if missing and handle .pth files in\n    'sitedir'\"\"\"\n    _trace(f\"Adding directory: {sitedir!r}\")\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    sitedir, sitedircase = makepath(sitedir)\n    if not sitedircase in known_paths:\n        sys.path.append(sitedir)        # Add path component\n        known_paths.add(sitedircase)\n    try:\n        names = os.listdir(sitedir)\n    except OSError:\n        return\n    names = [name for name in names\n             if name.endswith(\".pth\") and not name.startswith(\".\")]",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L216"
+      },
+      {
+        "symbol": "def addpackage(sitedir, name, known_paths):",
+        "path": "Lib/site.py",
+        "line": 161,
+        "version": "v3.12.3",
+        "explanation": "Read the selected startup file, skipping comments/blanks and tracking duplicate paths.",
+        "excerpt": "\n\ndef addpackage(sitedir, name, known_paths):\n    \"\"\"Process a .pth file within the site-packages directory:\n       For each line in the file, either combine it with sitedir to a path\n       and add that to known_paths, or execute it if it starts with 'import '.\n    \"\"\"\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    fullname = os.path.join(sitedir, name)\n    try:\n        st = os.lstat(fullname)\n    except OSError:\n        return\n    if ((getattr(st, 'st_flags', 0) & stat.UF_HIDDEN) or\n        (getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_HIDDEN)):\n        _trace(f\"Skipping hidden .pth file: {fullname!r}\")\n        return",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L161"
+      },
+      {
+        "symbol": "if line.startswith((\"import \", \"import\\t\")):",
+        "path": "Lib/site.py",
+        "line": 194,
+        "version": "v3.12.3",
+        "explanation": "Executable import-prefixed lines call exec; ordinary lines add existing relative/absolute paths.",
+        "excerpt": "                continue\n            try:\n                if line.startswith((\"import \", \"import\\t\")):\n                    exec(line)\n                    continue\n                line = line.rstrip()\n                dir, dircase = makepath(sitedir, line)\n                if not dircase in known_paths and os.path.exists(dir):\n                    sys.path.append(dir)\n                    known_paths.add(dircase)\n            except Exception as exc:\n                print(\"Error processing line {:d} of {}:\\n\".format(n+1, fullname),\n                      file=sys.stderr)\n                import traceback\n                for record in traceback.format_exception(exc):\n                    for line in record.splitlines():\n                        print('  '+line, file=sys.stderr)\n                print(\"\\nRemainder of file ignored\", file=sys.stderr)\n                break\n    if reset:\n        known_paths = None",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L194"
+      },
+      {
+        "symbol": "Remainder of file ignored",
+        "path": "Lib/site.py",
+        "line": 209,
+        "version": "v3.12.3",
+        "explanation": "On a line-processing exception, report the error and stop the remaining lines in that .pth file.",
+        "excerpt": "                    for line in record.splitlines():\n                        print('  '+line, file=sys.stderr)\n                print(\"\\nRemainder of file ignored\", file=sys.stderr)\n                break\n    if reset:\n        known_paths = None\n    return known_paths\n\n\ndef addsitedir(sitedir, known_paths=None):\n    \"\"\"Add 'sitedir' argument to sys.path if missing and handle .pth files in\n    'sitedir'\"\"\"\n    _trace(f\"Adding directory: {sitedir!r}\")\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    sitedir, sitedircase = makepath(sitedir)\n    if not sitedircase in known_paths:\n        sys.path.append(sitedir)        # Add path component",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L209"
+      }
+    ]
+  },
+  {
+    "id": "venv-builder-and-prefixes",
+    "title": "Separate venv construction, base lookup and prefix adjustment",
+    "path": "Lib/venv/__init__.py",
+    "version": "v3.12.3",
+    "callable": "EnvBuilder.create / site.venv",
+    "scope": "Pinned 3.12.3 ordering; 3.14 prefix assignment moved earlier.",
+    "evidence": "Source-code inspection; steps are explanatory control flow, not a debugger trace",
+    "steps": [
+      {
+        "symbol": "def create(self, env_dir):",
+        "path": "Lib/venv/__init__.py",
+        "line": 60,
+        "version": "v3.12.3",
+        "explanation": "Compute context/directories; write config and set up interpreter; optionally bootstrap pip and install scripts.",
+        "excerpt": "        self.upgrade_deps = upgrade_deps\n\n    def create(self, env_dir):\n        \"\"\"\n        Create a virtual environment in a directory.\n\n        :param env_dir: The target directory to create an environment in.\n\n        \"\"\"\n        env_dir = os.path.abspath(env_dir)\n        context = self.ensure_directories(env_dir)\n        # See issue 24875. We need system_site_packages to be False\n        # until after pip is installed.\n        true_system_site_packages = self.system_site_packages\n        self.system_site_packages = False\n        self.create_configuration(context)\n        self.setup_python(context)\n        if self.with_pip:\n            self._setup_pip(context)\n        if not self.upgrade:\n            self.setup_scripts(context)",
+        "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L60"
+      },
+      {
+        "symbol": "def create_configuration(self, context):",
+        "path": "Lib/venv/__init__.py",
+        "line": 174,
+        "version": "v3.12.3",
+        "explanation": "Write pyvenv.cfg including home and include-system-site-packages rather than creating an OS sandbox.",
+        "excerpt": "        return context\n\n    def create_configuration(self, context):\n        \"\"\"\n        Create a configuration file indicating where the environment's Python\n        was copied from, and whether the system site-packages should be made\n        available in the environment.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        \"\"\"\n        context.cfg_path = path = os.path.join(context.env_dir, 'pyvenv.cfg')\n        with open(path, 'w', encoding='utf-8') as f:\n            f.write('home = %s\\n' % context.python_dir)\n            if self.system_site_packages:\n                incl = 'true'\n            else:\n                incl = 'false'\n            f.write('include-system-site-packages = %s\\n' % incl)\n            f.write('version = %d.%d.%d\\n' % sys.version_info[:3])\n            if self.prompt is not None:",
+        "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L174"
+      },
+      {
+        "symbol": "def setup_python(self, context):",
+        "path": "Lib/venv/__init__.py",
+        "line": 281,
+        "version": "v3.12.3",
+        "explanation": "Set up executable copies/symlinks and conventional names according to platform/options.",
+        "excerpt": "            shutil.copyfile(src, dst)\n\n    def setup_python(self, context):\n        \"\"\"\n        Set up a Python executable in the environment.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        \"\"\"\n        binpath = context.bin_path\n        path = context.env_exe\n        copier = self.symlink_or_copy\n        dirname = context.python_dir\n        if os.name != 'nt':\n            copier(context.executable, path)\n            if not os.path.islink(path):\n                os.chmod(path, 0o755)\n            for suffix in ('python', 'python3', f'python3.{sys.version_info[1]}'):\n                path = os.path.join(binpath, suffix)\n                if not os.path.exists(path):\n                    # Issue 18807: make copies if",
+        "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L281"
+      },
+      {
+        "symbol": "# READ pyvenv.cfg",
+        "path": "Modules/getpath.py",
+        "line": 338,
+        "version": "v3.12.3",
+        "explanation": "During path initialization, inspect a nearby configuration and use home information to locate base runtime paths.",
+        "excerpt": "\n# ******************************************************************************\n# READ pyvenv.cfg\n# ******************************************************************************\n\nvenv_prefix = None\n\n# Calling Py_SetPythonHome(), Py_SetPath() or\n# setting $PYTHONHOME will override venv detection.\nif not home and not py_setpath:\n    try:\n        # prefix2 is just to avoid calculating dirname again later,\n        # as the path in venv_prefix is the more common case.\n        venv_prefix2 = executable_dir or dirname(executable)\n        venv_prefix = dirname(venv_prefix2)\n        try:\n            # Read pyvenv.cfg from one level above executable\n            pyvenvcfg = readlines(joinpath(venv_prefix, VENV_LANDMARK))\n        except (FileNotFoundError, PermissionError):\n            # Try the same directory as executable\n            pyvenvcfg = readlines(joinpath(venv_prefix2, VENV_LANDMARK))",
+        "sha256": "1322eb11030193507258d91dad281fd866386ceaba05d94711ae93a88037b54f",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Modules/getpath.py#L338"
+      },
+      {
+        "symbol": "def venv(known_paths):",
+        "path": "Lib/site.py",
+        "line": 497,
+        "version": "v3.12.3",
+        "explanation": "In the inspected 3.12.3 site code, find pyvenv.cfg near the executable, set active prefixes and apply environment site policy.",
+        "excerpt": "    sys.__interactivehook__ = register_readline\n\ndef venv(known_paths):\n    global PREFIXES, ENABLE_USER_SITE\n\n    env = os.environ\n    if sys.platform == 'darwin' and '__PYVENV_LAUNCHER__' in env:\n        executable = sys._base_executable = os.environ['__PYVENV_LAUNCHER__']\n    else:\n        executable = sys.executable\n    exe_dir = os.path.dirname(os.path.abspath(executable))\n    site_prefix = os.path.dirname(exe_dir)\n    sys._home = None\n    conf_basename = 'pyvenv.cfg'\n    candidate_conf = next(\n        (\n            conffile for conffile in (\n                os.path.join(exe_dir, conf_basename),\n                os.path.join(site_prefix, conf_basename)\n            )\n            if os.path.isfile(conffile)",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L497"
+      },
+      {
+        "symbol": "sys.prefix = sys.exec_prefix = site_prefix",
+        "path": "Lib/site.py",
+        "line": 536,
+        "version": "v3.12.3",
+        "explanation": "This assignment is why suppressing site can affect active prefixes in 3.12, unlike the documented 3.14 path-initialization behavior.",
+        "excerpt": "                        sys._home = value\n\n        sys.prefix = sys.exec_prefix = site_prefix\n\n        # Doing this here ensures venv takes precedence over user-site\n        addsitepackages(known_paths, [sys.prefix])\n\n        # addsitepackages will process site_prefix again if its in PREFIXES,\n        # but that's ok; known_paths will prevent anything being added twice\n        if system_site == \"true\":\n            PREFIXES.insert(0, sys.prefix)\n        else:\n            PREFIXES = [sys.prefix]\n            ENABLE_USER_SITE = False\n\n    return known_paths\n\n\ndef execsitecustomize():\n    \"\"\"Run custom site specific code, if available.\"\"\"\n    try:",
+        "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L536"
+      },
+      {
+        "symbol": "def install_scripts(self, context, path):",
+        "path": "Lib/venv/__init__.py",
+        "line": 405,
+        "version": "v3.12.3",
+        "explanation": "Generate shell-specific activation scripts from templates and substitutions; literal paths can become stale after relocation.",
+        "excerpt": "        return text\n\n    def install_scripts(self, context, path):\n        \"\"\"\n        Install scripts into the created environment from a directory.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        :param path:    Absolute pathname of a directory containing script.\n                        Scripts in the 'common' subdirectory of this directory,\n                        and those in the directory named for the platform\n                        being run on, are installed in the created environment.\n                        Placeholder variables are replaced with environment-\n                        specific values.\n        \"\"\"\n        binpath = context.bin_path\n        plen = len(path)\n        for root, dirs, files in os.walk(path):\n            if root == path:  # at top-level, remove irrelevant dirs\n                for d in dirs[:]:\n                    if d not in ('common', os.name):",
+        "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L405"
+      }
+    ]
+  }
+]

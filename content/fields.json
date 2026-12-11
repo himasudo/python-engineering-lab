@@ -1,0 +1,236 @@
+[
+  {
+    "name": "build-system.requires",
+    "owner": "PyPA build-system specification; frontend",
+    "phase": "Build provisioning",
+    "meaning": "Array of Python requirement strings needed to run the backend. Not the application runtime dependencies.",
+    "omitted": "A present build-system table must include requires. Absence of the entire table is a distinct fallback/tool-only case.",
+    "failure": "Wrong type or unsatisfiable requirement can fail before backend import.",
+    "verify": "Run pip with -v in a disposable project; inspect build dependency installation separately from target packages."
+  },
+  {
+    "name": "build-system.build-backend",
+    "owner": "PEP 517 / PyPA; frontend",
+    "phase": "Backend loading",
+    "meaning": "Module or module:object reference implementing build hooks, such as setuptools.build_meta.",
+    "omitted": "Fallback behavior depends on the frontend and project; not necessarily an invalid TOML file.",
+    "failure": "Import error if backend cannot be loaded in its build context.",
+    "verify": "Compare an invalid module with a valid backend whose requirements are intentionally impossible; preserve stderr."
+  },
+  {
+    "name": "build-system.backend-path",
+    "owner": "PEP 517; frontend",
+    "phase": "Backend loading",
+    "meaning": "List of source-tree-relative paths for an in-tree backend; paths must resolve inside the source tree.",
+    "omitted": "Backend loads from the normal build context.",
+    "failure": "Escaping source tree or no backend at declared paths violates the contract.",
+    "verify": "Inspect verbose backend loading; do not mistake it for application package-dir or runtime PYTHONPATH."
+  },
+  {
+    "name": "project.name",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Distribution identity, independent of import package and CLI names.",
+    "omitted": "Required for standardized project metadata.",
+    "failure": "Invalid/missing name fails metadata validation.",
+    "verify": "Inspect Name in wheel METADATA and compare importlib.metadata.version with import trace_probe."
+  },
+  {
+    "name": "project.version",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Static PEP 440 version or a dynamic field supplied by backend.",
+    "omitted": "Must be supplied dynamically when not static.",
+    "failure": "Invalid version, absent version, or static+dynamic conflict.",
+    "verify": "Compare Version in METADATA to project config; edit source without reinstalling to observe stale metadata."
+  },
+  {
+    "name": "project.description",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Short project summary stored as metadata.",
+    "omitted": "No short description supplied.",
+    "failure": "Wrong value type is invalid.",
+    "verify": "Open Summary in METADATA."
+  },
+  {
+    "name": "project.readme",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Long description from a file or a text/file table with content type.",
+    "omitted": "No long description declared.",
+    "failure": "Missing file or conflicting table inputs can fail backend processing.",
+    "verify": "Build from sdist and inspect Description-Content-Type and body in METADATA."
+  },
+  {
+    "name": "project.requires-python",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Specifier describing supported Python interpreters; does not choose an interpreter.",
+    "omitted": "No declared interpreter restriction.",
+    "failure": "Unsupported interpreter is rejected by installer; invalid specifier fails validation.",
+    "verify": "Inspect Requires-Python; compare with python --version and attempt a controlled unsupported bound."
+  },
+  {
+    "name": "project.dependencies",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Array of runtime distribution requirement strings.",
+    "omitted": "No dependencies declared.",
+    "failure": "Invalid syntax or incompatible constraints.",
+    "verify": "Inspect Requires-Dist, then run pip check in the installed environment."
+  },
+  {
+    "name": "project.optional-dependencies",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Extra-name tables containing additional published runtime requirements.",
+    "omitted": "No extras.",
+    "failure": "Malformed requirement or invalid structure; named extra may not exist.",
+    "verify": "Inspect Provides-Extra and conditional Requires-Dist; install a quoted .[dev] in a disposable venv."
+  },
+  {
+    "name": "project.dynamic",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Names of metadata fields delegated to the backend.",
+    "omitted": "All required fields must be static.",
+    "failure": "A field also set statically cannot be dynamic; backend must provide required values.",
+    "verify": "Compare generated metadata across backend inputs and check errors for duplicate ownership."
+  },
+  {
+    "name": "project.scripts",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Console command \u2192 module:callable mapping, consumed by installer through entry-point metadata.",
+    "omitted": "No console wrappers generated.",
+    "failure": "Invalid reference or a missing callable may fail at configuration or execution.",
+    "verify": "Inspect entry_points.txt and installed bin/trace-probe; edit config and compare before/after reinstall."
+  },
+  {
+    "name": "project.gui-scripts",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Entry-point mapping for GUI command wrappers; platform behavior differs.",
+    "omitted": "No GUI wrappers.",
+    "failure": "Bad object reference or platform-specific launcher behavior.",
+    "verify": "Inspect entry-point group and generated launcher on the actual target OS."
+  },
+  {
+    "name": "project.entry-points",
+    "owner": "PyPA standardized project metadata; backend, then installer/consumer",
+    "phase": "Metadata generation / install",
+    "meaning": "Nested plugin-group mappings read by consumers through metadata APIs.",
+    "omitted": "No plugin advertisements.",
+    "failure": "Conflicting reserved groups or bad references.",
+    "verify": "Query importlib.metadata.entry_points; loading an entry point executes imports, so inspect before loading."
+  },
+  {
+    "name": "tool.setuptools.package-dir",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Mapping of package names to source directories; empty-string key can set a common source root.",
+    "omitted": "Discovery/layout defaults apply.",
+    "failure": "Wrong mapping can search the wrong directory or omit intended files.",
+    "verify": "Build real wheel and inspect its package paths; explorer parses but does not apply arbitrary mappings."
+  },
+  {
+    "name": "tool.setuptools.packages.find.where",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Roots where setuptools package discovery searches.",
+    "omitted": "Common explicit finder default is project root; auto-discovery can behave differently.",
+    "failure": "Wrong root can produce a metadata-only or incorrectly named package artifact.",
+    "verify": "Compare actual finder output and wheel archive paths; test import outside checkout."
+  },
+  {
+    "name": "tool.setuptools.packages.find.include",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Glob-style package-name inclusion patterns; subpackages may need their own match.",
+    "omitted": "All eligible discovered packages included.",
+    "failure": "A narrow pattern can unintentionally exclude subpackages.",
+    "verify": "Set include=[\"trace_probe*\"] versus an unrelated name and inspect discovery."
+  },
+  {
+    "name": "tool.setuptools.packages.find.exclude",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Glob-style package-name exclusion patterns, not filesystem delete instructions.",
+    "omitted": "No explicit exclusions.",
+    "failure": "Overbroad pattern can exclude application packages.",
+    "verify": "Set exclude=[\"trace_probe*\"] and inspect wheel contents."
+  },
+  {
+    "name": "tool.setuptools.packages.find.namespaces",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Whether implicit namespace discovery considers directories without __init__.py.",
+    "omitted": "True for the pyproject find configuration used here.",
+    "failure": "Unexpected nonpackage directories can be included when discovery is too broad.",
+    "verify": "Toggle the field and inspect acme.metrics in the fixed discovery tree."
+  },
+  {
+    "name": "tool.setuptools.package-data",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Mapping from package names to non-code file patterns.",
+    "omitted": "Other defaults and sdist inclusion may still add data; do not assume no data ever.",
+    "failure": "A resource can work in checkout yet disappear from built wheel.",
+    "verify": "Inspect message.txt in the wheel and execute importlib.resources from a clean install."
+  },
+  {
+    "name": "tool.setuptools.include-package-data",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Include package data according to backend selection/manifest rules.",
+    "omitted": "For pyproject-based setuptools configurations, defaults differ from older setup.py behavior; inspect actual backend.",
+    "failure": "Missing sdist inputs can make downstream wheel builds incomplete.",
+    "verify": "Compare sdist members and wheel members rather than source checkout alone."
+  },
+  {
+    "name": "tool.setuptools.exclude-package-data",
+    "owner": "Setuptools-specific configuration; backend",
+    "phase": "Discovery / artifact construction",
+    "meaning": "Explicit patterns excluding package data after other selection rules.",
+    "omitted": "No explicit data exclusions.",
+    "failure": "An exclusion can remove a resource the application expects.",
+    "verify": "Add message.txt exclusion in disposable copy and run installed-resource test."
+  },
+  {
+    "name": "tool.pytest.ini_options",
+    "owner": "pytest-specific configuration; pytest",
+    "phase": "Test collection and execution",
+    "meaning": "Settings such as testpaths and addopts; no package installation takes place.",
+    "omitted": "pytest default collection behavior applies.",
+    "failure": "Bad paths can collect nothing; tests can import a checkout and mask wheel failures.",
+    "verify": "Compare collection and module origins in clean installed-wheel environment."
+  },
+  {
+    "name": "tool.mypy",
+    "owner": "mypy-specific configuration; mypy",
+    "phase": "Static analysis",
+    "meaning": "Settings such as strict and files; no runtime type enforcement.",
+    "omitted": "mypy defaults apply.",
+    "failure": "Wrong config path or unsupported keys can prevent expected checks.",
+    "verify": "Run python -m mypy --strict src and retain exit status; pass deliberately invalid typed code separately."
+  },
+  {
+    "name": "tool.ruff",
+    "owner": "Ruff-specific configuration; Ruff",
+    "phase": "Lint/format analysis",
+    "meaning": "Tool-defined options, including nested lint settings; requires-python can inform tool defaults where supported.",
+    "omitted": "Ruff defaults apply.",
+    "failure": "Tool schema evolves; invalid keys can fail configuration.",
+    "verify": "Record ruff --version and inspect ruff check output for this project."
+  },
+  {
+    "name": "dependency-groups",
+    "owner": "PyPA dependency groups specification; supporting workflow tools",
+    "phase": "Local environment provisioning",
+    "meaning": "Named lists of development/workflow requirements, distinct from published extras.",
+    "omitted": "No local groups declared.",
+    "failure": "Tool/version may not support requested group syntax.",
+    "verify": "Inspect exact tool help and compare published METADATA: groups are not automatically Provides-Extra."
+  }
+]

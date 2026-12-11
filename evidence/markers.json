@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-c",
+    "from packaging.markers import Marker\nfrom packaging.requirements import Requirement\nfrom packaging.tags import sys_tags\nm=Marker('python_version < \"3.13\" and sys_platform == \"linux\"')\nfor v in ['3.12','3.13']: print(v,m.evaluate({'python_version':v,'sys_platform':'linux'}))\nr=Requirement('example[fast]>=2; python_version < \"3.13\"')\nprint(r.name,r.extras,r.specifier,r.marker)\nprint(list(sys_tags())[:5])\n"
+  ],
+  "stdout": "3.12 True\n3.13 False\nexample {'fast'} >=2 python_version < \"3.13\"\n[<cp312-cp312-linux_x86_64 @ 140258116824768>, <cp312-cp312-manylinux_2_41_x86_64 @ 140258120357824>, <cp312-cp312-manylinux_2_40_x86_64 @ 140258116983104>, <cp312-cp312-manylinux_2_39_x86_64 @ 140258116983232>, <cp312-cp312-manylinux_2_38_x86_64 @ 140258116983360>]\n",
+  "stderr": "",
+  "exit_code": 0,
+  "evidence": "Measured execution"
+}

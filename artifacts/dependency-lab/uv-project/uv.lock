@@ -1,0 +1,48 @@
+version = 1
+revision = 5
+requires-python = "==3.12.*"
+
+[[package]]
+name = "fde-app"
+version = "1.5.0"
+source = { registry = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse" }
+dependencies = [
+    { name = "fde-codec" },
+]
+wheels = [
+    { path = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "fde-codec"
+version = "2.5.1"
+source = { registry = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse" }
+wheels = [
+    { path = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl" },
+]
+
+[[package]]
+name = "fde-db"
+version = "2.0.0"
+source = { registry = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse" }
+dependencies = [
+    { name = "fde-codec" },
+]
+wheels = [
+    { path = "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "fde-resolution-project"
+version = "1.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "fde-app" },
+    { name = "fde-db" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fde-app", specifier = ">=1" },
+    { name = "fde-db", specifier = ">=2" },
+]

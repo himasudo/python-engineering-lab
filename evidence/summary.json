@@ -1,0 +1,451 @@
+{
+  "revision": 2,
+  "date": "2026-12-11 Asia/Kolkata",
+  "meaning": "Assistant-run companion evidence; not learner mastery",
+  "runtimes": {
+    "source_baseline": "CPython v3.12.3",
+    "exact_execution_probe": {
+      "python": "3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]",
+      "executable": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+      "implementation": "CPython",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "pointer_bits": 64,
+      "prefix": "/usr/local",
+      "base_prefix": "/usr/local",
+      "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+      "config": {
+        "CONFIG_ARGS": "'--with-pydebug' '--without-ensurepip'",
+        "Py_DEBUG": 1,
+        "Py_TRACE_REFS": 0,
+        "WITH_PYMALLOC": 1,
+        "SOABI": "cpython-312d-x86_64-linux-gnu",
+        "EXT_SUFFIX": ".cpython-312d-x86_64-linux-gnu.so",
+        "CC": "gcc"
+      }
+    },
+    "app_tools": "Each live server/target records its own identity; captured packaging/dependency runs use CPython3.12.16"
+  },
+  "deep_material": {
+    "modules": 5,
+    "sections": 74,
+    "words": 32439,
+    "walks": 28,
+    "walk_steps": 153,
+    "source_locations": 180
+  },
+  "collections": {
+    "execution-deep.json": {
+      "records": 19,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/execution-deep.json"
+    },
+    "imports-deep.json": {
+      "records": 23,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        0,
+        0
+      ],
+      "path": "evidence/imports-deep.json"
+    },
+    "dependencies-deep.json": {
+      "records": 32,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/dependencies-deep.json"
+    },
+    "packaging-matrix.json": {
+      "records": 15,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/packaging-matrix.json"
+    },
+    "native-tags.json": {
+      "records": 3,
+      "exit_codes": [
+        0,
+        1,
+        1
+      ],
+      "path": "evidence/native-tags.json"
+    },
+    "index-cache.json": {
+      "records": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "path": "evidence/index-cache.json"
+    },
+    "lifecycle.json": {
+      "records": 20,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/lifecycle.json"
+    },
+    "build-frontend.json": {
+      "records": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/build-frontend.json"
+    },
+    "native.json": {
+      "records": 5,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "path": "evidence/native.json"
+    }
+  },
+  "packaging_acceptance": {
+    "cases": 25,
+    "checks": [
+      {
+        "check": "metadata-static builds and imports",
+        "passed": true
+      },
+      {
+        "check": "dynamic-version builds and imports",
+        "passed": true
+      },
+      {
+        "check": "backend-path builds and imports",
+        "passed": true
+      },
+      {
+        "check": "remapped-package-dir builds and imports",
+        "passed": true
+      },
+      {
+        "check": "namespace-package builds and imports",
+        "passed": true
+      },
+      {
+        "check": "package-data builds and imports",
+        "passed": true
+      },
+      {
+        "check": "hook-editable builds and imports",
+        "passed": true
+      },
+      {
+        "check": "native-extension builds and imports",
+        "passed": true
+      },
+      {
+        "check": "dev-extra builds and imports",
+        "passed": true
+      },
+      {
+        "check": "build-hook-transcript builds and imports",
+        "passed": true
+      },
+      {
+        "check": "backend-missing deliberate failure observed",
+        "passed": true
+      },
+      {
+        "check": "requirement-impossible deliberate failure observed",
+        "passed": true
+      },
+      {
+        "check": "static-dynamic-conflict deliberate failure observed",
+        "passed": true
+      },
+      {
+        "check": "python-incompatible deliberate failure observed",
+        "passed": true
+      },
+      {
+        "check": "excluded resource fails only after build/install",
+        "passed": true
+      },
+      {
+        "check": "excluded subpackage not importable",
+        "passed": true
+      },
+      {
+        "check": "strict editable existing source updates but new module remains hidden",
+        "passed": true
+      },
+      {
+        "check": "uninstall respects untracked file",
+        "passed": true
+      },
+      {
+        "check": "hook transcript captured real backend inputs",
+        "passed": true
+      },
+      {
+        "check": "metadata-static exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "dynamic-version exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "backend-path exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "remapped-package-dir exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "include-exclude exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "namespace-package exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "package-data exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "exclude-data exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "readme-missing exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "wrong-root exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "backend-missing exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "requirement-impossible exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "python-incompatible exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "static-dynamic-conflict exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "strict-editable exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "hook-editable exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "native-extension exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "uninstall exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "dev-extra exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "build-hook-transcript exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "local-install exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "local-dev-install exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "flat-src exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "entry-points exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "dynamic-build-dependency exact target identity captured",
+        "passed": true
+      },
+      {
+        "check": "local-install exact local source install succeeds",
+        "passed": true
+      },
+      {
+        "check": "local-dev-install exact local source install succeeds",
+        "passed": true
+      },
+      {
+        "check": "flat/src location distinction",
+        "passed": true
+      },
+      {
+        "check": "console/GUI/plugin groups generated",
+        "passed": true
+      },
+      {
+        "check": "installed wrapper bytes retained",
+        "passed": true
+      },
+      {
+        "check": "hook adds backend-only requirement",
+        "passed": true
+      },
+      {
+        "check": "missing readme actual backend warning is nonfatal",
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "evidence": "Measured execution with explicit expected-failure invariants"
+  },
+  "build_frontend_versions": {
+    "build": "1.6.1",
+    "pyproject_hooks": "1.3.3",
+    "packaging": "26.4",
+    "pip": "26.2.2"
+  },
+  "limitations": [
+    "Exact CPython3.12.3 measurements use a 64-bit debug build, not a claim about identical release-build allocator bytes.",
+    "GDB unavailable and ptrace/strace denied; native debugger/system-call recipes are not labeled successful.",
+    "Foreign targets are resolution/compatibility checks, not foreign binary execution.",
+    "Interactive operation/import/resolution models have explicit bounded scope and are not full production emulators.",
+    "Temporary source/venv paths in captures are historical; editable artifacts with those paths are for inspection.",
+    "Passing software/experiment checks does not establish exhaustive pedagogy or learner mastery."
+  ],
+  "application_tests": {
+    "python": {
+      "count": 40,
+      "log": "evidence/server-tests-v2.log",
+      "passed": true
+    },
+    "javascript": {
+      "count": 21,
+      "log": "evidence/model-tests-v2.log",
+      "passed": true
+    }
+  }
+}

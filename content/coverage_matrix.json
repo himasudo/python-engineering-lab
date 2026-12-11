@@ -1,0 +1,1964 @@
+{
+  "schema": "python-engineering-topic-coverage-v2",
+  "meaning": "A traceability index, not a claim that each topic has exhaustive dynamic instrumentation.",
+  "topics": [
+    {
+      "id": "A01",
+      "part": "A",
+      "topic": "What happens when a shell executes `python script.py`.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A02",
+      "part": "A",
+      "topic": "Shell command resolution and PATH.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A03",
+      "part": "A",
+      "topic": "Process creation and execve.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A04",
+      "part": "A",
+      "topic": "ELF executable structure.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A05",
+      "part": "A",
+      "topic": "Executable segments versus sections.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A06",
+      "part": "A",
+      "topic": "Dynamic loader and shared libraries.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A07",
+      "part": "A",
+      "topic": "Process virtual address space.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A08",
+      "part": "A",
+      "topic": "Stack, heap, executable mappings and shared-library mappings.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A09",
+      "part": "A",
+      "topic": "Demand paging and page faults.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A10",
+      "part": "A",
+      "topic": "CPU execution of CPython's native instructions.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A11",
+      "part": "A",
+      "topic": "CPython's entry point and initialization flow.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A12",
+      "part": "A",
+      "topic": "Interpreter state and thread state.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A13",
+      "part": "A",
+      "topic": "How Python source is tokenized, parsed and compiled.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A14",
+      "part": "A",
+      "topic": "AST, code objects, bytecode and execution frames.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A15",
+      "part": "A",
+      "topic": "The evaluation loop and bytecode dispatch.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A16",
+      "part": "A",
+      "topic": "PyObject and object representation.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A17",
+      "part": "A",
+      "topic": "Reference counting and garbage collection.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A18",
+      "part": "A",
+      "topic": "Python memory allocation and the relationship with native allocation and virtual memory.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A19",
+      "part": "A",
+      "topic": "How Python function calls relate to execution frames and native execution.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A20",
+      "part": "A",
+      "topic": "How CPython executes built-in functions and native extensions.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "A21",
+      "part": "A",
+      "topic": "The relevant differences between Python, CPython and alternative Python implementations.",
+      "material": "content/deep_execution.md",
+      "reader_route": "#depth/execution",
+      "evidence": [
+        "evidence/execution-deep.json",
+        "evidence/cpython-build.json",
+        "evidence/native.json"
+      ],
+      "boundary": "Implementation comparison explained; only CPython was executed."
+    },
+    {
+      "id": "B01",
+      "part": "B",
+      "topic": "Modules versus packages versus distributions.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B02",
+      "part": "B",
+      "topic": "Module objects and module namespaces.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B03",
+      "part": "B",
+      "topic": "Regular packages and namespace packages.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B04",
+      "part": "B",
+      "topic": "`__init__.py`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B05",
+      "part": "B",
+      "topic": "Absolute and relative imports.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B06",
+      "part": "B",
+      "topic": "How CPython initializes `sys.path`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B07",
+      "part": "B",
+      "topic": "`sys.modules`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B08",
+      "part": "B",
+      "topic": "`sys.meta_path`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B09",
+      "part": "B",
+      "topic": "Finders, loaders and module specifications.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B10",
+      "part": "B",
+      "topic": "PathFinder and FileFinder.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B11",
+      "part": "B",
+      "topic": "Import hooks and path hooks.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B12",
+      "part": "B",
+      "topic": "How source files, bytecode files and native extension modules are loaded.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B13",
+      "part": "B",
+      "topic": "Module execution and caching.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B14",
+      "part": "B",
+      "topic": "Circular imports and partially initialized modules.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B15",
+      "part": "B",
+      "topic": "How `python -m` differs from executing a script directly.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B16",
+      "part": "B",
+      "topic": "`__name__`, `__package__`, `__spec__` and `__file__`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B17",
+      "part": "B",
+      "topic": "`__pycache__` and bytecode cache invalidation.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B18",
+      "part": "B",
+      "topic": "The role of `site.py`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B19",
+      "part": "B",
+      "topic": "`.pth` files and their startup behavior.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B20",
+      "part": "B",
+      "topic": "Import shadowing.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "B21",
+      "part": "B",
+      "topic": "Why imports sometimes work from one directory but fail from another.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C01",
+      "part": "C",
+      "topic": "What a virtual environment actually is.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C02",
+      "part": "C",
+      "topic": "What `python -m venv .venv` creates.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C03",
+      "part": "C",
+      "topic": "The directory structure of a virtual environment.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C04",
+      "part": "C",
+      "topic": "`pyvenv.cfg`.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C05",
+      "part": "C",
+      "topic": "Interpreter copies and symbolic links.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C06",
+      "part": "C",
+      "topic": "`sys.prefix`, `sys.base_prefix` and executable paths.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C07",
+      "part": "C",
+      "topic": "How interpreter startup identifies virtual environments.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C08",
+      "part": "C",
+      "topic": "How activation scripts modify shell state.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C09",
+      "part": "C",
+      "topic": "Why activation is not itself required to use a virtual environment.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C10",
+      "part": "C",
+      "topic": "How site-packages isolation works.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C11",
+      "part": "C",
+      "topic": "The relationship between pip and the selected interpreter.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C12",
+      "part": "C",
+      "topic": "Shebangs and generated executable scripts.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C13",
+      "part": "C",
+      "topic": "Why moving or renaming virtual environments can break them.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C14",
+      "part": "C",
+      "topic": "What a virtual environment does and does not isolate.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "C15",
+      "part": "C",
+      "topic": "Comparison with containers and OS-level isolation.",
+      "material": "content/deep_imports_env.md",
+      "reader_route": "#depth/imports",
+      "evidence": [
+        "evidence/imports-deep.json",
+        "evidence/execution-deep.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D01",
+      "part": "D",
+      "topic": "pip",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D02",
+      "part": "D",
+      "topic": "setuptools",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D03",
+      "part": "D",
+      "topic": "wheel",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D04",
+      "part": "D",
+      "topic": "build",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D05",
+      "part": "D",
+      "topic": "packaging",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D06",
+      "part": "D",
+      "topic": "PyPI",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Service/interface explained; real pip requests measured against a private Simple index, not public PyPI availability."
+    },
+    {
+      "id": "D07",
+      "part": "D",
+      "topic": "Package indexes",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D08",
+      "part": "D",
+      "topic": "Source distributions",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D09",
+      "part": "D",
+      "topic": "Built distributions",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D10",
+      "part": "D",
+      "topic": "Build frontends",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D11",
+      "part": "D",
+      "topic": "Build backends",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D12",
+      "part": "D",
+      "topic": "Distribution metadata",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D13",
+      "part": "D",
+      "topic": "Package discovery",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "D14",
+      "part": "D",
+      "topic": "Entry points",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/metadata-static.json",
+        "evidence/build-frontend.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E01",
+      "part": "E",
+      "topic": "`[build-system]`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E02",
+      "part": "E",
+      "topic": "`requires`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E03",
+      "part": "E",
+      "topic": "`build-backend`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E04",
+      "part": "E",
+      "topic": "`backend-path`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E05",
+      "part": "E",
+      "topic": "`[project]`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E06",
+      "part": "E",
+      "topic": "`name`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E07",
+      "part": "E",
+      "topic": "`version`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E08",
+      "part": "E",
+      "topic": "`description`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E09",
+      "part": "E",
+      "topic": "`readme`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E10",
+      "part": "E",
+      "topic": "`requires-python`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E11",
+      "part": "E",
+      "topic": "`dependencies`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E12",
+      "part": "E",
+      "topic": "`optional-dependencies`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E13",
+      "part": "E",
+      "topic": "`dynamic`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E14",
+      "part": "E",
+      "topic": "Project scripts and entry points",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E15",
+      "part": "E",
+      "topic": "`[tool.setuptools]`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E16",
+      "part": "E",
+      "topic": "Package directory mappings",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E17",
+      "part": "E",
+      "topic": "Package discovery",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E18",
+      "part": "E",
+      "topic": "`where`, `include` and `exclude`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E19",
+      "part": "E",
+      "topic": "Namespace-package discovery",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E20",
+      "part": "E",
+      "topic": "Package data",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E21",
+      "part": "E",
+      "topic": "Tool configurations for pytest, mypy and Ruff",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E22",
+      "part": "E",
+      "topic": "Who reads it.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E23",
+      "part": "E",
+      "topic": "Which specification or tool defines it.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E24",
+      "part": "E",
+      "topic": "Whether it is standardized or tool-specific.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E25",
+      "part": "E",
+      "topic": "What the value means.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E26",
+      "part": "E",
+      "topic": "When it is consumed.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E27",
+      "part": "E",
+      "topic": "How it changes the resulting behavior.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E28",
+      "part": "E",
+      "topic": "What happens when it is omitted.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E29",
+      "part": "E",
+      "topic": "What happens when it is malformed or incorrectly configured.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "E30",
+      "part": "E",
+      "topic": "How to experimentally verify its behavior.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/packaging-matrix.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F01",
+      "part": "F",
+      "topic": "`python -m pip install .`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F02",
+      "part": "F",
+      "topic": "`python -m pip install -e .`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F03",
+      "part": "F",
+      "topic": "`python -m build`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F04",
+      "part": "F",
+      "topic": "`python -m pip install some-package`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F05",
+      "part": "F",
+      "topic": "`python -m pip install \".[dev]\"`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F06",
+      "part": "F",
+      "topic": "How pip starts.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F07",
+      "part": "F",
+      "topic": "How it identifies the local project or requested distribution.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F08",
+      "part": "F",
+      "topic": "How configuration is read.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F09",
+      "part": "F",
+      "topic": "How build-system requirements are interpreted.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F10",
+      "part": "F",
+      "topic": "Build isolation.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F11",
+      "part": "F",
+      "topic": "Temporary build environments.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F12",
+      "part": "F",
+      "topic": "Backend loading.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F13",
+      "part": "F",
+      "topic": "PEP 517 build hooks.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F14",
+      "part": "F",
+      "topic": "PEP 660 editable build hooks.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F15",
+      "part": "F",
+      "topic": "Metadata preparation.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F16",
+      "part": "F",
+      "topic": "Dependency resolution.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F17",
+      "part": "F",
+      "topic": "Package discovery.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F18",
+      "part": "F",
+      "topic": "Wheel construction.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F19",
+      "part": "F",
+      "topic": "Wheel installation.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F20",
+      "part": "F",
+      "topic": "Wheel compatibility tags.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F21",
+      "part": "F",
+      "topic": "Python version, ABI and platform compatibility.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
+    },
+    {
+      "id": "F22",
+      "part": "F",
+      "topic": "Source distribution fallback.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F23",
+      "part": "F",
+      "topic": "Native extension compilation.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F24",
+      "part": "F",
+      "topic": "Generated executable scripts.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F25",
+      "part": "F",
+      "topic": "Installation records.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F26",
+      "part": "F",
+      "topic": "Uninstallation.",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F27",
+      "part": "F",
+      "topic": "Python package directories",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F28",
+      "part": "F",
+      "topic": "Native extensions where applicable",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F29",
+      "part": "F",
+      "topic": "`.dist-info`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F30",
+      "part": "F",
+      "topic": "`METADATA`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F31",
+      "part": "F",
+      "topic": "`WHEEL`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F32",
+      "part": "F",
+      "topic": "`RECORD`",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "F33",
+      "part": "F",
+      "topic": "Entry-point metadata",
+      "material": "content/deep_packaging.md",
+      "reader_route": "#depth/packaging",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/build-frontend.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G01",
+      "part": "G",
+      "topic": "Distribution names versus import names.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G02",
+      "part": "G",
+      "topic": "Direct and transitive dependencies.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G03",
+      "part": "G",
+      "topic": "Dependency graphs.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G04",
+      "part": "G",
+      "topic": "Version specifiers.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G05",
+      "part": "G",
+      "topic": "Environment markers.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G06",
+      "part": "G",
+      "topic": "Extras.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G07",
+      "part": "G",
+      "topic": "Build dependencies versus runtime dependencies.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G08",
+      "part": "G",
+      "topic": "Development dependencies and dependency groups.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G09",
+      "part": "G",
+      "topic": "Dependency resolution and backtracking.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G10",
+      "part": "G",
+      "topic": "Incompatible requirements.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G11",
+      "part": "G",
+      "topic": "Cyclic dependency graphs.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G12",
+      "part": "G",
+      "topic": "Constraints files.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G13",
+      "part": "G",
+      "topic": "requirements.txt.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G14",
+      "part": "G",
+      "topic": "pyproject.toml dependency declarations.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G15",
+      "part": "G",
+      "topic": "Version pinning.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G16",
+      "part": "G",
+      "topic": "Lockfiles and their limitations.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G17",
+      "part": "G",
+      "topic": "Hash verification.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G18",
+      "part": "G",
+      "topic": "Platform-dependent resolution.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Real native Linux wheel and target resolution measured; foreign-platform binary execution not claimed."
+    },
+    {
+      "id": "G19",
+      "part": "G",
+      "topic": "Python-version-dependent resolution.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G20",
+      "part": "G",
+      "topic": "Package indexes and caches.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G21",
+      "part": "G",
+      "topic": "Offline installation.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G22",
+      "part": "G",
+      "topic": "Reproducible environments.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "G23",
+      "part": "G",
+      "topic": "Why pip freeze alone is not a complete reproducibility strategy.",
+      "material": "content/deep_dependencies.md",
+      "reader_route": "#depth/dependencies",
+      "evidence": [
+        "evidence/dependencies-deep.json",
+        "evidence/index-cache.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "H01",
+      "part": "H",
+      "topic": "An original src-layout specimen separate from the learner assignment.",
+      "material": "content/deep_integration.md",
+      "reader_route": "#depth/integration",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/lifecycle.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "H02",
+      "part": "H",
+      "topic": "Typed code, tests, runtime requirements, optional development requirements and a console entry point.",
+      "material": "content/deep_integration.md",
+      "reader_route": "#depth/integration",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/lifecycle.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "H03",
+      "part": "H",
+      "topic": "Source \u2192 configuration \u2192 discovery \u2192 resolution \u2192 build \u2192 wheel \u2192 installation \u2192 startup \u2192 import \u2192 execution.",
+      "material": "content/deep_integration.md",
+      "reader_route": "#depth/integration",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/lifecycle.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "H04",
+      "part": "H",
+      "topic": "Controlled breakages of individual components and investigation of resulting failures.",
+      "material": "content/deep_integration.md",
+      "reader_route": "#depth/integration",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/lifecycle.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    },
+    {
+      "id": "H05",
+      "part": "H",
+      "topic": "No implementation of the learner Note Store or future course assignments.",
+      "material": "content/deep_integration.md",
+      "reader_route": "#depth/integration",
+      "evidence": [
+        "evidence/workbench/verification.json",
+        "evidence/lifecycle.json"
+      ],
+      "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
+    }
+  ]
+}

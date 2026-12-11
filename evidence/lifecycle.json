@@ -1,0 +1,292 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-c",
+      "from setuptools import build_meta as b; print(b.build_wheel('/tmp/python-engineering-ykzurnzh/builds/regular'))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh/specimen",
+    "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/trace_probe\ncopying src/trace_probe/__init__.py -> build/lib/trace_probe\ncopying src/trace_probe/cli.py -> build/lib/trace_probe\nrunning egg_info\ncreating src/trace_probe_lab.egg-info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\ncopying src/trace_probe/message.txt -> build/lib/trace_probe\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/trace_probe\ncopying build/lib/trace_probe/message.txt -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\nrunning install_egg_info\nCopying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\ncreating '/tmp/python-engineering-ykzurnzh/builds/regular/.tmp-jplzprpy/trace_probe_lab-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'trace_probe/__init__.py'\nadding 'trace_probe/cli.py'\nadding 'trace_probe/message.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\ntrace_probe_lab-0.1.0-py3-none-any.whl\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-c",
+      "from setuptools import build_meta as b; print(b.build_editable('/tmp/python-engineering-ykzurnzh/builds/editable'))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh/specimen",
+    "stdout": "running editable_wheel\ncreating /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info\nwriting /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab.egg-info/SOURCES.txt'\ncreating '/tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab-0.1.0.dist-info'\ncreating /tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab-0.1.0.dist-info/WHEEL\nrunning build_py\nrunning egg_info\ncreating /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info\nwriting /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to /tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file '/tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file '/tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file '/tmp/tmp35mfpnqa.build-temp/trace_probe_lab.egg-info/SOURCES.txt'\nadding '__editable__.trace_probe_lab-0.1.0.pth'\ncreating '/tmp/python-engineering-ykzurnzh/builds/editable/.tmp-baj_lhv8/trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' and adding '/tmp/tmpfotryl45trace_probe_lab-0.1.0-0.editable-py3-none-any.whl' to it\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\ntrace_probe_lab-0.1.0-0.editable-py3-none-any.whl\n",
+    "stderr": "\n        Editable install will be performed using .pth file to extend `sys.path` with:\n        ['src']\n        \nOptions like `package-data`, `include/exclude-package-data` or\n`packages.find.exclude/include` may have no effect.\n\n",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-c",
+      "from setuptools import build_meta as b; print(b.build_sdist('/tmp/python-engineering-ykzurnzh/builds/sdist'))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh/specimen",
+    "stdout": "running sdist\nrunning egg_info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nrunning check\ncreating trace_probe_lab-0.1.0\ncreating trace_probe_lab-0.1.0/src/trace_probe\ncreating trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncreating trace_probe_lab-0.1.0/tests\ncopying files to trace_probe_lab-0.1.0...\ncopying README.md -> trace_probe_lab-0.1.0\ncopying pyproject.toml -> trace_probe_lab-0.1.0\ncopying src/trace_probe/__init__.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/cli.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/message.txt -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe_lab.egg-info/PKG-INFO -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/SOURCES.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/dependency_links.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/entry_points.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/requires.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/top_level.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying tests/test_probe.py -> trace_probe_lab-0.1.0/tests\nWriting trace_probe_lab-0.1.0/setup.cfg\nCreating tar archive\nremoving 'trace_probe_lab-0.1.0' (and everything under it)\ntrace_probe_lab-0.1.0.tar.gz\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-c",
+      "from setuptools import build_meta as b; print(b.build_wheel('/tmp/python-engineering-ykzurnzh/builds/from-sdist'))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh/unpack/trace_probe_lab-0.1.0",
+    "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/trace_probe\ncopying src/trace_probe/cli.py -> build/lib/trace_probe\ncopying src/trace_probe/__init__.py -> build/lib/trace_probe\nrunning egg_info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\ncopying src/trace_probe/message.txt -> build/lib/trace_probe\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/trace_probe\ncopying build/lib/trace_probe/message.txt -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\nrunning install_egg_info\nCopying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\ncreating '/tmp/python-engineering-ykzurnzh/builds/from-sdist/.tmp-c0d7tvx5/trace_probe_lab-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'trace_probe/__init__.py'\nadding 'trace_probe/cli.py'\nadding 'trace_probe/message.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\ntrace_probe_lab-0.1.0-py3-none-any.whl\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--find-links",
+      "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+      "--no-deps",
+      "--wheel-dir",
+      "/tmp/python-engineering-ykzurnzh/builds/pip-isolated",
+      "/tmp/python-engineering-ykzurnzh/specimen"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing ./specimen\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2663 sha256=d6b5750464e3f73321940f816205193489e759c722a3f495e3aaa9a9e18d2cbd\n  Stored in directory: /tmp/pip-ephem-wheel-cache-uitjx4cn/wheels/7d/0a/48/49a2cf75032d950509b222f1cc53d51262d2fa516e67d59b5d\nSuccessfully built trace-probe-lab\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "--version"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "pip 26.2.2 from /tmp/python-engineering-ykzurnzh/target/lib/python3.12/site-packages/pip (python 3.12)\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+      "/tmp/python-engineering-ykzurnzh/builds/regular/trace_probe_lab-0.1.0-py3-none-any.whl"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing ./builds/regular/trace_probe_lab-0.1.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl (from trace-probe-lab==0.1.0)\nInstalling collected packages: packaging, trace-probe-lab\n\nSuccessfully installed packaging-26.4 trace-probe-lab-0.1.0\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(trace_probe.accepts(\"3.12\", \">=3.10,<4\")); print(trace_probe.message()); print(m.version(\"trace-probe-lab\"))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "/tmp/python-engineering-ykzurnzh/target/lib/python3.12/site-packages/trace_probe/__init__.py\nTrue\nInspect the installed artifact before trusting the source tree.\n0.1.0\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/trace-probe",
+      "3.12",
+      ">=3.10,<4"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "True\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/python-engineering-ykzurnzh/specimen/tests",
+      "-v"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "",
+    "stderr": "test_bounds (test_probe.ProbeTests.test_bounds) ... ok\ntest_packaged_resource (test_probe.ProbeTests.test_packaged_resource) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "No broken requirements found.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import importlib.metadata as m; d=m.distribution(\"trace-probe-lab\"); print(d.read_text(\"entry_points.txt\")); print(d.read_text(\"direct_url.json\"))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n\n{\"archive_info\": {\"hash\": \"sha256=a0230ca99d5e5221ea5d17ba2cf62c9d9928924c4a33d46d54748d1b6408c045\", \"hashes\": {\"sha256\": \"a0230ca99d5e5221ea5d17ba2cf62c9d9928924c4a33d46d54748d1b6408c045\"}}, \"url\": \"file:///tmp/python-engineering-ykzurnzh/builds/regular/trace_probe_lab-0.1.0-py3-none-any.whl\"}\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import trace_probe; print(trace_probe.message()); assert \"EDITED\" not in trace_probe.message()"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Inspect the installed artifact before trusting the source tree.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+      "setuptools"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nInstalling collected packages: setuptools\nSuccessfully installed setuptools-84.2.1\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-build-isolation",
+      "--no-deps",
+      "--editable",
+      "/tmp/python-engineering-ykzurnzh/specimen"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Obtaining file:///tmp/python-engineering-ykzurnzh/specimen\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building editable for trace-probe-lab (pyproject.toml): started\n  Building editable for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-0.editable-py3-none-any.whl size=1965 sha256=eb2ab79ec7512ff2360b118d8ce39c0a2a1a5f631c63286793685266e932e850\n  Stored in directory: /tmp/pip-ephem-wheel-cache-0ka0z1wo/wheels/7d/0a/48/49a2cf75032d950509b222f1cc53d51262d2fa516e67d59b5d\nSuccessfully built trace-probe-lab\nInstalling collected packages: trace-probe-lab\n  Attempting uninstall: trace-probe-lab\n    Found existing installation: trace-probe-lab 0.1.0\n    Uninstalling trace-probe-lab-0.1.0:\n      Successfully uninstalled trace-probe-lab-0.1.0\nSuccessfully installed trace-probe-lab-0.1.0\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import trace_probe; print(trace_probe.__file__); print(trace_probe.message()); assert \"EDITED\" in trace_probe.message()"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "/tmp/python-engineering-ykzurnzh/specimen/src/trace_probe/__init__.py\nEDITED SOURCE RESOURCE\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/trace-probe",
+      "3.12",
+      ">=3.10,<4"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "True\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import trace_probe; print(trace_probe.message()); assert \"EDITED\" not in trace_probe.message()"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "Inspect the installed artifact before trusting the source tree.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "No broken requirements found.\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  },
+  {
+    "command": [
+      "/tmp/python-engineering-ykzurnzh/target/bin/python",
+      "-c",
+      "import importlib.metadata as m; d=m.distribution(\"trace-probe-lab\"); print(d.read_text(\"direct_url.json\")); print(d.read_text(\"RECORD\"))"
+    ],
+    "cwd": "/tmp/python-engineering-ykzurnzh",
+    "stdout": "{\"dir_info\": {\"editable\": true}, \"url\": \"file:///tmp/python-engineering-ykzurnzh/specimen\"}\n../../../bin/trace-probe,sha256=RPv6LzcpAm5PPLIAPofZwXlb1aVekoPMA7MzOR2x2Wo,196\n__editable__.trace_probe_lab-0.1.0.pth,sha256=EthmX4hm5uGhVlMY_hMEiWbQfvxdYKW3fyxUkZRBeDg,46\ntrace_probe_lab-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\ntrace_probe_lab-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\ntrace_probe_lab-0.1.0.dist-info/direct_url.json,sha256=NJ2g5_9E1whxkyPiCxwOTbj6Gv6tPrfcbAororRnGhc,91\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\n\n",
+    "stderr": "",
+    "exit_code": 0,
+    "expected_exit": 0,
+    "evidence": "Measured execution"
+  }
+]

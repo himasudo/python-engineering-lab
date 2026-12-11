@@ -1,0 +1,103 @@
+{
+  "evidence": "Measured execution: actual pip compatibility checking",
+  "wheel": "artifacts/workbench/native-extension/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl",
+  "records": [
+    {
+      "id": "matching-linux312",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "download",
+        "--no-index",
+        "--no-deps",
+        "--only-binary",
+        ":all:",
+        "--platform",
+        "linux_x86_64",
+        "--python-version",
+        "3.12",
+        "--implementation",
+        "cp",
+        "--abi",
+        "cp312",
+        "--dest",
+        "/tmp/fde-native-tags-fjt4dnsb/matching-linux312",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/workbench/native-extension/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl"
+      ],
+      "cwd": "/tmp/fde-native-tags-fjt4dnsb",
+      "stdout": "Processing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/workbench/native-extension/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl\nSaved ./matching-linux312/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl\nSuccessfully downloaded trace-probe-lab\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true
+    },
+    {
+      "id": "wrong-platform",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "download",
+        "--no-index",
+        "--no-deps",
+        "--only-binary",
+        ":all:",
+        "--platform",
+        "win_amd64",
+        "--python-version",
+        "3.12",
+        "--implementation",
+        "cp",
+        "--abi",
+        "cp312",
+        "--dest",
+        "/tmp/fde-native-tags-fjt4dnsb/wrong-platform",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/workbench/native-extension/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl"
+      ],
+      "cwd": "/tmp/fde-native-tags-fjt4dnsb",
+      "stdout": "",
+      "stderr": "ERROR: trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl is not a supported wheel on this platform.\n",
+      "exit_code": 1,
+      "expected_exit": "nonzero",
+      "passed": true
+    },
+    {
+      "id": "wrong-python-abi",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--disable-pip-version-check",
+        "download",
+        "--no-index",
+        "--no-deps",
+        "--only-binary",
+        ":all:",
+        "--platform",
+        "linux_x86_64",
+        "--python-version",
+        "3.13",
+        "--implementation",
+        "cp",
+        "--abi",
+        "cp313",
+        "--dest",
+        "/tmp/fde-native-tags-fjt4dnsb/wrong-python-abi",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/workbench/native-extension/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl"
+      ],
+      "cwd": "/tmp/fde-native-tags-fjt4dnsb",
+      "stdout": "",
+      "stderr": "ERROR: trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl is not a supported wheel on this platform.\n",
+      "exit_code": 1,
+      "expected_exit": "nonzero",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Foreign-target checks are download/candidate validation only. No Windows or Python3.13 native binary was executed.",
+    "The actual original C-extension wheel is unchanged; no native binary is renamed to fake compatibility."
+  ]
+}

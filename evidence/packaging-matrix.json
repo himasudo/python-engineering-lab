@@ -1,0 +1,376 @@
+{
+  "evidence": "Measured execution",
+  "records": [
+    {
+      "id": "provision fixed tool environment",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools",
+        "setuptools",
+        "packaging",
+        "pytest",
+        "mypy",
+        "ruff"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts, /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/pytest-9.2.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/iniconfig-2.3.1-py3-none-any.whl (from pytest)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/pluggy-1.7.0-py3-none-any.whl (from pytest)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/pygments-2.21.0-py3-none-any.whl (from pytest)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/typing_extensions-4.16.0-py3-none-any.whl (from mypy)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/mypy_extensions-1.2.0-py3-none-any.whl (from mypy)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/pathspec-1.1.1-py3-none-any.whl (from mypy)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from mypy)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools/ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from mypy)\nInstalling collected packages: typing_extensions, setuptools, ruff, pygments, pluggy, pathspec, packaging, mypy_extensions, iniconfig, ast-serialize, pytest, librt, mypy\n\nSuccessfully installed ast-serialize-0.13.1 iniconfig-2.3.1 librt-0.17.0 mypy-2.4.1 mypy_extensions-1.2.0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 ruff-0.17.7 setuptools-84.2.1 typing_extensions-4.16.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "exact tool identity",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\",\"pytest\",\"mypy\",\"ruff\"]}}))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37",
+      "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\", \"pytest\": \"9.2.0\", \"mypy\": \"2.4.1\", \"ruff\": \"0.17.7\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-on-data-on source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_sdist('/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-on-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-on",
+      "stdout": "running sdist\nrunning egg_info\ncreating src/trace_probe_lab.egg-info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nrunning check\ncreating trace_probe_lab-0.1.0\ncreating trace_probe_lab-0.1.0/src/trace_probe\ncreating trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncreating trace_probe_lab-0.1.0/tests\ncopying files to trace_probe_lab-0.1.0...\ncopying MANIFEST.in -> trace_probe_lab-0.1.0\ncopying README.md -> trace_probe_lab-0.1.0\ncopying pyproject.toml -> trace_probe_lab-0.1.0\ncopying src/trace_probe/__init__.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/cli.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/message.txt -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe_lab.egg-info/PKG-INFO -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/SOURCES.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/dependency_links.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/entry_points.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/requires.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/top_level.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying tests/test_probe.py -> trace_probe_lab-0.1.0/tests\nWriting trace_probe_lab-0.1.0/setup.cfg\nCreating tar archive\nremoving 'trace_probe_lab-0.1.0' (and everything under it)\ntrace_probe_lab-0.1.0.tar.gz\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-on-data-on wheel from source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_wheel('/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-on-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-on-unpack/trace_probe_lab-0.1.0",
+      "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/trace_probe\ncopying src/trace_probe/cli.py -> build/lib/trace_probe\ncopying src/trace_probe/__init__.py -> build/lib/trace_probe\nrunning egg_info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\ncopying src/trace_probe/message.txt -> build/lib/trace_probe\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/trace_probe\ncopying build/lib/trace_probe/message.txt -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\nrunning install_egg_info\nCopying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\ncreating '/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-on-out/.tmp-n1edk8sp/trace_probe_lab-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'trace_probe/__init__.py'\nadding 'trace_probe/cli.py'\nadding 'trace_probe/message.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\ntrace_probe_lab-0.1.0-py3-none-any.whl\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-on-data-off source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_sdist('/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-off-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-off",
+      "stdout": "running sdist\nrunning egg_info\ncreating src/trace_probe_lab.egg-info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nrunning check\ncreating trace_probe_lab-0.1.0\ncreating trace_probe_lab-0.1.0/src/trace_probe\ncreating trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncreating trace_probe_lab-0.1.0/tests\ncopying files to trace_probe_lab-0.1.0...\ncopying MANIFEST.in -> trace_probe_lab-0.1.0\ncopying README.md -> trace_probe_lab-0.1.0\ncopying pyproject.toml -> trace_probe_lab-0.1.0\ncopying src/trace_probe/__init__.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/cli.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/message.txt -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe_lab.egg-info/PKG-INFO -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/SOURCES.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/dependency_links.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/entry_points.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/requires.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/top_level.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying tests/test_probe.py -> trace_probe_lab-0.1.0/tests\nWriting trace_probe_lab-0.1.0/setup.cfg\nCreating tar archive\nremoving 'trace_probe_lab-0.1.0' (and everything under it)\ntrace_probe_lab-0.1.0.tar.gz\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-on-data-off wheel from source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_wheel('/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-off-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-off-unpack/trace_probe_lab-0.1.0",
+      "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/trace_probe\ncopying src/trace_probe/cli.py -> build/lib/trace_probe\ncopying src/trace_probe/__init__.py -> build/lib/trace_probe\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/trace_probe\ncopying build/lib/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\nrunning install_egg_info\nrunning egg_info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest template 'MANIFEST.in'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nCopying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\ncreating '/tmp/fde-packaging-matrix-5ug0_h37/manifest-on-data-off-out/.tmp-wchv95ac/trace_probe_lab-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'trace_probe/__init__.py'\nadding 'trace_probe/cli.py'\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\ntrace_probe_lab-0.1.0-py3-none-any.whl\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-off-data-on source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_sdist('/tmp/fde-packaging-matrix-5ug0_h37/manifest-off-data-on-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-off-data-on",
+      "stdout": "running sdist\nrunning egg_info\ncreating src/trace_probe_lab.egg-info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nrunning check\ncreating trace_probe_lab-0.1.0\ncreating trace_probe_lab-0.1.0/src/trace_probe\ncreating trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncreating trace_probe_lab-0.1.0/tests\ncopying files to trace_probe_lab-0.1.0...\ncopying README.md -> trace_probe_lab-0.1.0\ncopying pyproject.toml -> trace_probe_lab-0.1.0\ncopying src/trace_probe/__init__.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe/cli.py -> trace_probe_lab-0.1.0/src/trace_probe\ncopying src/trace_probe_lab.egg-info/PKG-INFO -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/SOURCES.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/dependency_links.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/entry_points.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/requires.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying src/trace_probe_lab.egg-info/top_level.txt -> trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info\ncopying tests/test_probe.py -> trace_probe_lab-0.1.0/tests\nWriting trace_probe_lab-0.1.0/setup.cfg\nCreating tar archive\nremoving 'trace_probe_lab-0.1.0' (and everything under it)\ntrace_probe_lab-0.1.0.tar.gz\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "manifest-off-data-on wheel from source archive",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-c",
+        "from setuptools import build_meta as b; print(b.build_wheel('/tmp/fde-packaging-matrix-5ug0_h37/manifest-off-data-on-out'))"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/manifest-off-data-on-unpack/trace_probe_lab-0.1.0",
+      "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/trace_probe\ncopying src/trace_probe/cli.py -> build/lib/trace_probe\ncopying src/trace_probe/__init__.py -> build/lib/trace_probe\nrunning egg_info\nwriting src/trace_probe_lab.egg-info/PKG-INFO\nwriting dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\nwriting entry points to src/trace_probe_lab.egg-info/entry_points.txt\nwriting requirements to src/trace_probe_lab.egg-info/requires.txt\nwriting top-level names to src/trace_probe_lab.egg-info/top_level.txt\nreading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\nwriting manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/trace_probe\ncopying build/lib/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\ncopying build/lib/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\nrunning install_egg_info\nCopying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\ncreating '/tmp/fde-packaging-matrix-5ug0_h37/manifest-off-data-on-out/.tmp-j88ky7hh/trace_probe_lab-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'trace_probe/__init__.py'\nadding 'trace_probe/cli.py'\nadding 'trace_probe_lab-0.1.0.dist-info/METADATA'\nadding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\nadding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\nadding 'trace_probe_lab-0.1.0.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\ntrace_probe_lab-0.1.0-py3-none-any.whl\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "CPython does not enforce mypy/Ruff settings",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "app.py"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "pytest consumes testpaths and addopts",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "pytest"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": ".                                                                        [100%]\n1 passed in 0.00s\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "mypy consumes strict configuration",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "mypy"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": "app.py:3: error: Function is missing a type annotation  [no-untyped-def]\nFound 1 error in 1 file (checked 1 source file)\n",
+      "stderr": "",
+      "exit_code": 1,
+      "expected_exit": 1
+    },
+    {
+      "id": "Ruff consumes selected rule",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "app.py"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": "F401 [*] `os` imported but unused\n --> app.py:1:8\n  |\n1 | import os\n  |        ^^\n2 |\n3 | def twice(value):\n  |\nhelp: Remove unused import: `os`\n  |\n  - import os\n1 |\n  |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\n",
+      "stderr": "",
+      "exit_code": 1,
+      "expected_exit": 1
+    },
+    {
+      "id": "mypy changed config changes diagnosis",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "mypy"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": "Success: no issues found in 1 source file\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "Ruff changed config changes diagnosis",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "app.py"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0
+    },
+    {
+      "id": "pytest no matching configured testpaths",
+      "command": [
+        "/tmp/fde-packaging-matrix-5ug0_h37/tools/bin/python",
+        "-m",
+        "pytest"
+      ],
+      "cwd": "/tmp/fde-packaging-matrix-5ug0_h37/consumers",
+      "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../tools/lib/python3.12/site-packages/_pytest/config/__init__.py:1810\n  /tmp/fde-packaging-matrix-5ug0_h37/tools/lib/python3.12/site-packages/_pytest/config/__init__.py:1810: PytestConfigWarning: No files were found in testpaths; consider removing or adjusting your testpaths configuration. Searching recursively from the current directory instead.\n    self.args, self.args_source = self._decide_args(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.00s\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": null
+    }
+  ],
+  "assertions": [
+    {
+      "check": "manifest-on-data-on source selection",
+      "passed": true
+    },
+    {
+      "check": "manifest-on-data-on wheel selection",
+      "passed": true
+    },
+    {
+      "check": "manifest-on-data-off source selection",
+      "passed": true
+    },
+    {
+      "check": "manifest-on-data-off wheel selection",
+      "passed": true
+    },
+    {
+      "check": "manifest-off-data-on source selection",
+      "passed": true
+    },
+    {
+      "check": "manifest-off-data-on wheel selection",
+      "passed": true
+    },
+    {
+      "check": "pytest finds configured test",
+      "passed": true
+    },
+    {
+      "check": "mypy catches untyped definition",
+      "passed": true
+    },
+    {
+      "check": "Ruff selected F401 triggers",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "case": "manifest-on-data-on",
+      "include_package_data": true,
+      "manifest": true,
+      "sdist_contains_resource": true,
+      "wheel_contains_resource": true,
+      "sdist_members": [
+        "trace_probe_lab-0.1.0",
+        "trace_probe_lab-0.1.0/MANIFEST.in",
+        "trace_probe_lab-0.1.0/PKG-INFO",
+        "trace_probe_lab-0.1.0/README.md",
+        "trace_probe_lab-0.1.0/pyproject.toml",
+        "trace_probe_lab-0.1.0/setup.cfg",
+        "trace_probe_lab-0.1.0/src",
+        "trace_probe_lab-0.1.0/src/trace_probe",
+        "trace_probe_lab-0.1.0/src/trace_probe/__init__.py",
+        "trace_probe_lab-0.1.0/src/trace_probe/cli.py",
+        "trace_probe_lab-0.1.0/src/trace_probe/message.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/PKG-INFO",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/SOURCES.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/dependency_links.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/entry_points.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/requires.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/top_level.txt",
+        "trace_probe_lab-0.1.0/tests",
+        "trace_probe_lab-0.1.0/tests/test_probe.py"
+      ],
+      "wheel_members": [
+        "trace_probe/__init__.py",
+        "trace_probe/cli.py",
+        "trace_probe/message.txt",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ]
+    },
+    {
+      "case": "manifest-on-data-off",
+      "include_package_data": false,
+      "manifest": true,
+      "sdist_contains_resource": true,
+      "wheel_contains_resource": false,
+      "sdist_members": [
+        "trace_probe_lab-0.1.0",
+        "trace_probe_lab-0.1.0/MANIFEST.in",
+        "trace_probe_lab-0.1.0/PKG-INFO",
+        "trace_probe_lab-0.1.0/README.md",
+        "trace_probe_lab-0.1.0/pyproject.toml",
+        "trace_probe_lab-0.1.0/setup.cfg",
+        "trace_probe_lab-0.1.0/src",
+        "trace_probe_lab-0.1.0/src/trace_probe",
+        "trace_probe_lab-0.1.0/src/trace_probe/__init__.py",
+        "trace_probe_lab-0.1.0/src/trace_probe/cli.py",
+        "trace_probe_lab-0.1.0/src/trace_probe/message.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/PKG-INFO",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/SOURCES.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/dependency_links.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/entry_points.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/requires.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/top_level.txt",
+        "trace_probe_lab-0.1.0/tests",
+        "trace_probe_lab-0.1.0/tests/test_probe.py"
+      ],
+      "wheel_members": [
+        "trace_probe/__init__.py",
+        "trace_probe/cli.py",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ]
+    },
+    {
+      "case": "manifest-off-data-on",
+      "include_package_data": true,
+      "manifest": false,
+      "sdist_contains_resource": false,
+      "wheel_contains_resource": false,
+      "sdist_members": [
+        "trace_probe_lab-0.1.0",
+        "trace_probe_lab-0.1.0/PKG-INFO",
+        "trace_probe_lab-0.1.0/README.md",
+        "trace_probe_lab-0.1.0/pyproject.toml",
+        "trace_probe_lab-0.1.0/setup.cfg",
+        "trace_probe_lab-0.1.0/src",
+        "trace_probe_lab-0.1.0/src/trace_probe",
+        "trace_probe_lab-0.1.0/src/trace_probe/__init__.py",
+        "trace_probe_lab-0.1.0/src/trace_probe/cli.py",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/PKG-INFO",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/SOURCES.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/dependency_links.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/entry_points.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/requires.txt",
+        "trace_probe_lab-0.1.0/src/trace_probe_lab.egg-info/top_level.txt",
+        "trace_probe_lab-0.1.0/tests",
+        "trace_probe_lab-0.1.0/tests/test_probe.py"
+      ],
+      "wheel_members": [
+        "trace_probe/__init__.py",
+        "trace_probe/cli.py",
+        "trace_probe_lab-0.1.0.dist-info/METADATA",
+        "trace_probe_lab-0.1.0.dist-info/WHEEL",
+        "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+        "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+        "trace_probe_lab-0.1.0.dist-info/RECORD"
+      ]
+    },
+    {
+      "case": "pytest-missing-testpaths",
+      "exit_code": 0,
+      "meaning": "Actual installed pytest behavior; missing configured paths can trigger fallback discovery and warnings."
+    }
+  ],
+  "limitations": [
+    "Fixed original specimens, local retained wheels. Tool versions and platform recorded; no learner code is tested or modified.",
+    "GUI launcher metadata is inspected elsewhere; Windows GUI process behavior is not measured."
+  ]
+}

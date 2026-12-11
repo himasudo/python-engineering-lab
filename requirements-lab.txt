@@ -1,0 +1,4 @@
+# Exact versions inspected in the development workspace; Python/OS not pinned here.
+pip==26.2.2
+setuptools==84.2.1
+packaging==26.4

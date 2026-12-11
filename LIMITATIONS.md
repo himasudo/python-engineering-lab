@@ -1,0 +1,49 @@
+# Limits of the expanded resource
+
+Revision 2, 11 December 2026. Supersedes the first version retained under reports/v1/.
+
+## Measured runtimes and versions
+
+- CPython source: exact v3.12.3 selected files plus retained official full source archive.
+- Deep execution/import probes: an actual privately compiled **CPython3.12.3, 64-bit Py_DEBUG=1**, GCC14.2.0. Build commands/archive digest and identity are retained. Debug-layout/allocator observations are not silently treated as release-build byte counts.
+- App server, packaging and dependency probes: **CPython3.12.16** in this execution workspace, not the learner's laptop. Each target venv's actual executable/prefix/tool versions are recorded separately from host versions.
+- Source-inspected/captured main tools: pip26.2.2, setuptools84.2.1, wheel0.48.0, packaging26.4; build1.6.1 and pyproject_hooks1.3.3; uv0.13.13; pytest9.2.0, mypy2.4.1 and Ruff0.17.7.
+- Official living documentation can change. Exact implementation reasoning is tied to retained versioned bytes and hashes, with the 3.14 prefix change explicitly distinguished from 3.12.
+
+## What is real execution
+
+The server really parses TOML, evaluates packaging grammar/markers and runs finder functions on a fixed tree. The build workbench can run a selected original specimen in disposable directories/environments using local artifacts. Its edited configuration supports a bounded safe subset. Browser input never supplies arbitrary Python source, executable backend code, external dependencies, arbitrary file paths or shell commands.
+
+Saved workbench runs contain exact target identity, argv, cwd, output, phase status, hook transcripts where instrumented, artifacts, installed metadata/wrappers and file differences. A successful real build does not mean its later import/resource/CLI succeeds; deliberate failures preserve those distinctions. Recorded temporary paths no longer exist after cleanup. Live UI jobs stay in the server's bounded session memory; CLI captures write JSON evidence.
+
+## What is simulation or reconstruction
+
+The reversible shell/kernel/build operation steps are schematic. The import editor is a path-based source/namespace/cache model; it does not interpret arbitrary module bodies or implement builtins/frozen/native/zip/custom finder/locking/relative/from-attribute semantics. Real probes and source walks explain those omitted mechanisms.
+
+The original integer resolver remains available as a deliberately simple first model. The expanded resolver uses actual packaging version/requirement/specifier/marker/tag semantics with an explicit finite-catalog search and prerelease policy. It is not pip/uv and does not emulate network/index/metadata-build costs, installed-state preferences, yanks, every prerelease fallback or production heuristics. Target tags are supplied explicitly; the default only covers included py3-none-any fixtures. Target environment overrides merge into server defaults.
+
+The state explorer navigates captured observations and clearly labeled reconstructions. Its object/frame graphics are not arbitrary live-memory inspection. Mortal getrefcount values include the probe's temporary reference. The frame views show two observed locals snapshots sharing a code identity, not all native frames. Hardware register/page-table state was not fabricated.
+
+## Packaging editor and artifacts
+
+The quick TOML preview has a fixed discovery tree, including an implicit namespace example. The actual base build specimen has its own files; choose the namespace workbench case for that fixture. Package-dir remapping and executable backend behavior have fixed dedicated cases instead of arbitrary editor execution. Parsed settings do not constitute full backend schema validation.
+
+Actual simple-src, strict-link-tree and remapped-finder editable behaviors were measured. The archived simple editable wheel refers to a temporary project removed after capture; inspect it, do not expect it to be an installable release. The retained native wheel is the original fixed C-extension specimen for Linux CPython3.12. Foreign platform/ABI rejection was measured through pip candidate validation; no foreign binary was executed.
+
+The initial offline setuptools/packaging fixture wheels were reconstructed from installed distributions and are labeled accordingly. Additional pip/research-tool wheels were downloaded through pip; original synthetic dependency/dev-sentinel wheels are generated from included code. Sources/licenses, artifact digests and provenance remain distinct. Hash consistency is not independent publisher authentication.
+
+Native research-tool wheels target the captured Linuxx86-64/Python3.12 environment. The core reader/models do not require them. A different OS/architecture needs appropriate tooling, and all live scripts should be interpreted using the version they print. The app's execution scripts are designed for the learner's Linux environment, not claimed universally portable.
+
+## Native instrumentation
+
+GCC, readelf, objdump, a safe type-aware CPython layout extension and a numeric-protocol extension were executed. The workspace still denies ptrace, and GDB is absent. GDB/strace recipes are supplied without claimed output. No security protection was weakened. Physical page tables, TLB events, precise instruction-cycle costs, every allocator block and a release/debug comparison matrix were not measured.
+
+Page-fault/resource counters are aggregate process observations. Allocation can touch/zero pages before an explicit later touch loop. tracemalloc, shallow getsizeof, virtual mappings and RSS measure different quantities. Native addresses and counters vary across runs; concrete values in explanatory interpretation correspond to the retained run.
+
+## UI, coverage and independence
+
+Core browser interactions and desktop light/dark views were observed separately from API/model tests. A full narrow-device/assistive-tech test matrix and formal accessibility certification are not claimed. Responsive structure, semantic controls/tables and focus behavior are implemented; browser QA notes record exactly what was exercised.
+
+The resource contains substantial deep original material and maps the requested initial scope to explanations and evidence. It does not claim all possible Python facts, every backend combination or a complete line-by-line CPython audit. Later typing/exceptions/dataclass/Pydantic/testing/Git/networking/FastAPI/database modules were not prematurely built.
+
+All companion code/content/probes are assistant-authored. They do not prove learner mastery. No paid-course material, learner assignment implementation, public deployment, profile edit or outreach is included. Canonical Project source files/settings were not modified; W01-L01 remains open with its pending packaging diagnostic.

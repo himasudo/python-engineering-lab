@@ -1,0 +1,102 @@
+{
+  "id": "backend-missing",
+  "title": "Unavailable backend module",
+  "evidence": "Measured execution",
+  "commands": [
+    {
+      "phase": "provision target build tools",
+      "command": [
+        "/tmp/fde-workbench-7f_omxof/target/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+        "setuptools",
+        "packaging"
+      ],
+      "cwd": "/tmp/fde-workbench-7f_omxof",
+      "environment_overrides": {},
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts, /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nInstalling collected packages: setuptools, packaging\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7633
+    },
+    {
+      "phase": "target interpreter and tool identity",
+      "command": [
+        "/tmp/fde-workbench-7f_omxof/target/bin/python",
+        "-c",
+        "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\"]}}))"
+      ],
+      "cwd": "/tmp/fde-workbench-7f_omxof",
+      "environment_overrides": {},
+      "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-workbench-7f_omxof/target/bin/python\", \"prefix\": \"/tmp/fde-workbench-7f_omxof/target\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0584
+    },
+    {
+      "phase": "build wheel",
+      "command": [
+        "/tmp/fde-workbench-7f_omxof/target/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "/tmp/fde-workbench-7f_omxof/project",
+        "--wheel-dir",
+        "/tmp/fde-workbench-7f_omxof/wheels"
+      ],
+      "cwd": "/tmp/fde-workbench-7f_omxof",
+      "environment_overrides": {},
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing ./project\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n",
+      "stderr": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/cli/base_command.py\", line 109, in _run_wrapper\n    status = _inner_run()\n             ^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/cli/base_command.py\", line 102, in _inner_run\n    return self.run(options, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/cli/req_command.py\", line 106, in wrapper\n    return func(self, options, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/commands/wheel.py\", line 142, in run\n    requirement_set = resolver.resolve(reqs, check_supported_wheels=True)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 82, in resolve\n    collected = self.factory.collect_root_requirements(root_reqs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/factory.py\", line 563, in collect_root_requirements\n    reqs = list(\n           ^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/factory.py\", line 519, in _make_requirements_from_install_req\n    cand = self._make_base_candidate_from_link(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/factory.py\", line 227, in _make_base_candidate_from_link\n    self._link_candidate_cache[link] = LinkCandidate(\n                                       ^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/candidates.py\", line 325, in __init__\n    super().__init__(\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/candidates.py\", line 167, in __init__\n    self.dist = self._prepare()\n                ^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/candidates.py\", line 245, in _prepare\n    dist = self._prepare_distribution()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/candidates.py\", line 336, in _prepare_distribution\n    return preparer.prepare_linked_requirement(self._ireq, parallel_builds=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/operations/prepare.py\", line 664, in prepare_linked_requirement\n    return self._prepare_linked_requirement(req, parallel_builds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/operations/prepare.py\", line 783, in _prepare_linked_requirement\n    dist = _get_prepared_distribution(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/operations/prepare.py\", line 82, in _get_prepared_distribution\n    abstract_dist.prepare_distribution_metadata(\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/distributions/sdist.py\", line 63, in prepare_distribution_metadata\n    self._install_build_reqs(\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/distributions/sdist.py\", line 159, in _install_build_reqs\n    build_reqs = self._get_build_requires_wheel()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/distributions/sdist.py\", line 131, in _get_build_requires_wheel\n    return backend.get_requires_for_build_wheel()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_internal/utils/misc.py\", line 734, in get_requires_for_build_wheel\n    return super().get_requires_for_build_wheel(config_settings=cs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_impl.py\", line 196, in get_requires_for_build_wheel\n    return self._call_hook(\n           ^^^^^^^^^^^^^^^^\n  File \"/tmp/fde-workbench-7f_omxof/target/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_impl.py\", line 402, in _call_hook\n    raise BackendUnavailable(\npip._vendor.pyproject_hooks._impl.BackendUnavailable: Cannot import 'missing_backend_lab'\n",
+      "exit_code": 2,
+      "elapsed_seconds": 0.6119
+    }
+  ],
+  "artifacts": [],
+  "hooks": [],
+  "observations": [],
+  "limitations": [
+    "Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed."
+  ],
+  "configuration": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"missing_backend_lab\"\n\n[project]\nname = \"trace-probe-lab\"\nversion = \"0.1.0\"\ndescription = \"Original packaging investigation specimen; unrelated to Note Store\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\ndependencies = [\"packaging>=24\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"mypy>=1.10\"]\n\n[project.scripts]\ntrace-probe = \"trace_probe.cli:main\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\nnamespaces = false\n\n[tool.setuptools.package-data]\ntrace_probe = [\"*.txt\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true\n\n",
+  "target_identity": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "executable": "/tmp/fde-workbench-7f_omxof/target/bin/python",
+    "prefix": "/tmp/fde-workbench-7f_omxof/target",
+    "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+    "versions": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "packaging": "26.4"
+    }
+  },
+  "host_versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "packaging": "26.4"
+  },
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "packaging": "26.4"
+  },
+  "filesystem": {
+    "added": [],
+    "removed": [],
+    "limitation": "Relative paths from one disposable target; target removed after evidence capture."
+  },
+  "status": "captured",
+  "phase_exit_codes": {
+    "provision target build tools": 0,
+    "target interpreter and tool identity": 0,
+    "build wheel": 2
+  },
+  "interpretation": "Read the actual phase exits and output. Deliberate failures are evidence, not automatically defects in this experiment."
+}

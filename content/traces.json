@@ -1,0 +1,625 @@
+{
+  "python script.py": [
+    {
+      "title": "Resolve command",
+      "actor": "Shell",
+      "detail": "Parse words/redirections and resolve python. Real shells can use functions, builtins and cached lookup.",
+      "state": {
+        "process": "shell",
+        "env": {
+          "PATH": "/env/bin:/usr/bin"
+        },
+        "fd": {
+          "0": "terminal",
+          "1": "terminal",
+          "2": "terminal"
+        },
+        "filesystem": [
+          "script.py",
+          "/env/bin/python"
+        ]
+      },
+      "source": "entry",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Create or reuse process",
+      "actor": "Shell + kernel",
+      "detail": "An external command commonly runs in a child. Shell optimizations vary; PID values here are labels.",
+      "state": {
+        "process": "child prepared",
+        "native_stack": [
+          "shell launch code"
+        ],
+        "env": "inherited plus command overrides"
+      },
+      "source": "entry",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Replace image",
+      "actor": "Kernel execve",
+      "detail": "Success replaces the caller image, retains PID and preserves non-CLOEXEC descriptors.",
+      "state": {
+        "process": "ELF image loading",
+        "fd": {
+          "0": "terminal",
+          "1": "terminal",
+          "2": "terminal"
+        },
+        "argv": [
+          "python",
+          "script.py"
+        ]
+      },
+      "source": "entry",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Load mappings",
+      "actor": "ELF loader + dynamic linker",
+      "detail": "PT_LOAD drives mappings; PT_INTERP selects linker. Relocations connect native references.",
+      "state": {
+        "maps": {
+          "executable": "r-x / read-only / writable segments",
+          "libraries": "libc and build-dependent libraries",
+          "stack": "native main-thread stack",
+          "anonymous": "runtime allocations"
+        },
+        "cpu": "native machine instructions"
+      },
+      "source": "memory",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Initialize runtime",
+      "actor": "CPython native code",
+      "detail": "Initialize configuration, interpreter and thread state, import machinery and path/site processing.",
+      "state": {
+        "interpreter": "initialized",
+        "thread_state": "attached",
+        "sys.path": [
+          "script directory",
+          "stdlib",
+          "site-packages"
+        ],
+        "frames": []
+      },
+      "source": "init",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Compile source",
+      "actor": "Tokenizer/parser/compiler",
+      "detail": "Tokens \u2192 AST \u2192 code object; functions have nested code constants. No source line is a CPU instruction.",
+      "state": {
+        "artifacts": [
+          "tokens",
+          "AST",
+          "module code object"
+        ],
+        "frames": [],
+        "filesystem": [
+          "script.py",
+          "cache writing depends on load path"
+        ]
+      },
+      "source": "compile",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Enter frame",
+      "actor": "CPython evaluator",
+      "detail": "Evaluate module instructions in module globals. Native dispatch decodes Python bytecode.",
+      "state": {
+        "frames": [
+          "<module>"
+        ],
+        "namespace": {
+          "__name__": "__main__"
+        },
+        "cpu": "ceval native code",
+        "operand_stack": []
+      },
+      "source": "eval",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Call and return",
+      "actor": "Interpreter / extension code",
+      "detail": "Python calls create interpreter frames; C builtins/extensions cross native interfaces. Real calls do not map one-to-one to C recursion.",
+      "state": {
+        "frames": [
+          "<module>",
+          "function frame when called"
+        ],
+        "objects": "references allocated/released by executed operations",
+        "fd": "explicit resource management still required"
+      },
+      "source": "frames",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Finalize and exit",
+      "actor": "CPython + kernel",
+      "detail": "Normal shutdown tears down runtime and returns status. Failures can exit earlier; descriptors close on process exit.",
+      "state": {
+        "process": "exited",
+        "exit_status": "program-dependent",
+        "frames": []
+      },
+      "source": "gc",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ],
+  "pip install -e .": [
+    {
+      "title": "Launch frontend",
+      "actor": "Shell + CPython",
+      "detail": "The chosen interpreter resolves and executes pip, then parses -e and local project path.",
+      "state": {
+        "process": "pip frontend",
+        "env": "target interpreter context",
+        "filesystem": [
+          "pyproject.toml",
+          "src/trace_probe"
+        ]
+      },
+      "source": "entry",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Read build configuration",
+      "actor": "pip",
+      "detail": "Interpret build-system fields to locate backend and static requirements. CPython does not read TOML automatically.",
+      "state": {
+        "build_requirements": [
+          "setuptools>=77"
+        ],
+        "backend": "setuptools.build_meta",
+        "runtime_requirements": "not resolved yet"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Provision build context",
+      "actor": "pip BuildEnvironment",
+      "detail": "Isolated build dependencies use temporary prefixes and import-path handling. Not a security boundary.",
+      "state": {
+        "build_env": "temporary isolated build context",
+        "target_env": "unchanged application packages",
+        "additional_requires": "backend hook may add more"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Load backend and metadata",
+      "actor": "PEP 517/660 hooks",
+      "detail": "Load backend, request editable requirements/metadata as supported. Resolution can interleave metadata preparation.",
+      "state": {
+        "hooks": [
+          "get_requires_for_build_editable",
+          "prepare_metadata_for_build_editable"
+        ],
+        "metadata": [
+          "Name",
+          "Version",
+          "Requires-Dist",
+          "entry points"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Discover packages",
+      "actor": "setuptools",
+      "detail": "Map configured roots/names to source packages. This is independent from runtime dependency resolution.",
+      "state": {
+        "root": "src",
+        "packages": [
+          "trace_probe"
+        ],
+        "data": [
+          "message.txt"
+        ]
+      },
+      "source": "setuptools-discovery",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Resolve candidates",
+      "actor": "pip resolver",
+      "detail": "Select compatible runtime candidates including any requested extra. Backtrack when constraints conflict.",
+      "state": {
+        "graph": {
+          "trace-probe-lab": [
+            "packaging>=24"
+          ]
+        },
+        "target": "Python/platform/ABI constraints"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Build editable wheel",
+      "actor": "setuptools",
+      "detail": "Create an intermediate wheel exposing source through a backend-selected strategy. Example simple src layout can use a .pth path.",
+      "state": {
+        "wheel": [
+          "editable .pth or hook",
+          "dist-info metadata"
+        ],
+        "source": "stays in project tree"
+      },
+      "source": "setuptools-editable_wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Install artifact",
+      "actor": "pip installer",
+      "detail": "Install metadata, editable mechanism, dependencies and console wrapper. direct_url.json records editable origin.",
+      "state": {
+        "filesystem": [
+          "site-packages/*.pth",
+          "site-packages/*.dist-info",
+          "bin/trace-probe"
+        ],
+        "target_env": "changed by installation"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Start fresh interpreter",
+      "actor": "CPython site/importlib",
+      "detail": "Site processes installed .pth. Import uses cache/finders/loaders. New metadata edits still need reinstall.",
+      "state": {
+        "sys.path": "source exposure strategy-dependent",
+        "sys.modules": "filled on import",
+        "module_origin": "source or backend link tree"
+      },
+      "source": "site",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ],
+  "pip install .": [
+    {
+      "title": "Select local project",
+      "actor": "pip",
+      "detail": "Read project location and build configuration.",
+      "state": {
+        "input": ".",
+        "filesystem": [
+          "pyproject.toml",
+          "src/"
+        ]
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Provision backend",
+      "actor": "pip",
+      "detail": "Install build requirements in isolated context unless explicitly disabled.",
+      "state": {
+        "build_env": "temporary prefixes",
+        "backend": "setuptools.build_meta"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Prepare metadata",
+      "actor": "backend",
+      "detail": "Run supported metadata/build hooks; validate Requires-Python and requirement declarations.",
+      "state": {
+        "metadata": [
+          "Requires-Python",
+          "Requires-Dist",
+          "entry_points.txt"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Resolve runtime requirements",
+      "actor": "pip",
+      "detail": "Collect candidate metadata and backtrack as needed; exact ordering may interleave earlier phases.",
+      "state": {
+        "selected": "compatible distributions",
+        "runtime_graph": "distinct from build requirements"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Build regular wheel",
+      "actor": "backend",
+      "detail": "Collect selected packages/data and construct an archive containing installable code.",
+      "state": {
+        "wheel": [
+          "trace_probe/*.py",
+          "trace_probe/message.txt",
+          "trace_probe_lab-0.1.0.dist-info/"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Install wheel",
+      "actor": "pip",
+      "detail": "Spread files into target scheme; generate wrappers and record installed files.",
+      "state": {
+        "filesystem": [
+          "site-packages/trace_probe",
+          "site-packages/*.dist-info/RECORD",
+          "bin/trace-probe"
+        ]
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Import installed copy",
+      "actor": "CPython importlib",
+      "detail": "Fresh interpreter finds installed files; source edits do not automatically update the wheel copy.",
+      "state": {
+        "origin": "target site-packages/trace_probe",
+        "sys.modules": "cache populated"
+      },
+      "source": "imports",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ],
+  "python -m build": [
+    {
+      "title": "Launch build frontend",
+      "actor": "CPython + build",
+      "detail": "Resolve the build module in the chosen interpreter. This is a separate frontend from pip.",
+      "state": {
+        "frontend": "build",
+        "inputs": [
+          "pyproject.toml",
+          "source checkout"
+        ],
+        "target": "artifacts, not target environment install"
+      },
+      "source": "entry",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Provision sdist backend",
+      "actor": "build frontend",
+      "detail": "Read build-system requirements and create isolated context; request additional sdist requirements where supported.",
+      "state": {
+        "build_env": "isolated context A",
+        "backend": "setuptools.build_meta",
+        "hooks": [
+          "get_requires_for_build_sdist"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Construct source archive",
+      "actor": "backend",
+      "detail": "Run build_sdist and select source/build inputs. Missing files here can break the later wheel.",
+      "state": {
+        "artifact": "sdist .tar.gz",
+        "contains": [
+          "pyproject.toml",
+          "source",
+          "README.md",
+          "selected tests/data"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Unpack sdist and provision",
+      "actor": "build frontend",
+      "detail": "Default build path builds a wheel from the source archive, in a new build context.",
+      "state": {
+        "build_env": "isolated context B",
+        "input": "unpacked sdist",
+        "hooks": [
+          "get_requires_for_build_wheel"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Construct wheel",
+      "actor": "backend",
+      "detail": "Run build_wheel from the unpacked source distribution.",
+      "state": {
+        "artifact": "regular wheel",
+        "discovery": "must succeed using only sdist inputs"
+      },
+      "source": "setuptools-discovery",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Return artifacts",
+      "actor": "build frontend",
+      "detail": "Report produced sdist/wheel filenames. Building is not installing in the target environment.",
+      "state": {
+        "filesystem": [
+          "output/*.tar.gz",
+          "output/*.whl"
+        ],
+        "target_site_packages": "unchanged by artifact production"
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ],
+  "pip install packaging": [
+    {
+      "title": "Interpret request",
+      "actor": "pip",
+      "detail": "Parse a distribution requirement, not an import name. The configured source can be an index or local wheelhouse.",
+      "state": {
+        "requested": "packaging",
+        "sources": "configured index / --find-links / local artifacts"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Find candidate files",
+      "actor": "pip finder/resolver",
+      "detail": "Query sources and evaluate version, Requires-Python and supported wheel tags.",
+      "state": {
+        "candidates": "metadata/files from configured sources",
+        "target": "interpreter and platform"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Resolve transitive edges",
+      "actor": "pip resolver",
+      "detail": "Read selected candidate metadata and satisfy all active requirements. Fetch/build metadata when needed.",
+      "state": {
+        "graph": "candidate-dependent runtime edges",
+        "backtracking": "possible when requirements disagree"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Acquire compatible artifact",
+      "actor": "pip + optional backend",
+      "detail": "Use a compatible wheel, or build an allowed source candidate if necessary.",
+      "state": {
+        "artifact": "compatible .whl",
+        "source_fallback": "requires build tooling, can be disabled"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Install selected wheel",
+      "actor": "pip installer",
+      "detail": "Install package and dist-info into the selected interpreter scheme. Installer records ownership and origin as applicable.",
+      "state": {
+        "filesystem": [
+          "site-packages/packaging",
+          "site-packages/packaging-*.dist-info"
+        ],
+        "imports": "not automatically executed as application code"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Verify identity and behavior",
+      "actor": "Engineer",
+      "detail": "Inspect distribution version and import origin in a fresh interpreter; pip success is not a behavior test.",
+      "state": {
+        "checks": [
+          "importlib.metadata.version",
+          "module.__file__",
+          "pip check",
+          "application-specific tests"
+        ]
+      },
+      "source": "imports",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ],
+  "pip install '.[dev]'": [
+    {
+      "title": "Parse local project plus extra",
+      "actor": "pip",
+      "detail": "Quotes prevent shell glob interpretation. The extra is attached to the project requirement.",
+      "state": {
+        "request": ".[dev]",
+        "extra": "dev",
+        "project": "current local source"
+      },
+      "source": "pip-base",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Prepare backend and metadata",
+      "actor": "frontend + backend",
+      "detail": "Build isolation provisions build requirements independently of the requested runtime extra.",
+      "state": {
+        "build_requirements": [
+          "setuptools>=77"
+        ],
+        "metadata": [
+          "Requires-Dist",
+          "Provides-Extra"
+        ]
+      },
+      "source": "setuptools-build_meta",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Activate extra edges",
+      "actor": "pip resolver",
+      "detail": "Base requirements remain active. dev adds requirements declared under optional-dependencies.dev.",
+      "state": {
+        "base": [
+          "packaging>=24"
+        ],
+        "extra_edges": [
+          "pytest>=8",
+          "mypy>=1.10"
+        ],
+        "transitive": "selected candidates add their own requirements"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Resolve union of requirements",
+      "actor": "pip resolver",
+      "detail": "All active edges must have compatible choices. Extras do not create another isolated environment.",
+      "state": {
+        "graph": "base + dev + transitive constraints",
+        "incompatible_bound": "resolution failure"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Build/install project and requirements",
+      "actor": "frontend + backend + installer",
+      "detail": "Build a regular project wheel and install chosen runtime distributions and console wrappers.",
+      "state": {
+        "target_env": "project plus base/dev dependencies",
+        "project_mode": "regular unless -e also requested"
+      },
+      "source": "pip-wheel",
+      "evidence": "Simplified simulation / schematic state"
+    },
+    {
+      "title": "Inspect and test",
+      "actor": "Engineer",
+      "detail": "Compare METADATA, installed dependencies and test results. Group syntax/tool support is a separate workflow.",
+      "state": {
+        "checks": [
+          "Provides-Extra",
+          "Requires-Dist marker extra == dev",
+          "pip check",
+          "pytest/mypy commands"
+        ]
+      },
+      "source": "imports",
+      "evidence": "Simplified simulation / schematic state"
+    }
+  ]
+}

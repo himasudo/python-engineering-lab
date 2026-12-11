@@ -1,0 +1,51 @@
+{
+  "evidence": "Measured execution on original companion specimen, not learner work",
+  "records": [
+    {
+      "id": "provision",
+      "command": [
+        "/tmp/fde-specimen-types-e6y74ew1/tools/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools",
+        "mypy",
+        "packaging"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts, /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/research-tools\nProcessing ./artifacts/research-tools/mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\nProcessing ./artifacts/packaging-26.4-py3-none-any.whl\nProcessing ./artifacts/research-tools/typing_extensions-4.16.0-py3-none-any.whl (from mypy)\nProcessing ./artifacts/research-tools/mypy_extensions-1.2.0-py3-none-any.whl (from mypy)\nProcessing ./artifacts/research-tools/pathspec-1.1.1-py3-none-any.whl (from mypy)\nProcessing ./artifacts/research-tools/librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from mypy)\nProcessing ./artifacts/research-tools/ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from mypy)\nInstalling collected packages: typing_extensions, pathspec, packaging, mypy_extensions, ast-serialize, librt, mypy\n\nSuccessfully installed ast-serialize-0.13.1 librt-0.17.0 mypy-2.4.1 mypy_extensions-1.2.0 packaging-26.4 pathspec-1.1.1 typing_extensions-4.16.0\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "id": "tool identity",
+      "command": [
+        "/tmp/fde-specimen-types-e6y74ew1/tools/bin/python",
+        "-c",
+        "import sys,importlib.metadata as m;print(sys.version);print(m.version(\"mypy\"));print(m.version(\"packaging\"))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\n2.4.1\n26.4\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "id": "strict specimen sources",
+      "command": [
+        "/tmp/fde-specimen-types-e6y74ew1/tools/bin/python",
+        "-m",
+        "mypy",
+        "--strict",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/specimen/src"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "Success: no issues found in 2 source files\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}

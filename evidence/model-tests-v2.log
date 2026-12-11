@@ -1,0 +1,29 @@
+✔ integer constraints intersect; unsupported grammar is rejected (2.077839ms)
+✔ resolver backtracks and respects retroactive constraints (1.82383ms)
+✔ resolver cannot silently accept an unsatisfiable graph (0.493486ms)
+✔ consistent dependency cycle terminates (0.413046ms)
+✔ inconsistent cycle is rejected (0.287639ms)
+✔ missing project has no candidate (0.185536ms)
+✔ source module shadowing depends on ordered paths (0.808897ms)
+✔ cache takes precedence over changed filesystem (0.2883ms)
+✔ src layout needs source exposure when installed copy absent (0.450783ms)
+✔ namespace portions aggregate and resolve child (3.687259ms)
+✔ regular package wins over earlier namespace portion (0.200579ms)
+✔ failing module is removed; successfully loaded parent remains (0.175341ms)
+✔ cache None blocks import (0.12084ms)
+✔ module cannot act as parent package (0.220499ms)
+✔ empty search path entry follows virtual cwd (0.133459ms)
+✔ bytecode stack changes and return are consistent (0.226798ms)
+✔ import statement binds top-level package; alias binds requested leaf (0.471613ms)
+✔ deep heading/list/table/fence structures render semantically (3.290878ms)
+✔ raw HTML and unsafe link schemes remain inert (0.559204ms)
+✔ links preserve app routes and scoped anchors (0.548608ms)
+✔ duplicate heading anchors are distinct (1.019741ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.782308

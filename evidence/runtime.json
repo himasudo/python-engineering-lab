@@ -1,0 +1,83 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys,sysconfig; print(sys.version); print(sys.executable); print(sys.prefix,sys.base_prefix); print(sys.path); print(sysconfig.get_paths())"
+      ],
+      "exit_code": 0,
+      "stdout": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python /opt/codex/runtimes/codex-primary-runtime/dependencies/python\n['', '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip', '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12', '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload', '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages']\n{'stdlib': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12', 'platstdlib': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12', 'purelib': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages', 'platlib': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages', 'include': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12', 'platinclude': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12', 'scripts': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin', 'data': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python'}\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/experiments/runtime.py"
+      ],
+      "exit_code": 0,
+      "stdout": "RUNTIME 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\nAST Module(body=[Expr(value=BinOp(left=Name(id='x', ctx=Load()), op=Add(), right=Constant(value=1)))], type_ignores=[])\nBYTECODE\n 12           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP                0 (+)\n              8 CACHE                    0 (counter: 17)\n             10 RETURN_VALUE\nFRAME <module>\nMODULE SPEC ModuleSpec(name='json', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f9c0f5b6360>, origin='/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py', submodule_search_locations=['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json'])\nNAMESPACE KEYS ['JSONDecodeError', 'JSONDecoder', 'JSONEncoder', '__all__', '__author__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__path__', '__spec__', '__version__']\nALIAS True TRACKED True SHALLOW SIZE 88\nCOLLECTION RESULT 18 TRACED (1227, 1363)\nUSAGE resource.struct_rusage(ru_utime=0.019299, ru_stime=0.030364, ru_maxrss=11136, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=3119, ru_majflt=0, ru_nswap=0, ru_inblock=0, ru_oublock=0, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=0, ru_nivcsw=0)\nACTUAL MAPS\n001ff000-00200000 rw-p 00000000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n00200000-007c7000 r--p 00001000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n007c8000-011d2000 r-xp 005c8000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n011d2000-01253000 r--p 00fd1000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n01253000-013d9000 rw-p 01051000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n013d9000-013e4000 rw-p 00000000 00:00 0 \n01400000-01ce3000 r-xp 011d7000 00:1b 9223372036854867593                /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\n18636000-188df000 rw-p 00000000 00:00 0                                  [heap]\n7f9c0f460000-7f9c0f8c2000 rw-p 00000000 00:00 0 \n7f9c0f8c2000-7f9c0f91c000 r--p 00000000 00:1b 9223372036855096568        /usr/lib/locale/C.utf8/LC_CTYPE\n7f9c0f91c000-7f9c0f91f000 rw-p 00000000 00:00 0 \n7f9c0f91f000-7f9c0f947000 r--p 00000000 00:1b 9223372036855307329        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f9c0f947000-7f9c0faaa000 r-xp 00028000 00:1b 9223372036855307329        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f9c0faaa000-7f9c0fb00000 r--p 0018b000 00:1b 9223372036855307329        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f9c0fb00000-7f9c0fb04000 r--p 001e0000 00:1b 9223372036855307329        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f9c0fb04000-7f9c0fb06000 rw-p 001e4000 00:1b 9223372036855307329        /usr/lib/x86_64-linux-gnu/libc.so.6\n7f9c0fb06000-7f9c0fb13000 rw-p 00000000 00:00 0 \n7f9c0fb13000-7f9c0fb14000 r--p 00000000 00:1b 9223372036855308968        /usr/lib/x86_64-linux-gnu/librt.so.1\n7f9c0fb14000-7f9c0fb15000 r-xp 00001000 00:1b 9223372036855308968        /usr/lib/x86_64-linux-gnu/librt.so.1\n7f9c0fb15000-7f9c0fb16000 r--p 00002000 00:1b 9223372036855308968        /usr/lib/x86_64-linux-gnu/librt.so.1\n7f9c0fb16000-7f9c0fb17000 r--p 00002000 00:1b 9223372036855308968        /usr/lib/x86_64-linux-gnu/librt.so.1\n7f9c0fb17000-7f9c0fb18000 rw-p 00003000 00:1b 9223372036855308968        /usr/lib/x86_64-linux-gnu/librt.so.1\n7f9c0fb18000-7f9c0fb1a000 rw-p 00000000 00:00 0 \n7f9c0fb1a000-7f9c0fb2b000 r--p 00000000 00:1b 9223372036855308052        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f9c0fb2b000-7f9c0fba8000 r-xp 00011000 00:1b 9223372036855308052        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f9c0fba8000-7f9c0fc08000 r--p 0008e000 00:1b 9223372036855308052        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f9c0fc08000-7f9c0fc09000 r--p 000ed000 00:1b 9223372036855308052        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f9c0fc09000-7f9c0fc0a000 rw-p 000ee000 00:1b 9223372036855308052        /usr/lib/x86_64-linux-gnu/libm.so.6\n7f9c0fc0a000-7f9c0fc0b000 r--p 00000000 00:1b 9223372036855309601        /usr/lib/x86_64-linux-gnu/libutil.so.1\n7f9c0fc0b000-7f9c0fc0c000 r-xp 00001000 00:1b 9223372036855309601        /usr/lib/x86_64-linux-gnu/libutil.so.1\n7f9c0fc0c000-7f9c0fc0d000 r--p 00002000 00:1b 9223372036855309601        /usr/lib/x86_64-linux-gnu/libutil.so.1\n7f9c0fc0d000-7f9c0fc0e000 r--p 00002000 00:1b 9223372036855309601        /usr/lib/x86_64-linux-gnu/libutil.so.1\n7f9c0fc0e000-7f9c0fc0f000 rw-p 00003000 00:1b 9223372036855309601        /usr/lib/x86_64-linux-gnu/libutil.so.1\n7f9c0fc0f000-7f9c0fc10000 r--p 00000000 00:1b 9223372036855300919        /usr/lib/x86_64-linux-gnu/libdl.so.2\n7f9c0fc10000-7f9c0fc11000 r-xp 00001000 00:1b 9223372036855300919        /usr/lib/x86_64-linux-gnu/libdl.so.2\n7f9c0fc11000-7f9c0fc12000 r--p 00002000 00:1b 9223372036855300919        /usr/lib/x86_64-linux-gnu/libdl.so.2\n7f9c0fc12000-7f9c0fc13000 r--p 00002000 00:1b 9223372036855300919        /usr/lib/x86_64-linux-gnu/libdl.so.2\n7f9c0fc13000-7f9c0fc14000 rw-p 00003000 00:1b 9223372036855300919        /usr/lib/x86_64-linux-gnu/libdl.so.2\n7f9c0fc14000-7f9c0fc15000 r--p 00000000 00:1b 9223372036855308754        /usr/lib/x86_64-linux-gnu/libpthread.so.0\n7f9c0fc15000-7f9c0fc16000 r-xp 00001000 00:1b 9223372036855308754        /usr/lib/x86_64-linux-gnu/libpthread.so.0\n7f9c0fc16000-7f9c0fc17000 r--p 00002000 00:1b 9223372036855308754        /usr/lib/x86_64-linux-gnu/libpthread.so.0\n7f9c0fc17000-7f9c0fc18000 r--p 00002000 00:1b 9223372036855308754        /usr/lib/x86_64-linux-gnu/libpthread.so.0\n7f9c0fc18000-7f9c0fc19000 rw-p 00003000 00:1b 9223372036855308754        /usr/lib/x86_64-linux-gnu/libpthread.so.0\n7f9c0fc31000-7f9c0fc35000 rw-p 00000000 00:00 0 \n7f9c0fc35000-7f9c0fc3c000 r--s 00000000 00:1b 9223372036855318520        /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache\n7f9c0fc3c000-7f9c0fc3e000 rw-p 00000000 00:00 0 \n7f9c0fc3e000-7f9c0fc42000 r--p 00000000 00:00 0                          [vvar]\n7f9c0fc42000-7f9c0fc44000 r--p 00000000 00:00 0                          [vvar_vclock]\n7f9c0fc44000-7f9c0fc46000 r-xp 00000000 00:00 0                          [vdso]\n7f9c0fc46000-7f9c0fc47000 r--p 00000000 00:1b 9223372036855299580        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f9c0fc47000-7f9c0fc6f000 r-xp 00001000 00:1b 9223372036855299580        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f9c0fc6f000-7f9c0fc7a000 r--p 00029000 00:1b 9223372036855299580        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f9c0fc7a000-7f9c0fc7c000 r--p 00034000 00:1b 9223372036855299580        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f9c0fc7c000-7f9c0fc7d000 rw-p 00036000 00:1b 9223372036855299580        /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\n7f9c0fc7d000-7f9c0fc7e000 rw-p 00000000 00:00 0 \n7fff29b19000-7fff29b3b000 rw-p 00000000 00:00 0                          [stack]\n\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "readelf",
+        "-l",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+      ],
+      "exit_code": 0,
+      "stdout": "\nElf file type is EXEC (Executable file)\nEntry point 0x17bbe40\nThere are 15 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset             VirtAddr           PhysAddr\n                 FileSiz            MemSiz              Flags  Align\n  PHDR           0x0000000000000040 0x00000000001ff040 0x00000000001ff040\n                 0x0000000000000348 0x0000000000000348  R      0x8\n  GNU_STACK      0x0000000000001000 0x0000000000000000 0x0000000000000000\n                 0x0000000000000000 0x0000000000000000  RW     0x0\n  LOAD           0x0000000000000000 0x00000000001ff000 0x00000000001ff000\n                 0x0000000000001000 0x0000000000001000  RW     0x1000\n  DYNAMIC        0x0000000000000388 0x00000000001ff388 0x00000000001ff388\n                 0x0000000000000200 0x0000000000000200  RW     0x8\n  LOAD           0x0000000000001000 0x0000000000200000 0x0000000000200000\n                 0x00000000005c6c80 0x00000000005c6c80  R      0x1000\n  INTERP         0x000000000001d880 0x000000000021c880 0x000000000021c880\n                 0x000000000000001c 0x000000000000001c  R      0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  NOTE           0x000000000001d8a0 0x000000000021c8a0 0x000000000021c8a0\n                 0x0000000000000020 0x0000000000000020  R      0x4\n  NOTE           0x000000000001d8c0 0x000000000021c8c0 0x000000000021c8c0\n                 0x0000000000000024 0x0000000000000024  R      0x4\n  LOAD           0x00000000005c8000 0x00000000007c8000 0x00000000007c8000\n                 0x0000000000a09dc0 0x0000000000a09dc0  R E    0x1000\n  TLS            0x0000000000fd1dc0 0x00000000011d1dc0 0x00000000011d1dc0\n                 0x0000000000000000 0x0000000000000010  R      0x8\n  LOAD           0x0000000000fd1dc0 0x00000000011d2dc0 0x00000000011d2dc0\n                 0x000000000007f478 0x0000000000080240  RW     0x1000\n  GNU_RELRO      0x0000000000fd1dc0 0x00000000011d2dc0 0x00000000011d2dc0\n                 0x000000000007f478 0x0000000000080240  R      0x1\n  LOAD           0x0000000001051240 0x0000000001253240 0x0000000001253240\n                 0x0000000000184f28 0x0000000000190510  RW     0x1000\n  LOAD           0x00000000011d7000 0x0000000001400000 0x0000000001400000\n                 0x00000000008e2b40 0x00000000008e2b40  R E    0x1000\n  GNU_EH_FRAME   0x0000000001a65dac 0x0000000001c8edac 0x0000000001c8edac\n                 0x0000000000053d94 0x0000000000053d94  R      0x4\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     \n   02     .dynamic \n   03     .dynamic \n   04     .dynsym .gnu.hash .gnu.version .gnu.version_r .interp .note.ABI-tag .note.gnu.build-id .rela.dyn .rela.plt .bolt.org.rodata .bolt.org.eh_frame .bolt.org.eh_frame_hdr \n   05     .interp \n   06     .note.ABI-tag \n   07     .note.gnu.build-id \n   08     .bolt.org.text .init .fini .plt \n   09     .tbss \n   10     .fini_array .init_array .data.rel.ro .got .got.plt .relro_padding \n   11     .fini_array .init_array .data.rel.ro .got .got.plt .relro_padding \n   12     .data .tm_clone_table .PyRuntime .bss \n   13     .text .text.warm .text.cold .eh_frame .rodata .rodata.cold .eh_frame_hdr \n   14     .eh_frame_hdr \n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "objdump",
+        "-f",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+      ],
+      "exit_code": 0,
+      "stdout": "\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12:     file format elf64-x86-64\narchitecture: i386:x86-64, flags 0x00000012:\nEXEC_P, HAS_SYMS\nstart address 0x00000000017bbe40\n\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "strace",
+        "-f",
+        "-e",
+        "trace=execve,openat,mmap",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json; print(json.dumps({\"probe\":1}))"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "strace: test_ptrace_get_syscall_info: PTRACE_TRACEME: Operation not permitted\nstrace: ptrace(PTRACE_TRACEME, ...): Operation not permitted\nstrace: PTRACE_SETOPTIONS: Operation not permitted\nstrace: cleanup: waitpid(-1, __WALL): No child processes\n",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "bash",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/experiments/relocate.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "Literal activation setting after rename:\n        VIRTUAL_ENV=$(cygpath /tmp/fde-relocation-rVjmfN/before)\n        export VIRTUAL_ENV=/tmp/fde-relocation-rVjmfN/before\nExplicit relocated interpreter (can still work):\n/tmp/fde-relocation-rVjmfN/after/bin/python /tmp/fde-relocation-rVjmfN/after /opt/codex/runtimes/codex-primary-runtime/dependencies/python\nActivation still prepends old path in a subshell:\n/tmp/fde-relocation-rVjmfN/before\npython is /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/experiments/circular.py"
+      ],
+      "exit_code": 0,
+      "stdout": "early read exit 1\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/tmp/cycle-lab-l2sy57x0/alpha.py\", line 1, in <module>\n    from beta import value\n  File \"/tmp/cycle-lab-l2sy57x0/beta.py\", line 1, in <module>\n    from alpha import ready\nImportError: cannot import name 'ready' from partially initialized module 'alpha' (most likely due to a circular import) (/tmp/cycle-lab-l2sy57x0/alpha.py)\n\nbind before peer import exit 0\n8\n\n\n",
+      "stderr": "",
+      "evidence": "Measured execution"
+    }
+  ]
+}

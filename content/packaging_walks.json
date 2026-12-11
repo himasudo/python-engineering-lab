@@ -1,0 +1,760 @@
+[
+  {
+    "id": "packaging-project-input",
+    "title": "From TOML bytes to a backend reference",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/pyproject.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/pyproject.py",
+    "callable": "load_pyproject_toml",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "27eb135aa0be5dfb0a420cfd9b56f2a4c5993c722db121f320dfcd59e2119a13",
+    "steps": [
+      {
+        "symbol": "def load_pyproject_toml(",
+        "line": 31,
+        "explanation": "The frontend receives paths and a requirement label; these are project-selection inputs, not runtime imports.",
+        "inputs": [
+          "pyproject_toml",
+          "setup_py",
+          "req_name"
+        ],
+        "state": "Inspect existence of project configuration.",
+        "outputs": "Classify source input or raise InstallationError.",
+        "next": "TOML parser",
+        "excerpt": "\ndef load_pyproject_toml(\n    pyproject_toml: str, setup_py: str, req_name: str\n) -> BuildSystemDetails:\n    \"\"\"Load the pyproject.toml file.\n\n    Parameters:\n        pyproject_toml - Location of the project's pyproject.toml file\n        setup_py - Location of the project's setup.py file\n        req_name - The name of the requirement we're processing (for\n                   error reporting)\n\n    Returns:\n        None if we should use the legacy code path, otherwise a tuple\n        (\n            requirements from pyproject.toml,\n            name of PEP 517 backend,\n            requirements we should check are installed after setting\n                up the build environment\n            directory paths to import the backend from (backend-path),\n                relative to the project root."
+      },
+      {
+        "symbol": "pp_toml = tomllib.loads",
+        "line": 64,
+        "explanation": "Actual TOML parsing constructs data. The build-system table is then obtained from that data.",
+        "inputs": [
+          "UTF-8 file contents"
+        ],
+        "state": "pp_toml mapping and build_system value.",
+        "outputs": "A table or absent table.",
+        "next": "Fallback/default branch",
+        "excerpt": "        with open(pyproject_toml, encoding=\"utf-8\") as f:\n            pp_toml = tomllib.loads(f.read())\n        build_system = pp_toml.get(\"build-system\")\n    else:\n        build_system = None\n\n    if build_system is None:\n        # In the absence of any explicit backend specification, we\n        # assume the setuptools backend that most closely emulates the\n        # traditional direct setup.py execution, and require wheel and\n        # a version of setuptools that supports that backend.\n\n        build_system = {\n            \"requires\": [\"setuptools>=40.8.0\"],\n            \"build-backend\": \"setuptools.build_meta:__legacy__\",\n        }\n\n    # Ensure that the build-system section in pyproject.toml conforms\n    # to PEP 518.\n\n    # Specifying the build-system table but not the requires key is invalid"
+      },
+      {
+        "symbol": "if build_system is None:",
+        "line": 69,
+        "explanation": "The inspected version supplies a legacy-compatible setuptools backend when no build-system was declared. This differs from a present invalid table.",
+        "inputs": [
+          "Absent build_system"
+        ],
+        "state": "Populate local default table.",
+        "outputs": "requires plus backend reference.",
+        "next": "requires validation",
+        "excerpt": "\n    if build_system is None:\n        # In the absence of any explicit backend specification, we\n        # assume the setuptools backend that most closely emulates the\n        # traditional direct setup.py execution, and require wheel and\n        # a version of setuptools that supports that backend.\n\n        build_system = {\n            \"requires\": [\"setuptools>=40.8.0\"],\n            \"build-backend\": \"setuptools.build_meta:__legacy__\",\n        }\n\n    # Ensure that the build-system section in pyproject.toml conforms\n    # to PEP 518.\n\n    # Specifying the build-system table but not the requires key is invalid\n    if \"requires\" not in build_system:\n        raise MissingPyProjectBuildRequires(package=req_name)\n\n    # Error out if requires is not a list of strings\n    requires = build_system[\"requires\"]"
+      },
+      {
+        "symbol": "if \"requires\" not in build_system:",
+        "line": 84,
+        "explanation": "A present table must carry its required field; shape and requirement grammar are checked separately.",
+        "inputs": [
+          "build_system table"
+        ],
+        "state": "No build context yet provisioned.",
+        "outputs": "Validated requirement list or configuration exception.",
+        "next": "Backend/path extraction",
+        "excerpt": "    # Specifying the build-system table but not the requires key is invalid\n    if \"requires\" not in build_system:\n        raise MissingPyProjectBuildRequires(package=req_name)\n\n    # Error out if requires is not a list of strings\n    requires = build_system[\"requires\"]\n    if not _is_list_of_str(requires):\n        raise InvalidPyProjectBuildRequires(\n            package=req_name,\n            reason=\"It is not a list of strings.\",\n        )\n\n    # Each requirement must be valid as per PEP 508\n    for requirement in requires:\n        try:\n            get_requirement(requirement)\n        except InvalidRequirement as error:\n            raise InvalidPyProjectBuildRequires(\n                package=req_name,\n                reason=f\"It contains an invalid requirement: {requirement!r}\",\n            ) from error"
+      },
+      {
+        "symbol": "backend = build_system.get",
+        "line": 105,
+        "explanation": "The backend reference and backend-path are separated from dependency strings for the hook runner.",
+        "inputs": [
+          "Validated table"
+        ],
+        "state": "Local backend, backend_path and fallback check variables.",
+        "outputs": "BuildSystemDetails tuple.",
+        "next": "SourceDistribution provisioning",
+        "excerpt": "\n    backend = build_system.get(\"build-backend\")\n    backend_path = build_system.get(\"backend-path\", [])\n    check: list[str] = []\n    if backend is None:\n        # If the user didn't specify a backend, we assume they want to use\n        # the setuptools backend. But we can't be sure they have included\n        # a version of setuptools which supplies the backend. So we\n        # make a note to check that this requirement is present once\n        # we have set up the environment.\n        # This is quite a lot of work to check for a very specific case. But\n        # the problem is, that case is potentially quite common - projects that\n        # adopted PEP 518 early for the ability to specify requirements to\n        # execute setup.py, but never considered needing to mention the build\n        # tools themselves. The original PEP 518 code had a similar check (but\n        # implemented in a different way).\n        backend = \"setuptools.build_meta:__legacy__\"\n        check = [\"setuptools>=40.8.0\"]\n\n    return BuildSystemDetails(requires, backend, check, backend_path)"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/pyproject.py"
+  },
+  {
+    "id": "packaging-frontend-provision",
+    "title": "Static and dynamic build dependencies are separate passes",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/distributions/sdist.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/distributions/sdist.py",
+    "callable": "SourceDistribution.prepare_distribution_metadata",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "8687fce556ee5dafcdc9dbc5663eb33ad9f1b8f635e6db2e089562acbb8d4fe5",
+    "steps": [
+      {
+        "symbol": "def prepare_distribution_metadata(",
+        "line": 41,
+        "explanation": "This source-distribution path loads project configuration and prepares a selected build isolation context.",
+        "inputs": [
+          "BuildIsolationMode",
+          "check_build_deps",
+          "allow_editables"
+        ],
+        "state": "InstallRequirement gains loaded build data/context.",
+        "outputs": "Preparation continues under selected policy.",
+        "next": "_prepare_build_env",
+        "excerpt": "\n    def prepare_distribution_metadata(\n        self,\n        build_env_installer: BuildEnvironmentInstaller,\n        build_isolation: BuildIsolationMode,\n        check_build_deps: bool,\n        allow_editables: bool,\n    ) -> None:\n        # Load pyproject.toml and set up backend environment\n        self.req.load_pyproject_toml()\n        self._prepare_build_env(build_isolation, build_env_installer)\n\n        # Set up the build isolation, if this requirement should be isolated\n        if build_isolation != \"off\":\n            # Setup an isolated environment and install the build backend static\n            # requirements in it.\n            self._prepare_build_backend(build_isolation)\n            # Check that the build backend supports PEP 660. This cannot be done\n            # earlier because we need to setup the build backend to verify it\n            # supports build_editable, nor can it be done later, because we want\n            # to avoid installing build requirements needlessly."
+      },
+      {
+        "symbol": "def _prepare_build_env(",
+        "line": 83,
+        "explanation": "Concrete implementation selection is conditional: virtual uses temporary-prefix behavior; venv creates an environment.",
+        "inputs": [
+          "build_isolation mode",
+          "installer"
+        ],
+        "state": "req.build_env assigned; backend configured with chosen executable.",
+        "outputs": "Backend hook runner has an executable/context.",
+        "next": "_prepare_build_backend",
+        "excerpt": "\n    def _prepare_build_env(\n        self,\n        build_isolation: BuildIsolationMode,\n        build_env_installer: BuildEnvironmentInstaller,\n    ) -> None:\n        if build_isolation == \"virtual\":\n            self.req.build_env = VirtualBuildEnvironment(build_env_installer)\n        elif build_isolation == \"venv\":\n            self.req.build_env = VenvBuildEnvironment(build_env_installer)\n\n        self.req.configure_backend(self.req.build_env.python_executable)\n\n    def _prepare_build_backend(self, build_isolation: BuildIsolationMode) -> None:\n        # Install the pyproject.toml declared build-time requirements.\n        pyproject_requires = self.req.pyproject_requires\n        assert pyproject_requires is not None\n        assert not isinstance(self.req.build_env, NoOpBuildEnvironment)\n\n        context = self.req.build_env if build_isolation == \"venv\" else nullcontext()\n        with context:"
+      },
+      {
+        "symbol": "def _prepare_build_backend(",
+        "line": 95,
+        "explanation": "Static pyproject requirements are installed before any backend can report dynamic requirements.",
+        "inputs": [
+          "req.pyproject_requires"
+        ],
+        "state": "Build environment overlay provisioned.",
+        "outputs": "Backend importability / supported requirements checked.",
+        "next": "_install_build_reqs",
+        "excerpt": "\n    def _prepare_build_backend(self, build_isolation: BuildIsolationMode) -> None:\n        # Install the pyproject.toml declared build-time requirements.\n        pyproject_requires = self.req.pyproject_requires\n        assert pyproject_requires is not None\n        assert not isinstance(self.req.build_env, NoOpBuildEnvironment)\n\n        context = self.req.build_env if build_isolation == \"venv\" else nullcontext()\n        with context:\n            self.req.build_env.install_requirements(\n                pyproject_requires,\n                \"overlay\",\n                kind=\"build dependencies\",\n                for_req=self.req,\n            )\n        conflicting, missing = self.req.build_env.check_requirements(\n            self.req.requirements_to_check\n        )\n        if conflicting:\n            self._raise_conflicts(\"PEP 517/518 supported requirements\", conflicting)\n        if missing:"
+      },
+      {
+        "symbol": "def _install_build_reqs(",
+        "line": 143,
+        "explanation": "Editable support and request policy determine which dynamic-requirement hook is called; returned missing requirements get a second installation pass.",
+        "inputs": [
+          "editable flags",
+          "backend hooks"
+        ],
+        "state": "Compare returned requirements with installed build distributions.",
+        "outputs": "Missing backend requirements installed or conflicts raised.",
+        "next": "req.prepare_metadata",
+        "excerpt": "\n    def _install_build_reqs(\n        self,\n        build_env_installer: BuildEnvironmentInstaller,\n        build_isolation: BuildIsolationMode,\n        allow_editables: bool,\n    ) -> None:\n        # Install any extra build dependencies that the backend requests.\n        # This must be done in a second pass, as the pyproject.toml\n        # dependencies must be installed before we can call the backend.\n        if (\n            self.req.editable\n            and allow_editables\n            and self.req.supports_pyproject_editable\n        ):\n            build_reqs = self._get_build_requires_editable()\n        else:\n            build_reqs = self._get_build_requires_wheel()\n        conflicting, missing = self.req.build_env.check_requirements(build_reqs)\n        if conflicting:\n            self._raise_conflicts(\"the backend dependencies\", conflicting)"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/distributions/sdist.py"
+  },
+  {
+    "id": "packaging-isolation-virtual",
+    "title": "Temporary prefixes and sitecustomize isolation",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/build_env/virtual.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/build_env/virtual.py",
+    "callable": "VirtualBuildEnvironment",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "1ec551cf3860046cb2d3a0d90683b43d6ff790811a732f52e132391f5abbd879",
+    "steps": [
+      {
+        "symbol": "class VirtualBuildEnvironment(",
+        "line": 29,
+        "explanation": "This is the inspected legacy/fallback concrete implementation, not the abstract base contract.",
+        "inputs": [
+          "BuildEnvironmentInstaller"
+        ],
+        "state": "Uses current executable and a managed temp root.",
+        "outputs": "Prefix locations prepared.",
+        "next": "__init__",
+        "excerpt": "\nclass VirtualBuildEnvironment(BuildEnvironment):\n    \"\"\"Legacy build environment implementation.\n\n    Patches sys.path and uses sitecustomize.py to isolate Python processes. It has\n    known bugs and weird edge cases, but it exists as a fallback for platforms where\n    the venv module is unavailable or dysfunctional.\n    \"\"\"\n\n    def __init__(self, installer: BuildEnvironmentInstaller) -> None:\n        self.python_executable = sys.executable\n        self.installer = installer\n        temp_dir = TempDirectory(kind=tempdir_kinds.BUILD_ENV, globally_managed=True)\n\n        self._prefixes = OrderedDict(\n            (name, Prefix(os.path.join(temp_dir.path, name)))\n            for name in (\"normal\", \"overlay\")\n        )\n\n        self._bin_dirs: list[str] = []\n        self.lib_dirs: list[str] = []"
+      },
+      {
+        "symbol": "self._prefixes = OrderedDict",
+        "line": 42,
+        "explanation": "normal and overlay prefixes provide ordered binary/library paths; distribution provisioning targets these prefixes.",
+        "inputs": [
+          "temporary root"
+        ],
+        "state": "Ordered prefix state, bin dirs and library dirs.",
+        "outputs": "Search locations for build processes.",
+        "next": "sitecustomize generation",
+        "excerpt": "\n        self._prefixes = OrderedDict(\n            (name, Prefix(os.path.join(temp_dir.path, name)))\n            for name in (\"normal\", \"overlay\")\n        )\n\n        self._bin_dirs: list[str] = []\n        self.lib_dirs: list[str] = []\n        for prefix in reversed(list(self._prefixes.values())):\n            self._bin_dirs.append(prefix.bin_dir)\n            self.lib_dirs.extend(prefix.lib_dirs)\n\n        # Customize site to:\n        # - ensure .pth files are honored\n        # - prevent access to system site packages\n        system_sites = get_system_sitepackages()\n\n        self._site_dir = os.path.join(temp_dir.path, \"site\")\n        if not os.path.exists(self._site_dir):\n            os.mkdir(self._site_dir)\n        with open("
+      },
+      {
+        "symbol": "self._site_dir =",
+        "line": 58,
+        "explanation": "A generated sitecustomize removes system site paths and adds chosen library directories with site processing.",
+        "inputs": [
+          "known system site locations",
+          "lib_dirs"
+        ],
+        "state": "Writes helper Python into a temporary site directory.",
+        "outputs": "Future backend startup can honor controlled paths/.pth.",
+        "next": "__enter__",
+        "excerpt": "\n        self._site_dir = os.path.join(temp_dir.path, \"site\")\n        if not os.path.exists(self._site_dir):\n            os.mkdir(self._site_dir)\n        with open(\n            os.path.join(self._site_dir, \"sitecustomize.py\"), \"w\", encoding=\"utf-8\"\n        ) as fp:\n            fp.write(textwrap.dedent(\"\"\"\n                import os, site, sys\n\n                # First, discover all system-sites related paths.\n                original_sys_path = sys.path[:]\n                # Clear sys.path so addsitedir() will add system site paths and paths\n                # added by contained .pth files to sys.path reliably. This is necessary\n                # since Python 3.15, which notably no longer re-executes .pth files for\n                # known paths.\n                sys.path = []\n                known_paths = set()\n                for path in {system_sites!r}:\n                    site.addsitedir(path, known_paths=known_paths)\n                system_paths = set(os.path.normcase(path) for path in sys.path)"
+      },
+      {
+        "symbol": "def __enter__(",
+        "line": 93,
+        "explanation": "Entering the context saves selected environment variables and supplies build paths. It does not create an OS sandbox.",
+        "inputs": [
+          "existing PATH/PYTHONPATH/PYTHONNOUSERSITE"
+        ],
+        "state": "_save_env and process environment changed.",
+        "outputs": "Backend subprocess receives build environment.",
+        "next": "__exit__",
+        "excerpt": "\n    def __enter__(self) -> None:\n        self._save_env = {\n            name: os.environ.get(name, None)\n            for name in (\"PATH\", \"PYTHONNOUSERSITE\", \"PYTHONPATH\")\n        }\n\n        path = self._bin_dirs[:]\n        old_path = self._save_env[\"PATH\"]\n        if old_path:\n            path.extend(old_path.split(os.pathsep))\n\n        pythonpath = [self._site_dir]\n\n        os.environ.update(\n            {\n                \"PATH\": os.pathsep.join(path),\n                \"PYTHONNOUSERSITE\": \"1\",\n                \"PYTHONPATH\": os.pathsep.join(pythonpath),\n            }\n        )"
+      },
+      {
+        "symbol": "def __exit__(",
+        "line": 114,
+        "explanation": "Context exit restores or removes saved environment variables even through exception unwinding.",
+        "inputs": [
+          "saved environment values"
+        ],
+        "state": "Caller environment restored.",
+        "outputs": "Temporary provisioning state remains managed by frontend lifetime.",
+        "next": "Frontend continuation",
+        "excerpt": "\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:\n        for varname, old_value in self._save_env.items():\n            if old_value is None:\n                os.environ.pop(varname, None)\n            else:\n                os.environ[varname] = old_value\n\n    def install_requirements(\n        self,\n        requirements: Iterable[str],\n        prefix_as_string: str,\n        *,\n        kind: str,\n        for_req: InstallRequirement | None = None,\n    ) -> None:"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/build_env/virtual.py"
+  },
+  {
+    "id": "packaging-isolation-venv",
+    "title": "A concrete venv build context",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/build_env/venv.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/build_env/venv.py",
+    "callable": "VenvBuildEnvironment",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "3ec0e5d0fa6607d8d135a21ac21cba5e4f51f16718a00a202d2d9a7e667d0107",
+    "steps": [
+      {
+        "symbol": "class VenvBuildEnvironment(",
+        "line": 30,
+        "explanation": "A separate concrete implementation creates a venv rather than only synthesizing prefixes.",
+        "inputs": [
+          "BuildEnvironmentInstaller"
+        ],
+        "state": "Managed environment root allocated.",
+        "outputs": "Environment creation begins.",
+        "next": "EnvBuilder",
+        "excerpt": "\nclass VenvBuildEnvironment(BuildEnvironment):\n    \"\"\"A venv-based build environment.\"\"\"\n\n    def __init__(self, installer: BuildEnvironmentInstaller) -> None:\n        # We defer this import because certain distributions of Python do not include\n        # a functional venv out of the box.\n        try:\n            import venv\n        except ImportError:\n            raise VenvImportError\n\n        self._env_path = TempDirectory(\n            kind=tempdir_kinds.BUILD_ENV, globally_managed=True\n        ).path\n        # Use symlinks to support relocatable Python installations on POSIX, including\n        # python-build-standalone. This matches upstream venv CLI's behaviour.\n        env = venv.EnvBuilder(symlinks=(os.name != \"nt\"))\n        try:\n            context = env.ensure_directories(self._env_path)\n            env.create(self._env_path)"
+      },
+      {
+        "symbol": "env = venv.EnvBuilder",
+        "line": 46,
+        "explanation": "The inspected implementation creates its environment using the standard venv API, with platform-aware symlink behavior.",
+        "inputs": [
+          "temporary environment path"
+        ],
+        "state": "Filesystem interpreter/config/site directories created.",
+        "outputs": "Context paths and executable available.",
+        "next": "Executable selection",
+        "excerpt": "        # python-build-standalone. This matches upstream venv CLI's behaviour.\n        env = venv.EnvBuilder(symlinks=(os.name != \"nt\"))\n        try:\n            context = env.ensure_directories(self._env_path)\n            env.create(self._env_path)\n        except OSError as e:\n            raise VenvCreationError(str(e))\n\n        if sys.version_info >= (3, 12):\n            # The context object was only documented in Python 3.12\n            self.lib_dirs = [context.lib_path]\n            self._bin_path = context.bin_path\n        elif sys.version_info[:2] == (3, 11):\n            # On Python 3.11, we can use sysconfig.\n            self.lib_dirs = [_get_venv_path_from_sysconfig(\"purelib\", self._env_path)]\n            self._bin_path = _get_venv_path_from_sysconfig(\"scripts\", self._env_path)\n        else:\n            # Otherwise, we need to manually construct all the paths... sigh.\n            if sys.platform == \"win32\":\n                libpath = os.path.join(self._env_path, \"Lib\", \"site-packages\")\n            else:"
+      },
+      {
+        "symbol": "self.python_executable = context.env_exec_cmd",
+        "line": 88,
+        "explanation": "The backend executable comes from the venv context where available; fallbacks support older contexts.",
+        "inputs": [
+          "venv context"
+        ],
+        "state": "python_executable assigned.",
+        "outputs": "Hook runner can use this interpreter.",
+        "next": "__enter__",
+        "excerpt": "        try:\n            self.python_executable = context.env_exec_cmd\n        except AttributeError:\n            try:\n                self.python_executable = context.env_exe\n            except AttributeError:\n                executable_name = \"python.exe\" if os.name == \"nt\" else \"python\"\n                self.python_executable = os.path.join(self._bin_path, executable_name)\n\n        self._save_env: dict[str, str | None] = {}\n        self._installer = installer\n\n        if not os.path.exists(self.python_executable):\n            # This error is only likely on Windows due to interference from AV software.\n            raise VenvCreationError(\n                f\"Python executable failed to copy to {self.python_executable}\"\n            )\n\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\"."
+      },
+      {
+        "symbol": "def __enter__(",
+        "line": 105,
+        "explanation": "PATH exposes environment commands and inherited PYTHONPATH is cleared to reduce contamination.",
+        "inputs": [
+          "current environment"
+        ],
+        "state": "Selected variables saved; backend process inputs changed.",
+        "outputs": "Controlled backend launch environment.",
+        "next": "__exit__",
+        "excerpt": "\n    def __enter__(self) -> None:\n        # We want backend calls to be able to use binaries installed as if this\n        # virtual environment was \"activated\".\n        self._save_env = {\n            name: os.environ.get(name, None) for name in (\"PATH\", \"PYTHONPATH\")\n        }\n\n        new_path = [self._bin_path]\n        if old_path := self._save_env[\"PATH\"]:\n            new_path.extend(old_path.split(os.pathsep))\n        # However, we don't want a pre-existing PYTHONPATH to influence the\n        # backend calls.\n        os.environ.update({\"PATH\": os.pathsep.join(new_path), \"PYTHONPATH\": \"\"})\n\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc_val: BaseException | None,\n        exc_tb: TracebackType | None,\n    ) -> None:"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/build_env/venv.py"
+  },
+  {
+    "id": "packaging-requirements-hook",
+    "title": "A backend reports requirements rather than silently installing them",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/build_meta.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+    "callable": "_BuildMetaBackend._get_build_requires",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+    "steps": [
+      {
+        "symbol": "def _get_build_requires(",
+        "line": 291,
+        "explanation": "The helper changes command arguments to inspect setup requirements through existing command machinery.",
+        "inputs": [
+          "config_settings",
+          "initial requirements list"
+        ],
+        "state": "sys.argv constructed for egg_info.",
+        "outputs": "Command input ready.",
+        "next": "Distribution.patch",
+        "excerpt": "class _BuildMetaBackend(_ConfigSettingsTranslator):\n    def _get_build_requires(\n        self, config_settings: _ConfigSettings, requirements: list[str]\n    ):\n        sys.argv = [\n            *sys.argv[:1],\n            *self._global_args(config_settings),\n            \"egg_info\",\n        ]\n        try:\n            with Distribution.patch():\n                self.run_setup()\n        except SetupRequirementsError as e:\n            requirements += e.specifiers\n\n        return requirements\n\n    def run_setup(self, setup_script: str = 'setup.py') -> None:\n        # Note that we can reuse our build directory between calls\n        # Correctness comes first, then optimization later\n        __file__ = os.path.abspath(setup_script)"
+      },
+      {
+        "symbol": "with Distribution.patch():",
+        "line": 300,
+        "explanation": "The patched Distribution path surfaces setup requirements through SetupRequirementsError.",
+        "inputs": [
+          "setup configuration"
+        ],
+        "state": "Run setup under temporary Distribution behavior.",
+        "outputs": "Requested specifiers captured or normal completion.",
+        "next": "SetupRequirementsError handler",
+        "excerpt": "        try:\n            with Distribution.patch():\n                self.run_setup()\n        except SetupRequirementsError as e:\n            requirements += e.specifiers\n\n        return requirements\n\n    def run_setup(self, setup_script: str = 'setup.py') -> None:\n        # Note that we can reuse our build directory between calls\n        # Correctness comes first, then optimization later\n        __file__ = os.path.abspath(setup_script)\n        __name__ = '__main__'\n\n        with _open_setup_script(__file__) as f:\n            code = f.read().replace(r'\\r\\n', r'\\n')\n\n        try:\n            exec(code, locals())  # noqa: S102 # exec is intentional here\n        except SystemExit as e:\n            if e.code:"
+      },
+      {
+        "symbol": "requirements += e.specifiers",
+        "line": 303,
+        "explanation": "The hook returns requirement strings to its caller. The frontend decides how to provision them.",
+        "inputs": [
+          "caught specifiers"
+        ],
+        "state": "Accumulate requested requirements.",
+        "outputs": "List of build requirements.",
+        "next": "Frontend second provisioning pass",
+        "excerpt": "        except SetupRequirementsError as e:\n            requirements += e.specifiers\n\n        return requirements\n\n    def run_setup(self, setup_script: str = 'setup.py') -> None:\n        # Note that we can reuse our build directory between calls\n        # Correctness comes first, then optimization later\n        __file__ = os.path.abspath(setup_script)\n        __name__ = '__main__'\n\n        with _open_setup_script(__file__) as f:\n            code = f.read().replace(r'\\r\\n', r'\\n')\n\n        try:\n            exec(code, locals())  # noqa: S102 # exec is intentional here\n        except SystemExit as e:\n            if e.code:\n                raise\n            # We ignore exit code indicating success\n            SetuptoolsDeprecationWarning.emit("
+      }
+    ],
+    "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/build_meta.py"
+  },
+  {
+    "id": "packaging-metadata",
+    "title": "Prepared metadata is written state plus a returned basename",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/build_meta.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+    "callable": "prepare_metadata_for_build_wheel",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+    "steps": [
+      {
+        "symbol": "def prepare_metadata_for_build_wheel(",
+        "line": 368,
+        "explanation": "Caller supplies a metadata destination and optional backend-specific settings.",
+        "inputs": [
+          "metadata_directory",
+          "config_settings"
+        ],
+        "state": "Build metadata operation begins.",
+        "outputs": "Command arguments assembled.",
+        "next": "dist_info command",
+        "excerpt": "\n    def prepare_metadata_for_build_wheel(\n        self, metadata_directory: StrPath, config_settings: _ConfigSettings = None\n    ) -> str:\n        sys.argv = [\n            *sys.argv[:1],\n            *self._global_args(config_settings),\n            \"dist_info\",\n            \"--output-dir\",\n            str(metadata_directory),\n            \"--keep-egg-info\",\n        ]\n        with no_install_setup_requires():\n            self.run_setup()\n\n        self._bubble_up_info_directory(metadata_directory, \".egg-info\")\n        return self._bubble_up_info_directory(metadata_directory, \".dist-info\")\n\n    def _build_with_temp_dir(\n        self,\n        setup_command: Iterable[str],"
+      },
+      {
+        "symbol": "\"--keep-egg-info\",",
+        "line": 377,
+        "explanation": "The inspected method requests dist-info output and retained egg-info for its backend flow.",
+        "inputs": [
+          "sys.argv command configuration"
+        ],
+        "state": "Command state points at caller output directory.",
+        "outputs": "run_setup invoked under no_install_setup_requires.",
+        "next": "Info-directory normalization",
+        "excerpt": "            str(metadata_directory),\n            \"--keep-egg-info\",\n        ]\n        with no_install_setup_requires():\n            self.run_setup()\n\n        self._bubble_up_info_directory(metadata_directory, \".egg-info\")\n        return self._bubble_up_info_directory(metadata_directory, \".dist-info\")\n\n    def _build_with_temp_dir(\n        self,\n        setup_command: Iterable[str],\n        result_extension: str | tuple[str, ...],\n        result_directory: StrPath,\n        config_settings: _ConfigSettings,\n        arbitrary_args: Iterable[str] = (),\n    ):\n        result_directory = os.path.abspath(result_directory)\n\n        # Build in a temporary directory, then copy to the target.\n        os.makedirs(result_directory, exist_ok=True)"
+      },
+      {
+        "symbol": "return self._bubble_up_info_directory(metadata_directory, \".dist-info\")",
+        "line": 383,
+        "explanation": "The returned string names a directory written beneath the caller destination. It is not the metadata contents themselves.",
+        "inputs": [
+          "generated information directories"
+        ],
+        "state": "Move information directory to required location if needed.",
+        "outputs": "dist-info basename returned.",
+        "next": "Resolver reads metadata / later wheel build",
+        "excerpt": "        self._bubble_up_info_directory(metadata_directory, \".egg-info\")\n        return self._bubble_up_info_directory(metadata_directory, \".dist-info\")\n\n    def _build_with_temp_dir(\n        self,\n        setup_command: Iterable[str],\n        result_extension: str | tuple[str, ...],\n        result_directory: StrPath,\n        config_settings: _ConfigSettings,\n        arbitrary_args: Iterable[str] = (),\n    ):\n        result_directory = os.path.abspath(result_directory)\n\n        # Build in a temporary directory, then copy to the target.\n        os.makedirs(result_directory, exist_ok=True)\n\n        with tempfile.TemporaryDirectory(\n            prefix=\".tmp-\", dir=result_directory\n        ) as tmp_dist_dir:\n            sys.argv = [\n                *sys.argv[:1],"
+      }
+    ],
+    "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/build_meta.py"
+  },
+  {
+    "id": "packaging-wheel-build",
+    "title": "Construct a regular artifact through temporary backend output",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/build_meta.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/build_meta.py",
+    "callable": "build_wheel",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "6f4a583e1b6bb0d5ef3af2ac0a6e9a033d06f364e4a550e3b112812674b38419",
+    "steps": [
+      {
+        "symbol": "def build_wheel(",
+        "line": 421,
+        "explanation": "The regular build hook accepts output directory, config settings and optionally already-prepared metadata.",
+        "inputs": [
+          "wheel_directory",
+          "metadata_directory"
+        ],
+        "state": "Choose bdist_wheel invocation.",
+        "outputs": "Delegation to helper.",
+        "next": "_build_with_temp_dir",
+        "excerpt": "\n    def build_wheel(\n        self,\n        wheel_directory: StrPath,\n        config_settings: _ConfigSettings = None,\n        metadata_directory: StrPath | None = None,\n    ) -> str:\n        def _build(cmd: list[str]):\n            with suppress_known_deprecation():\n                return self._build_with_temp_dir(\n                    cmd,\n                    '.whl',\n                    wheel_directory,\n                    config_settings,\n                    self._arbitrary_args(config_settings),\n                )\n\n        if metadata_directory is None:\n            return _build(['bdist_wheel'])\n\n        try:"
+      },
+      {
+        "symbol": "def _build_with_temp_dir(",
+        "line": 385,
+        "explanation": "The helper prepares a temporary output directory under the requested destination.",
+        "inputs": [
+          "setup command",
+          "extension",
+          ".whl output directory"
+        ],
+        "state": "Ensure output destination; temp directory created.",
+        "outputs": "Build arguments assembled.",
+        "next": "run_setup",
+        "excerpt": "\n    def _build_with_temp_dir(\n        self,\n        setup_command: Iterable[str],\n        result_extension: str | tuple[str, ...],\n        result_directory: StrPath,\n        config_settings: _ConfigSettings,\n        arbitrary_args: Iterable[str] = (),\n    ):\n        result_directory = os.path.abspath(result_directory)\n\n        # Build in a temporary directory, then copy to the target.\n        os.makedirs(result_directory, exist_ok=True)\n\n        with tempfile.TemporaryDirectory(\n            prefix=\".tmp-\", dir=result_directory\n        ) as tmp_dist_dir:\n            sys.argv = [\n                *sys.argv[:1],\n                *self._global_args(config_settings),\n                *setup_command,"
+      },
+      {
+        "symbol": "self.run_setup()",
+        "line": 410,
+        "explanation": "Inside _build_with_temp_dir, the configured command is run under no_install_setup_requires. Errors propagate before artifact locate/move.",
+        "inputs": [
+          "configured backend command"
+        ],
+        "state": "Backend executes project/build logic.",
+        "outputs": "Artifact written or exception raised.",
+        "next": "Artifact locate/move",
+        "excerpt": "            with no_install_setup_requires():\n                self.run_setup()\n\n            result_basename = _file_with_extension(tmp_dist_dir, result_extension)\n            result_path = os.path.join(result_directory, result_basename)\n            if os.path.exists(result_path):\n                # os.rename will fail overwriting on non-Unix.\n                os.remove(result_path)\n            os.rename(os.path.join(tmp_dist_dir, result_basename), result_path)\n\n        return result_basename\n\n    def build_wheel(\n        self,\n        wheel_directory: StrPath,\n        config_settings: _ConfigSettings = None,\n        metadata_directory: StrPath | None = None,\n    ) -> str:\n        def _build(cmd: list[str]):\n            with suppress_known_deprecation():\n                return self._build_with_temp_dir("
+      },
+      {
+        "symbol": "result_basename = _file_with_extension",
+        "line": 412,
+        "explanation": "The helper locates the produced artifact, handles an existing final destination and moves it into place.",
+        "inputs": [
+          "temporary result directory"
+        ],
+        "state": "Output artifact moved to final requested location.",
+        "outputs": "Filename basename returned.",
+        "next": "Frontend artifact handling",
+        "excerpt": "\n            result_basename = _file_with_extension(tmp_dist_dir, result_extension)\n            result_path = os.path.join(result_directory, result_basename)\n            if os.path.exists(result_path):\n                # os.rename will fail overwriting on non-Unix.\n                os.remove(result_path)\n            os.rename(os.path.join(tmp_dist_dir, result_basename), result_path)\n\n        return result_basename\n\n    def build_wheel(\n        self,\n        wheel_directory: StrPath,\n        config_settings: _ConfigSettings = None,\n        metadata_directory: StrPath | None = None,\n    ) -> str:\n        def _build(cmd: list[str]):\n            with suppress_known_deprecation():\n                return self._build_with_temp_dir(\n                    cmd,\n                    '.whl',"
+      }
+    ],
+    "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/build_meta.py"
+  },
+  {
+    "id": "packaging-editable-strategies",
+    "title": "Editable strategy selection depends on mode and layout",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/command/editable_wheel.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/command/editable_wheel.py",
+    "callable": "editable_wheel._select_strategy",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "adbb7bfdf337279e6338eee4af2b96c7506b51a33930643f6cea35f06553661e",
+    "steps": [
+      {
+        "symbol": "def _select_strategy(",
+        "line": 366,
+        "explanation": "The command evaluates mode and source layout before deciding how imports will reach development files.",
+        "inputs": [
+          "name",
+          "tag",
+          "build_lib",
+          "Distribution configuration"
+        ],
+        "state": "mode converted; project path available.",
+        "outputs": "One EditableStrategy selected.",
+        "next": "Strict branch",
+        "excerpt": "\n    def _select_strategy(\n        self,\n        name: str,\n        tag: str,\n        build_lib: StrPath,\n    ) -> EditableStrategy:\n        \"\"\"Decides which strategy to use to implement an editable installation.\"\"\"\n        build_name = f\"__editable__.{name}-{tag}\"\n        project_dir = Path(self.project_dir)\n        mode = _EditableMode.convert(self.mode)\n\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file"
+      },
+      {
+        "symbol": "if mode is _EditableMode.STRICT:",
+        "line": 377,
+        "explanation": "Strict mode creates an auxiliary selected-file link tree. Future new files need not appear automatically.",
+        "inputs": [
+          "strict mode"
+        ],
+        "state": "Auxiliary directory initialized.",
+        "outputs": "_LinkTree strategy.",
+        "next": "Wheel .pth/link-tree construction",
+        "excerpt": "\n        if mode is _EditableMode.STRICT:\n            auxiliary_dir = _empty_dir(Path(self.project_dir, \"build\", build_name))\n            return _LinkTree(self.distribution, name, auxiliary_dir, build_lib)\n\n        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ..."
+      },
+      {
+        "symbol": "has_simple_layout = _simple_layout",
+        "line": 382,
+        "explanation": "For other modes, source/package mapping determines whether broad path exposure is acceptable.",
+        "inputs": [
+          "package names",
+          "package_dir",
+          "project_dir"
+        ],
+        "state": "Simple-layout predicate.",
+        "outputs": "Branch decision.",
+        "next": "Static path or generated finder",
+        "excerpt": "        packages = _find_packages(self.distribution)\n        has_simple_layout = _simple_layout(packages, self.package_dir, project_dir)\n        is_compat_mode = mode is _EditableMode.COMPAT\n        if set(self.package_dir) == {\"\"} and has_simple_layout or is_compat_mode:\n            # src-layout(ish) is relatively safe for a simple pth file\n            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,"
+      },
+      {
+        "symbol": "return _StaticPth(",
+        "line": 387,
+        "explanation": "A simple source-root case can expose source through a .pth path. This is one strategy, not the editable standard itself.",
+        "inputs": [
+          "source root"
+        ],
+        "state": "Path-entry payload prepared.",
+        "outputs": "_StaticPth strategy.",
+        "next": "Interpreter site processing",
+        "excerpt": "            src_dir = self.package_dir.get(\"\", \".\")\n            return _StaticPth(self.distribution, name, [Path(project_dir, src_dir)])\n\n        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:"
+      },
+      {
+        "symbol": "return _TopLevelFinder(",
+        "line": 390,
+        "explanation": "Non-simple layouts use generated finder machinery to map intended names without exposing every project-root directory.",
+        "inputs": [
+          "package mapping"
+        ],
+        "state": "Generated hook implementation selected.",
+        "outputs": "_TopLevelFinder strategy.",
+        "next": "Meta-path finder at runtime",
+        "excerpt": "        # Use a MetaPathFinder to avoid adding accidental top-level packages/modules\n        return _TopLevelFinder(self.distribution, name)\n\n\nclass EditableStrategy(Protocol):\n    def __call__(\n        self, wheel: WheelFile, files: list[str], mapping: Mapping[str, str]\n    ) -> object: ...\n    def __enter__(self) -> Self: ...\n    def __exit__(\n        self,\n        _exc_type: type[BaseException] | None,\n        _exc_value: BaseException | None,\n        _traceback: TracebackType | None,\n    ) -> object: ...\n\n\nclass _StaticPth:\n    def __init__(self, dist: Distribution, name: str, path_entries: list[Path]) -> None:\n        self.dist = dist\n        self.name = name"
+      }
+    ],
+    "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/command/editable_wheel.py"
+  },
+  {
+    "id": "packaging-discovery",
+    "title": "Package discovery derives names then applies eligibility and filters",
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "setuptools/discovery.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/discovery.py",
+    "callable": "PackageFinder._find_iter",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "0a23d30e44547c0383e1e4845e49f0ab41db04f2f5c15d964113a385ff7003c2",
+    "steps": [
+      {
+        "symbol": "class _Finder:",
+        "line": 84,
+        "explanation": "Shared finder API accepts root and name patterns rather than runtime dependency requirements.",
+        "inputs": [
+          "where",
+          "include",
+          "exclude"
+        ],
+        "state": "Filter objects constructed.",
+        "outputs": "Delegates to finder iterator.",
+        "next": "PackageFinder",
+        "excerpt": "\nclass _Finder:\n    \"\"\"Base class that exposes functionality for module/package finders\"\"\"\n\n    ALWAYS_EXCLUDE: ClassVar[tuple[str, ...]] = ()\n    DEFAULT_EXCLUDE: ClassVar[tuple[str, ...]] = ()\n\n    @classmethod\n    def find(\n        cls,\n        where: StrPath = '.',\n        exclude: Iterable[str] = (),\n        include: Iterable[str] = ('*',),\n    ) -> list[str]:\n        \"\"\"Return a list of all Python items (packages or modules, depending on\n        the finder implementation) found within directory ``where``.\n\n        ``where`` is the root directory which will be searched.\n        It should be supplied as a \"cross-platform\" (i.e. URL-style) path;\n        it will be converted to the appropriate local path syntax.\n"
+      },
+      {
+        "symbol": "for root, dirs, files in os.walk",
+        "line": 147,
+        "explanation": "Filesystem traversal derives a qualified package name from its relative source location.",
+        "inputs": [
+          "source tree"
+        ],
+        "state": "Candidate names and recursion state.",
+        "outputs": "Candidate package names.",
+        "next": "Eligibility check",
+        "excerpt": "        \"\"\"\n        for root, dirs, files in os.walk(str(where), followlinks=True):\n            # Copy dirs to iterate over it, then empty dirs.\n            all_dirs = dirs[:]\n            dirs[:] = []\n\n            for dir in all_dirs:\n                full_path = os.path.join(root, dir)\n                rel_path = os.path.relpath(full_path, where)\n                package = rel_path.replace(os.path.sep, '.')\n\n                # Skip directory trees that are not valid packages\n                if '.' in dir or not cls._looks_like_package(full_path, package):\n                    continue\n\n                # Should this package be included?\n                if include(package) and not exclude(package):\n                    yield package\n\n                # Early pruning if there is nothing else to be scanned\n                if f\"{package}*\" in exclude or f\"{package}.*\" in exclude:"
+      },
+      {
+        "symbol": "if include(package) and not exclude(package):",
+        "line": 162,
+        "explanation": "Include/exclude apply to full candidate names; parent and subpackage patterns can differ.",
+        "inputs": [
+          "derived dotted package name"
+        ],
+        "state": "Filter decisions and pruning.",
+        "outputs": "Yield selected package names.",
+        "next": "Backend file selection",
+        "excerpt": "                # Should this package be included?\n                if include(package) and not exclude(package):\n                    yield package\n\n                # Early pruning if there is nothing else to be scanned\n                if f\"{package}*\" in exclude or f\"{package}.*\" in exclude:\n                    continue\n\n                # Keep searching subdirectories, as there may be more packages\n                # down there, even if the parent was excluded.\n                dirs.append(dir)\n\n    @staticmethod\n    def _looks_like_package(path: StrPath, _package_name: str) -> bool:\n        \"\"\"Does a directory look like a package?\"\"\"\n        return os.path.isfile(os.path.join(path, '__init__.py'))\n\n\nclass PEP420PackageFinder(PackageFinder):\n    @staticmethod\n    def _looks_like_package(_path: StrPath, _package_name: str) -> bool:"
+      },
+      {
+        "symbol": "class PEP420PackageFinder(",
+        "line": 179,
+        "explanation": "Namespace discovery changes the package-eligibility check so __init__.py is not required.",
+        "inputs": [
+          "namespace finder selection"
+        ],
+        "state": "Use overridden _looks_like_package.",
+        "outputs": "Implicit namespace candidates can be selected.",
+        "next": "Runtime namespace import is later, separate behavior",
+        "excerpt": "\nclass PEP420PackageFinder(PackageFinder):\n    @staticmethod\n    def _looks_like_package(_path: StrPath, _package_name: str) -> bool:\n        return True\n\n\nclass ModuleFinder(_Finder):\n    \"\"\"Find isolated Python modules.\n    This function will **not** recurse subdirectories.\n    \"\"\"\n\n    @classmethod\n    def _find_iter(\n        cls, where: StrPath, exclude: _Filter, include: _Filter\n    ) -> Iterator[str]:\n        for file in glob(os.path.join(where, \"*.py\")):\n            module, _ext = os.path.splitext(os.path.basename(file))\n\n            if not cls._looks_like_module(module):\n                continue"
+      }
+    ],
+    "url": "https://github.com/pypa/setuptools/blob/84.2.1/setuptools/discovery.py"
+  },
+  {
+    "id": "packaging-install-record",
+    "title": "Archive files become installed/generated/changed paths",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/operations/install/wheel.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/operations/install/wheel.py",
+    "callable": "_install_wheel",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "aa11702524a12e6e2ab98f3322cb3fb7e6df7f4615e3d1d334029fbb87d2a627",
+    "steps": [
+      {
+        "symbol": "def _install_wheel(",
+        "line": 435,
+        "explanation": "Installer receives an open wheel, target scheme and policy information. It does not invoke package discovery here.",
+        "inputs": [
+          "wheel_zip",
+          "scheme",
+          "direct_url",
+          "requested"
+        ],
+        "state": "Parse wheel and choose library destination.",
+        "outputs": "Install plan structures.",
+        "next": "Path mapping",
+        "excerpt": "\ndef _install_wheel(  # noqa: C901, PLR0915 function is too long\n    name: str,\n    wheel_zip: ZipFile,\n    wheel_path: str,\n    scheme: Scheme,\n    pycompile: bool = True,\n    warn_script_location: bool = True,\n    direct_url: DirectUrl | None = None,\n    requested: bool = False,\n    script_executable: str | None = None,\n) -> None:\n    \"\"\"Install a wheel.\n\n    :param name: Name of the project to install\n    :param wheel_zip: open ZipFile for wheel being installed\n    :param scheme: Distutils scheme dictating the install directories\n    :param req_description: String used in place of the requirement, for\n        logging\n    :param pycompile: Whether to byte-compile installed Python files\n    :param warn_script_location: Whether to check that scripts are installed"
+      },
+      {
+        "symbol": "installed: dict[RecordPath, RecordPath] = {}",
+        "line": 473,
+        "explanation": "Separate maps track copied files, modified paths and generated files for the final RECORD.",
+        "inputs": [
+          "archive records"
+        ],
+        "state": "installed / changed / generated bookkeeping.",
+        "outputs": "Correct final ownership/hash inputs.",
+        "next": "File save loop",
+        "excerpt": "    #   generated = files newly generated during the install (script wrappers)\n    installed: dict[RecordPath, RecordPath] = {}\n    changed: set[RecordPath] = set()\n    generated: list[str] = []\n\n    def record_installed(\n        srcfile: RecordPath, destfile: str, modified: bool = False\n    ) -> None:\n        \"\"\"Map archive RECORD paths to installation RECORD paths.\"\"\"\n        newpath = _fs_to_record_path(destfile, lib_dir)\n        installed[srcfile] = newpath\n        if modified:\n            changed.add(newpath)\n\n    def is_dir_path(path: RecordPath) -> bool:\n        return path.endswith(\"/\")\n\n    def assert_no_path_traversal(dest_dir_path: str, target_path: str) -> None:\n        if not is_within_directory(dest_dir_path, target_path):\n            message = (\n                \"The wheel {!r} has a file {!r} trying to install\""
+      },
+      {
+        "symbol": "for file in files:",
+        "line": 597,
+        "explanation": "Mapped/filter-selected files are written, parent directories created lazily and ownership registered.",
+        "inputs": [
+          "mapped File objects"
+        ],
+        "state": "Filesystem changes and installed mapping.",
+        "outputs": "Copied files.",
+        "next": "Bytecode/scripts",
+        "excerpt": "    existing_parents = set()\n    for file in files:\n        # directory creation is lazy and after file filtering\n        # to ensure we don't install empty dirs; empty dirs can't be\n        # uninstalled.\n        parent_dir = os.path.dirname(file.dest_path)\n        if parent_dir not in existing_parents:\n            ensure_dir(parent_dir)\n            existing_parents.add(parent_dir)\n        file.save()\n        record_installed(file.src_record_path, file.dest_path, file.changed)\n\n    def pyc_source_file_paths() -> Generator[str, None, None]:\n        # We de-duplicate installation paths, since there can be overlap (e.g.\n        # file in .data maps to same location as file in wheel root).\n        # Sorting installation paths makes it easier to reproduce and debug\n        # issues related to permissions on existing files.\n        for installed_path in sorted(set(installed.values())):\n            full_installed_path = os.path.join(lib_dir, installed_path)\n            if not os.path.isfile(full_installed_path):\n                continue"
+      },
+      {
+        "symbol": "maker = PipScriptMaker",
+        "line": 643,
+        "explanation": "The installer generates target command wrappers from console/gui entry-point metadata.",
+        "inputs": [
+          "entry-point specs",
+          "scheme.scripts",
+          "target interpreter override"
+        ],
+        "state": "ScriptMaker configured and generated paths tracked.",
+        "outputs": "Executable wrappers.",
+        "next": "Installer metadata",
+        "excerpt": "\n    maker = PipScriptMaker(None, scheme.scripts)\n\n    # Embed the target environment's interpreter in console-script launchers\n    # rather than the one running pip, so an in-process install into another\n    # environment (e.g. a venv build environment) produces working launchers.\n    if script_executable is not None:\n        maker.executable = script_executable  # type: ignore  # it's untyped in distlib\n\n    # Ensure old scripts are overwritten.\n    # See https://github.com/pypa/pip/issues/1800\n    maker.clobber = True\n\n    # Ensure we don't generate any variants for scripts because this is almost\n    # never what somebody wants.\n    # See https://bitbucket.org/pypa/distlib/issue/35/\n    maker.variants = {\"\"}\n\n    # This is required because otherwise distlib creates scripts that are not\n    # executable.\n    # See https://bitbucket.org/pypa/distlib/issue/32/"
+      },
+      {
+        "symbol": "installer_path = os.path.join",
+        "line": 692,
+        "explanation": "INSTALLER and optional direct-origin/request state are written by the installer rather than assumed to be wheel members.",
+        "inputs": [
+          "destination dist-info",
+          "direct_url",
+          "requested"
+        ],
+        "state": "Generated metadata paths appended.",
+        "outputs": "Installation metadata files.",
+        "next": "RECORD rewrite",
+        "excerpt": "    # Record pip as the installer\n    installer_path = os.path.join(dest_info_dir, \"INSTALLER\")\n    with _generate_file(installer_path) as installer_file:\n        installer_file.write(b\"pip\\n\")\n    generated.append(installer_path)\n\n    # Record the PEP 610 direct URL reference\n    if direct_url is not None:\n        direct_url_path = os.path.join(dest_info_dir, DIRECT_URL_METADATA_NAME)\n        with _generate_file(direct_url_path) as direct_url_file:\n            direct_url_file.write(direct_url.to_json().encode(\"utf-8\"))\n        generated.append(direct_url_path)\n\n    # Record the REQUESTED file\n    if requested:\n        requested_path = os.path.join(dest_info_dir, \"REQUESTED\")\n        with open(requested_path, \"wb\"):\n            pass\n        generated.append(requested_path)\n\n    record_text = distribution.read_text(\"RECORD\")"
+      },
+      {
+        "symbol": "rows = get_csv_rows_for_installed(",
+        "line": 714,
+        "explanation": "The final record incorporates path mapping, changed files and generated files before serializing normalized CSV rows.",
+        "inputs": [
+          "archive RECORD",
+          "installed/changed/generated"
+        ],
+        "state": "New record rows derived.",
+        "outputs": "Installed RECORD.",
+        "next": "Later uninstall/inspection",
+        "excerpt": "\n    rows = get_csv_rows_for_installed(\n        record_rows,\n        installed=installed,\n        changed=changed,\n        generated=generated,\n        lib_dir=lib_dir,\n    )\n\n    # Record details of all files installed\n    record_path = os.path.join(dest_info_dir, \"RECORD\")\n\n    with _generate_file(record_path, **csv_io_kwargs(\"w\")) as record_file:\n        # Explicitly cast to typing.IO[str] as a workaround for the mypy error:\n        # \"writer\" has incompatible type \"BinaryIO\"; expected \"_Writer\"\n        writer = csv.writer(cast(\"IO[str]\", record_file))\n        writer.writerows(_normalized_outrows(rows))\n\n\n@contextlib.contextmanager\ndef req_error_context(req_description: str) -> Generator[None, None, None]:"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/operations/install/wheel.py"
+  },
+  {
+    "id": "packaging-uninstall",
+    "title": "Recorded ownership drives removal and rollback staging",
+    "project": "pip",
+    "version": "26.2.2",
+    "path": "pip/_internal/req/req_uninstall.py",
+    "source_file": "sources/pip-26.2.2/pip/_internal/req/req_uninstall.py",
+    "callable": "UninstallPathSet",
+    "evidence": "Source-code inspection; no claim that clicking a step executes this code",
+    "sha256": "b791d262e2e82f19c5ee3adc2010e34c43feb238ebf0ee1f668b84a8e91533f7",
+    "steps": [
+      {
+        "symbol": "def uninstallation_paths(",
+        "line": 58,
+        "explanation": "Distribution metadata supplies declared file entries; a missing record is a distinct uninstall failure.",
+        "inputs": [
+          "installed distribution"
+        ],
+        "state": "Resolve declared entries against install location.",
+        "outputs": "Paths plus related bytecode candidates.",
+        "next": "UninstallPathSet.from_dist",
+        "excerpt": "@_unique\ndef uninstallation_paths(dist: BaseDistribution) -> Generator[str, None, None]:\n    \"\"\"\n    Yield all the uninstallation paths for dist based on RECORD-without-.py[co]\n\n    Yield paths to all the files in RECORD. For each .py file in RECORD, add\n    the .pyc and .pyo in the same directory.\n\n    UninstallPathSet.add() takes care of the __pycache__ .py[co].\n\n    If RECORD is not found, raises an error,\n    with possible information from the INSTALLER file.\n\n    https://packaging.python.org/specifications/recording-installed-packages/\n    \"\"\"\n    location = dist.location\n    assert location is not None, \"not installed\"\n\n    entries = dist.iter_declared_entries()\n    if entries is None:\n        raise UninstallMissingRecord(distribution=dist)"
+      },
+      {
+        "symbol": "def from_dist(cls, dist:",
+        "line": 432,
+        "explanation": "The builder checks install location/locality and distribution form before selecting a removal strategy.",
+        "inputs": [
+          "distribution origin/type"
+        ],
+        "state": "Create paths_to_remove under environment constraints.",
+        "outputs": "Owned removal set.",
+        "next": "remove",
+        "excerpt": "    @classmethod\n    def from_dist(cls, dist: BaseDistribution) -> UninstallPathSet:\n        dist_location = dist.location\n        info_location = dist.info_location\n        if dist_location is None:\n            logger.info(\n                \"Not uninstalling %s since it is not installed\",\n                dist.canonical_name,\n            )\n            return cls(dist)\n\n        normalized_dist_location = normalize_path(dist_location)\n        if not dist.local:\n            logger.info(\n                \"Not uninstalling %s at %s, outside environment %s\",\n                dist.canonical_name,\n                normalized_dist_location,\n                sys.prefix,\n            )\n            return cls(dist)\n"
+      },
+      {
+        "symbol": "def remove(self, auto_confirm:",
+        "line": 357,
+        "explanation": "The removal path can require confirmation; disposable automated tests explicitly authorize their own test environment.",
+        "inputs": [
+          "owned paths",
+          "auto_confirm"
+        ],
+        "state": "Compact paths and begin staging.",
+        "outputs": "Removal begins or no-op.",
+        "next": "moved.stash",
+        "excerpt": "\n    def remove(self, auto_confirm: bool = False, verbose: bool = False) -> None:\n        \"\"\"Remove paths in ``self._paths`` with confirmation (unless\n        ``auto_confirm`` is True).\"\"\"\n\n        if not self._paths:\n            logger.info(\n                \"Can't uninstall '%s'. No files were found to uninstall.\",\n                self._dist.raw_name,\n            )\n            return\n\n        dist_name_version = f\"{self._dist.raw_name}-{self._dist.raw_version}\"\n        logger.info(\"Uninstalling %s:\", dist_name_version)\n\n        with indent_log():\n            if auto_confirm or self._allowed_to_proceed(verbose):\n                moved = self._moved_paths\n\n                for_rename = compress_for_rename(self._paths)\n"
+      },
+      {
+        "symbol": "moved.stash(path)",
+        "line": 378,
+        "explanation": "Files are moved into rollback staging before final commit rather than assumed irreversibly deleted at first encounter.",
+        "inputs": [
+          "selected paths"
+        ],
+        "state": "Staged removal state.",
+        "outputs": "Can rollback until commit boundary.",
+        "next": "commit/rollback",
+        "excerpt": "                for path in sorted(compact(for_rename)):\n                    moved.stash(path)\n                    logger.verbose(\"Removing file or directory %s\", path)\n\n                for pth in self._pth.values():\n                    pth.remove()\n\n                logger.info(\"Successfully uninstalled %s\", dist_name_version)\n\n    def _allowed_to_proceed(self, verbose: bool) -> bool:\n        \"\"\"Display which files would be deleted and prompt for confirmation\"\"\"\n\n        def _display(msg: str, paths: Iterable[str]) -> None:\n            if not paths:\n                return\n\n            logger.info(msg)\n            with indent_log():\n                for path in sorted(compact(paths)):\n                    logger.info(path)\n"
+      },
+      {
+        "symbol": "def commit(self)",
+        "line": 427,
+        "explanation": "UninstallPathSet.commit delegates committing its staged removal helper, completing this removal state rather than inferring ownership from runtime imports.",
+        "inputs": [
+          "staged state"
+        ],
+        "state": "Remove temporary rollback data on success.",
+        "outputs": "Committed uninstall.",
+        "next": "Fresh-process verification",
+        "excerpt": "\n    def commit(self) -> None:\n        \"\"\"Remove temporary save dir: rollback will no longer be possible.\"\"\"\n        self._moved_paths.commit()\n\n    @classmethod\n    def from_dist(cls, dist: BaseDistribution) -> UninstallPathSet:\n        dist_location = dist.location\n        info_location = dist.info_location\n        if dist_location is None:\n            logger.info(\n                \"Not uninstalling %s since it is not installed\",\n                dist.canonical_name,\n            )\n            return cls(dist)\n\n        normalized_dist_location = normalize_path(dist_location)\n        if not dist.local:\n            logger.info(\n                \"Not uninstalling %s at %s, outside environment %s\",\n                dist.canonical_name,"
+      }
+    ],
+    "url": "https://github.com/pypa/pip/blob/26.2.2/pip/_internal/req/req_uninstall.py"
+  }
+]

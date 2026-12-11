@@ -1,0 +1,27 @@
+{
+  "evidence": "Observed browser interaction through CUA; not an automated Playwright test suite",
+  "date": "2026-12-10 Asia/Kolkata",
+  "scope": "Desktop Chromium, local preview, dark/light theme",
+  "observations": [
+    "Initial /api/chapters failure traced to fenced code comments being parsed as headings; fixed and covered by a server regression test.",
+    "Execution Next changes selected step, actor and state; final six-operation selector includes the PyPA build frontend path.",
+    "Valid specimen TOML parses and actual finder returns trace_probe.",
+    "Changing discovery root to lib produces an empty package list and warning.",
+    "Import trace selects installed /site package; namespace preset aggregates /a/acme and /b/acme and loads /b/acme/two.py.",
+    "import trace_probe.cli as cli displays binding name cli to trace_probe.cli.",
+    "Reset cache clears displayed virtual module cache and preserves input controls.",
+    "Dependency catalog resolves to app 1, db 2, codec 2; forcing app ==2 gives no consistent resolution.",
+    "Wheel selector shows regular and editable artifact members, actual METADATA and temporary editable-path limitation.",
+    "Source navigation reaches def _find_and_load_unlocked after its hash route is applied.",
+    "Searching namespace filters matching article links; clearing restores navigation.",
+    "Failure disclosure reveals controlled change, mechanism and verification recipe.",
+    "Light theme visually inspected; computed button background/color and theme variables checked.",
+    "Evidence view identifies live CPython 3.12.16 separately from 3.12.3 source baseline."
+  ],
+  "limits": [
+    "Narrow viewport/mobile and full keyboard/screen-reader audit not executed.",
+    "Browser extension metadata errors appeared in logs; no remaining application error was observed after repair.",
+    "An exact-label locator for a wrapped select did not match through the browser tool; selecting the known DOM control succeeded.",
+    "Preview is a temporary development view, not a deployed website."
+  ]
+}

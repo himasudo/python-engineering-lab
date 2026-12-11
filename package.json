@@ -1,0 +1,1 @@
+{"name":"python-engineering-lab","version":"1.0.0","private":true,"type":"module","description":"Local technical investigation resource; no frontend dependency install needed","scripts":{"dev":"python server.py --port 3000","test":"node --test tests/core.test.mjs"}}

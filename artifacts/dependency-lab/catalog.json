@@ -1,0 +1,255 @@
+[
+  {
+    "name": "fde-app",
+    "version": "3.0.0",
+    "requires_python": ">=99",
+    "requires_dist": [
+      "fde-codec>=4"
+    ],
+    "filename": "fde_app-3.0.0-py3-none-any.whl",
+    "sha256": "867a302a6ef68ce667957af41dd2fb9b79bb1143a5545a44a58ee8a9bde16d16",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-app",
+    "version": "2.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-codec>=3,<4"
+    ],
+    "filename": "fde_app-2.0.0-py3-none-any.whl",
+    "sha256": "7d01e8e5a3e952b17c6b750cf238e1bbfe0090eb1a2ea566ce9cf9ea3c23a350",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-app",
+    "version": "1.5.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-codec>=2,<3"
+    ],
+    "filename": "fde_app-1.5.0-py3-none-any.whl",
+    "sha256": "508c4f5eb815823508fb4351cc175c929eaa1bc8741276bfa534a7e28d657198",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-db",
+    "version": "2.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-codec>=2,<3"
+    ],
+    "filename": "fde_db-2.0.0-py3-none-any.whl",
+    "sha256": "51b3f36a2ea5550e009d86026ee4e2b3c9cfa63829d3bd2609bc07af1c3c7329",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-db",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-codec>=1,<4"
+    ],
+    "filename": "fde_db-1.0.0-py3-none-any.whl",
+    "sha256": "adea683950a027aea93396510770060c7a30c1ff5c965e77ad726caf67c1b52b",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "3.2.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-3.2.0-py3-none-any.whl",
+    "sha256": "3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "2.5.1",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-2.5.1-py3-none-any.whl",
+    "sha256": "66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "2.5.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-2.5.0-py3-none-any.whl",
+    "sha256": "0ba0c80519ef2b815edd2952bad89a6e7f9faf16ed4586ee1e2fda8976f26228",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "2.4.0rc1",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-2.4.0rc1-py3-none-any.whl",
+    "sha256": "223ab3477d0140a4f96cab1460d6086b11fb61234b881976b0b25794bfc05a5e",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "2.3.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-2.3.0-py3-none-any.whl",
+    "sha256": "a866008796526f57325cd151cad5e85331544e02a70fef22318878e0c5cde805",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-codec",
+    "version": "1.9.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_codec-1.9.0-py3-none-any.whl",
+    "sha256": "27ad2fe1b96a7cd604cd4af49b3fa35412ebfe48454399a775e50f1df040f0d9",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-cycle-a",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-cycle-b==1.0.0"
+    ],
+    "filename": "fde_cycle_a-1.0.0-py3-none-any.whl",
+    "sha256": "2b02f6c817bc6cd3f03e4dd63d6db179eb4b6c452e812221dce9cadea9f5366d",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-cycle-b",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-cycle-a==1.0.0"
+    ],
+    "filename": "fde_cycle_b-1.0.0-py3-none-any.whl",
+    "sha256": "276d7bed59e4e8bf54301243c7466f23f72359135773d58f6629c5835a9b04c5",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-feature",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-codec>=2,<3",
+      "fde-accelerator>=1; extra == \"fast\""
+    ],
+    "provides_extra": [
+      "fast"
+    ],
+    "filename": "fde_feature-1.0.0-py3-none-any.whl",
+    "sha256": "d92a776be739506c66a2835968b3f76f68af524f0898756f53a65c4fff28d0b0",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-accelerator",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_accelerator-1.0.0-py3-none-any.whl",
+    "sha256": "a4341d67a4b2b3840cd195c8bd78a360819a679aa423214e965219ba67483e07",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-target",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "fde-linux-helper==1.0.0; sys_platform == \"linux\"",
+      "fde-win-helper==1.0.0; sys_platform == \"win32\"",
+      "fde-codec<3; python_version < \"3.13\"",
+      "fde-codec>=3; python_version >= \"3.13\""
+    ],
+    "filename": "fde_target-1.0.0-py3-none-any.whl",
+    "sha256": "77fa6b114e27c1350b98e465609674b459b6e9f1e4ae8a29f62dcf622c650d05",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-linux-helper",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_linux_helper-1.0.0-py3-none-any.whl",
+    "sha256": "ef6001bd81d4e0da5d4de1ff44d4a9af5985db8c7ec209fec6a0d73bf178e38f",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-win-helper",
+    "version": "1.0.0",
+    "requires_python": ">=3.10",
+    "requires_dist": [],
+    "filename": "fde_win_helper-1.0.0-py3-none-any.whl",
+    "sha256": "583a231600b6f562bf28751026c48f5b8997d6d3e472b7cdcf6746af1c39b76e",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  },
+  {
+    "name": "fde-impossible-python",
+    "version": "1.0.0",
+    "requires_python": ">=99",
+    "requires_dist": [],
+    "filename": "fde_impossible_python-1.0.0-py3-none-any.whl",
+    "sha256": "47c696252532f571ba36932a40b455e3f3efb0475f242bc421bb9488d36d5558",
+    "wheel_tags": [
+      "py3-none-any"
+    ],
+    "kind": "Original synthetic teaching fixture"
+  }
+]

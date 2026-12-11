@@ -1,0 +1,929 @@
+{
+  "schema": "fde-dependency-experiments-v2",
+  "evidence": "Measured execution",
+  "driver_python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "target_python_command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "records": [
+    {
+      "case": "target-runtime",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import sys,platform;print(sys.version);print(sys.executable);print(platform.platform())"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\nLinux-6.18.64-x86_64-with-glibc2.41\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.023317,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "pip-version",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--version"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "pip 26.2.2 from /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/pip (python 3.12)\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.188566,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-version",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "--version"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "uv 0.13.13 (x86_64-unknown-linux-gnu)\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.006608,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "create-clean-target",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        "/tmp/fde-dependencies-8vyat2fb/target"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 1.934261,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "backtracking",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/backtracking-report.json",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-3.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl\nINFO: pip is looking at multiple versions of fde-app to determine which version is compatible with other requirements. This could take a while.\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-3.2.0-py3-none-any.whl (from fde-app>=1)\nINFO: pip is looking at multiple versions of fde-db to determine which version is compatible with other requirements. This could take a while.\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-app>=1)\nWould install fde-app-1.5.0 fde-codec-2.5.1 fde-db-2.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.467917,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "conflicting-roots",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/conflicting-roots-report.json",
+        "fde-app==2.0.0",
+        "fde-db>=2"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-3.2.0-py3-none-any.whl (from fde-app==2.0.0)\nINFO: pip is looking at multiple versions of fde-db to determine which version is compatible with other requirements. This could take a while.\n\nThe conflict is caused by:\n    fde-app 2.0.0 depends on fde-codec<4 and >=3\n    fde-db 2.0.0 depends on fde-codec<3 and >=2\n\nAdditionally, some packages in these conflicts have no matching distributions available for your environment:\n    fde-codec\n\nTo fix this you could try to:\n1. loosen the range of package versions you've specified\n2. remove package versions to allow pip to attempt to solve the dependency conflict\n\n",
+      "stderr": "ERROR: Cannot install fde-app==2.0.0 and fde-db==2.0.0 because these package versions have conflicting dependencies.\nERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts\n",
+      "exit_code": 1,
+      "expected": "nonzero",
+      "elapsed_seconds": 0.428524,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "consistent-cycle",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/consistent-cycle-report.json",
+        "fde-cycle-a==1.0.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_cycle_a-1.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_cycle_b-1.0.0-py3-none-any.whl (from fde-cycle-a==1.0.0)\nWould install fde-cycle-a-1.0.0 fde-cycle-b-1.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.425141,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "extra-off",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/extra-off-report.json",
+        "fde-feature==1.0.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-feature==1.0.0)\nWould install fde-codec-2.5.1 fde-feature-1.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.397234,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "extra-on",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/extra-on-report.json",
+        "fde-feature[fast]==1.0.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl (from fde-feature[fast]==1.0.0)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-feature==1.0.0->fde-feature[fast]==1.0.0)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_accelerator-1.0.0-py3-none-any.whl (from fde-feature[fast]==1.0.0)\nWould install fde-accelerator-1.0.0 fde-codec-2.5.1 fde-feature-1.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.520606,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "target-markers",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/target-markers-report.json",
+        "fde-target==1.0.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_target-1.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_linux_helper-1.0.0-py3-none-any.whl (from fde-target==1.0.0)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-target==1.0.0)\nWould install fde-codec-2.5.1 fde-linux-helper-1.0.0 fde-target-1.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.394693,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "constraints",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/constraints-report.json",
+        "--constraint",
+        "/tmp/fde-dependencies-8vyat2fb/constraints.txt",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-3.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl\nINFO: pip is looking at multiple versions of fde-app to determine which version is compatible with other requirements. This could take a while.\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.3.0-py3-none-any.whl (from fde-app>=1)\nWould install fde-app-1.5.0 fde-codec-2.3.0 fde-db-2.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.386848,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "prerelease-explicit",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/prerelease-explicit-report.json",
+        "fde-codec==2.4.0rc1"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.4.0rc1-py3-none-any.whl\nWould install fde-codec-2.4.0rc1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.37721,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "prerelease-policy-opt-in",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/prerelease-policy-opt-in-report.json",
+        "--pre",
+        "fde-codec<2.5"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.4.0rc1-py3-none-any.whl\nWould install fde-codec-2.4.0rc1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.425907,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "real-pep440-and-requirement-grammar",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-c",
+        "import json,importlib.metadata as m\nfrom packaging.version import Version\nfrom packaging.specifiers import SpecifierSet\nfrom packaging.markers import Marker\nfrom packaging.requirements import Requirement\nversions=['1.0.dev1','1.0a1','1.0b1','1.0rc1','1.0','1.0+local.1','1.0.post1','1!0.1','2.0']\nqueries=[('~=2.5',['2.5','2.5.1','2.9','3.0']),('~=2.5.0',['2.5','2.5.1','2.6']),('==1.0',['1.0','1.0+gpu.1','1.0.post1']),('==1.0.*',['1.0','1.0.5','1.1']),('<2.5',['2.4.0rc1','2.4','2.5rc1'])]\nr={'packaging':m.version('packaging'),'ordered':sorted(versions,key=Version),'specifier_cases':[{'specifier':s,'contains_default':{v:SpecifierSet(s).contains(v) for v in vs},'contains_pre_opt_in':{v:SpecifierSet(s).contains(v,prereleases=True) for v in vs}} for s,vs in queries],'parsed_requirement':str(Requirement('FDE_Feature[fast]>=1; python_version < \"3.13\"')),'markers':{v:Marker('python_version < \"3.13\"').evaluate({'python_version':v}) for v in ['3.12','3.13']}}\nprint(json.dumps(r,indent=2))\n"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "{\n  \"packaging\": \"26.4\",\n  \"ordered\": [\n    \"1.0.dev1\",\n    \"1.0a1\",\n    \"1.0b1\",\n    \"1.0rc1\",\n    \"1.0\",\n    \"1.0+local.1\",\n    \"1.0.post1\",\n    \"2.0\",\n    \"1!0.1\"\n  ],\n  \"specifier_cases\": [\n    {\n      \"specifier\": \"~=2.5\",\n      \"contains_default\": {\n        \"2.5\": true,\n        \"2.5.1\": true,\n        \"2.9\": true,\n        \"3.0\": false\n      },\n      \"contains_pre_opt_in\": {\n        \"2.5\": true,\n        \"2.5.1\": true,\n        \"2.9\": true,\n        \"3.0\": false\n      }\n    },\n    {\n      \"specifier\": \"~=2.5.0\",\n      \"contains_default\": {\n        \"2.5\": true,\n        \"2.5.1\": true,\n        \"2.6\": false\n      },\n      \"contains_pre_opt_in\": {\n        \"2.5\": true,\n        \"2.5.1\": true,\n        \"2.6\": false\n      }\n    },\n    {\n      \"specifier\": \"==1.0\",\n      \"contains_default\": {\n        \"1.0\": true,\n        \"1.0+gpu.1\": true,\n        \"1.0.post1\": false\n      },\n      \"contains_pre_opt_in\": {\n        \"1.0\": true,\n        \"1.0+gpu.1\": true,\n        \"1.0.post1\": false\n      }\n    },\n    {\n      \"specifier\": \"==1.0.*\",\n      \"contains_default\": {\n        \"1.0\": true,\n        \"1.0.5\": true,\n        \"1.1\": false\n      },\n      \"contains_pre_opt_in\": {\n        \"1.0\": true,\n        \"1.0.5\": true,\n        \"1.1\": false\n      }\n    },\n    {\n      \"specifier\": \"<2.5\",\n      \"contains_default\": {\n        \"2.4.0rc1\": true,\n        \"2.4\": true,\n        \"2.5rc1\": false\n      },\n      \"contains_pre_opt_in\": {\n        \"2.4.0rc1\": true,\n        \"2.4\": true,\n        \"2.5rc1\": false\n      }\n    }\n  ],\n  \"parsed_requirement\": \"FDE_Feature[fast]>=1; python_version < \\\"3.13\\\"\",\n  \"markers\": {\n    \"3.12\": true,\n    \"3.13\": false\n  }\n}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.082847,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "pip-local-dependency-group",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/dependency-group-report.json",
+        "--group",
+        "/tmp/fde-dependencies-8vyat2fb/group-project/pyproject.toml:dev"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl (from fde-feature[fast]==1.0.0)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-feature==1.0.0->fde-feature[fast]==1.0.0)\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_accelerator-1.0.0-py3-none-any.whl (from fde-feature[fast]==1.0.0)\nWould install fde-accelerator-1.0.0 fde-codec-2.5.1 fde-feature-1.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.503441,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "requires-python-rejection",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/requires-python-rejection-report.json",
+        "fde-impossible-python==1.0.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_impossible_python-1.0.0-py3-none-any.whl\nINFO: pip is looking at multiple versions of fde-impossible-python to determine which version is compatible with other requirements. This could take a while.\n",
+      "stderr": "ERROR: Package 'fde-impossible-python' requires a different Python: 3.12.16 not in '>=99'\n",
+      "exit_code": 1,
+      "expected": "nonzero",
+      "elapsed_seconds": 0.451719,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "missing-offline-wheel",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--only-binary",
+        ":all:",
+        "--ignore-installed",
+        "--dry-run",
+        "--report",
+        "/tmp/fde-dependencies-8vyat2fb/missing-offline-wheel-report.json",
+        "fde-package-not-in-wheelhouse==1.0"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\n",
+      "stderr": "ERROR: Could not find a version that satisfies the requirement fde-package-not-in-wheelhouse==1.0 (from versions: none)\nERROR: No matching distribution found for fde-package-not-in-wheelhouse==1.0\n",
+      "exit_code": 1,
+      "expected": "nonzero",
+      "elapsed_seconds": 0.469732,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "hash-checked-clean-install",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--require-hashes",
+        "-r",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements-hashed.txt"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl (from -r /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements-hashed.txt (line 1))\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl (from -r /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements-hashed.txt (line 2))\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from -r /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements-hashed.txt (line 3))\nInstalling collected packages: fde-codec, fde-db, fde-app\n\nSuccessfully installed fde-app-1.5.0 fde-codec-2.5.1 fde-db-2.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.486511,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "installed-check",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "check"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "No broken requirements found.\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.349567,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "installed-identities",
+      "argv": [
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "-c",
+        "import importlib.metadata as m; print({n:m.version(n) for n in [\"fde-app\",\"fde-db\",\"fde-codec\"]})"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "{'fde-app': '1.5.0', 'fde-db': '2.0.0', 'fde-codec': '2.5.1'}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.053191,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "freeze-captures-resolved-not-intent",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "freeze"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "fde-app==1.5.0\nfde-codec==2.5.1\nfde-db==2.0.0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.36535,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "tampered-artifact-rejected",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--no-index",
+        "--find-links",
+        "/tmp/fde-dependencies-8vyat2fb/tampered",
+        "--require-hashes",
+        "-r",
+        "/tmp/fde-dependencies-8vyat2fb/codec-hashed.txt"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /tmp/fde-dependencies-8vyat2fb/tampered\nProcessing ./tampered/fde_codec-2.5.1-py3-none-any.whl (from -r /tmp/fde-dependencies-8vyat2fb/codec-hashed.txt (line 1))\n",
+      "stderr": "ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.\n    fde-codec==2.5.1 from file:///tmp/fde-dependencies-8vyat2fb/tampered/fde_codec-2.5.1-py3-none-any.whl (from -r /tmp/fde-dependencies-8vyat2fb/codec-hashed.txt (line 1)):\n        Expected sha256 66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1\n             Got        598b9ab581f25cf6ecff34ae1c3656f390631852fe066667358876b9ab37f1e0\n\n",
+      "exit_code": 1,
+      "expected": "nonzero",
+      "elapsed_seconds": 0.460309,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "pip-cache-info-after-local-wheel-use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "cache",
+        "info"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Package index page cache location (pip v23.3+): /tmp/fde-dependencies-8vyat2fb/pip-cache/http-v2\nPackage index page cache location (older pips): /tmp/fde-dependencies-8vyat2fb/pip-cache/http\nPackage index page cache size: 0 bytes\nNumber of HTTP files: 0\nLocally built wheels location: /tmp/fde-dependencies-8vyat2fb/pip-cache/wheels\nLocally built wheels size: 0 bytes\nNumber of locally built wheels: 0\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.335052,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "pip-cache-list-after-local-wheel-use",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "cache",
+        "list"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "No locally built wheels cached.\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.283836,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "pip-lock-current-target",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "lock",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "-o",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/pylock.pip.toml",
+        "fde-app>=1",
+        "fde-db>=2"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-3.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl\nINFO: pip is looking at multiple versions of fde-app to determine which version is compatible with other requirements. This could take a while.\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-2.0.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-3.2.0-py3-none-any.whl (from fde-app>=1)\nINFO: pip is looking at multiple versions of fde-db to determine which version is compatible with other requirements. This could take a while.\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl (from fde-app>=1)\n",
+      "stderr": "WARNING: pip lock is currently an experimental command. It may be removed/changed in a future release without prior warning.\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.477513,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-compile-hashed",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "compile",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "--generate-hashes",
+        "-o",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.uv.txt",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "# This file was autogenerated by uv via the following command:\n#    uv pip compile --offline --no-index --python /tmp/fde-dependencies-8vyat2fb/target/bin/python --generate-hashes -o /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.uv.txt /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in\nfde-app==1.5.0 \\\n    --hash=sha256:508c4f5eb815823508fb4351cc175c929eaa1bc8741276bfa534a7e28d657198\n    # via -r /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in\nfde-codec==2.5.1 \\\n    --hash=sha256:66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1\n    # via\n    #   fde-app\n    #   fde-db\nfde-db==2.0.0 \\\n    --hash=sha256:51b3f36a2ea5550e009d86026ee4e2b3c9cfa63829d3bd2609bc07af1c3c7329\n    # via -r /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in\n",
+      "stderr": "Resolved 3 packages in 6ms\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.057163,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-compile-pylock",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "compile",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "--format",
+        "pylock.toml",
+        "-o",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/pylock.uv.toml",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "# This file was autogenerated by uv via the following command:\n#    uv pip compile --offline --no-index --python /tmp/fde-dependencies-8vyat2fb/target/bin/python --format pylock.toml -o /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/pylock.uv.toml /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.in\nlock-version = \"1.0\"\ncreated-by = \"uv\"\nrequires-python = \">=3.12.16\"\n\n[[packages]]\nname = \"fde-app\"\nversion = \"1.5.0\"\nwheels = [{ url = \"file:///workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_app-1.5.0-py3-none-any.whl\", hashes = { sha256 = \"508c4f5eb815823508fb4351cc175c929eaa1bc8741276bfa534a7e28d657198\" } }]\n\n[[packages]]\nname = \"fde-codec\"\nversion = \"2.5.1\"\nwheels = [{ url = \"file:///workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl\", hashes = { sha256 = \"66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1\" } }]\n\n[[packages]]\nname = \"fde-db\"\nversion = \"2.0.0\"\nwheels = [{ url = \"file:///workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_db-2.0.0-py3-none-any.whl\", hashes = { sha256 = \"51b3f36a2ea5550e009d86026ee4e2b3c9cfa63829d3bd2609bc07af1c3c7329\" } }]\n",
+      "stderr": "Resolved 3 packages in 1ms\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.011672,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-compile-target313-windows",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "compile",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--python-version",
+        "3.13",
+        "--python-platform",
+        "x86_64-pc-windows-msvc",
+        "--no-annotate",
+        "-o",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/target313-windows.txt",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/target.in"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "# This file was autogenerated by uv via the following command:\n#    uv pip compile --offline --no-index --python-version 3.13 --python-platform x86_64-pc-windows-msvc --no-annotate -o /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/target313-windows.txt /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/target.in\nfde-codec==3.2.0\nfde-target==1.0.0\nfde-win-helper==1.0.0\n",
+      "stderr": "Resolved 3 packages in 1ms\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.144091,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-project-lock",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "lock",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/uv-project",
+      "stdout": "",
+      "stderr": "Using CPython 3.12.16 interpreter at: /tmp/fde-dependencies-8vyat2fb/target/bin/python\nResolved 4 packages in 4ms\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.060021,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-create-clean-target",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "venv",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/target/bin/python",
+        "/tmp/fde-dependencies-8vyat2fb/uv-target"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "",
+      "stderr": "Using CPython 3.12.16 interpreter at: target/bin/python\nCreating virtual environment at: uv-target\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.008838,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-hash-checked-sync",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "sync",
+        "--offline",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/uv-target/bin/python",
+        "--require-hashes",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/requirements.uv.txt"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "",
+      "stderr": "Using Python 3.12.16 environment at: uv-target\nResolved 3 packages in 1ms\nInstalled 3 packages in 1ms\n + fde-app==1.5.0\n + fde-codec==2.5.1\n + fde-db==2.0.0\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.052438,
+      "evidence": "Measured execution"
+    },
+    {
+      "case": "uv-installed-check",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+        "pip",
+        "check",
+        "--python",
+        "/tmp/fde-dependencies-8vyat2fb/uv-target/bin/python"
+      ],
+      "cwd": "/tmp/fde-dependencies-8vyat2fb",
+      "stdout": "",
+      "stderr": "Using Python 3.12.16 environment at: uv-target\nChecked 3 packages in 0.35ms\nAll installed packages are compatible\n",
+      "exit_code": 0,
+      "expected": 0,
+      "elapsed_seconds": 0.008851,
+      "evidence": "Measured execution"
+    }
+  ],
+  "observations": [
+    {
+      "case": "backtracking",
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.5.1",
+        "fde-db": "2.0.0"
+      },
+      "report": "artifacts/dependency-lab/backtracking-report.json"
+    },
+    {
+      "case": "consistent-cycle",
+      "selected": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      },
+      "report": "artifacts/dependency-lab/consistent-cycle-report.json"
+    },
+    {
+      "case": "extra-off",
+      "selected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "report": "artifacts/dependency-lab/extra-off-report.json"
+    },
+    {
+      "case": "extra-on",
+      "selected": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      },
+      "report": "artifacts/dependency-lab/extra-on-report.json"
+    },
+    {
+      "case": "target-markers",
+      "selected": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      },
+      "report": "artifacts/dependency-lab/target-markers-report.json"
+    },
+    {
+      "case": "constraints",
+      "selected": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.3.0",
+        "fde-db": "2.0.0"
+      },
+      "report": "artifacts/dependency-lab/constraints-report.json"
+    },
+    {
+      "case": "prerelease-explicit",
+      "selected": {
+        "fde-codec": "2.4.0rc1"
+      },
+      "report": "artifacts/dependency-lab/prerelease-explicit-report.json"
+    },
+    {
+      "case": "prerelease-policy-opt-in",
+      "selected": {
+        "fde-codec": "2.4.0rc1"
+      },
+      "report": "artifacts/dependency-lab/prerelease-policy-opt-in-report.json"
+    },
+    {
+      "case": "tool-boundary",
+      "note": "Pip dry-run/report is actual resolver execution without target installation. Hash/uv sync cases perform actual installation into disposable target venvs. Elapsed durations are diagnostic records, not comparative benchmarks."
+    }
+  ],
+  "assertions": [
+    {
+      "check": "backtracking result uses older compatible app",
+      "passed": true,
+      "details": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.5.1",
+        "fde-db": "2.0.0"
+      }
+    },
+    {
+      "check": "conflict diagnostic mentions resolution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "consistent cycle resolves finitely",
+      "passed": true,
+      "details": {
+        "fde-cycle-a": "1.0.0",
+        "fde-cycle-b": "1.0.0"
+      }
+    },
+    {
+      "check": "extra adds accelerator without removing base dependency",
+      "passed": true,
+      "details": {
+        "base": {
+          "fde-feature": "1.0.0",
+          "fde-codec": "2.5.1"
+        },
+        "fast": {
+          "fde-feature": "1.0.0",
+          "fde-codec": "2.5.1",
+          "fde-accelerator": "1.0.0"
+        }
+      }
+    },
+    {
+      "check": "actual target marker selection",
+      "passed": true,
+      "details": {
+        "fde-target": "1.0.0",
+        "fde-linux-helper": "1.0.0",
+        "fde-codec": "2.5.1"
+      }
+    },
+    {
+      "check": "constraint restricts candidate but does not request installation",
+      "passed": true,
+      "details": {
+        "fde-app": "1.5.0",
+        "fde-codec": "2.3.0",
+        "fde-db": "2.0.0"
+      }
+    },
+    {
+      "check": "explicit prerelease request selects prerelease",
+      "passed": true,
+      "details": {
+        "fde-codec": "2.4.0rc1"
+      }
+    },
+    {
+      "check": "prerelease policy opt-in changes eligible candidates",
+      "passed": true,
+      "details": {
+        "fde-codec": "2.4.0rc1"
+      }
+    },
+    {
+      "check": "local dependency group provisions members without project install",
+      "passed": true,
+      "details": {
+        "fde-feature": "1.0.0",
+        "fde-codec": "2.5.1",
+        "fde-accelerator": "1.0.0"
+      }
+    },
+    {
+      "check": "tamper rejection is a hash mismatch",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "pip emitted pylock with selected app",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "uv resolution agrees on controlled catalog",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "cross target changes conditional edges",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "uv project lock records selected app",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "limitations": [
+    "Synthetic original pure-Python wheels, not PyPI package downloads.",
+    "Each target install uses a disposable venv; temporary file URLs in retained reports are historical.",
+    "uv resolution behavior is observed for the recorded version and fixture catalog, not benchmarked.",
+    "Platform-specific compile results are resolution-only; no foreign-platform binary is executed."
+  ]
+}

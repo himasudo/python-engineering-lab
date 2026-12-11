@@ -1,0 +1,324 @@
+"""Loopback-only educational inspector. Never executes editor-provided code/backends."""
+from __future__ import annotations
+import argparse
+import ast
+import dis
+import importlib.metadata as metadata
+import importlib.util
+import io
+import json
+import platform
+import sys
+import sysconfig
+import tempfile
+import tomllib
+import threading
+import re
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, time
+from functools import lru_cache
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+
+ROOT = Path(__file__).resolve().parent
+MAX_BODY = 65536
+JOBS={}
+JOB_LOCK=threading.Lock()
+EXPERIMENT_POOL=ThreadPoolExecutor(max_workers=1,thread_name_prefix='fixed-lab')
+
+def slugify(value):
+    return re.sub('[^a-z0-9]+','-',value.replace('`','').lower()).strip('-')
+
+def depth_documents():
+    names=[('execution','deep_execution.md','Native execution and CPython','A'),('imports','deep_imports_env.md','Imports and virtual environments','B · C'),('packaging','deep_packaging.md','Packaging, configuration and installation','D · E · F'),('dependencies','deep_dependencies.md','Dependencies and reproducibility','G'),('integration','deep_integration.md','One package across every boundary','H')]
+    result=[]
+    for ident,filename,title,parts in names:
+        path=ROOT/'content'/filename
+        if not path.exists():continue
+        lines=path.read_text().splitlines();fenced=False;levels=[]
+        for line in lines:
+            if line.startswith('```'):fenced=not fenced
+            elif not fenced and (match:=re.match(r'^(#{2,3}) ',line)):levels.append(len(match[1]))
+        level=min(levels,default=2);fenced=False;sections=[];intro=[];used=set()
+        for line in lines:
+            if line.startswith('```'):fenced=not fenced
+            match=None if fenced else re.match(r'^#{'+str(level)+r'} (.+)$',line)
+            if match:
+                heading=match.group(1);slug=slugify(heading);base=slug;n=1
+                while slug in used:n+=1;slug=base+'-'+str(n)
+                used.add(slug);sections.append({'id':slug,'title':heading,'body':''})
+            elif sections:sections[-1]['body']+=line+'\n'
+            elif not line.startswith('# '):intro.append(line)
+        result.append({'id':ident,'title':title,'parts':parts,'source':str(path.relative_to(ROOT)),'intro':'\n'.join(intro),'sections':sections})
+    return result
+
+def source_walks():
+    result=[]
+    for module,filename in [('execution','execution_walks.json'),('imports','import_walks.json'),('packaging','packaging_walks.json')]:
+        path=ROOT/'content'/filename
+        if not path.exists():continue
+        records=json.loads(path.read_text());records=records if isinstance(records,list) else records.get('walks',[])
+        for record in records:
+            steps=[]
+            for step in record['steps']:
+                normalized={**step}
+                if 'outputs_or_state' in step:normalized.setdefault('outputs',step['outputs_or_state'])
+                if 'failure_boundary' in step:normalized.setdefault('state',{'failure_boundary':step['failure_boundary']})
+                steps.append(normalized)
+            result.append({**record,'steps':steps,'module':module})
+    dependency_path=ROOT/'content/dependency_examples.json'
+    if dependency_path.exists():
+        dependency=json.loads(dependency_path.read_text())
+        for index,walk in enumerate(dependency.get('source_walkthroughs',[])):
+            # Locate actual step substrings in the retained installed source, not invented line numbers.
+            location=next((s for s in dependency.get('source_locations',[]) if s.get('path')==walk.get('path')),None)
+            if not location:continue
+            source=ROOT/location.get('snapshot',location.get('local_file',location.get('local_path','')))
+            if not source.is_file():
+                matches=list((ROOT/'artifacts/dependency-lab/source').rglob(Path(walk['path']).name))
+                source=matches[0] if matches else source
+            if not source.is_file():continue
+            lines=source.read_text().splitlines();steps=[]
+            for step in walk['steps']:
+                start=max(0,location.get('start',1)-1)
+                found=next((n for n in range(start,len(lines)) if step['symbol'] in lines[n]),None)
+                if found is None:continue
+                steps.append({**step,'line':found+1,'path':walk['path'],'excerpt':'\n'.join(lines[max(0,found-2):found+23])})
+            result.append({**walk,'id':'dependencies-source-'+str(index+1),'module':'dependencies','source_file':str(source.relative_to(ROOT)),'steps':steps,'evidence':'Installed-source inspection; explanatory call flow, not a fabricated execution trace'})
+    return result
+
+def experiment_index():
+    paths=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json')]
+    result=[]
+    for ident,title,relative in paths:
+        path=ROOT/relative
+        if path.exists():result.append({'id':ident,'title':title,'path':relative,'data':json.loads(path.read_text())})
+    return result
+
+def start_experiment(case,text=None):
+    from workbench.runner import build_case,CASES,validate_override
+    if case not in CASES:raise ValueError('Unknown fixed experiment')
+    if text is not None:
+        if case!='metadata-static':raise ValueError('Edited configuration is supported in metadata-static only')
+        validate_override(text)
+    with JOB_LOCK:
+        if any(v['status'] in ('queued','running') for v in JOBS.values()):raise ValueError('An experiment is already running; inspect it before starting another')
+        if len(JOBS)>=25:
+            oldest=next(iter(JOBS));del JOBS[oldest]
+        ident=uuid.uuid4().hex;JOBS[ident]={'id':ident,'case':case,'status':'queued'}
+    def execute():
+        with JOB_LOCK:JOBS[ident]['status']='running'
+        try:
+            result=build_case(case,text)
+            with JOB_LOCK:JOBS[ident].update(status='finished',result=result)
+        except Exception as error:
+            with JOB_LOCK:JOBS[ident].update(status='failed',error=type(error).__name__+': '+str(error))
+    EXPERIMENT_POOL.submit(execute)
+    return {'id':ident,'case':case,'status':'queued'}
+
+def json_default(value):
+    if isinstance(value, (date, datetime, time)): return value.isoformat()
+    raise TypeError(type(value).__name__)
+
+def chapters():
+    groups=[]
+    fenced=False
+    for line in (ROOT/'content/chapters.md').read_text().splitlines():
+        if line.startswith('```'):
+            fenced=not fenced
+            if groups and groups[-1]['articles']:groups[-1]['articles'][-1]['body']+=line+'\n'
+        elif not fenced and line.startswith('# '):
+            key, slug, title=line[2:].split(' | ', 2)
+            groups.append(dict(id=slug, letter=key, title=title, articles=[]))
+        elif not fenced and line.startswith('## '):
+            slug,title=line[3:].split(' | ',1)
+            groups[-1]['articles'].append(dict(id=slug,title=title,body=''))
+        elif groups and groups[-1]['articles']:
+            groups[-1]['articles'][-1]['body']+=line+'\n'
+    return groups
+
+def inspect_runtime():
+    # Fixed code is compiled; no user text is executed.
+    code='def increment(x):\n    return x + 1\n'
+    compiled=compile(code,'<fixed-lab-specimen>','exec')
+    function_code=next(c for c in compiled.co_consts if isinstance(c,type(compiled)))
+    output=io.StringIO();dis.dis(function_code,file=output,show_caches=True)
+    versions={}
+    for package in ('pip','setuptools','wheel','packaging','build'):
+        try:versions[package]=metadata.version(package)
+        except metadata.PackageNotFoundError:versions[package]='not installed'
+    maps=Path('/proc/self/maps')
+    return dict(evidence='Measured execution', python=sys.version,implementation=platform.python_implementation(),
+                platform=platform.platform(),executable=sys.executable,prefix=sys.prefix,base_prefix=sys.base_prefix,
+                paths=sys.path,scheme=sysconfig.get_paths(),versions=versions,source=code,
+                ast=ast.dump(ast.parse(code),indent=2),bytecode=output.getvalue(),
+                maps=maps.read_text() if maps.exists() else 'Unavailable on this OS',
+                limitation='This is the app server process, not your course venv. CPython source baseline: 3.12.3.')
+
+def analyze_toml(text):
+    if not isinstance(text,str):raise ValueError('text must be a TOML string')
+    try:data=tomllib.loads(text)
+    except tomllib.TOMLDecodeError as e:
+        return dict(ok=False,parse_error=str(e),evidence='Measured execution: Python tomllib')
+    warnings=[];errors=[]
+    build=data.get('build-system');project=data.get('project',{})
+    if not isinstance(project,dict):raise ValueError('project must be a table')
+    if build is None:warnings.append('No build-system: tool-only files are valid. Frontend fallback is not simulated.')
+    elif not isinstance(build,dict):errors.append('build-system must be a table')
+    else:
+        req=build.get('requires')
+        if not isinstance(req,list) or not all(isinstance(s,str) for s in req):errors.append('build-system.requires must be an array of requirement strings')
+        if 'build-backend' in build and not isinstance(build['build-backend'],str):errors.append('build-backend must be a string')
+        if build.get('build-backend')!='setuptools.build_meta':warnings.append('Backend is not the specimen backend; no backend is loaded and setuptools discovery is skipped.')
+        paths=build.get('backend-path',[])
+        if not isinstance(paths,list) or not all(isinstance(p,str) for p in paths):errors.append('backend-path must be a list of paths')
+        elif any(Path(p).is_absolute() or '..' in Path(p).parts for p in paths):errors.append('backend-path must stay within the source tree')
+    for field in ('dependencies','dynamic'):
+        if field in project and (not isinstance(project[field],list) or not all(isinstance(x,str) for x in project[field])):errors.append(field+' must be an array of strings')
+    dynamic=project.get('dynamic',[])
+    if isinstance(dynamic,list):
+        for field in dynamic:
+            if isinstance(field,str) and field in project:errors.append(field+' is both static and dynamic')
+    for field in ('name','version','description','requires-python'):
+        if field in project and not isinstance(project[field],str):errors.append(field+' must be a string')
+    extras=project.get('optional-dependencies',{})
+    if not isinstance(extras,dict) or not all(isinstance(v,list) and all(isinstance(s,str) for s in v) for v in extras.values()):errors.append('optional-dependencies must map extras to requirement arrays')
+    readme=project.get('readme')
+    if isinstance(readme,str) and readme!='README.md':warnings.append('The fixed specimen has README.md; this readme path is not checked or opened.')
+    # Validate standard requirement grammar when packaging is available, without resolution.
+    try:
+        from packaging.requirements import Requirement
+        from packaging.specifiers import SpecifierSet
+        for req in (project.get('dependencies',[]) if isinstance(project.get('dependencies',[]),list) else []):
+            if isinstance(req,str):
+                try:Requirement(req)
+                except Exception as e:errors.append('Invalid requirement: '+str(e))
+        if isinstance(project.get('requires-python'),str):
+            try:
+                spec=SpecifierSet(project['requires-python'])
+                if not spec.contains(platform.python_version()):warnings.append('requires-python excludes the app server interpreter.')
+            except Exception as e:errors.append('Invalid requires-python: '+str(e))
+    except ImportError:warnings.append('packaging not installed; requirement grammar not validated.')
+    found=[];discovery='not run'
+    if isinstance(build,dict) and build.get('build-backend')=='setuptools.build_meta':
+        tool=data.get('tool',{})
+        if not isinstance(tool,dict):raise ValueError('tool must be a table')
+        settings=tool.get('setuptools',{})
+        if not isinstance(settings,dict):raise ValueError('tool.setuptools must be a table')
+        packages=settings.get('packages',{})
+        if isinstance(packages,list):
+            warnings.append('Explicit package lists are parsed but not validated by the discovery preview.')
+        elif isinstance(packages,dict):
+            finder=packages.get('find',{})
+            if not isinstance(finder,dict):raise ValueError('packages.find must be a table')
+            where=finder.get('where',['.']);include=finder.get('include',['*']);exclude=finder.get('exclude',[])
+            for key,value in [('where',where),('include',include),('exclude',exclude)]:
+                if not isinstance(value,list) or not all(isinstance(x,str) for x in value):raise ValueError(key+' must be an array of strings')
+            if any(p not in ('src','.','lib') for p in where):raise ValueError('Preview roots are restricted to src, . and lib in the fixed specimen')
+            if 'namespaces' in finder and not isinstance(finder['namespaces'],bool):raise ValueError('namespaces must be a boolean')
+            if settings.get('package-dir'):warnings.append('package-dir mapping is parsed but not applied by this bounded finder preview.')
+            try:
+                from setuptools import find_namespace_packages, find_packages
+                fn=find_namespace_packages if finder.get('namespaces',True) else find_packages
+                # A deterministic tree prevents build leftovers influencing the preview.
+                with tempfile.TemporaryDirectory(prefix='lab-find-') as tmp:
+                    root=Path(tmp)
+                    for p in ['src/trace_probe/__init__.py','src/trace_probe/cli.py','src/acme/metrics/core.py','tests/test_probe.py']:
+                        f=root/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_text('')
+                    for p in where:found.extend(fn(str(root/p),include=include,exclude=exclude))
+                discovery='Measured execution: setuptools '+metadata.version('setuptools')+' finder on fixed tree (not a full backend build)'
+            except ImportError:discovery='Unavailable: install setuptools to enable real finder inspection'
+            if not found:warnings.append('No packages found in the fixed tree. A real backend build may still produce metadata; test imports separately.')
+    return dict(ok=not errors,parsed=data,errors=errors,warnings=warnings,packages=sorted(set(found)),discovery=discovery,
+                metadata_preview={k:project.get(k) for k in ['name','version','requires-python','dependencies','optional-dependencies','scripts']},
+                evidence='Measured TOML parsing; bounded schema checks; metadata is an illustrative mapping, not generated METADATA',
+                limitation='No backend hooks, installation, dependency resolution or network access. Not a complete pyproject schema validator.')
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'web'),**kwargs)
+    def end_headers(self):
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'")
+        super().end_headers()
+    def respond(self,value,status=200):
+        body=json.dumps(value,default=json_default).encode();self.send_response(status)
+        self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+    def do_GET(self):
+        path=urlsplit(self.path).path
+        if path=='/api/depth':return self.respond(depth_documents())
+        if path=='/api/field-labs':return self.respond(json.loads((ROOT/'content/field_labs.json').read_text()))
+        if path=='/api/walks':return self.respond(source_walks())
+        if path=='/api/experiments':return self.respond(experiment_index())
+        if path=='/api/dependency-examples':return self.respond(json.loads((ROOT/'content/dependency_examples.json').read_text()))
+        if path=='/api/wheels':
+            records=json.loads((ROOT/'evidence/wheels.json').read_text())
+            native=ROOT/'evidence/workbench/native-extension.json'
+            if native.exists():
+                for artifact in json.loads(native.read_text()).get('artifacts',[]):
+                    if artifact.get('kind')=='wheel':records.append({**artifact,'kind':'native','evidence':'Measured actual native-extension wheel; binary entries identified by hash'})
+            return self.respond(records)
+        if path=='/api/workbench':
+            from workbench.runner import CASES
+            cases=[]
+            for key,value in CASES.items():
+                recorded=ROOT/'evidence/workbench'/f'{key}.json'
+                cases.append({**value,'recorded':json.loads(recorded.read_text()) if recorded.exists() else None})
+            return self.respond(cases)
+        if path.startswith('/api/jobs/'):
+            with JOB_LOCK:
+                job=JOBS.get(path.rsplit('/',1)[-1]);job=dict(job) if job else None
+            return self.respond(job if job else {'error':'Unknown experiment run'},200 if job else 404)
+        if path.startswith('/files/'):
+            relative=unquote(path[len('/files/'):]).split('#',1)[0]
+            allowed=('content/','sources/','evidence/','experiments/','workbench/','research/')
+            target=(ROOT/relative).resolve()
+            if not target.is_relative_to(ROOT):return self.respond({'error':'Unknown retained file'},404)
+            relative=target.relative_to(ROOT).as_posix()
+            if not target.is_file() or not (relative.startswith((*allowed,'artifacts/dependency-lab/source/')) or relative in ('README.md','COVERAGE.md','LIMITATIONS.md','DEPTH_PLAN.md')):return self.respond({'error':'Unknown retained file'},404)
+            body=target.read_bytes();self.send_response(200);self.send_header('Content-Type','text/plain; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body);return
+        if path=='/api/chapters':return self.respond(chapters())
+        if path=='/api/runtime':return self.respond(inspect_runtime())
+        if path=='/api/specimen':return self.respond({'toml':(ROOT/'specimen/pyproject.toml').read_text()})
+        files={'/api/sources':'content/sources.json','/api/fields':'content/fields.json','/api/failures':'content/failures.json','/api/traces':'content/traces.json','/api/references':'content/references.json','/api/wheels':'evidence/wheels.json','/api/evidence':'evidence/summary.json'}
+        if path in files:
+            p=ROOT/files[path]
+            if not p.exists():return self.respond({'error':'Evidence not generated. Run python experiments/lifecycle.py and python experiments/capture.py.'},503)
+            return self.respond(json.loads(p.read_text()))
+        return super().do_GET()
+    def do_POST(self):
+        # Bind to loopback; require same-origin JSON to limit drive-by requests.
+        route=urlsplit(self.path).path
+        if route not in ('/api/toml','/api/resolve','/api/requirement','/api/workbench'):return self.respond({'error':'Unknown endpoint'},404)
+        if self.headers.get('Content-Type','').split(';')[0]!='application/json':return self.respond({'error':'application/json required'},415)
+        origin=self.headers.get('Origin')
+        if origin and urlsplit(origin).netloc!=self.headers.get('Host'):return self.respond({'error':'Cross-origin request rejected'},403)
+        try:
+            size=int(self.headers.get('Content-Length','0'))
+            if not 0<size<=MAX_BODY:raise ValueError('Body must be 1–65536 bytes')
+            payload=json.loads(self.rfile.read(size))
+            if not isinstance(payload,dict):raise ValueError('JSON request must be an object')
+            if route=='/api/toml':result=analyze_toml(payload.get('text'))
+            elif route=='/api/resolve':
+                from workbench.resolution import solve
+                result=solve(payload)
+            elif route=='/api/requirement':
+                from workbench.resolution import inspect_requirement
+                result=inspect_requirement(payload.get('text'),payload.get('environment'))
+            else:result=start_experiment(payload.get('case'),payload.get('text'))
+            return self.respond(result,202 if route=='/api/workbench' else 200)
+        except ImportError as e:return self.respond({'error':'Optional inspection dependency unavailable: '+str(e)},503)
+        except (ValueError,TypeError,AttributeError,KeyError) as e:return self.respond({'error':str(e)},400)
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--host',choices=['127.0.0.1','localhost'],default='127.0.0.1')
+    parser.add_argument('--strictPort',action='store_true',help=argparse.SUPPRESS)
+    args=parser.parse_args()
+    server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+    print(f'Python Engineering Lab: http://127.0.0.1:{args.port}',flush=True)
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()

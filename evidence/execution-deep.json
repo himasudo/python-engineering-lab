@@ -1,0 +1,755 @@
+{
+  "schema": "python-lab-execution-evidence-v1",
+  "requested_interpreter": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+  "removed_python_environment_keys": [],
+  "records": [
+    {
+      "id": "identity",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport json,platform,struct,sys,sysconfig\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'implementation':platform.python_implementation(),'platform':platform.platform(),'pointer_bits':struct.calcsize('P')*8,'prefix':sys.prefix,'base_prefix':sys.base_prefix,'flags':str(sys.flags),'config':{k:sysconfig.get_config_var(k) for k in ['CONFIG_ARGS','Py_DEBUG','Py_TRACE_REFS','WITH_PYMALLOC','SOABI','EXT_SUFFIX','CC']}}))\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"python\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"implementation\": \"CPython\", \"platform\": \"Linux-6.18.64-x86_64-with-glibc2.41\", \"pointer_bits\": 64, \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)\", \"config\": {\"CONFIG_ARGS\": \"'--with-pydebug' '--without-ensurepip'\", \"Py_DEBUG\": 1, \"Py_TRACE_REFS\": 0, \"WITH_PYMALLOC\": 1, \"SOABI\": \"cpython-312d-x86_64-linux-gnu\", \"EXT_SUFFIX\": \".cpython-312d-x86_64-linux-gnu.so\", \"CC\": \"gcc\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "python": "3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]",
+        "executable": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "implementation": "CPython",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "pointer_bits": 64,
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+        "config": {
+          "CONFIG_ARGS": "'--with-pydebug' '--without-ensurepip'",
+          "Py_DEBUG": 1,
+          "Py_TRACE_REFS": 0,
+          "WITH_PYMALLOC": 1,
+          "SOABI": "cpython-312d-x86_64-linux-gnu",
+          "EXT_SUFFIX": ".cpython-312d-x86_64-linux-gnu.so",
+          "CC": "gcc"
+        }
+      }
+    },
+    {
+      "id": "compile_stages",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport ast,dis,io,json,tokenize,types\nsource='factor = 3\\ndef scale(x):\\n    return x * factor\\n'\ntokens=[{'kind':tokenize.tok_name[t.type],'text':t.string,'start':t.start} for t in tokenize.generate_tokens(io.StringIO(source).readline)]\nmodule_code=compile(source,'<lab-compilation>','exec')\nfunction_code=next(c for c in module_code.co_consts if isinstance(c,types.CodeType))\nnamespace={};exec(module_code,namespace)\nf=namespace['scale'];before=f(7);namespace['factor']=5;after=f(7)\na=types.FunctionType(function_code,{'factor':2});b=types.FunctionType(function_code,{'factor':9})\nout=io.StringIO();dis.dis(f,file=out,adaptive=True,show_caches=True)\nprint(json.dumps({'source':source,'tokens':tokens,'ast':ast.dump(ast.parse(source),indent=2),'module_names':module_code.co_names,'function_names':function_code.co_names,'function_locals':function_code.co_varnames,'function_consts':function_code.co_consts,'same_nested_code_object':f.__code__ is function_code,'same_globals_mapping':f.__globals__ is namespace,'before_after_rebinding':[before,after],'shared_code_distinct_globals':[a(7),b(7)],'bytecode':out.getvalue()}))\nassert [before,after]==[21,35] and [a(7),b(7)]==[14,63]\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"source\": \"factor = 3\\ndef scale(x):\\n    return x * factor\\n\", \"tokens\": [{\"kind\": \"NAME\", \"text\": \"factor\", \"start\": [1, 0]}, {\"kind\": \"OP\", \"text\": \"=\", \"start\": [1, 7]}, {\"kind\": \"NUMBER\", \"text\": \"3\", \"start\": [1, 9]}, {\"kind\": \"NEWLINE\", \"text\": \"\\n\", \"start\": [1, 10]}, {\"kind\": \"NAME\", \"text\": \"def\", \"start\": [2, 0]}, {\"kind\": \"NAME\", \"text\": \"scale\", \"start\": [2, 4]}, {\"kind\": \"OP\", \"text\": \"(\", \"start\": [2, 9]}, {\"kind\": \"NAME\", \"text\": \"x\", \"start\": [2, 10]}, {\"kind\": \"OP\", \"text\": \")\", \"start\": [2, 11]}, {\"kind\": \"OP\", \"text\": \":\", \"start\": [2, 12]}, {\"kind\": \"NEWLINE\", \"text\": \"\\n\", \"start\": [2, 13]}, {\"kind\": \"INDENT\", \"text\": \"    \", \"start\": [3, 0]}, {\"kind\": \"NAME\", \"text\": \"return\", \"start\": [3, 4]}, {\"kind\": \"NAME\", \"text\": \"x\", \"start\": [3, 11]}, {\"kind\": \"OP\", \"text\": \"*\", \"start\": [3, 13]}, {\"kind\": \"NAME\", \"text\": \"factor\", \"start\": [3, 15]}, {\"kind\": \"NEWLINE\", \"text\": \"\\n\", \"start\": [3, 21]}, {\"kind\": \"DEDENT\", \"text\": \"\", \"start\": [4, 0]}, {\"kind\": \"ENDMARKER\", \"text\": \"\", \"start\": [4, 0]}], \"ast\": \"Module(\\n  body=[\\n    Assign(\\n      targets=[\\n        Name(id='factor', ctx=Store())],\\n      value=Constant(value=3)),\\n    FunctionDef(\\n      name='scale',\\n      args=arguments(\\n        posonlyargs=[],\\n        args=[\\n          arg(arg='x')],\\n        kwonlyargs=[],\\n        kw_defaults=[],\\n        defaults=[]),\\n      body=[\\n        Return(\\n          value=BinOp(\\n            left=Name(id='x', ctx=Load()),\\n            op=Mult(),\\n            right=Name(id='factor', ctx=Load())))],\\n      decorator_list=[],\\n      type_params=[])],\\n  type_ignores=[])\", \"module_names\": [\"factor\", \"scale\"], \"function_names\": [\"factor\"], \"function_locals\": [\"x\"], \"function_consts\": [null], \"same_nested_code_object\": true, \"same_globals_mapping\": true, \"before_after_rebinding\": [21, 35], \"shared_code_distinct_globals\": [14, 63], \"bytecode\": \"  2           0 RESUME                   0\\n\\n  3           2 LOAD_FAST                0 (x)\\n              4 LOAD_GLOBAL_MODULE       0 (factor)\\n              6 CACHE                    0 (counter: 832)\\n              8 CACHE                    0 (index: 1)\\n             10 CACHE                    0 (module_keys_version: 77)\\n             12 CACHE                    0 (builtin_keys_version: 0)\\n             14 BINARY_OP_MULTIPLY_INT     5 (*)\\n             16 CACHE                    0 (counter: 832)\\n             18 RETURN_VALUE\\n\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "source": "factor = 3\ndef scale(x):\n    return x * factor\n",
+        "tokens": [
+          {
+            "kind": "NAME",
+            "text": "factor",
+            "start": [
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "OP",
+            "text": "=",
+            "start": [
+              1,
+              7
+            ]
+          },
+          {
+            "kind": "NUMBER",
+            "text": "3",
+            "start": [
+              1,
+              9
+            ]
+          },
+          {
+            "kind": "NEWLINE",
+            "text": "\n",
+            "start": [
+              1,
+              10
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "def",
+            "start": [
+              2,
+              0
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "scale",
+            "start": [
+              2,
+              4
+            ]
+          },
+          {
+            "kind": "OP",
+            "text": "(",
+            "start": [
+              2,
+              9
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "x",
+            "start": [
+              2,
+              10
+            ]
+          },
+          {
+            "kind": "OP",
+            "text": ")",
+            "start": [
+              2,
+              11
+            ]
+          },
+          {
+            "kind": "OP",
+            "text": ":",
+            "start": [
+              2,
+              12
+            ]
+          },
+          {
+            "kind": "NEWLINE",
+            "text": "\n",
+            "start": [
+              2,
+              13
+            ]
+          },
+          {
+            "kind": "INDENT",
+            "text": "    ",
+            "start": [
+              3,
+              0
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "return",
+            "start": [
+              3,
+              4
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "x",
+            "start": [
+              3,
+              11
+            ]
+          },
+          {
+            "kind": "OP",
+            "text": "*",
+            "start": [
+              3,
+              13
+            ]
+          },
+          {
+            "kind": "NAME",
+            "text": "factor",
+            "start": [
+              3,
+              15
+            ]
+          },
+          {
+            "kind": "NEWLINE",
+            "text": "\n",
+            "start": [
+              3,
+              21
+            ]
+          },
+          {
+            "kind": "DEDENT",
+            "text": "",
+            "start": [
+              4,
+              0
+            ]
+          },
+          {
+            "kind": "ENDMARKER",
+            "text": "",
+            "start": [
+              4,
+              0
+            ]
+          }
+        ],
+        "ast": "Module(\n  body=[\n    Assign(\n      targets=[\n        Name(id='factor', ctx=Store())],\n      value=Constant(value=3)),\n    FunctionDef(\n      name='scale',\n      args=arguments(\n        posonlyargs=[],\n        args=[\n          arg(arg='x')],\n        kwonlyargs=[],\n        kw_defaults=[],\n        defaults=[]),\n      body=[\n        Return(\n          value=BinOp(\n            left=Name(id='x', ctx=Load()),\n            op=Mult(),\n            right=Name(id='factor', ctx=Load())))],\n      decorator_list=[],\n      type_params=[])],\n  type_ignores=[])",
+        "module_names": [
+          "factor",
+          "scale"
+        ],
+        "function_names": [
+          "factor"
+        ],
+        "function_locals": [
+          "x"
+        ],
+        "function_consts": [
+          null
+        ],
+        "same_nested_code_object": true,
+        "same_globals_mapping": true,
+        "before_after_rebinding": [
+          21,
+          35
+        ],
+        "shared_code_distinct_globals": [
+          14,
+          63
+        ],
+        "bytecode": "  2           0 RESUME                   0\n\n  3           2 LOAD_FAST                0 (x)\n              4 LOAD_GLOBAL_MODULE       0 (factor)\n              6 CACHE                    0 (counter: 832)\n              8 CACHE                    0 (index: 1)\n             10 CACHE                    0 (module_keys_version: 77)\n             12 CACHE                    0 (builtin_keys_version: 0)\n             14 BINARY_OP_MULTIPLY_INT     5 (*)\n             16 CACHE                    0 (counter: 832)\n             18 RETURN_VALUE\n"
+      }
+    },
+    {
+      "id": "failure_phases",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport json\ncases=[('token_or_grammar','def f(x)\\n    return x\\n','SyntaxError'),('scope_compilation','def f():\\n    nonlocal absent\\n','SyntaxError'),('runtime_operation','def f(x):\\n    return x+1\\nf(\"7\")','TypeError'),('runtime_unbound_local','value=10\\ndef f():\\n    result=value\\n    value=20\\n    return result\\nf()','UnboundLocalError')]\nrows=[]\nfor name,source,expected in cases:\n phase='compile'\n try:\n  code=compile(source,'<lab-failure-'+name+'>','exec');phase='execute';exec(code,{})\n except Exception as error:\n  rows.append({'case':name,'phase':phase,'exception':type(error).__name__,'message':str(error)})\n  assert type(error).__name__==expected\n else:raise AssertionError('Expected controlled failure')\nprint(json.dumps(rows))\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "[{\"case\": \"token_or_grammar\", \"phase\": \"compile\", \"exception\": \"SyntaxError\", \"message\": \"expected ':' (<lab-failure-token_or_grammar>, line 1)\"}, {\"case\": \"scope_compilation\", \"phase\": \"compile\", \"exception\": \"SyntaxError\", \"message\": \"no binding for nonlocal 'absent' found (<lab-failure-scope_compilation>, line 2)\"}, {\"case\": \"runtime_operation\", \"phase\": \"execute\", \"exception\": \"TypeError\", \"message\": \"can only concatenate str (not \\\"int\\\") to str\"}, {\"case\": \"runtime_unbound_local\", \"phase\": \"execute\", \"exception\": \"UnboundLocalError\", \"message\": \"cannot access local variable 'value' where it is not associated with a value\"}]\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": [
+        {
+          "case": "token_or_grammar",
+          "phase": "compile",
+          "exception": "SyntaxError",
+          "message": "expected ':' (<lab-failure-token_or_grammar>, line 1)"
+        },
+        {
+          "case": "scope_compilation",
+          "phase": "compile",
+          "exception": "SyntaxError",
+          "message": "no binding for nonlocal 'absent' found (<lab-failure-scope_compilation>, line 2)"
+        },
+        {
+          "case": "runtime_operation",
+          "phase": "execute",
+          "exception": "TypeError",
+          "message": "can only concatenate str (not \"int\") to str"
+        },
+        {
+          "case": "runtime_unbound_local",
+          "phase": "execute",
+          "exception": "UnboundLocalError",
+          "message": "cannot access local variable 'value' where it is not associated with a value"
+        }
+      ]
+    },
+    {
+      "id": "audit_and_profile",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport json,sys\nrecords=[]\ndef audit(event,args):\n if event in ('compile','exec'):\n  records.append({'layer':'audit','event':event,'argument_types':[type(a).__name__ for a in args]})\nsys.addaudithook(audit)\nsource='def observed(x):\\n    size = len([x])\\n    return x + size\\nanswer=observed(7)\\n'\ncode=compile(source,'<lab-fixed-profile>','exec')\ndef profile(frame,event,arg):\n if frame.f_code.co_filename=='<lab-fixed-profile>' and event in ('call','return','c_call','c_return','c_exception'):\n  records.append({'layer':'profile','event':event,'function':frame.f_code.co_name,'native_callable':getattr(arg,'__name__',None) if event.startswith('c_') else None})\nsys.setprofile(profile)\ntry:namespace={};exec(code,namespace)\nfinally:sys.setprofile(None)\nprint(json.dumps({'answer':namespace['answer'],'events':records,'limitation':'Python audit/profile events are not native stacks or syscall traces. The observer changes execution.'}))\nassert namespace['answer']==8\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"answer\": 8, \"events\": [{\"layer\": \"audit\", \"event\": \"compile\", \"argument_types\": [\"bytes\", \"str\"]}, {\"layer\": \"audit\", \"event\": \"exec\", \"argument_types\": [\"code\"]}, {\"layer\": \"profile\", \"event\": \"call\", \"function\": \"<module>\", \"native_callable\": null}, {\"layer\": \"profile\", \"event\": \"call\", \"function\": \"observed\", \"native_callable\": null}, {\"layer\": \"profile\", \"event\": \"c_call\", \"function\": \"observed\", \"native_callable\": \"len\"}, {\"layer\": \"profile\", \"event\": \"c_return\", \"function\": \"observed\", \"native_callable\": \"len\"}, {\"layer\": \"profile\", \"event\": \"return\", \"function\": \"observed\", \"native_callable\": null}, {\"layer\": \"profile\", \"event\": \"return\", \"function\": \"<module>\", \"native_callable\": null}], \"limitation\": \"Python audit/profile events are not native stacks or syscall traces. The observer changes execution.\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "answer": 8,
+        "events": [
+          {
+            "layer": "audit",
+            "event": "compile",
+            "argument_types": [
+              "bytes",
+              "str"
+            ]
+          },
+          {
+            "layer": "audit",
+            "event": "exec",
+            "argument_types": [
+              "code"
+            ]
+          },
+          {
+            "layer": "profile",
+            "event": "call",
+            "function": "<module>",
+            "native_callable": null
+          },
+          {
+            "layer": "profile",
+            "event": "call",
+            "function": "observed",
+            "native_callable": null
+          },
+          {
+            "layer": "profile",
+            "event": "c_call",
+            "function": "observed",
+            "native_callable": "len"
+          },
+          {
+            "layer": "profile",
+            "event": "c_return",
+            "function": "observed",
+            "native_callable": "len"
+          },
+          {
+            "layer": "profile",
+            "event": "return",
+            "function": "observed",
+            "native_callable": null
+          },
+          {
+            "layer": "profile",
+            "event": "return",
+            "function": "<module>",
+            "native_callable": null
+          }
+        ],
+        "limitation": "Python audit/profile events are not native stacks or syscall traces. The observer changes execution."
+      }
+    },
+    {
+      "id": "frames",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport inspect,json\nobservations=[]\ndef inner(x):\n frame=inspect.currentframe()\n try:\n  observations.append({'name':frame.f_code.co_name,'caller':frame.f_back.f_code.co_name,'x':frame.f_locals['x'],'code_identity':id(frame.f_code)})\n finally:del frame\n return x+1\ndef outer():return inner(7)+inner(11)\nresult=outer()\nprint(json.dumps({'result':result,'observations':observations,'same_code_different_locals':observations[0]['code_identity']==observations[1]['code_identity'] and observations[0]['x']!=observations[1]['x']}))\nassert result==20\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"result\": 20, \"observations\": [{\"name\": \"inner\", \"caller\": \"outer\", \"x\": 7, \"code_identity\": 140435566626368}, {\"name\": \"inner\", \"caller\": \"outer\", \"x\": 11, \"code_identity\": 140435566626368}], \"same_code_different_locals\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "result": 20,
+        "observations": [
+          {
+            "name": "inner",
+            "caller": "outer",
+            "x": 7,
+            "code_identity": 140435566626368
+          },
+          {
+            "name": "inner",
+            "caller": "outer",
+            "x": 11,
+            "code_identity": 140435566626368
+          }
+        ],
+        "same_code_different_locals": true
+      }
+    },
+    {
+      "id": "refcounts_and_cycles",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport gc,json,sys,weakref\nobj=object();first=sys.getrefcount(obj);alias=obj;second=sys.getrefcount(obj);del alias;third=sys.getrefcount(obj)\nassert second-first==1 and third==first\nwas_enabled=gc.isenabled();gc.disable()\nclass Node:pass\ndef make_cycle():\n a=Node();b=Node();a.peer=b;b.peer=a\n return weakref.ref(a),weakref.ref(b),gc.is_tracked(a),gc.is_tracked(b)\ntry:\n gc.collect();wa,wb,ta,tb=make_cycle();alive_before=[wa() is not None,wb() is not None]\n collected=gc.collect();alive_after=[wa() is not None,wb() is not None]\nfinally:\n if was_enabled:gc.enable()\nprint(json.dumps({'mortal_getrefcount':[first,second,third],'delta_contract':'same probe, alias adds one owned reference','tracked':[ta,tb],'cycle_alive_before':alive_before,'cycle_alive_after':alive_after,'collection_count':collected,'immortal_values_not_used_for_delta':True}))\nassert alive_before==[True,True] and alive_after==[False,False]\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"mortal_getrefcount\": [2, 3, 2], \"delta_contract\": \"same probe, alias adds one owned reference\", \"tracked\": [true, true], \"cycle_alive_before\": [true, true], \"cycle_alive_after\": [false, false], \"collection_count\": 2, \"immortal_values_not_used_for_delta\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "mortal_getrefcount": [
+          2,
+          3,
+          2
+        ],
+        "delta_contract": "same probe, alias adds one owned reference",
+        "tracked": [
+          true,
+          true
+        ],
+        "cycle_alive_before": [
+          true,
+          true
+        ],
+        "cycle_alive_after": [
+          false,
+          false
+        ],
+        "collection_count": 2,
+        "immortal_values_not_used_for_delta": true
+      }
+    },
+    {
+      "id": "allocation_and_pages",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport gc,json,os,resource,sys,tracemalloc\npage=os.sysconf('SC_PAGE_SIZE')\ndef usage():\n r=resource.getrusage(resource.RUSAGE_SELF)\n return {'minor_faults':r.ru_minflt,'major_faults':r.ru_majflt,'max_rss_native_units':r.ru_maxrss}\nbefore=usage();block=bytearray(16*1024*1024);after_allocate=usage()\nfor index in range(0,len(block),page):block[index]=1\nafter_touch=usage()\ntracemalloc.start();start=tracemalloc.get_traced_memory();objects=[bytearray(64) for _ in range(20000)];live=tracemalloc.get_traced_memory();del objects;gc.collect();released=tracemalloc.get_traced_memory()\ninner=bytearray(1_000_000);outer=[inner];copy=list(outer)\nprint(json.dumps({'page_size':page,'large_buffer_bytes':len(block),'resource_before':before,'resource_after_allocate':after_allocate,'resource_after_touch':after_touch,'tracemalloc_start_live_released':[start,live,released],'shallow_sizes':{'outer':sys.getsizeof(outer),'inner':sys.getsizeof(inner)},'outer_distinct':outer is not copy,'inner_shared':outer[0] is copy[0],'limitations':['getrusage.maxrss is a peak, with OS-dependent units','bytearray allocation may already touch/zero pages','tracemalloc bytes are not RSS','debug allocator overhead differs from release']}))\nassert live[0]>released[0] and outer is not copy and outer[0] is copy[0]\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"page_size\": 4096, \"large_buffer_bytes\": 16777216, \"resource_before\": {\"minor_faults\": 3163, \"major_faults\": 1, \"max_rss_native_units\": 16460}, \"resource_after_allocate\": {\"minor_faults\": 7260, \"major_faults\": 1, \"max_rss_native_units\": 32024}, \"resource_after_touch\": {\"minor_faults\": 7260, \"major_faults\": 1, \"max_rss_native_units\": 32024}, \"tracemalloc_start_live_released\": [[0, 0], [2593728, 2593728], [832, 2593792]], \"shallow_sizes\": {\"outer\": 64, \"inner\": 1000057}, \"outer_distinct\": true, \"inner_shared\": true, \"limitations\": [\"getrusage.maxrss is a peak, with OS-dependent units\", \"bytearray allocation may already touch/zero pages\", \"tracemalloc bytes are not RSS\", \"debug allocator overhead differs from release\"]}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "page_size": 4096,
+        "large_buffer_bytes": 16777216,
+        "resource_before": {
+          "minor_faults": 3163,
+          "major_faults": 1,
+          "max_rss_native_units": 16460
+        },
+        "resource_after_allocate": {
+          "minor_faults": 7260,
+          "major_faults": 1,
+          "max_rss_native_units": 32024
+        },
+        "resource_after_touch": {
+          "minor_faults": 7260,
+          "major_faults": 1,
+          "max_rss_native_units": 32024
+        },
+        "tracemalloc_start_live_released": [
+          [
+            0,
+            0
+          ],
+          [
+            2593728,
+            2593728
+          ],
+          [
+            832,
+            2593792
+          ]
+        ],
+        "shallow_sizes": {
+          "outer": 64,
+          "inner": 1000057
+        },
+        "outer_distinct": true,
+        "inner_shared": true,
+        "limitations": [
+          "getrusage.maxrss is a peak, with OS-dependent units",
+          "bytearray allocation may already touch/zero pages",
+          "tracemalloc bytes are not RSS",
+          "debug allocator overhead differs from release"
+        ]
+      }
+    },
+    {
+      "id": "allocator_statistics",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport json,sys,sysconfig\nprint(json.dumps({'python':sys.version,'Py_DEBUG':sysconfig.get_config_var('Py_DEBUG'),'allocator_statistics_available':hasattr(sys,'_debugmallocstats')}))\nif hasattr(sys,'_debugmallocstats'):sys._debugmallocstats()\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"python\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"Py_DEBUG\": 1, \"allocator_statistics_available\": true}\n",
+      "stderr": "Small block threshold = 512, in 32 size classes.\n\nclass   size   num pools   blocks in use  avail blocks\n-----   ----   ---------   -------------  ------------\n    1     32           1              28           482\n    2     48           1             113           227\n    3     64           8            1813           227\n    4     80          37            7399           149\n    5     96          43            7184           126\n    6    112          10            1385            65\n    7    128           4             470            38\n    8    144           5             530            35\n    9    160           2             189            15\n   10    176           2             154            30\n   11    192          17            1386            59\n   12    208           2              92            64\n   13    224           2              96            48\n   14    240           6             407             1\n   15    256           3             154            35\n   16    272           4             214            26\n   17    288           4             201            23\n   18    304           4             200            12\n   19    320           2              87            15\n   20    336           2              81            15\n   21    352           2              57            35\n   22    368           2              50            38\n   23    384           2              53            31\n   24    400           1              30            10\n   25    416           2              40            38\n   26    432           5             149            36\n   27    448           1              27             9\n   28    464           1              30             5\n   29    480           1              25             9\n   30    496           1              32             0\n   31    512           1              12            19\n\n# arenas allocated total           =                    3\n# arenas reclaimed                 =                    0\n# arenas highwater mark            =                    3\n# arenas allocated current         =                    3\n3 arenas * 1048576 bytes/arena     =            3,145,728\n\n# bytes in allocated blocks        =            2,640,544\n# bytes in available blocks        =              255,472\n12 unused pools * 16384 bytes      =              196,608\n# bytes lost to pool headers       =                8,544\n# bytes lost to quantization       =               11,792\n# bytes lost to arena alignment    =               32,768\nTotal                              =            3,145,728\n\narena map counts\n# arena map mid nodes              =                    1\n# arena map bot nodes              =                    1\n\n# bytes lost to arena map root     =              262,144\n# bytes lost to arena map mid      =              262,144\n# bytes lost to arena map bot      =              131,072\nTotal                              =              655,360\n\n            4 free PyDictObjects * 48 bytes each =                  192\n           6 free PyFloatObjects * 24 bytes each =                  144\n           21 free PyListObjects * 40 bytes each =                  840\n  19 free 1-sized PyTupleObjects * 32 bytes each =                  608\n   6 free 2-sized PyTupleObjects * 40 bytes each =                  240\n   3 free 3-sized PyTupleObjects * 48 bytes each =                  144\n   2 free 4-sized PyTupleObjects * 56 bytes each =                  112\n   1 free 5-sized PyTupleObjects * 64 bytes each =                   64\n   2 free 6-sized PyTupleObjects * 72 bytes each =                  144\n   6 free 7-sized PyTupleObjects * 80 bytes each =                  480\n   3 free 8-sized PyTupleObjects * 88 bytes each =                  264\n   1 free 9-sized PyTupleObjects * 96 bytes each =                   96\n 2 free 10-sized PyTupleObjects * 104 bytes each =                  208\n 1 free 11-sized PyTupleObjects * 112 bytes each =                  112\n 2 free 12-sized PyTupleObjects * 120 bytes each =                  240\n 1 free 13-sized PyTupleObjects * 128 bytes each =                  128\n 1 free 14-sized PyTupleObjects * 136 bytes each =                  136\n 2 free 15-sized PyTupleObjects * 144 bytes each =                  288\n 0 free 16-sized PyTupleObjects * 152 bytes each =                    0\n 1 free 17-sized PyTupleObjects * 160 bytes each =                  160\n 3 free 18-sized PyTupleObjects * 168 bytes each =                  504\n 1 free 19-sized PyTupleObjects * 176 bytes each =                  176\n 2 free 20-sized PyTupleObjects * 184 bytes each =                  368\n",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "python": "3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]",
+        "Py_DEBUG": 1,
+        "allocator_statistics_available": true
+      }
+    },
+    {
+      "id": "specialization",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "\nimport dis,io,json\n\ndef increment(x):return x+1\nbefore=io.StringIO();dis.dis(increment,file=before,adaptive=True,show_caches=True)\nfor _ in range(20000):increment(7)\nafter=io.StringIO();dis.dis(increment,file=after,adaptive=True,show_caches=True)\ntry:increment('7')\nexcept TypeError as error:error_type=type(error).__name__\nprint(json.dumps({'before':before.getvalue(),'after_compatible_warmup':after.getvalue(),'changed_type_error':error_type,'large_int_result':str(increment(10**100)),'limitation':'Warm-up count is a controlled input, not a universal specialization threshold.'}))\n"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"before\": \"  4           0 RESUME                   0\\n              2 LOAD_FAST__LOAD_CONST     0 (x)\\n              4 LOAD_CONST               1 (1)\\n              6 BINARY_OP                0 (+)\\n              8 CACHE                    0 (counter: 17)\\n             10 RETURN_VALUE\\n\", \"after_compatible_warmup\": \"  4           0 RESUME                   0\\n              2 LOAD_FAST__LOAD_CONST     0 (x)\\n              4 LOAD_CONST               1 (1)\\n              6 BINARY_OP_ADD_INT        0 (+)\\n              8 CACHE                    0 (counter: 832)\\n             10 RETURN_VALUE\\n\", \"changed_type_error\": \"TypeError\", \"large_int_result\": \"10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\", \"limitation\": \"Warm-up count is a controlled input, not a universal specialization threshold.\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "before": "  4           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP                0 (+)\n              8 CACHE                    0 (counter: 17)\n             10 RETURN_VALUE\n",
+        "after_compatible_warmup": "  4           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP_ADD_INT        0 (+)\n              8 CACHE                    0 (counter: 832)\n             10 RETURN_VALUE\n",
+        "changed_type_error": "TypeError",
+        "large_int_result": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "limitation": "Warm-up count is a controlled input, not a universal specialization threshold."
+      }
+    },
+    {
+      "id": "startup-normal",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "import json,sys; print(json.dumps({\"flags\":str(sys.flags),\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"path\":sys.path,\"site_imported\":\"site\" in sys.modules}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"], \"site_imported\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "path": [
+          "",
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug"
+        ],
+        "site_imported": true
+      }
+    },
+    {
+      "id": "startup-E",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-E",
+        "-c",
+        "import json,sys; print(json.dumps({\"flags\":str(sys.flags),\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"path\":sys.path,\"site_imported\":\"site\" in sys.modules}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"], \"site_imported\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "path": [
+          "",
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug"
+        ],
+        "site_imported": true
+      }
+    },
+    {
+      "id": "startup-S",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-S",
+        "-c",
+        "import json,sys; print(json.dumps({\"flags\":str(sys.flags),\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"path\":sys.path,\"site_imported\":\"site\" in sys.modules}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=1, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"], \"site_imported\": false}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=1, ignore_environment=0, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "path": [
+          "",
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug"
+        ],
+        "site_imported": false
+      }
+    },
+    {
+      "id": "startup-I",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-I",
+        "-c",
+        "import json,sys; print(json.dumps({\"flags\":str(sys.flags),\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"path\":sys.path,\"site_imported\":\"site\" in sys.modules}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"flags\": \"sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=0, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=1, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=True, int_max_str_digits=4300)\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"path\": [\"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"], \"site_imported\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=0, no_user_site=1, no_site=0, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=1, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=True, int_max_str_digits=4300)",
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "path": [
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug"
+        ],
+        "site_imported": true
+      }
+    },
+    {
+      "id": "extension-suffix",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "import sysconfig;print(sysconfig.get_config_var(\"EXT_SUFFIX\"))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": ".cpython-312d-x86_64-linux-gnu.so\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "compile-fixed-layout-extension",
+      "command": [
+        "gcc",
+        "-shared",
+        "-fPIC",
+        "-O0",
+        "-g",
+        "-I/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3",
+        "-I/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Include",
+        "/tmp/cpython-layout-_8x_gtgk/layout.c",
+        "-o",
+        "/tmp/cpython-layout-_8x_gtgk/_layout_probe.cpython-312d-x86_64-linux-gnu.so"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "inspect-build-layout",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "import json,_layout_probe;print(json.dumps(_layout_probe.layout()))"
+      ],
+      "cwd": "/tmp/cpython-layout-_8x_gtgk",
+      "stdout": "{\"sizeof_PyObject\": 16, \"sizeof_PyVarObject\": 24, \"sizeof_PyListObject\": 40, \"sizeof_PyGC_Head\": 16, \"sizeof_InterpreterFrame_header_with_one_slot\": 80, \"offset_ob_type\": 8, \"offset_list_ob_item\": 24, \"offset_frame_localsplus\": 72, \"allocator_alignment\": 16, \"allocator_small_request_threshold\": 512, \"allocator_pool_size\": 16384, \"allocator_arena_size\": 1048576}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "sizeof_PyObject": 16,
+        "sizeof_PyVarObject": 24,
+        "sizeof_PyListObject": 40,
+        "sizeof_PyGC_Head": 16,
+        "sizeof_InterpreterFrame_header_with_one_slot": 80,
+        "offset_ob_type": 8,
+        "offset_list_ob_item": 24,
+        "offset_frame_localsplus": 72,
+        "allocator_alignment": 16,
+        "allocator_small_request_threshold": 512,
+        "allocator_pool_size": 16384,
+        "allocator_arena_size": 1048576
+      }
+    },
+    {
+      "id": "make-exact-venv",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-m",
+        "venv",
+        "--without-pip",
+        "/tmp/cpython-layout-_8x_gtgk/venv"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-prefix-normal",
+      "command": [
+        "/tmp/cpython-layout-_8x_gtgk/venv/bin/python",
+        "-c",
+        "import json,sys;print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"site_imported\":\"site\" in sys.modules,\"path\":sys.path}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"python\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/cpython-layout-_8x_gtgk/venv/bin/python\", \"prefix\": \"/tmp/cpython-layout-_8x_gtgk/venv\", \"base_prefix\": \"/usr/local\", \"site_imported\": true, \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\", \"/tmp/cpython-layout-_8x_gtgk/venv/lib/python3.12/site-packages\"]}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "python": "3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]",
+        "executable": "/tmp/cpython-layout-_8x_gtgk/venv/bin/python",
+        "prefix": "/tmp/cpython-layout-_8x_gtgk/venv",
+        "base_prefix": "/usr/local",
+        "site_imported": true,
+        "path": [
+          "",
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug",
+          "/tmp/cpython-layout-_8x_gtgk/venv/lib/python3.12/site-packages"
+        ]
+      }
+    },
+    {
+      "id": "venv-prefix-no-site",
+      "command": [
+        "/tmp/cpython-layout-_8x_gtgk/venv/bin/python",
+        "-S",
+        "-c",
+        "import json,sys;print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"site_imported\":\"site\" in sys.modules,\"path\":sys.path}))"
+      ],
+      "cwd": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab",
+      "stdout": "{\"python\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/cpython-layout-_8x_gtgk/venv/bin/python\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"site_imported\": false, \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"]}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "evidence": "Measured execution",
+      "observations": {
+        "python": "3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]",
+        "executable": "/tmp/cpython-layout-_8x_gtgk/venv/bin/python",
+        "prefix": "/usr/local",
+        "base_prefix": "/usr/local",
+        "site_imported": false,
+        "path": [
+          "",
+          "/usr/local/lib/python312.zip",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib",
+          "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug"
+        ]
+      }
+    }
+  ]
+}

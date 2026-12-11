@@ -1,0 +1,472 @@
+[
+  {
+    "field": "build-system.requires",
+    "defined_by": "Packaging build-system specification",
+    "reader": "Frontend",
+    "phase": "Before backend import",
+    "omitted": "If table exists, requires is mandatory; absent whole table has separate fallback/tool-only semantics.",
+    "malformed": "Wrong type or invalid requirement string fails before normal backend execution.",
+    "controlled_change": "Replace declared build requirement with an impossible known test requirement.",
+    "expected_observation": "Provisioning fails before discovery/metadata hooks.",
+    "workbench_case": "requirement-impossible",
+    "verify": [
+      "Captured provisioning stderr/status",
+      "Hook transcript not reached"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "build-system.build-backend",
+    "defined_by": "PEP 517 backend-reference protocol",
+    "reader": "Frontend/hook runner",
+    "phase": "Backend loading",
+    "omitted": "Inspected pip may choose legacy-compatible setuptools fallback.",
+    "malformed": "Bad reference or unimportable module fails loading.",
+    "controlled_change": "Select the named missing-backend case.",
+    "expected_observation": "Import error occurs before package files are built.",
+    "workbench_case": "backend-missing",
+    "verify": [
+      "Backend reference",
+      "Build context versions",
+      "Earliest exception"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "build-system.backend-path",
+    "defined_by": "PEP 517 in-tree backend interface",
+    "reader": "Hook runner",
+    "phase": "Backend import",
+    "omitted": "No additional source-relative backend path supplied.",
+    "malformed": "Escaping source root, wrong type or missing module are different failures.",
+    "controlled_change": "Use fixed in-tree delegating backend in build_support.",
+    "expected_observation": "Backend loads from source support directory; installed wheel need not include support code.",
+    "workbench_case": "backend-path",
+    "verify": [
+      "Hook transcript location",
+      "Wheel members",
+      "Installed import origin"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.name",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "Name is statically required under standardized metadata.",
+    "malformed": "Invalid type/name, or listing name as dynamic, is rejected.",
+    "controlled_change": "Change the specimen distribution name while preserving import package name.",
+    "expected_observation": "METADATA Name and wheel identity change; import directory can remain the same.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "METADATA Name",
+      "Wheel filename",
+      "Module origin"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.version",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "Required identity must be provided statically or via a valid dynamic declaration.",
+    "malformed": "Non-string/invalid version or static+dynamic conflict.",
+    "controlled_change": "Compare literal static version with dynamic attr provider.",
+    "expected_observation": "Generated Version follows declared owner; existing installed metadata remains a snapshot.",
+    "workbench_case": "dynamic-version",
+    "verify": [
+      "Prepared METADATA",
+      "Final METADATA",
+      "Installed metadata version"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.description",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No short summary supplied.",
+    "malformed": "Wrong type rejected.",
+    "controlled_change": "Replace the summary with another string.",
+    "expected_observation": "METADATA Summary changes; package discovery/runtime behavior need not.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "METADATA Summary",
+      "Unchanged import files"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.readme",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No declared long description.",
+    "malformed": "Missing file, unsupported/ambiguous type or conflicting table values can fail.",
+    "controlled_change": "Select missing-readme variant, then restore valid README.md.",
+    "expected_observation": "Metadata phase distinguishes absent optional field from declared missing input.",
+    "workbench_case": "readme-missing",
+    "verify": [
+      "First failure phase",
+      "Description content type/body",
+      "sdist member list"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.requires-python",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No explicit interpreter bound declared.",
+    "malformed": "Invalid specifier differs from valid bound excluding target.",
+    "controlled_change": "Use known >=99 incompatibility variant.",
+    "expected_observation": "Target is rejected; no Python interpreter is downloaded by this field.",
+    "workbench_case": "python-incompatible",
+    "verify": [
+      "Runtime version",
+      "Requires-Python",
+      "Installer status"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.dependencies",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No runtime requirements declared.",
+    "malformed": "Malformed requirement string differs from resolution conflict.",
+    "controlled_change": "Compare base specimen install with declared runtime dependency metadata.",
+    "expected_observation": "Requires-Dist describes runtime graph; build-system requirements stay separate.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "Requires-Dist",
+      "Installed versions",
+      "pip check"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.optional-dependencies",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No published extras.",
+    "malformed": "Malformed mapping/requirements rejected; absent requested extra can yield frontend-specific warning behavior.",
+    "controlled_change": "Request the fixed dev extra.",
+    "expected_observation": "Base and extra requirement edges apply together; tool config alone does not install tools.",
+    "workbench_case": "dev-extra",
+    "verify": [
+      "Provides-Extra",
+      "Conditional Requires-Dist",
+      "Installed distribution set"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.dynamic",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "Required fields must otherwise be supplied statically.",
+    "malformed": "Static and dynamic declaration of same field conflicts; unsupported/unsatisfied delegation fails.",
+    "controlled_change": "Select static-dynamic-conflict, then dynamic-version.",
+    "expected_observation": "Configuration ownership failure is distinct from provider evaluation.",
+    "workbench_case": "static-dynamic-conflict",
+    "verify": [
+      "Field declarations",
+      "Backend exception",
+      "Generated metadata"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.scripts",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No declared console wrappers generated.",
+    "malformed": "Malformed reference may fail configuration; absent callable can fail at invocation.",
+    "controlled_change": "Change the fixed specimen console-script mapping then reinstall.",
+    "expected_observation": "Entry-point metadata and wrapper regeneration have install-time lifetime.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "entry_points.txt",
+      "Installed script bytes",
+      "CLI exit status"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.gui-scripts",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No GUI wrappers generated.",
+    "malformed": "Reference and platform-specific launcher errors.",
+    "controlled_change": "Inspect a supported GUI-script entry-point declaration as metadata.",
+    "expected_observation": "Group differs from console_scripts; actual launcher behavior needs target-OS evidence.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "gui_scripts metadata",
+      "Platform limitation"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "project.entry-points",
+    "defined_by": "Standardized project metadata",
+    "reader": "Supporting backend; later installer/metadata consumer",
+    "phase": "Metadata generation / installation",
+    "omitted": "No custom plugin advertisements.",
+    "malformed": "Reserved-group conflict or unsupported nested-table structure.",
+    "controlled_change": "Declare one fixed plugin group and object reference.",
+    "expected_observation": "Metadata discovery is separate from loading/importing the target object.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "entry-point group/value",
+      "Controlled load result if executed"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.package-dir",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Backend discovery/layout rules infer mappings where supported.",
+    "malformed": "Wrong source location or inconsistent package list can fail or select unintended files.",
+    "controlled_change": "Map an intended import name to a differently named source directory.",
+    "expected_observation": "Wheel paths use package names while source origins use mapped directories.",
+    "workbench_case": "remapped-package-dir",
+    "verify": [
+      "Source tree",
+      "Wheel member names",
+      "Clean installed import"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.packages",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Automatic discovery applies when packages/py_modules are not explicitly configured.",
+    "malformed": "Invalid package list/schema or missing declared package source.",
+    "controlled_change": "Compare explicit names with find configuration.",
+    "expected_observation": "Explicit selection and auto-discovery may follow different safeguards.",
+    "workbench_case": "include-exclude",
+    "verify": [
+      "Declared package names",
+      "Backend discovery",
+      "Archive members"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.packages.find.where",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Explicit finder commonly searches project root; auto-discovery is another path.",
+    "malformed": "Wrong type is invalid; wrong but valid root can omit intended code.",
+    "controlled_change": "Change src to a fixed empty/missing lib root.",
+    "expected_observation": "No intended package or backend failure, depending on exact configuration; inspect result.",
+    "workbench_case": "wrong-root",
+    "verify": [
+      "Finder result",
+      "Backend result",
+      "Wheel members/import"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.packages.find.include",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Eligible candidate names included by default.",
+    "malformed": "Malformed value rejected; too-narrow valid pattern can omit subpackages.",
+    "controlled_change": "Compare package-name-only pattern with package and package.*.",
+    "expected_observation": "Each candidate full name is matched independently.",
+    "workbench_case": "include-exclude",
+    "verify": [
+      "Parent/subpackage members",
+      "Pattern list"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.packages.find.exclude",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "No explicit name exclusions beyond relevant finder defaults.",
+    "malformed": "Too-broad valid pattern removes intended packages.",
+    "controlled_change": "Exclude one known subpackage and its children.",
+    "expected_observation": "Only matching qualified package names are removed from selection.",
+    "workbench_case": "include-exclude",
+    "verify": [
+      "Archive file difference",
+      "Runtime child import"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.packages.find.namespaces",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Enabled by default for this pyproject find context; verify backend version.",
+    "malformed": "Nonboolean rejected; valid false can omit intended implicit namespaces.",
+    "controlled_change": "Toggle fixed regular/implicit namespace tree.",
+    "expected_observation": "Directories without __init__.py differ in discovery while runtime namespace semantics stay separate.",
+    "workbench_case": "namespace-package",
+    "verify": [
+      "Discovered package list",
+      "Namespace path",
+      "Installed child import"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.package-data",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "Other inclusion mechanisms may still supply data.",
+    "malformed": "Wrong structure or pattern can omit required resource.",
+    "controlled_change": "Select message.txt explicitly then compare resource test.",
+    "expected_observation": "Resource appears in wheel and clean installed importlib.resources read.",
+    "workbench_case": "package-data",
+    "verify": [
+      "Wheel member",
+      "Resource bytes",
+      "Clean test"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.include-package-data",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "True by default in inspected pyproject context; legacy config defaults differ.",
+    "malformed": "Wrong type; accepted false changes data-selection route.",
+    "controlled_change": "Compare source-manifest-driven data with explicit package-data.",
+    "expected_observation": "sdist and wheel can differ; neither source presence nor Git tracking alone proves inclusion.",
+    "workbench_case": "package-data",
+    "verify": [
+      "MANIFEST/source inputs",
+      "sdist members",
+      "Wheel members"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.exclude-package-data",
+    "defined_by": "Setuptools-specific schema",
+    "reader": "Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "omitted": "No explicit exclusions.",
+    "malformed": "Valid exclusion can still remove needed runtime file.",
+    "controlled_change": "Exclude the known text resource.",
+    "expected_observation": "Regular wheel lacks resource; editable checkout may still expose it under some strategies.",
+    "workbench_case": "exclude-data",
+    "verify": [
+      "Archive omission",
+      "Clean resource failure",
+      "Editable comparison"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.setuptools.dynamic.version",
+    "defined_by": "Setuptools dynamic-metadata schema",
+    "reader": "Setuptools",
+    "phase": "Metadata preparation",
+    "omitted": "No provider is supplied by this key.",
+    "malformed": "Unresolvable attr/provider, conflicting ownership, evaluation failure.",
+    "controlled_change": "Use fixed literal __version__ attr provider.",
+    "expected_observation": "Provider feeds standardized Version; it is not an installed live metadata binding.",
+    "workbench_case": "dynamic-version",
+    "verify": [
+      "Provider module",
+      "Prepared/final METADATA",
+      "Installed snapshot"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.pytest.ini_options",
+    "defined_by": "pytest schema",
+    "reader": "pytest",
+    "phase": "Collection/execution",
+    "omitted": "pytest defaults apply.",
+    "malformed": "Unknown option or invalid value can warn/fail by tool/version.",
+    "controlled_change": "Change testpaths in a disposable specimen and compare collection.",
+    "expected_observation": "Collection changes only when pytest is invoked; no wheel installation happens from config alone.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "Actual pytest command/version if executed",
+      "Collection count",
+      "Module origin"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.mypy",
+    "defined_by": "mypy schema",
+    "reader": "mypy",
+    "phase": "Static analysis",
+    "omitted": "Tool defaults apply.",
+    "malformed": "Unknown option/type/config-selection issue.",
+    "controlled_change": "Compare strict check invocation and deliberate typed-error probe in disposable code.",
+    "expected_observation": "Checker diagnostics change; runtime Python does not begin enforcing annotations.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "Actual mypy command/version if executed",
+      "Exit code",
+      "Runtime/static distinction"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "tool.ruff",
+    "defined_by": "Ruff schema",
+    "reader": "Ruff",
+    "phase": "Lint/format analysis",
+    "omitted": "Tool defaults apply.",
+    "malformed": "Unsupported key under tool version can fail config.",
+    "controlled_change": "Change one recognized lint selection under recorded version.",
+    "expected_observation": "Only invoked tool behavior changes; backend need not use this table.",
+    "workbench_case": "metadata-static",
+    "verify": [
+      "Ruff version/config selection if executed",
+      "Diagnostics",
+      "Wheel unchanged unless source edited"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  },
+  {
+    "field": "dependency-groups",
+    "defined_by": "Dependency-groups specification",
+    "reader": "Supporting workflow tool",
+    "phase": "Local environment provisioning",
+    "omitted": "No local groups declared.",
+    "malformed": "Malformed group/include structure or unsupported tool feature.",
+    "controlled_change": "Compare local dev group with published dev extra.",
+    "expected_observation": "Group is not emitted as Provides-Extra/Requires-Dist automatically.",
+    "workbench_case": "dev-extra",
+    "verify": [
+      "Input group/extra forms",
+      "Built METADATA",
+      "Exact tool group command"
+    ],
+    "evidence": "Controlled recipe/interpretation. Use linked workbench capture for measured output; expectations are not fabricated terminal results."
+  }
+]

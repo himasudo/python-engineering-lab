@@ -1,0 +1,121 @@
+{
+  "evidence": "Measured execution",
+  "source": "Original synthetic wheels via a private temporary loopback Simple HTML index",
+  "records": [
+    {
+      "id": "first-download",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "download",
+        "--no-deps",
+        "--only-binary",
+        ":all:",
+        "--index-url",
+        "http://127.0.0.1:44993/simple/",
+        "--trusted-host",
+        "127.0.0.1",
+        "--cache-dir",
+        "/tmp/fde-index-cache-_v8l69m8/cache",
+        "--dest",
+        "/tmp/fde-index-cache-_v8l69m8/first-download",
+        "fde-codec==2.5.1",
+        "--verbose",
+        "--verbose"
+      ],
+      "cwd": "/tmp/fde-index-cache-_v8l69m8",
+      "stdout": "Created temporary directory: /tmp/pip-build-tracker-dymtn69g\nInitialized build tracking at /tmp/pip-build-tracker-dymtn69g\nCreated build tracker: /tmp/pip-build-tracker-dymtn69g\nEntered build tracker: /tmp/pip-build-tracker-dymtn69g\nCreated temporary directory: /tmp/pip-download-7nygyjhr\nLooking in indexes: http://127.0.0.1:44993/simple/\n1 location(s) to search for versions of fde-codec:\n* http://127.0.0.1:44993/simple/fde-codec/\nFetching project page and analyzing links: http://127.0.0.1:44993/simple/fde-codec/\nGetting page http://127.0.0.1:44993/simple/fde-codec/\nFound index url http://127.0.0.1:44993/simple/\nLooking up \"http://127.0.0.1:44993/simple/fde-codec/\" in the cache\nNo cache entry available\nNo cache entry available\nStarting new HTTP connection (1): 127.0.0.1:44993\nhttp://127.0.0.1:44993 \"GET /simple/fde-codec/ HTTP/1.1\" 200 1002\nUpdating cache with response from \"http://127.0.0.1:44993/simple/fde-codec/\"\netag object cached for 1209600 seconds\nCaching due to etag\nFetched page http://127.0.0.1:44993/simple/fde-codec/ as text/html; charset=utf-8\n  Found link http://127.0.0.1:44993/files/fde_codec-1.9.0-py3-none-any.whl#sha256=27ad2fe1b96a7cd604cd4af49b3fa35412ebfe48454399a775e50f1df040f0d9 (from http://127.0.0.1:44993/simple/fde-codec/), version: 1.9.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.3.0-py3-none-any.whl#sha256=a866008796526f57325cd151cad5e85331544e02a70fef22318878e0c5cde805 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.3.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.4.0rc1-py3-none-any.whl#sha256=223ab3477d0140a4f96cab1460d6086b11fb61234b881976b0b25794bfc05a5e (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.4.0rc1\n  Found link http://127.0.0.1:44993/files/fde_codec-2.5.0-py3-none-any.whl#sha256=0ba0c80519ef2b815edd2952bad89a6e7f9faf16ed4586ee1e2fda8976f26228 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.5.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.5.1-py3-none-any.whl#sha256=66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.5.1\n  Found link http://127.0.0.1:44993/files/fde_codec-3.2.0-py3-none-any.whl#sha256=3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79 (from http://127.0.0.1:44993/simple/fde-codec/), version: 3.2.0\nSkipping link: not a file: http://127.0.0.1:44993/simple/fde-codec/\nGiven no hashes to check 1 links for project 'fde-codec': discarding no candidates\nCollecting fde-codec==2.5.1\n  Created temporary directory: /tmp/pip-unpack-wfba2_9b\n  Found index url http://127.0.0.1:44993/simple/\n  Looking up \"http://127.0.0.1:44993/files/fde_codec-2.5.1-py3-none-any.whl\" in the cache\n  No cache entry available\n  No cache entry available\n  Resetting dropped connection: 127.0.0.1\n  http://127.0.0.1:44993 \"GET /files/fde_codec-2.5.1-py3-none-any.whl HTTP/1.1\" 200 1075\n  Downloading fde_codec-2.5.1-py3-none-any.whl (1.1 kB)\n  Updating cache with response from \"http://127.0.0.1:44993/files/fde_codec-2.5.1-py3-none-any.whl\"\n  etag object cached for 1209600 seconds\n  Caching due to etag\nCreated temporary directory: /tmp/pip-unpack-nhqc4rzy\nSaved ./first-download/fde_codec-2.5.1-py3-none-any.whl\nSuccessfully downloaded fde-codec\nRemoved build tracker: '/tmp/pip-build-tracker-dymtn69g'\n",
+      "stderr": "",
+      "exit_code": 0,
+      "requests_this_pass": [
+        {
+          "method": "GET",
+          "path": "/simple/fde-codec/",
+          "accept": "application/vnd.pypi.simple.v1+json, application/vnd.pypi.simple.v1+html; q=0.1, text/html; q=0.01",
+          "if_none_match": null
+        },
+        {
+          "method": "GET",
+          "path": "/files/fde_codec-2.5.1-py3-none-any.whl",
+          "accept": "*/*",
+          "if_none_match": null
+        }
+      ],
+      "cache_files_after": [
+        "http-v2/3/0/3/4/7/303477204335a2903bc7b10579196ac2d1afbeb7ee39403c976622c7.body",
+        "http-v2/3/0/3/4/7/303477204335a2903bc7b10579196ac2d1afbeb7ee39403c976622c7",
+        "http-v2/c/7/a/e/a/c7aeaa745fd4a0a381c99327d1a49ed4d3d5fc5e2539b2587b0eb135.body",
+        "http-v2/c/7/a/e/a/c7aeaa745fd4a0a381c99327d1a49ed4d3d5fc5e2539b2587b0eb135"
+      ],
+      "downloaded": [
+        "fde_codec-2.5.1-py3-none-any.whl"
+      ]
+    },
+    {
+      "id": "second-download",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "download",
+        "--no-deps",
+        "--only-binary",
+        ":all:",
+        "--index-url",
+        "http://127.0.0.1:44993/simple/",
+        "--trusted-host",
+        "127.0.0.1",
+        "--cache-dir",
+        "/tmp/fde-index-cache-_v8l69m8/cache",
+        "--dest",
+        "/tmp/fde-index-cache-_v8l69m8/second-download",
+        "fde-codec==2.5.1",
+        "--verbose",
+        "--verbose"
+      ],
+      "cwd": "/tmp/fde-index-cache-_v8l69m8",
+      "stdout": "Created temporary directory: /tmp/pip-build-tracker-6kb4tqne\nInitialized build tracking at /tmp/pip-build-tracker-6kb4tqne\nCreated build tracker: /tmp/pip-build-tracker-6kb4tqne\nEntered build tracker: /tmp/pip-build-tracker-6kb4tqne\nCreated temporary directory: /tmp/pip-download-50qzz4gi\nLooking in indexes: http://127.0.0.1:44993/simple/\n1 location(s) to search for versions of fde-codec:\n* http://127.0.0.1:44993/simple/fde-codec/\nFetching project page and analyzing links: http://127.0.0.1:44993/simple/fde-codec/\nGetting page http://127.0.0.1:44993/simple/fde-codec/\nFound index url http://127.0.0.1:44993/simple/\nLooking up \"http://127.0.0.1:44993/simple/fde-codec/\" in the cache\nCurrent age based on date: 1\nFreshness lifetime from max-age: 600\nThe response is \"fresh\", returning cached response\n600 > 1\nFetched page http://127.0.0.1:44993/simple/fde-codec/ as text/html; charset=utf-8\n  Found link http://127.0.0.1:44993/files/fde_codec-1.9.0-py3-none-any.whl#sha256=27ad2fe1b96a7cd604cd4af49b3fa35412ebfe48454399a775e50f1df040f0d9 (from http://127.0.0.1:44993/simple/fde-codec/), version: 1.9.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.3.0-py3-none-any.whl#sha256=a866008796526f57325cd151cad5e85331544e02a70fef22318878e0c5cde805 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.3.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.4.0rc1-py3-none-any.whl#sha256=223ab3477d0140a4f96cab1460d6086b11fb61234b881976b0b25794bfc05a5e (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.4.0rc1\n  Found link http://127.0.0.1:44993/files/fde_codec-2.5.0-py3-none-any.whl#sha256=0ba0c80519ef2b815edd2952bad89a6e7f9faf16ed4586ee1e2fda8976f26228 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.5.0\n  Found link http://127.0.0.1:44993/files/fde_codec-2.5.1-py3-none-any.whl#sha256=66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1 (from http://127.0.0.1:44993/simple/fde-codec/), version: 2.5.1\n  Found link http://127.0.0.1:44993/files/fde_codec-3.2.0-py3-none-any.whl#sha256=3a0df5599a7cfc50220a4ad9e3a90ab3471376d8a96a2e5aa554c2a9eac18a79 (from http://127.0.0.1:44993/simple/fde-codec/), version: 3.2.0\nSkipping link: not a file: http://127.0.0.1:44993/simple/fde-codec/\nGiven no hashes to check 1 links for project 'fde-codec': discarding no candidates\nCollecting fde-codec==2.5.1\n  Created temporary directory: /tmp/pip-unpack-rg7pqxja\n  Found index url http://127.0.0.1:44993/simple/\n  Looking up \"http://127.0.0.1:44993/files/fde_codec-2.5.1-py3-none-any.whl\" in the cache\n  Current age based on date: 1\n  Freshness lifetime from max-age: 600\n  The response is \"fresh\", returning cached response\n  600 > 1\n  Using cached fde_codec-2.5.1-py3-none-any.whl (1.1 kB)\nCreated temporary directory: /tmp/pip-unpack-7jdrn65u\nSaved ./second-download/fde_codec-2.5.1-py3-none-any.whl\nSuccessfully downloaded fde-codec\nRemoved build tracker: '/tmp/pip-build-tracker-6kb4tqne'\n",
+      "stderr": "",
+      "exit_code": 0,
+      "requests_this_pass": [],
+      "cache_files_after": [
+        "http-v2/3/0/3/4/7/303477204335a2903bc7b10579196ac2d1afbeb7ee39403c976622c7.body",
+        "http-v2/3/0/3/4/7/303477204335a2903bc7b10579196ac2d1afbeb7ee39403c976622c7",
+        "http-v2/c/7/a/e/a/c7aeaa745fd4a0a381c99327d1a49ed4d3d5fc5e2539b2587b0eb135.body",
+        "http-v2/c/7/a/e/a/c7aeaa745fd4a0a381c99327d1a49ed4d3d5fc5e2539b2587b0eb135"
+      ],
+      "downloaded": [
+        "fde_codec-2.5.1-py3-none-any.whl"
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/simple/fde-codec/",
+      "accept": "application/vnd.pypi.simple.v1+json, application/vnd.pypi.simple.v1+html; q=0.1, text/html; q=0.01",
+      "if_none_match": null
+    },
+    {
+      "method": "GET",
+      "path": "/files/fde_codec-2.5.1-py3-none-any.whl",
+      "accept": "*/*",
+      "if_none_match": null
+    }
+  ],
+  "observations": [
+    "Both commands use separate empty destinations and the same explicit pip cache.",
+    "Read actual request paths/cache-file sets and pip Using cached messages; no timing/speed claim is made.",
+    "trusted-host applies only to this disposable 127.0.0.1 HTTP index for the command, never global configuration."
+  ],
+  "limitations": [
+    "Not a public PyPI availability or TLS test. The server implements only the required Simple HTML subset.",
+    "Index revalidation and wheel-byte caching are distinct; a second request for an index page does not prove a wheel was re-downloaded.",
+    "Ephemeral URLs and cache paths are historical after cleanup."
+  ]
+}

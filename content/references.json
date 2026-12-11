@@ -1,0 +1,146 @@
+[
+  {
+    "title": "CPython 3.12.3 implementation",
+    "url": "https://github.com/python/cpython/tree/v3.12.3",
+    "scope": "Exact tag; full selected source files and file hashes included.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "CPython import reference",
+    "url": "https://docs.python.org/3.12/reference/import.html",
+    "scope": "3.12 branch documentation can reflect later patch updates; implementation excerpts pinned separately.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "CPython venv",
+    "url": "https://docs.python.org/3.12/library/venv.html",
+    "scope": "3.12 branch; verify patch-level source for fine details.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Path initialization changes",
+    "url": "https://docs.python.org/3/library/sys_path_init.html",
+    "scope": "Current documentation: explicitly identifies 3.14 prefix behavior change.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "PyObject C API",
+    "url": "https://docs.python.org/3.12/c-api/structures.html",
+    "scope": "Language C API structures; source shows implementation details.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Memory management",
+    "url": "https://docs.python.org/3.12/c-api/memory.html",
+    "scope": "Allocator domains; versioned documentation.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "PEP 517 hooks",
+    "url": "https://peps.python.org/pep-0517/",
+    "scope": "Standardized frontend/backend interface.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "PEP 518",
+    "url": "https://peps.python.org/pep-0518/",
+    "scope": "Build-system requirements.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "PEP 660",
+    "url": "https://peps.python.org/pep-0660/",
+    "scope": "Editable hooks and wheel communication artifact.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Pyproject specification",
+    "url": "https://packaging.python.org/en/latest/specifications/pyproject-toml/",
+    "scope": "Living specification; checked 2026-12-10, not a pinned tool version.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Wheel specification",
+    "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+    "scope": "Archive and metadata rules.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Version specifiers",
+    "url": "https://packaging.python.org/en/latest/specifications/version-specifiers/",
+    "scope": "Real semantics are broader than browser integer resolver.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Dependency groups",
+    "url": "https://packaging.python.org/en/latest/specifications/dependency-groups/",
+    "scope": "Local workflow groups, separate from published extras.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Pylock specification",
+    "url": "https://packaging.python.org/en/latest/specifications/pylock-toml/",
+    "scope": "Living standard originating in PEP 751; tool support varies.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Setuptools discovery",
+    "url": "https://setuptools.pypa.io/en/latest/userguide/package_discovery.html",
+    "scope": "Living guide; measured finder version recorded in app.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Setuptools editable behavior",
+    "url": "https://setuptools.pypa.io/en/latest/userguide/development_mode.html",
+    "scope": "No single editable strategy guaranteed.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Pip build-system interface",
+    "url": "https://pip.pypa.io/en/stable/reference/build-system/",
+    "scope": "Living docs; installed pip source separately pinned.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Pip repeatable installs",
+    "url": "https://pip.pypa.io/en/stable/topics/repeatable-installs/",
+    "scope": "Hash checking, pins and wheelhouses.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "uv resolution",
+    "url": "https://docs.astral.sh/uv/concepts/resolution/",
+    "scope": "Official living documentation; uv not measured in this build.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "uv lock and sync",
+    "url": "https://docs.astral.sh/uv/concepts/projects/sync/",
+    "scope": "Official workflow documentation; support must be checked by installed version.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Linux execve",
+    "url": "https://man7.org/linux/man-pages/man2/execve.2.html",
+    "scope": "Linux man-pages primary documentation.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Linux mmap",
+    "url": "https://man7.org/linux/man-pages/man2/mmap.2.html",
+    "scope": "Mappings are not equivalent to committed physical pages.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "Linux process maps",
+    "url": "https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html",
+    "scope": "Meaning of proc mapping fields.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  },
+  {
+    "title": "System V ABI ELF",
+    "url": "https://www.sco.com/developers/gabi/latest/contents.html",
+    "scope": "Sections versus segments and program loading.",
+    "checked": "2026-12-10 for source set; not every link independently opened"
+  }
+]

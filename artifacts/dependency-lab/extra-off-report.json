@@ -1,0 +1,70 @@
+{
+  "version": "1",
+  "pip_version": "26.2.2",
+  "install": [
+    {
+      "download_info": {
+        "url": "file:///workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_feature-1.0.0-py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "d92a776be739506c66a2835968b3f76f68af524f0898756f53a65c4fff28d0b0"
+          },
+          "hash": "sha256=d92a776be739506c66a2835968b3f76f68af524f0898756f53a65c4fff28d0b0"
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.3",
+        "name": "fde-feature",
+        "version": "1.0.0",
+        "summary": "Original synthetic fixture for dependency investigation",
+        "description": "Original generated teaching fixture.\n",
+        "requires_dist": [
+          "fde-codec>=2,<3",
+          "fde-accelerator>=1; extra == \"fast\""
+        ],
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "fast"
+        ]
+      }
+    },
+    {
+      "download_info": {
+        "url": "file:///workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/dependency-lab/wheelhouse/fde_codec-2.5.1-py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1"
+          },
+          "hash": "sha256=66535f80f40feada7c515e20ba25332e66cc6da6b5b9627186f8ae38a473f2c1"
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": false,
+      "metadata": {
+        "metadata_version": "2.3",
+        "name": "fde-codec",
+        "version": "2.5.1",
+        "summary": "Original synthetic fixture for dependency investigation",
+        "description": "Original generated teaching fixture.\n",
+        "requires_python": ">=3.10"
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.16",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.64",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "python_full_version": "3.12.16",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "static-dynamic-conflict",
+  "title": "Conflicting metadata ownership",
+  "evidence": "Measured execution",
+  "commands": [
+    {
+      "phase": "provision target build tools",
+      "command": [
+        "/tmp/fde-workbench-2g6nu2xa/target/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts",
+        "setuptools",
+        "packaging"
+      ],
+      "cwd": "/tmp/fde-workbench-2g6nu2xa",
+      "environment_overrides": {},
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts, /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nInstalling collected packages: setuptools, packaging\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1\n",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7774
+    },
+    {
+      "phase": "target interpreter and tool identity",
+      "command": [
+        "/tmp/fde-workbench-2g6nu2xa/target/bin/python",
+        "-c",
+        "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\"]}}))"
+      ],
+      "cwd": "/tmp/fde-workbench-2g6nu2xa",
+      "environment_overrides": {},
+      "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-workbench-2g6nu2xa/target/bin/python\", \"prefix\": \"/tmp/fde-workbench-2g6nu2xa/target\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0553
+    },
+    {
+      "phase": "build wheel",
+      "command": [
+        "/tmp/fde-workbench-2g6nu2xa/target/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "--no-build-isolation",
+        "/tmp/fde-workbench-2g6nu2xa/project",
+        "--wheel-dir",
+        "/tmp/fde-workbench-2g6nu2xa/wheels"
+      ],
+      "cwd": "/tmp/fde-workbench-2g6nu2xa",
+      "environment_overrides": {},
+      "stdout": "Looking in links: /workspace/scratch/5a3e55b3ac94/python-engineering-lab/artifacts\nProcessing ./project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'error'\n",
+      "stderr": "  error: subprocess-exited-with-error\n  \n  \u00d7 Preparing metadata (pyproject.toml) did not run successfully.\n  \u2502 exit code: 1\n  \u2570\u2500> [51 lines of output]\n      configuration error: You cannot provide a value for `project.version` and list it under `project.dynamic` at the same time\n      DESCRIPTION:\n          According to PEP 621:  Build back-ends MUST raise an error if the metadata\n          specifies a field statically as well as being listed in dynamic.\n      \n      GIVEN VALUE:\n          {\n              \"version\": \"0.1.0\",\n              \"...\": \" # ...\",\n              \"dynamic\": [\n                  \"version\"\n              ]\n          }\n      \n      OFFENDING RULE: 'PEP 621'\n      \n      DEFINITION:\n          {\n              \"see\": \"https://packaging.python.org/en/latest/specifications/pyproject-toml/#dynamic\"\n          }\n      Traceback (most recent call last):\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 389, in <module>\n          main()\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 373, in main\n          json_out[\"return_val\"] = hook(**hook_input[\"kwargs\"])\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py\", line 175, in prepare_metadata_for_build_wheel\n          return hook(metadata_directory, config_settings)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/build_meta.py\", line 380, in prepare_metadata_for_build_wheel\n          self.run_setup()\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/build_meta.py\", line 317, in run_setup\n          exec(code, locals())  # noqa: S102 # exec is intentional here\n          ^^^^^^^^^^^^^^^^^^^^\n        File \"<string>\", line 1, in <module>\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/__init__.py\", line 117, in setup\n          return distutils.core.setup(**attrs)  # type: ignore[return-value]\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/_distutils/core.py\", line 142, in setup\n          dist.parse_config_files()\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/dist.py\", line 762, in parse_config_files\n          pyprojecttoml.apply_configuration(self, filename, ignore_option_errors)\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 72, in apply_configuration\n          config = read_configuration(filepath, True, ignore_option_errors, dist)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 149, in read_configuration\n          validate(subset, filepath)\n        File \"/tmp/fde-workbench-2g6nu2xa/target/lib/python3.12/site-packages/setuptools/config/pyprojecttoml.py\", line 61, in validate\n          raise ValueError(f\"{error}\\n{summary}\") from None\n      ValueError: invalid pyproject.toml config: `project.version`.\n      configuration error: You cannot provide a value for `project.version` and list it under `project.dynamic` at the same time\n      [end of output]\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nerror: metadata-generation-failed\n\n\u00d7 Encountered error while generating package metadata.\n\u2570\u2500> from file:///tmp/fde-workbench-2g6nu2xa/project\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n",
+      "exit_code": 1,
+      "elapsed_seconds": 0.3748
+    }
+  ],
+  "artifacts": [],
+  "hooks": [],
+  "observations": [],
+  "limitations": [
+    "Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed."
+  ],
+  "configuration": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"trace-probe-lab\"\nversion = \"0.1.0\"\ndynamic = [\"version\"]\ndescription = \"Original packaging investigation specimen; unrelated to Note Store\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\ndependencies = [\"packaging>=24\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"mypy>=1.10\"]\n\n[project.scripts]\ntrace-probe = \"trace_probe.cli:main\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\nnamespaces = false\n\n[tool.setuptools.package-data]\ntrace_probe = [\"*.txt\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true\n\n",
+  "target_identity": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "executable": "/tmp/fde-workbench-2g6nu2xa/target/bin/python",
+    "prefix": "/tmp/fde-workbench-2g6nu2xa/target",
+    "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+    "versions": {
+      "pip": "26.2.2",
+      "setuptools": "84.2.1",
+      "packaging": "26.4"
+    }
+  },
+  "host_versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "packaging": "26.4"
+  },
+  "versions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "packaging": "26.4"
+  },
+  "filesystem": {
+    "added": [],
+    "removed": [],
+    "limitation": "Relative paths from one disposable target; target removed after evidence capture."
+  },
+  "status": "captured",
+  "phase_exit_codes": {
+    "provision target build tools": 0,
+    "target interpreter and tool identity": 0,
+    "build wheel": 1
+  },
+  "interpretation": "Read the actual phase exits and output. Deliberate failures are evidence, not automatically defects in this experiment."
+}

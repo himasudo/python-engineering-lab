@@ -1,0 +1,1 @@
+Inspect the installed artifact before trusting the source tree.

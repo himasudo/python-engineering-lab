@@ -1,0 +1,211 @@
+{
+  "cases": 25,
+  "checks": [
+    {
+      "check": "metadata-static builds and imports",
+      "passed": true
+    },
+    {
+      "check": "dynamic-version builds and imports",
+      "passed": true
+    },
+    {
+      "check": "backend-path builds and imports",
+      "passed": true
+    },
+    {
+      "check": "remapped-package-dir builds and imports",
+      "passed": true
+    },
+    {
+      "check": "namespace-package builds and imports",
+      "passed": true
+    },
+    {
+      "check": "package-data builds and imports",
+      "passed": true
+    },
+    {
+      "check": "hook-editable builds and imports",
+      "passed": true
+    },
+    {
+      "check": "native-extension builds and imports",
+      "passed": true
+    },
+    {
+      "check": "dev-extra builds and imports",
+      "passed": true
+    },
+    {
+      "check": "build-hook-transcript builds and imports",
+      "passed": true
+    },
+    {
+      "check": "backend-missing deliberate failure observed",
+      "passed": true
+    },
+    {
+      "check": "requirement-impossible deliberate failure observed",
+      "passed": true
+    },
+    {
+      "check": "static-dynamic-conflict deliberate failure observed",
+      "passed": true
+    },
+    {
+      "check": "python-incompatible deliberate failure observed",
+      "passed": true
+    },
+    {
+      "check": "excluded resource fails only after build/install",
+      "passed": true
+    },
+    {
+      "check": "excluded subpackage not importable",
+      "passed": true
+    },
+    {
+      "check": "strict editable existing source updates but new module remains hidden",
+      "passed": true
+    },
+    {
+      "check": "uninstall respects untracked file",
+      "passed": true
+    },
+    {
+      "check": "hook transcript captured real backend inputs",
+      "passed": true
+    },
+    {
+      "check": "metadata-static exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "dynamic-version exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "backend-path exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "remapped-package-dir exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "include-exclude exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "namespace-package exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "package-data exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "exclude-data exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "readme-missing exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "wrong-root exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "backend-missing exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "requirement-impossible exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "python-incompatible exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "static-dynamic-conflict exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "strict-editable exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "hook-editable exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "native-extension exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "uninstall exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "dev-extra exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "build-hook-transcript exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "local-install exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "local-dev-install exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "flat-src exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "entry-points exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "dynamic-build-dependency exact target identity captured",
+      "passed": true
+    },
+    {
+      "check": "local-install exact local source install succeeds",
+      "passed": true
+    },
+    {
+      "check": "local-dev-install exact local source install succeeds",
+      "passed": true
+    },
+    {
+      "check": "flat/src location distinction",
+      "passed": true
+    },
+    {
+      "check": "console/GUI/plugin groups generated",
+      "passed": true
+    },
+    {
+      "check": "installed wrapper bytes retained",
+      "passed": true
+    },
+    {
+      "check": "hook adds backend-only requirement",
+      "passed": true
+    },
+    {
+      "check": "missing readme actual backend warning is nonfatal",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "evidence": "Measured execution with explicit expected-failure invariants"
+}

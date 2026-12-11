@@ -1,0 +1,379 @@
+{
+  "interpreter": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+  "records": [
+    {
+      "id": "identity",
+      "question": "Which interpreter actually produced these observations?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-c",
+        "import json,sys,platform; print(json.dumps({\"version\":sys.version,\"implementation\":platform.python_implementation(),\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"implementation\": \"CPython\", \"executable\": \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "module-object",
+      "question": "What is cached: a filename, a module object or a namespace?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/module-object/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/module-object",
+      "stdout": "{\"same_object\": true, \"shared_namespace\": true, \"value\": 1, \"events\": [\"mutated\"], \"cache_is_object\": true, \"spec_origin\": \"/tmp/fde-imports-deep-ntlkwrzi/module-object/leaf.py\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "meta-loader",
+      "question": "When is a module cached relative to create_module and exec_module?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/meta-loader/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/meta-loader",
+      "stdout": "{\"events\": [[\"find_spec\", \"lab_virtual\", null, true], [\"create_module\", \"lab_virtual\", false], [\"exec_module\", \"lab_virtual\", true, true], [\"find_spec\", \"lab_virtual\", null, true], [\"create_module\", \"lab_virtual\", false], [\"exec_module\", \"lab_virtual\", true, true]], \"second_import_did_not_query_finder\": true, \"new_object_after_cache_delete\": true, \"old_reference_remains_live\": 3, \"spec_origin\": \"controlled-memory\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "path-hook",
+      "question": "How do path hooks, path-entry cache and module cache differ?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/path-hook/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/path-hook",
+      "stdout": "{\"events\": [[\"hook_constructs_finder\", \"lab-memory://registry\"], [\"find_spec\", \"path_virtual\"], [\"execute\", \"path_virtual\"], [\"find_spec\", \"path_virtual\"], [\"execute\", \"path_virtual\"], [\"cached_none_declines_path\"], [\"hook_constructs_finder\", \"lab-memory://registry\"], [\"find_spec\", \"csv\"], [\"find_spec\", \"_csv\"], [\"find_spec\", \"email\"], [\"find_spec\", \"zipfile\"], [\"find_spec\", \"binascii\"], [\"find_spec\", \"struct\"], [\"find_spec\", \"_struct\"], [\"find_spec\", \"bz2\"], [\"find_spec\", \"_bz2\"], [\"find_spec\", \"lzma\"], [\"find_spec\", \"_lzma\"], [\"find_spec\", \"textwrap\"], [\"find_spec\", \"quopri\"], [\"find_spec\", \"socket\"], [\"find_spec\", \"_socket\"], [\"find_spec\", \"selectors\"], [\"find_spec\", \"select\"], [\"find_spec\", \"array\"], [\"find_spec\", \"datetime\"], [\"find_spec\", \"_datetime\"], [\"find_spec\", \"calendar\"], [\"find_spec\", \"locale\"], [\"find_spec\", \"base64\"], [\"find_spec\", \"string\"], [\"find_spec\", \"path_virtual\"], [\"execute\", \"path_virtual\"]], \"path_finder_reused_between_module_executions\": true, \"none_path_entry_recovered_after_invalidation\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "partial-cleanup",
+      "question": "Does import failure roll back dependency imports and side effects?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/partial-cleanup/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/partial-cleanup",
+      "stdout": "{\"error_type\": \"ImportError\", \"error\": \"cannot import name 'ready' from partially initialized module 'alpha' (most likely due to a circular import) (/tmp/fde-imports-deep-ntlkwrzi/partial-cleanup/alpha.py)\", \"alpha_cached\": false, \"beta_cached\": false, \"helper_cached\": true, \"helper_events\": [\"alpha-started\"]}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "namespace-precedence",
+      "question": "Does a later regular package override an earlier namespace portion?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence",
+      "stdout": "{\"before\": {\"kind\": \"NamespaceLoader\", \"path\": [\"/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/a/acme\", \"/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/b/acme\"], \"child_origin\": \"/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/b/acme/two.py\"}, \"cache_held_original_after_filesystem_change\": true, \"after\": {\"file\": \"/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/b/acme/__init__.py\", \"path\": [\"/tmp/fde-imports-deep-ntlkwrzi/namespace-precedence/b/acme\"]}, \"earlier_namespace_child_no_longer_visible\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "direct-script",
+      "question": "What package context does direct file execution supply?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/launch-context/entrypkg/tool.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/launch-context",
+      "stdout": "{\"name\": \"__main__\", \"package\": null, \"spec_name\": null, \"file\": \"/tmp/fde-imports-deep-ntlkwrzi/launch-context/entrypkg/tool.py\", \"path0\": \"/tmp/fde-imports-deep-ntlkwrzi/launch-context/entrypkg\", \"relative_import_error\": \"attempted relative import with no known parent package\"}\n",
+      "stderr": "/tmp/fde-imports-deep-ntlkwrzi/launch-context/entrypkg/tool.py:5: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__\n  from .sibling import VALUE\n",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "module-entry",
+      "question": "What package context does -m retain?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-m",
+        "entrypkg.tool"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/launch-context",
+      "stdout": "{\"name\": \"__main__\", \"package\": \"entrypkg\", \"spec_name\": \"entrypkg.tool\", \"file\": \"/tmp/fde-imports-deep-ntlkwrzi/launch-context/entrypkg/tool.py\", \"path0\": \"/tmp/fde-imports-deep-ntlkwrzi/launch-context\", \"relative_import\": 29}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "bytecode-modes",
+      "question": "Can same-size source changes bypass timestamp validation, and what do hash policies change?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/bytecode-modes/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/bytecode-modes",
+      "stdout": "[{\"mode\": \"timestamp\", \"policy\": \"default\", \"observed\": 1, \"flags\": 0, \"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"--check-hash-based-pycs\", \"default\", \"-c\", \"import cacheprobe; print(cacheprobe.VALUE)\"], \"exit_code\": 0, \"stderr\": \"\"}, {\"mode\": \"checked-hash\", \"policy\": \"default\", \"observed\": 2, \"flags\": 3, \"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"--check-hash-based-pycs\", \"default\", \"-c\", \"import cacheprobe; print(cacheprobe.VALUE)\"], \"exit_code\": 0, \"stderr\": \"\"}, {\"mode\": \"unchecked-hash\", \"policy\": \"default\", \"observed\": 1, \"flags\": 1, \"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"--check-hash-based-pycs\", \"default\", \"-c\", \"import cacheprobe; print(cacheprobe.VALUE)\"], \"exit_code\": 0, \"stderr\": \"\"}, {\"mode\": \"unchecked-forced\", \"policy\": \"always\", \"observed\": 2, \"flags\": 1, \"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"--check-hash-based-pycs\", \"always\", \"-c\", \"import cacheprobe; print(cacheprobe.VALUE)\"], \"exit_code\": 0, \"stderr\": \"\"}, {\"mode\": \"checked-never\", \"policy\": \"never\", \"observed\": 1, \"flags\": 3, \"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"--check-hash-based-pycs\", \"never\", \"-c\", \"import cacheprobe; print(cacheprobe.VALUE)\"], \"exit_code\": 0, \"stderr\": \"\"}]\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "invalidate-not-reload",
+      "question": "Does invalidating finder caches replace an already-imported module?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/invalidate-not-reload/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/invalidate-not-reload",
+      "stdout": "{\"same_object_after_invalidate\": true, \"reload_reexecutes_same_namespace\": 2222, \"cache_is_object\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "from-import-binding",
+      "question": "What differs between a copied binding and a module attribute lookup?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/from-import-binding/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/from-import-binding",
+      "stdout": "{\"from_bound_name\": 1, \"module_attribute\": 2, \"module_namespace\": 2}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "blocked-module-cache",
+      "question": "What does None in sys.modules mean, independently of path-importer None?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/blocked-module-cache/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/blocked-module-cache",
+      "stdout": "{\"blocked_error\": \"import of blocked_leaf halted; None in sys.modules\", \"after_removing_block\": 7}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "sourceless-cache-layout",
+      "question": "Does an orphan tagged cache behave like an adjacent bytecode module?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/sourceless-cache-layout/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/sourceless-cache-layout",
+      "stdout": "{\"orphan_tagged_cache\": {\"exit_code\": 1, \"stderr\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 1, in <module>\\nModuleNotFoundError: No module named 'orphan'\\n\"}, \"adjacent_bytecode_module\": {\"exit_code\": 0, \"stdout\": \"53\\nSourcelessFileLoader\\n\"}}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "dont-write-is-not-dont-read",
+      "question": "Does -B prevent reading an existing otherwise acceptable cache?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/dont-write-is-not-dont-read/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/dont-write-is-not-dont-read",
+      "stdout": "{\"command\": [\"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\", \"-B\", \"-c\", \"import readcache,sys; print(readcache.VALUE,sys.dont_write_bytecode)\"], \"stdout\": \"1 True\\n\", \"stderr\": \"\", \"cache_bytes_unchanged\": true}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pth-line-error",
+      "question": "Does a .pth line error undo preceding additions or terminate the whole interpreter?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "/tmp/fde-imports-deep-ntlkwrzi/pth-line-error/probe.py"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi/pth-line-error",
+      "stdout": "{\"earlier_path_retained\": true, \"later_path_skipped\": true, \"earlier_side_effect_retained\": \"set-before-error\", \"interpreter_continued\": true}\n",
+      "stderr": "Error processing line 3 of /tmp/fde-imports-deep-ntlkwrzi/pth-line-error/private-site/broken.pth:\n\n  Traceback (most recent call last):\n    File \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib/site.py\", line 195, in addpackage\n      exec(line)\n    File \"<string>\", line 1, in <module>\n  ModuleNotFoundError: No module named 'missing_fde_controlled_module'\n\nRemainder of file ignored\n",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-create",
+      "question": "Which artifacts does this selected interpreter create without pip?",
+      "command": [
+        "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+        "-m",
+        "venv",
+        "--without-pip",
+        "/tmp/fde-imports-deep-ntlkwrzi/env-before"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-identity",
+      "question": "Which prefixes and executable does a directly invoked venv interpreter report?",
+      "command": [
+        "/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python",
+        "-c",
+        "import json,sys,sysconfig; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"purelib\":sysconfig.get_path(\"purelib\"),\"path\":sys.path,\"pth_marker\":getattr(sys,\"_fde_pth_marker\",None)}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python\", \"prefix\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before\", \"base_prefix\": \"/usr/local\", \"purelib\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\", \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\"], \"pth_marker\": null}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pth-startup",
+      "question": "Which .pth actions happen before a -c application begins?",
+      "command": [
+        "/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python",
+        "-c",
+        "import json,sys,sysconfig; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"purelib\":sysconfig.get_path(\"purelib\"),\"path\":sys.path,\"pth_marker\":getattr(sys,\"_fde_pth_marker\",None)}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python\", \"prefix\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before\", \"base_prefix\": \"/usr/local\", \"purelib\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\", \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\", \"/tmp/fde-imports-deep-ntlkwrzi/extra-import-root\"], \"pth_marker\": \"startup-executed\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pth-suppressed",
+      "question": "Does -S suppress .pth and affect venv prefixes on the measured version?",
+      "command": [
+        "/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python",
+        "-S",
+        "-c",
+        "import json,sys,sysconfig; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"purelib\":sysconfig.get_path(\"purelib\"),\"path\":sys.path,\"pth_marker\":getattr(sys,\"_fde_pth_marker\",None)}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python\", \"prefix\": \"/usr/local\", \"base_prefix\": \"/usr/local\", \"purelib\": \"/usr/local/lib/python3.12/site-packages\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\"], \"pth_marker\": null}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "pth-isolated",
+      "question": "Does isolated mode still process the selected venv site?",
+      "command": [
+        "/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python",
+        "-I",
+        "-c",
+        "import json,sys,sysconfig; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"purelib\":sysconfig.get_path(\"purelib\"),\"path\":sys.path,\"pth_marker\":getattr(sys,\"_fde_pth_marker\",None)}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/bin/python\", \"prefix\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before\", \"base_prefix\": \"/usr/local\", \"purelib\": \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\", \"path\": [\"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\", \"/tmp/fde-imports-deep-ntlkwrzi/env-before/lib/python3.12/site-packages\", \"/tmp/fde-imports-deep-ntlkwrzi/extra-import-root\"], \"pth_marker\": \"startup-executed\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "venv-artifacts",
+      "question": "What configuration and literal path artifacts were generated?",
+      "evidence": "Measured filesystem inspection",
+      "configuration": "home = /workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python\ncommand = /workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python -m venv --without-pip /tmp/fde-imports-deep-ntlkwrzi/env-before\n",
+      "python_is_symlink": true,
+      "python_resolved": "/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/python",
+      "activation_literal_lines": [
+        "    export VIRTUAL_ENV=$(cygpath \"/tmp/fde-imports-deep-ntlkwrzi/env-before\")",
+        "    export VIRTUAL_ENV=\"/tmp/fde-imports-deep-ntlkwrzi/env-before\""
+      ],
+      "entries": [
+        "bin/Activate.ps1",
+        "bin/activate",
+        "bin/activate.csh",
+        "bin/activate.fish",
+        "bin/python",
+        "bin/python3",
+        "bin/python3.12",
+        "lib/python3.12/site-packages/fde_probe.pth",
+        "pyvenv.cfg"
+      ],
+      "passed": true
+    },
+    {
+      "id": "relocated-direct",
+      "question": "Can the relocated interpreter still work despite stale activation text?",
+      "command": [
+        "/tmp/fde-imports-deep-ntlkwrzi/env-after/bin/python",
+        "-c",
+        "import json,sys,sysconfig; print(json.dumps({\"version\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"purelib\":sysconfig.get_path(\"purelib\"),\"path\":sys.path,\"pth_marker\":getattr(sys,\"_fde_pth_marker\",None)}))"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "{\"version\": \"3.12.3 (main, Dec 11 2026, 07:42:28) [GCC 14.2.0]\", \"executable\": \"/tmp/fde-imports-deep-ntlkwrzi/env-after/bin/python\", \"prefix\": \"/tmp/fde-imports-deep-ntlkwrzi/env-after\", \"base_prefix\": \"/usr/local\", \"purelib\": \"/tmp/fde-imports-deep-ntlkwrzi/env-after/lib/python3.12/site-packages\", \"path\": [\"\", \"/usr/local/lib/python312.zip\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/Lib\", \"/workspace/scratch/5a3e55b3ac94/python-engineering-lab/.research/Python-3.12.3/build/lib.linux-x86_64-3.12-pydebug\", \"/tmp/fde-imports-deep-ntlkwrzi/env-after/lib/python3.12/site-packages\", \"/tmp/fde-imports-deep-ntlkwrzi/extra-import-root\"], \"pth_marker\": \"startup-executed\"}\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "relocated-activation",
+      "question": "Which interpreter does stale activation select through PATH?",
+      "command": [
+        "bash",
+        "-c",
+        "set +u\n. \"$1/bin/activate\"\nprintf \"VIRTUAL_ENV=%s\\n\" \"$VIRTUAL_ENV\"\ncommand -v python\npython -c \"import sys; print(sys.executable,sys.prefix)\"\n",
+        "fde-relocation",
+        "/tmp/fde-imports-deep-ntlkwrzi/env-after"
+      ],
+      "cwd": "/tmp/fde-imports-deep-ntlkwrzi",
+      "stdout": "VIRTUAL_ENV=/tmp/fde-imports-deep-ntlkwrzi/env-before\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\n/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python /opt/codex/runtimes/codex-primary-runtime/dependencies/python\n",
+      "stderr": "",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "evidence": "Measured execution"
+    }
+  ],
+  "limits": [
+    "Temporary paths are retained as historical evidence and no longer exist after cleanup.",
+    "This is measured on the interpreter in the identity record; source walkthrough baseline remains v3.12.3.",
+    "Probe code uses controlled private examples, never learner course code."
+  ]
+}
