@@ -8,14 +8,14 @@ The expression `import ledger` does not bind a pathname to the name ledger. Its 
 
 Consider a file containing `value = 1` and `events = []`. On its first ordinary import in a fresh process, the import machinery finds an implementation, creates a module object, installs import-related attributes and executes the file in its dictionary. `ledger.value`, `vars(ledger)['value']` and `ledger.__dict__['value']` refer to the same namespace entry. Another module can bind the returned module object to its own local name. Mutating ledger.events changes the shared list; rebinding ledger.value changes an entry in ledger's namespace. Neither action edits the source file or distribution metadata.
 
-The process-wide module cache, `sys.modules`, maps fully qualified import names to module objects participating in import. Two ordinary imports of the same fully initialized cached name generally return the same object. That statement includes the cache key: loading the same file under two different names can create two module objects with separate globals. This is one reason executing a package file as `__main__` and also importing it by its package name can produce surprising duplicate state.
+The interpreter-specific module cache, `sys.modules`, maps fully qualified import names to module objects participating in import. Two ordinary imports of the same fully initialized cached name generally return the same object. That statement includes the cache key: loading the same file under two different names can create two module objects with separate globals. This is one reason executing a package file as `__main__` and also importing it by its package name can produce surprising duplicate state.
 
 | Entity | Example | Owner and lifetime | Observation |
 | --- | --- | --- | --- |
 | Source artifact | `src/ledger/__init__.py` | Filesystem, until edited/deleted | Read file bytes or build archive |
 | Module object | result of importing ledger | Referenced runtime object | `id(ledger)`, `type(ledger)` |
 | Namespace | ledger.__dict__ | Associated with that module object | `vars(ledger)` |
-| Cache binding | sys.modules['ledger'] | Mutable process import state | Compare with the imported object |
+| Cache binding | sys.modules['ledger'] | Mutable interpreter import state | Compare with the imported object |
 | Distribution | `ledger-tools` version 0.1 | Installed dist-info metadata | importlib.metadata APIs |
 
 The module-object experiment checks identity and namespace sharing with assertions. It does not assume a one-to-one mapping between distribution and import names. A distribution can install multiple top-level packages, a namespace can have portions supplied by different distributions, and an installed dist-info directory can exist while a wrongly built wheel lacks its intended package. Inspect metadata and importability separately.

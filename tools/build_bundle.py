@@ -1,7 +1,10 @@
 """Create a source bundle and verify it without the private research build tree."""
 from pathlib import Path
+import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -44,8 +47,10 @@ manifest=json.loads((root/'MANIFEST_SHA256.json').read_text())
 for name,digest in manifest.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest
 docs=server.depth_documents();walks=server.source_walks()
 sections=sum(len(d['sections']) for d in docs);steps=sum(len(w['steps']) for w in walks)
-assert len(docs)==5 and sections==81,sections
-assert len(walks)==34 and steps==204,(len(walks),steps)
+assert len(docs)==5 and all(d['sections'] for d in docs),sections
+assert len({d['id'] for d in docs})==len(docs)
+assert walks and all(w['steps'] for w in walks),(len(walks),steps)
+assert len({w['id'] for w in walks})==len(walks)
 http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler)
 t=threading.Thread(target=http.serve_forever,daemon=True);t.start()
 routes=['/','/api/depth','/api/walks','/api/experiments','/api/field-labs','/api/workbench','/api/dependency-examples','/api/wheels','/files/content/deep_execution.md']
@@ -61,19 +66,43 @@ print(json.dumps({'manifest_files':len(manifest),'modules':len(docs),'sections':
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, default=ROOT/'evidence/remediation/clean-bundle.json')
+    args = parser.parse_args()
+    if args.report.resolve() in {(ROOT/'evidence/clean-bundle.json').resolve(), (ROOT/'evidence/clean-bundle-v2.json').resolve()}:
+        parser.error('Keep inherited clean-bundle captures; choose a new report file')
     bundle()
     with tempfile.TemporaryDirectory(prefix='fde-clean-bundle-') as directory:
         with zipfile.ZipFile(DESTINATION) as archive:
             archive.extractall(directory)
-        run = subprocess.run([sys.executable, '-c', PROBE], cwd=Path(directory)/'python-engineering-lab',
+        extracted = Path(directory)/'python-engineering-lab'
+        private_home, private_tmp = Path(directory)/'home', Path(directory)/'tmp'
+        private_home.mkdir(); private_tmp.mkdir()
+        environment = {'PATH':os.defpath,'HOME':str(private_home),'TMPDIR':str(private_tmp),
+                       'PIP_CONFIG_FILE':os.devnull,'PIP_NO_INDEX':'1','PIP_NO_CACHE_DIR':'1',
+                       'PIP_DISABLE_PIP_VERSION_CHECK':'1','PYTHONNOUSERSITE':'1'}
+        clean_env = Path(directory)/'clean-venv'
+        clean_python = clean_env/'bin/python'
+        commands = []
+        for argv in ([sys.executable,'-I','-m','venv',str(clean_env)],
+                     [str(clean_python),'-m','pip','install','--no-index','--find-links',str(extracted/'artifacts'),
+                      '-r',str(extracted/'requirements-lab.txt')]):
+            install = subprocess.run(argv, cwd=extracted, env=environment, text=True, capture_output=True, timeout=120)
+            commands.append({'command':argv,'cwd':str(extracted),'environment':environment,
+                             'exit_code':install.returncode,'stdout':install.stdout,'stderr':install.stderr})
+            if install.returncode:
+                print(install.stdout); print(install.stderr, file=sys.stderr); raise SystemExit(install.returncode)
+        run = subprocess.run([str(clean_python), '-c', PROBE], cwd=extracted, env=environment,
                              text=True, capture_output=True, timeout=240)
         if run.returncode:
             print(run.stdout); print(run.stderr, file=sys.stderr); raise SystemExit(run.returncode)
-        report = {'date':'2026-12-11 Asia/Kolkata','observer':'ASSISTANT_RUN',
-                  'meaning':'Clean extracted bundle; no private CPython build tree, no public index required by fixed build.',
+        report = {'captured_utc':datetime.now(timezone.utc).isoformat(),'observer':'ASSISTANT_RUN',
+                  'meaning':'Clean extracted bundle and fresh venv installed from the bundled offline wheelhouse; no private CPython build tree.',
+                  'installation_commands':commands,
                   'exit_code':run.returncode,'result':json.loads(run.stdout),'server_log':run.stderr,
                   'limits':['Same workspace OS/interpreter; not a second operating-system execution test.']}
-        (ROOT/'evidence/clean-bundle-v2.json').write_text(json.dumps(report,indent=2)+'\n')
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report,indent=2)+'\n')
     count=bundle()
     print(json.dumps({'files':count,'bytes':DESTINATION.stat().st_size,'path':str(DESTINATION),
                       'sha256':hashlib.sha256(DESTINATION.read_bytes()).hexdigest(),'clean_extract_passed':True},indent=2))

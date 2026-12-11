@@ -1,0 +1,392 @@
+{
+  "observer": "ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T14:20:04.116833+00:00",
+  "meaning": "New execution; inherited capture phase outcomes compared individually, not a claim of full semantic equivalence.",
+  "cases": 25,
+  "checks": [
+    {
+      "case": "metadata-static",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "dynamic-version",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "backend-path",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "remapped-package-dir",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "include-exclude",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 1,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "namespace-package",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "package-data",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "exclude-data",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 1,
+        "generated console wrapper": 1
+      }
+    },
+    {
+      "case": "readme-missing",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "wrong-root",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 1
+      }
+    },
+    {
+      "case": "backend-missing",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 2
+      }
+    },
+    {
+      "case": "requirement-impossible",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 1
+      }
+    },
+    {
+      "case": "python-incompatible",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 1
+      }
+    },
+    {
+      "case": "static-dynamic-conflict",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 1
+      }
+    },
+    {
+      "case": "strict-editable",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build/install editable": 0,
+        "existing source edit and new module visibility": 1
+      }
+    },
+    {
+      "case": "hook-editable",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build/install editable": 0,
+        "existing source edit and new module visibility": 0
+      }
+    },
+    {
+      "case": "native-extension",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0,
+        "native wrong initialization symbol (expected failure)": 1
+      },
+      "missing_init_symbol_observed": true
+    },
+    {
+      "case": "uninstall",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0,
+        "uninstall using records": 0,
+        "metadata lookup after uninstall": 1,
+        "remaining directory and implicit namespace after uninstall": 0
+      }
+    },
+    {
+      "case": "dev-extra",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "build-hook-transcript",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0,
+        "direct editable/sdist hooks": 0
+      }
+    },
+    {
+      "case": "local-install",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install local project": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "local-dev-install",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install local project": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "flat-src",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "src checkout before install": 1,
+        "flat checkout before install": 0,
+        "outside both checkouts before install": 1,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "entry-points",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    },
+    {
+      "case": "dynamic-build-dependency",
+      "inherited_outcomes_match": true,
+      "created_environment": true,
+      "status": "captured",
+      "phase_exit_codes": {
+        "create disposable environment": 0,
+        "provision target build tools": 0,
+        "target interpreter and tool identity": 0,
+        "build wheel": 0,
+        "install regular wheel": 0,
+        "installed metadata and ownership records": 0,
+        "import/application probe": 0,
+        "generated console wrapper": 0
+      }
+    }
+  ],
+  "all_passed": true
+}

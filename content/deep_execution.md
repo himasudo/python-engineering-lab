@@ -825,3 +825,44 @@ Everything this module measures is CPython 3.12.3. The language reference marks 
 | One GIL per interpreter in the default build (A22) | Nothing about threads and parallelism | PyPy also has a GIL; CPython 3.13+ offers a separate free-threaded build |
 
 `sys.implementation.name` (`cpython` in every record here) and the `implementation_name` marker (deep_dependencies) are how code and installers tell these apart.
+
+### A26 — Fetching a bytecode instruction is a native control-flow operation
+
+The [dispatch source walk](#walks/bytecode-dispatch) follows the exact CPython v3.12.3 files `Python/ceval_macros.h`, `opcode_targets.h`, `ceval.c` and `generated_cases.c.h`. This is source inspection, not an instruction trace produced by clicking a control. `Python/bytecodes.c` contains definitions used by the generator; the generated C is what the evaluator includes. Distinguishing those files resolves the missing step between an operand-stack picture and a native executable.
+
+Prerequisites: a frame has a code object and locals-plus slots; `stack_pointer` identifies its operand-stack top; `next_instr` points into the executable code-unit stream. An instruction word has an opcode byte and an operand byte in this version. Inline caches occupy additional code units, so treating every word as another independently executable opcode is incorrect. Instrumentation and specialization can also change the handlers reached.
+
+`NEXTOPARG()` reads `*next_instr` into `opcode` and `oparg`; it does **not** advance that pointer. `DISPATCH()` runs that macro, any applicable low-level tracing, and `DISPATCH_GOTO()`. With computed gotos enabled, the latter performs `goto *opcode_targets[opcode]`: a C array selects a native label within the compiled evaluator. It does not look up a Python function named LOAD_FAST. Without compiler support, `DISPATCH_GOTO()` jumps to `dispatch_opcode`, whose switch includes the same generated handlers. These are build-time branches. Neither the existence of the table nor an old performance comment proves a speedup on the learner's CPU.
+
+`TARGET(op)` marks a handler entry and invokes `INSTRUCTION_START(op)`. In the ordinary non-statistics branch that records `frame->prev_instr` and advances `next_instr`. That makes pointer ownership explicit: decoding observes the current word; entering the handler advances past it; a handler with cache words advances over those too.
+
+For an initialized local, read the generated LOAD_FAST case, not only the DSL definition. It obtains `GETLOCAL(oparg)`, increments ownership, grows the stack by one, stores the reference, then dispatches. The local's pointer is not moved out of its slot. The operand stack holds another reference to the same Python object.
+
+| General operation | Input stack, bottom first | Native handler action | Result state |
+| --- | --- | --- | --- |
+| LOAD_FAST x | empty | Read local and acquire reference | x |
+| LOAD_CONST 1 | x | Read code constant and acquire reference | x, 1 |
+| BINARY_OP + | lhs, rhs | Call the selected numeric operation; release inputs | result, or exception cleanup |
+| RETURN_VALUE | result | Transfer result and clear/pop frame | Caller receives result |
+
+In generated BINARY_OP, `next_instr` initially names the cache immediately after its instruction. The handler can specialize and redispatch the same operation, or call `binary_ops[oparg](lhs, rhs)`. On ordinary success it replaces the two input references with one result, increments past the cache and dispatches again. A NULL result goes to `pop_2_error`; blindly running RETURN_VALUE afterward would violate the stack/exception contract. Generated BINARY_OP_ADD_INT first guards exact integer types; a guard miss can fall back through deoptimization machinery. A single incompatible argument need not permanently rewrite the specialized instruction. Do not infer despecialization solely from observing a TypeError.
+
+Use `dis.dis(increment, adaptive=True, show_caches=True)` before warm-up, after repeated integer calls and after a string call. Predict separately whether the source/code identity changes, whether the invocation fails and which handler is displayed afterward. The recorded specialization probe shows the first two disassemblies and the failure. `experiments/remediation.py` records an additional before/after-failure observation on its printed runtime. Fused instructions and counters are measured outputs, not fixed lesson constants. This supplies a reproducible observation without claiming to see native branches through the disassembler.
+
+### A27 — Loading an extension and calling its C function are different transitions
+
+The [extension-loader walk](#walks/native-extension-loader) and [native-callable walk](#walks/native-callable-vectorcall) separate two paths that an import smoke test hides. Their implementation baseline is CPython v3.12.3 on POSIX. Windows uses another dynamic-loader path; a wheel-tag check is not a Windows execution test.
+
+FileFinder chooses an ExtensionFileLoader from supported suffixes. Its spec carries a dotted Python name and a filesystem origin. `create_module` delegates to `_imp.create_dynamic`. In `Python/import.c`, `_imp_create_dynamic_impl` first considers extension-cache reuse; an uncached load reaches `_PyImport_LoadDynamicModuleWithSpec` in `Python/importdl.c`. That function derives an initializer name from the final module-name component, obtains the native function and checks what it returns.
+
+On the POSIX branch, `Python/dynload_shlib.c` builds the initializer symbol, calls `dlopen(pathname, flags)` and then `dlsym(handle, funcname)`. The flags come from interpreter state. `dlopen` can fail while mapping/linking an otherwise tag-compatible extension because a dependent shared library or symbol is unavailable. A successful `dlopen` still does not establish that the required Python initializer exists. For the lab's ASCII `_native` module it is `PyInit__native`, with two underscores between Init and native because the short module name itself begins with one.
+
+For the original single-phase specimen, the initializer returns a module created by `PyModule_Create`. Multi-phase extensions can return a module definition instead, followed by creation and applicable execution slots. `_imp.exec_dynamic` participates in that later execution. Do not pretend that calling an initializer, publishing a module in sys.modules and completing every execution slot are one indivisible step. Import failure can occur between them; native process side effects are not rolled back by removing a Python cache entry.
+
+The native workbench case now supplies a controlled counterexample: keep the installed shared-object bytes fixed and request them through `spec_from_file_location('trace_probe._wrong_name', original_path)`. Constructing that module must look for `PyInit__wrong_name`. The actual recorded ImportError names that missing export. This isolates spec-name/symbol agreement from compilation, dependency resolution and wheel compatibility; it does not require corrupting a binary or loading a foreign artifact. Each run is disposable and its commands/output are recorded separately.
+
+Once loading succeeds, `_native.add_one` is a Python-visible C callable. Its fixed PyMethodDef uses METH_O. `PyCMethod_New` in `Objects/methodobject.c` selects `cfunction_vectorcall_O` for that flag. This adapter rejects keyword arguments and checks that exactly one positional argument was supplied before it enters the specimen's C body. Other flags use different adapters; VARARGS is not interchangeable with METH_O.
+
+A correct-arity call enters `add_one(self, value)`. It creates an owned integer reference, calls `PyNumber_Add(value, one)`, decrements the temporary integer and returns the result. This is Python's numeric protocol, not conversion to a C machine integer followed by one native ADD. With an integer it returns a new result reference; with an unsuitable string operand it returns NULL with a Python exception set. The adapter carries that error back to the evaluator. The native-case probe exercises both inputs. A zero-argument arity error would arise earlier, in the adapter, and should not be attributed to PyNumber_Add.
+
+The method-table argument is borrowed during the call; ownership of the temporary integer belongs to the C body. Neither extension loading nor METH_O releases the GIL automatically. Explicit native code and runtime contracts determine any detachment. The walk establishes these call and ownership decisions from source; it does not establish universal native parallelism or exact instruction costs.

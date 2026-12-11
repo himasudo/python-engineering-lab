@@ -46,6 +46,7 @@ export function resolve(catalog, roots) {
 export const CATALOG={app:{2:{codec:'>=3'},1:{codec:'<3'}},db:{2:{codec:'<3'},1:{codec:'>=1'}},codec:{3:{},2:{},1:{}}};
 export const FILES={'/project/src/trace_probe/__init__.py':'','/project/src/trace_probe/cli.py':'','/site/trace_probe/__init__.py':'','/site/trace_probe/cli.py':'','/project/json.py':'','/stdlib/json/__init__.py':'','/a/acme/one.py':'','/b/acme/two.py':''};
 const join=(a,b)=>(a.replace(/\/$/,'')+'/'+b).replace(/\/+/g,'/');
+const normalizePath=p=>{const parts=[];for(const part of p.split('/')){if(!part||part==='.')continue;if(part==='..')parts.pop();else parts.push(part);}return '/'+parts.join('/');};
 const dirname=p=>p.replace(/\/[^/]*$/,'')||'/';
 /* Measured on Ubuntu python3.12 3.12.3-1ubuntu0.18 by experiments/import_machinery.py
    (evidence/import-machinery.json). tests/test_import_machinery.py checks these copies. */
@@ -95,7 +96,7 @@ export function startupPath({mode='c',script='',cwd='/project',isolated=false,sa
       for(const raw of String(files[pth]).split('\n')){
         if(raw.startsWith('#')||raw.trim()==='')continue;
         if(raw.startsWith('import ')||raw.startsWith('import\t')){log.push({stage:'.pth',message:`${pth}: exec("${raw.slice(0,80)}") at startup (its effect is not modelled)`});continue;}
-        const entry=raw.replace(/\s+$/,'');const target=entry.startsWith('/')?entry:join(dir,entry);
+        const entry=raw.replace(/\s+$/,'');const target=normalizePath(entry.startsWith('/')?entry:join(dir,entry));
         if(known.has(target))log.push({stage:'.pth',message:`${pth}: ${target} already on sys.path`});
         else if(isDir(files,target)||isFile(files,target)||isZip(files,target)){path.push(target);known.add(target);log.push({stage:'.pth',message:`${pth}: append ${target}`});}
         else log.push({stage:'.pth',message:`${pth}: ${target} does not exist, skipped silently`});
@@ -106,17 +107,24 @@ export function startupPath({mode='c',script='',cwd='/project',isolated=false,sa
 }
 const SUFFIX_KIND=[...UBUNTU_PY312.suffixes.extension.map(s=>[s,'extension module','ExtensionFileLoader']),['.py','source module','SourceFileLoader'],['.pyc','sourceless module','SourcelessFileLoader']];
 function pathHooks(entry,files){
-  if(isZip(files,entry))return 'zipimporter';
+  // A package's __path__ can refer to a directory inside an archive. Keep
+  // using zipimporter there; it is not a normal filesystem directory.
+  if(Object.keys(files).some(p=>isZip(files,p)&&(entry===p||entry.startsWith(p+'/'))))return 'zipimporter';
   if(isDir(files,entry))return 'FileFinder';
   return null;
 }
 /* One sys.path entry, in FileFinder.find_spec order (_bootstrap_external.py 3.12.3, line 1593). */
 function findInEntry(entry,part,files,finder,log){
   const base=join(entry,part);let namespace=false;
-  const order=finder==='zipimporter'?SUFFIX_KIND.filter(s=>s[0]==='.py'||s[0]==='.pyc'):SUFFIX_KIND;
-  if(isDir(files,base)){
+  const zip=finder==='zipimporter';
+  // CPython Lib/zipimport.py _zip_searchorder: package first, bytecode
+  // before source. The model assumes supplied pyc entries are valid;
+  // pyc header validation is deliberately not simulated.
+  const order=zip?[['.pyc','bytecode module','zipimporter'],['.py','source module','zipimporter']]:SUFFIX_KIND;
+  if(zip||isDir(files,base)){
     for(const [suf,,loader] of order){const init=join(base,'__init__'+suf);if(isFile(files,init))return {spec:{kind:'regular package',origin:init,loader:finder==='zipimporter'?'zipimporter':loader,path:[base]}};}
-    namespace=true;log.push({message:`${base} is a directory with no __init__: remember it as a namespace portion, but keep looking in this entry`});
+    namespace=zip?files[base]==='DIR':true;
+    if(namespace)log.push({message:`${base} is a directory with no __init__: remember it as a namespace portion, but keep looking in this entry`});
   }
   for(const [suf,kind,loader] of order){if(isFile(files,base+suf))return {spec:{kind,origin:base+suf,loader:finder==='zipimporter'?'zipimporter':loader}};}
   return namespace?{portion:base}:{};

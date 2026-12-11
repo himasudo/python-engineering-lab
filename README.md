@@ -33,18 +33,18 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 
 | Tool | What it lets you inspect |
 | --- | --- |
-| **Deep reader** | Five modules, 86 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 44,800 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
+| **Deep reader** | Five modules, 89 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 46,500 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
 | **Execution** | Six reversible schematic operation traces, operand-stack model and links into measured refcount/frame/code/specialization/allocation/layout observations. |
 | **Imports** | Virtual filesystem and launch mode (script, `-c`, `-m`, `-I`, `-P`, `-S`, `PYTHONPATH`, `.pth` files): the page shows sys.path being built, each `meta_path` finder consulted, `path_importer_cache` and `sys.modules`. Lists and rules are measured on Ubuntu python3.12. |
 | **TOML** | Real parsing and real setuptools 84.2.1 discovery (optionally a wheel build) on five fixed trees, per-field ownership/default/failure references and transfer of supported edits into a real fixed-specimen build. |
 | **Dependencies** | Real PEP440/508 parsing, extras/markers/Requires-Python/constraints, target-aware graph and reversible finite search; compare actual pip/uv evidence. |
 | **Build lab** | 25 captured controlled cases and a live local run button. Metadata, in-tree hooks, dynamic build/runtime requirements, discovery/data/layouts, editable strategies, native build, entry-point consumers and uninstall. |
 | **Wheels** | Actual regular, editable and native archive records, literal metadata/member contents and hashes; installed additions retained separately. |
-| **Source walks** | 35 walkthroughs / 211 exact locations explaining inputs, state, outputs and failure boundaries; 238 indexed literal excerpts and full retained files. |
+| **Source walks** | 39 walkthroughs / 237 exact locations explaining inputs, state, outputs and failure boundaries; 264 indexed literal excerpts and full retained files. |
 | **Failures** | 15 predict-then-reveal failures; 11 show the recorded command, exit status and output, labelled inherited capture or ASSISTANT_RUN. |
 | **Evidence** | Exact commands, working directories, target versions, stdout/stderr/status, assertions, actual source/build provenance and deliberate failures. |
 
-Numbers describe structure, not mastery or correctness by themselves. Read [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) for the status of each requirement and the record that shows it, and [COVERAGE.md](COVERAGE.md), [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md) for the actual scope and boundaries.
+Numbers describe structure, not mastery or correctness by themselves. Evidence-existence classifications do not establish requirement acceptance; correctness, interaction verification and remaining scope are recorded separately. Read [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) for the status of each requirement and the record that shows it, and [COVERAGE.md](COVERAGE.md), [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md) for the actual scope and boundaries.
 
 ## Reproduce controlled packaging cases
 
@@ -94,10 +94,10 @@ Node18+ is required only for JavaScript tests; no npm dependencies:
 
 ```bash
 python -m unittest discover -s tests -v
-node --test tests/*.test.mjs
+npm test
 ```
 
-The suites check APIs, safe configuration boundaries, target resolution, marker/extra propagation, cycles, source excerpt/hash integrity, archive records and Markdown rendering. Experiment suites separately assert actual behavior and intended failures. Browser observations are recorded in `evidence/browser-qa-v2.json`; they are not called automated tests or learner evidence.
+The suites check APIs, safe configuration boundaries, target resolution, marker/extra propagation, cycles, source excerpt/hash integrity, archive records and Markdown rendering. Experiment suites separately assert actual behavior and intended failures. Current independent-review results are indexed in `evidence/remediation/verification.json`. The 203 Python tests (7 tool-dependent skips) and 52 JavaScript tests are distinct from actual HTTP/build reruns. `evidence/browser-qa-v2.json` is inherited evidence; current desktop/responsive, accessibility and browser-console QA remain unverified. See [REMEDIATION_2026-12-11.md](REMEDIATION_2026-12-11.md).
 
 ## Structure and provenance
 

@@ -58,3 +58,24 @@ test('a zip archive on sys.path gets a zipimporter; a missing one gets None',()=
   const r=importTrace({name:'zpkg',paths:['/usr/lib/python312.zip','/opt/lib.zip'],files});
   assert.equal(r.result.loader,'zipimporter');assert.equal(r.finders['/usr/lib/python312.zip'],null);
 });
+
+test('ZIP bytecode precedes source and child paths retain zipimporter',()=>{
+  const files={'/lib.zip':'ZIP','/lib.zip/pkg/__init__.py':'','/lib.zip/pkg/leaf.py':'','/lib.zip/pkg/leaf.pyc':''};
+  const r=importTrace({name:'pkg.leaf',paths:['/lib.zip'],files});
+  assert.equal(r.result.origin,'/lib.zip/pkg/leaf.pyc');
+  assert.equal(r.result.loader,'zipimporter');
+  assert.equal(r.finders['/lib.zip/pkg'],'zipimporter');
+});
+test('ZIP namespace portions require an explicit directory entry',()=>{
+  const files={'/lib.zip':'ZIP','/lib.zip/ns/leaf.py':''};
+  assert.equal(importTrace({name:'ns.leaf',paths:['/lib.zip'],files}).error,'ModuleNotFoundError');
+  files['/lib.zip/ns']='DIR';
+  const r=importTrace({name:'ns.leaf',paths:['/lib.zip'],files});
+  assert.equal(r.result.origin,'/lib.zip/ns/leaf.py');assert.equal(r.result.loader,'zipimporter');
+});
+test('.pth normalizes dot and parent segments before existence and deduplication checks',()=>{
+  const files={'/site':'DIR','/site/paths.pth':'.\n../src\n../src/./\n','/src/pkg/__init__.py':''};
+  const r=startupPath({mode:'c',files,stdlib:[],siteDirs:['/site']});
+  assert.deepEqual(r.path,['','/site','/src']);
+  assert.ok(r.log.some(x=>x.message.includes('/src already on sys.path')));
+});

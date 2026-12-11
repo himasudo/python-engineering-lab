@@ -1,11 +1,11 @@
 {
-  "preamble": "This report checks each of the 162 technical requirement bullets in the continuation brief (content/requirements.json) against what the repository actually holds, and each working constraint against how the work was done. Statuses come from an assistant audit that opened each cited record, followed by milestones 8 and 9, which measured the bullets the audit found only explained or partial. They describe the repository, not what a learner has mastered. Every heading, walk, record and route cited below is checked against the tree by tools/acceptance_report.py, and tests/test_acceptance.py fails if a reference breaks or this file is stale. Evidence labelled ASSISTANT_RUN was produced in this environment (Ubuntu python3.12 3.12.3, as root, in a container); captured historical evidence was inherited from the import and is labelled so in the app. No manual browser check was done.",
+  "preamble": "This is a traceability and scope-review report for the 162 technical bullets in content/requirements.json. The evidence-status counts describe recorded evidence presence, not requirements passed. The generator validates reference integrity and report consistency; it does not certify causal correctness, educational completeness or browser behavior. Existing captures retain their original interpreter/provenance. New regression captures in evidence/remediation identify their actual runtime. No learner mastery is inferred.",
   "statuses": {
     "measured": "At least one recorded run in evidence/ exercises this mechanism; the cited record was opened and the sentence beside it says what it shows.",
     "test": "Verified by an automated test of the repository rather than by a recorded run.",
     "source": "No recorded run, but a source walk or retained source excerpt shows the implementation.",
     "explained": "Prose only.",
-    "partial": "A requested aspect is missing or only modelled; the gap says which."
+    "partial": "The historical evidence classification already identified a missing aspect; consult the separate current scope dimension for all remaining partial requirements."
   },
   "requirements": [
     {
@@ -15,7 +15,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A01 — Establish the layers before following a command"
+          "heading": "A01 \u2014 Establish the layers before following a command"
         },
         {
           "file": "content/deep_execution.md",
@@ -27,7 +27,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [
@@ -43,7 +43,7 @@
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "GDB backtrace of python3.12d running a script file shows the native path main → Py_BytesMain → pymain_main → Py_RunMain → pymain_run_python → pymain_run_file → pyrun_file → run_mod → PyEval_EvalCode → _PyEval_EvalFrameDefault."
+          "shows": "GDB backtrace of python3.12d running a script file shows the native path main \u2192 Py_BytesMain \u2192 pymain_main \u2192 Py_RunMain \u2192 pymain_run_python \u2192 pymain_run_file \u2192 pyrun_file \u2192 run_mod \u2192 PyEval_EvalCode \u2192 _PyEval_EvalFrameDefault."
         },
         {
           "file": "evidence/gap-probes.json",
@@ -57,7 +57,10 @@
           "shows": "The 'python script.py' operation steps through nine schematic stages (resolve command, create process, execve, load mappings, initialize, compile, enter frame, call/return, exit) with a state panel per step; it is labelled a simplified simulation and none of its steps carry recorded values."
         }
       ],
-      "gap": "The bash trace runs one script; other shells and an interactive shell are not traced."
+      "gap": "The bash trace runs one script; other shells and an interactive shell are not traced.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A02",
@@ -74,7 +77,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -96,7 +99,10 @@
           "shows": "Step 1 of the schematic 'python script.py' trace shows an invented PATH value and descriptor table; nothing is actually resolved."
         }
       ],
-      "gap": "Only one PATH lookup is recorded, inside the imports module's broken-venv probe; no record shows `type -a`, aliases, functions, builtins or the shell's hashed command cache, and the execution chapter's own commands for this are unrun recipes."
+      "gap": "The shell-exec record now provides a separate PATH lookup. Alias/function/hash-cache variants remain a reasonable boundary.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A03",
@@ -113,7 +119,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -135,7 +141,10 @@
           "shows": "Lets the learner select the startup strace records and read the exact command and the full retained record, including the syscall milestones."
         }
       ],
-      "gap": "Process creation (fork/clone/vfork by a shell) is never traced because strace launches the interpreter directly; descriptor inheritance across execve and the ENOENT/EACCES failure cases are explained but not measured."
+      "gap": "shell-exec now explicitly records clone in bash and child execve. Descriptor-inheritance and EACCES variants remain unmeasured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A04",
@@ -170,7 +179,10 @@
           "shows": "Shows the recorded readelf command for the release interpreter and its full header/program-header/dynamic-section output."
         }
       ],
-      "gap": "Relocation and symbol tables are not examined beyond the dynamic-symbol count and presence checks for seven names."
+      "gap": "Relocation and symbol tables are not examined beyond the dynamic-symbol count and presence checks for seven names.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A05",
@@ -187,7 +199,7 @@
         {
           "file": "evidence/native-trace.json",
           "record": "elf-release",
-          "shows": "The readelf output's section-to-segment table for /usr/bin/python3.12 places .init .plt .text .fini in the R+X segment and .init_array … .data .PyRuntime .probes .bss in the RW segment, with .tbss and notes in non-LOAD headers."
+          "shows": "The readelf output's section-to-segment table for /usr/bin/python3.12 places .init .plt .text .fini in the R+X segment and .init_array \u2026 .data .PyRuntime .probes .bss in the RW segment, with .tbss and notes in non-LOAD headers."
         },
         {
           "file": "evidence/native.json",
@@ -206,7 +218,10 @@
           "shows": "Shows the recorded readelf -l and readelf -S commands and their full output for the C specimen."
         }
       ],
-      "gap": "No runtime mapping list is retained to show which file segments became which mappings for the CPython process; the comparison is static only."
+      "gap": "process-maps now retains a runtime map and places native/function/object/stack addresses. A full ELF-offset correlation could still be added.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A06",
@@ -250,7 +265,10 @@
           "shows": "Shows the LD_DEBUG=libs command with its stderr and the parsed search and init order."
         }
       ],
-      "gap": "PLT/GOT binding and symbol relocation are explained but not observed for CPython, and dlopen of an extension module at import time is not traced (the LD_DEBUG run covers startup with -S only)."
+      "gap": "PLT/GOT binding and symbol relocation are explained but not observed for CPython, and dlopen of an extension module at import time is not traced (the LD_DEBUG run covers startup with -S only).",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A07",
@@ -267,7 +285,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -294,7 +312,10 @@
           "shows": "A 'Native virtual address space' panel draws stack, allocator, shared-library and executable regions as schematic boxes with no addresses or sizes."
         }
       ],
-      "gap": "Page tables and ASLR are left to the Memory Systems Lab; the map is one run, and its addresses change with ASLR."
+      "gap": "Page tables and ASLR are left to the Memory Systems Lab; the map is one run, and its addresses change with ASLR.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A08",
@@ -315,7 +336,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -347,7 +368,10 @@
           "shows": "The same schematic memory-map panel names the four mapping kinds without addresses."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A09",
@@ -381,7 +405,10 @@
           "shows": "The 'Allocation, residency and page faults' measurement shows minor faults, major faults and max RSS before allocation, after allocation and after touching."
         }
       ],
-      "gap": "The demand-paging mechanism itself (zero page, fault handling, file-backed major faults) is delegated to the separate Memory Systems Lab; the lab's one measurement cannot separate allocator zeroing from first-touch faults and has no major-fault case."
+      "gap": "The demand-paging mechanism itself (zero page, fault handling, file-backed major faults) is delegated to the separate Memory Systems Lab; the lab's one measurement cannot separate allocator zeroing from first-touch faults and has no major-fault case.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A10",
@@ -390,7 +417,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A17 — Decode the measured native instructions without confusing their addresses with Python state"
+          "heading": "A17 \u2014 Decode the measured native instructions without confusing their addresses with Python state"
         },
         {
           "file": "content/deep_execution.md",
@@ -402,7 +429,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [
@@ -426,7 +453,10 @@
         }
       ],
       "tools": [],
-      "gap": "Only the ob_type load is tied to a known offset; the header defining PyTypeObject is not retained, so the later 0x60 offset is not verified."
+      "gap": "Only the ob_type load is tied to a known offset; the header defining PyTypeObject is not retained, so the later 0x60 offset is not verified.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A11",
@@ -435,7 +465,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A05 — CPython initialization constructs an interpreter before your script runs"
+          "heading": "A05 \u2014 CPython initialization constructs an interpreter before your script runs"
         },
         {
           "file": "content/deep_execution.md",
@@ -453,12 +483,12 @@
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "The debug-build backtrace contains main → Py_BytesMain → pymain_main → Py_RunMain → pymain_run_python → pymain_run_file → pymain_run_file_obj, matching the cli-runtime walk."
+          "shows": "The debug-build backtrace contains main \u2192 Py_BytesMain \u2192 pymain_main \u2192 Py_RunMain \u2192 pymain_run_python \u2192 pymain_run_file \u2192 pymain_run_file_obj, matching the cli-runtime walk."
         },
         {
           "file": "evidence/native-trace.json",
           "record": "arena-origin-strace-k",
-          "shows": "strace -k stacks for the startup 1 MiB anonymous mmaps include Py_InitializeFromConfig ← Py_BytesMain (via PyDict_New/_PyObject_GC_New), showing allocation during initialization before user code."
+          "shows": "strace -k stacks for the startup 1 MiB anonymous mmaps include Py_InitializeFromConfig \u2190 Py_BytesMain (via PyDict_New/_PyObject_GC_New), showing allocation during initialization before user code."
         },
         {
           "file": "evidence/execution-deep.json",
@@ -472,7 +502,10 @@
           "shows": "Shows the startup-normal/-E/-S/-I commands with their printed sys.flags, prefixes, sys.path and whether site was imported."
         }
       ],
-      "gap": "pyinit_main and the import of site are not walked (the walk stops at pyinit_core reading configuration), and initialization was not stepped in a debugger."
+      "gap": "pyinit_main and the import of site are not walked (the walk stops at pyinit_core reading configuration), and initialization was not stepped in a debugger.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A12",
@@ -489,7 +522,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A24 — Interpreter and thread state as objects with ids, measured"
+          "heading": "A24 \u2014 Interpreter and thread state as objects with ids, measured"
         }
       ],
       "walks": [
@@ -515,7 +548,10 @@
         }
       ],
       "tools": [],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A13",
@@ -556,7 +592,10 @@
           "shows": "The 'Source, tokens, AST, code and namespace' measurement expands the captured source, tokens, AST dump, code fields and bytecode."
         }
       ],
-      "gap": "Tokens and AST are observed through the Python tokenize/ast modules; the C tokenizer has no walk step and parser/symbol-table internal state was not inspected."
+      "gap": "Tokens and AST are observed through the Python tokenize/ast modules; the C tokenizer has no walk step and parser/symbol-table internal state was not inspected.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A14",
@@ -604,7 +643,10 @@
           "shows": "The 'Same code object, different frame locals' measurement switches between the two captured invocations, showing caller, local x and code identity."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A15",
@@ -622,7 +664,8 @@
       ],
       "walks": [
         "binary-operation",
-        "function-entry"
+        "function-entry",
+        "bytecode-dispatch"
       ],
       "evidence": [
         {
@@ -646,7 +689,10 @@
           "shows": "An operand-stack model of increment(x) lets the learner set x and step through five opcodes; it is a hand-written model that omits caches and reference counts."
         }
       ],
-      "gap": "The dispatch mechanism (computed-goto table, DISPATCH macros, generated cases) appears only as the opcode_targets.h include in the evaluator excerpt, and no record shows the deoptimised bytecode after the str call."
+      "gap": "Normal dispatch, generated handlers and the switch/computed-goto branches are walked at v3.12.3. No native instruction-cycle measurement is claimed.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A16",
@@ -689,7 +735,10 @@
           "shows": "The 'Names and object identity' panel steps through a = [], b = a, b.append(7), b = [] with symbolic identities L1/L2, not measured addresses."
         }
       ],
-      "gap": "Layouts were measured only on the local --with-pydebug build; int, tuple and dict layouts are described but not measured, and Include/object.h has no source walk."
+      "gap": "Layouts were measured only on the local --with-pydebug build; int, tuple and dict layouts are described but not measured, and Include/object.h has no source walk.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A17",
@@ -726,7 +775,10 @@
           "shows": "The 'Reference ownership and cyclic collection' measurement steps through the three captured refcount stages and shows the weakref liveness before and after collection."
         }
       ],
-      "gap": "Immortal objects, generation thresholds and finalizer resurrection are described but not measured, and Py_INCREF/Py_DECREF/_Py_Dealloc have no walk step of their own."
+      "gap": "Immortal objects, generation thresholds and finalizer resurrection are described but not measured, and Py_INCREF/Py_DECREF/_Py_Dealloc have no walk step of their own.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A18",
@@ -772,7 +824,10 @@
           "shows": "Shows the allocator-bridge commands and the full retained records with per-phase mmap/munmap/brk counts and object-region attribution."
         }
       ],
-      "gap": "One object size per allocator tier is measured; glibc trimming and arena reuse across many sizes are not."
+      "gap": "One object size per allocator tier is measured; glibc trimming and arena reuse across many sizes are not.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A19",
@@ -785,7 +840,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A20 — Python frames and C frames, measured with GDB and strace -k"
+          "heading": "A20 \u2014 Python frames and C frames, measured with GDB and strace -k"
         },
         {
           "file": "content/deep_execution.md",
@@ -818,7 +873,10 @@
           "shows": "Shows the GDB and strace -k commands and the recorded native and Python frame lists for both call paths."
         }
       ],
-      "gap": "The claim that deep pure-Python recursion grows only the data stack while C-crossing recursion consumes C stack is reasoned, not measured."
+      "gap": "The claim that deep pure-Python recursion grows only the data stack while C-crossing recursion consumes C stack is reasoned, not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A20",
@@ -838,12 +896,14 @@
           "heading": "8. Source, cached code and extension modules use different loading paths"
         }
       ],
-      "walks": [],
+      "walks": [
+        "native-callable-vectorcall"
+      ],
       "evidence": [
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "The breakpoint on builtin_len is reached through cfunction_vectorcall_O ← _PyObject_VectorcallTstate ← PyObject_Vectorcall called from _PyEval_EvalFrameDefault."
+          "shows": "The breakpoint on builtin_len is reached through cfunction_vectorcall_O \u2190 _PyObject_VectorcallTstate \u2190 PyObject_Vectorcall called from _PyEval_EvalFrameDefault."
         },
         {
           "file": "evidence/execution-deep.json",
@@ -862,7 +922,10 @@
           "shows": "The learner can rerun or view the captured build, install and import of a compiled extension module with each phase's command and output."
         }
       ],
-      "gap": "No source walk covers the builtin calling path (method flags, cfunction_vectorcall_*) or extension loading (_imp.create_dynamic, dlopen, PyInit); the extension import was not traced, and GIL release by native code is not measured."
+      "gap": "The METH_O callable and extension-loader paths are source-walked; a fixed wrong-PyInit-name failure is recorded on the current runtime. Other calling conventions and GIL release are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "A21",
@@ -879,13 +942,16 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A25 — Other implementations of the language: what carries over, not executed here"
+          "heading": "A25 \u2014 Other implementations of the language: what carries over, not executed here"
         }
       ],
       "walks": [],
       "evidence": [],
       "tools": [],
-      "gap": "No implementation other than CPython was run: the PyPy download host is not reachable from this environment, so the comparison is documentation only."
+      "gap": "No implementation other than CPython was run: the PyPy download host is not reachable from this environment, so the comparison is documentation only.",
+      "scope_status": "partial",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B01",
@@ -925,7 +991,10 @@
           "shows": "The trace labels each result as source module, regular package, namespace package, built-in or frozen; it has no notion of distributions or metadata."
         }
       ],
-      "gap": "No walk covers importlib.metadata or the distribution-to-import-name mapping; the distinction is shown by workbench output and prose only."
+      "gap": "No walk covers importlib.metadata or the distribution-to-import-name mapping; the distinction is shown by workbench output and prose only.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B02",
@@ -962,7 +1031,10 @@
         }
       ],
       "tools": [],
-      "gap": "The import simulator does not model module namespaces or attribute values; namespace behaviour is only in prose and recorded probes."
+      "gap": "The import simulator does not model module namespaces or attribute values; namespace behaviour is only in prose and recorded probes.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B03",
@@ -1001,7 +1073,10 @@
           "shows": "Presets 'Implicit namespace portions' and 'Precedence inside one entry' let the learner edit a virtual tree and see portions accumulated across entries and a later __init__ winning, as a simplified simulation."
         }
       ],
-      "gap": "Dynamic recomputation of a namespace __path__ after sys.path changes is described but not exercised."
+      "gap": "Dynamic recomputation of a namespace __path__ after sys.path changes is described but not exercised.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B04",
@@ -1040,7 +1115,10 @@
           "shows": "The virtual FileFinder checks __init__ with each suffix in a directory before treating it as a namespace portion; adding or removing an __init__ file changes the traced result."
         }
       ],
-      "gap": "No record isolates the order of side effects in an __init__.py body relative to child import, or __init__ code that mutates __path__."
+      "gap": "No record isolates the order of side effects in an __init__.py body relative to child import, or __init__ code that mutates __path__.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B05",
@@ -1077,7 +1155,10 @@
         }
       ],
       "tools": [],
-      "gap": "A relative import that goes beyond the top-level package is not measured, and the import simulator explicitly rejects relative imports."
+      "gap": "A relative import that goes beyond the top-level package is not measured, and the import simulator explicitly rejects relative imports.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B06",
@@ -1124,7 +1205,10 @@
           "shows": "Shows the live sys.path and installation scheme of the running server process, read-only."
         }
       ],
-      "gap": "PYTHONPATH and PYTHONHOME effects are not measured, and getpath.py is walked only at its pyvenv.cfg step, not its landmark search."
+      "gap": "PYTHONPATH and PYTHONHOME effects are not measured, and getpath.py is walked only at its pyvenv.cfg step, not its landmark search.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B07",
@@ -1166,7 +1250,10 @@
           "shows": "Shows a virtual sys.modules after each trace, reports cache hits that skip finders, honours a None entry as blocked, and a Reset caches button clears it."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B08",
@@ -1205,7 +1292,10 @@
           "shows": "Each trace logs meta_path[0] BuiltinImporter, meta_path[1] FrozenImporter and meta_path[2] PathFinder in order; custom meta-path finders cannot be added."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B09",
@@ -1243,7 +1333,10 @@
           "shows": "The trace shows the spec chosen (kind, origin, loader class name) for each name and which finder produced it, without running loaders."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B10",
@@ -1285,7 +1378,10 @@
           "shows": "Shows per-entry path_importer_cache misses and reuse (FileFinder, zipimporter or None) and the FileFinder suffix order within an entry, as a simplified simulation."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B11",
@@ -1323,7 +1419,10 @@
           "shows": "Models only the two default hooks (zipimporter for ZIP entries, FileFinder for directories); a learner cannot add a custom hook."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B12",
@@ -1340,7 +1439,8 @@
         }
       ],
       "walks": [
-        "import-bytecode-validation"
+        "import-bytecode-validation",
+        "native-extension-loader"
       ],
       "evidence": [
         {
@@ -1365,7 +1465,10 @@
           "shows": "The virtual FileFinder tries extension suffixes, then .py, then .pyc and reports ExtensionFileLoader, SourceFileLoader or SourcelessFileLoader; no loading is performed."
         }
       ],
-      "gap": "No walk covers ExtensionFileLoader/_imp.create_dynamic, and no trace shows the dlopen step when an extension module is imported."
+      "gap": "The POSIX extension-loader/dlopen/dlsym/PyInit path is retained and source-walked; the current fixed native specimen tests a wrong initializer name. Foreign-platform execution is not claimed.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B13",
@@ -1407,7 +1510,10 @@
           "shows": "Repeating a trace with the same settings reuses the virtual sys.modules and skips execution; a RAISE body removes the failing entry."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B14",
@@ -1434,7 +1540,10 @@
         }
       ],
       "tools": [],
-      "gap": "Only a failing cycle is recorded; a cycle that succeeds by ordering is not, and the failure-lab circular.py recipe was not run. The simulator does not model cycles."
+      "gap": "Only a failing cycle is recorded; a cycle that succeeds by ordering is not, and the failure-lab circular.py recipe was not run. The simulator does not model cycles.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B15",
@@ -1476,7 +1585,10 @@
           "shows": "Switching the launch mode between script and -m changes the simulated sys.path[0] (script directory versus cwd); package context is not modelled."
         }
       ],
-      "gap": "runpy's _run_module_as_main is not walked; the -m path is shown only by the cli-runtime selection step and measured output."
+      "gap": "runpy's _run_module_as_main is not walked; the -m path is shown only by the cli-runtime selection step and measured output.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B16",
@@ -1513,7 +1625,10 @@
         }
       ],
       "tools": [],
-      "gap": "Absence of __file__ on built-in modules is stated in prose, not recorded."
+      "gap": "Absence of __file__ on built-in modules is stated in prose, not recorded.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B17",
@@ -1550,7 +1665,10 @@
         }
       ],
       "tools": [],
-      "gap": "No interactive tool exposes pyc headers or invalidation; the web bytecode stepper is an unrelated operand-stack model."
+      "gap": "No interactive tool exposes pyc headers or invalidation; the web bytecode stepper is an unrelated operand-stack model.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B18",
@@ -1593,7 +1711,10 @@
           "shows": "The -S checkbox removes site directories and .pth processing from the simulated startup path."
         }
       ],
-      "gap": "usercustomize and user site directory handling are not measured; the simulator does not model the user site."
+      "gap": "usercustomize and user site directory handling are not measured; the simulator does not model the user site.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B19",
@@ -1631,7 +1752,10 @@
           "shows": "Preset 'Ubuntu: a .pth file in dist-packages' shows path lines appended, a missing directory skipped and an import line logged as executed but not modelled."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B20",
@@ -1675,7 +1799,10 @@
           "shows": "The 'Import shadowing' scenario pairs a recipe with the two recorded shadow-script-dir runs."
         }
       ],
-      "gap": "No source walk is dedicated to shadowing; it is covered across sections 8 and 16 rather than under its own heading."
+      "gap": "No source walk is dedicated to shadowing; it is covered across sections 8 and 16 rather than under its own heading.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "B21",
@@ -1730,7 +1857,10 @@
           "shows": "Changing the working directory field with -c or -m changes which virtual directory '' or path[0] denotes and whether the name is found."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C01",
@@ -1758,7 +1888,10 @@
         }
       ],
       "tools": [],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C02",
@@ -1795,7 +1928,10 @@
         }
       ],
       "tools": [],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C03",
@@ -1832,7 +1968,10 @@
         }
       ],
       "tools": [],
-      "gap": "Only the POSIX layout is covered; the Windows Scripts/Lib layout is not shown."
+      "gap": "Only the POSIX layout is covered; the Windows Scripts/Lib layout is not shown.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C04",
@@ -1865,7 +2004,10 @@
         }
       ],
       "tools": [],
-      "gap": "No record edits pyvenv.cfg (for example its home value) to show how startup reacts to a changed or missing key."
+      "gap": "No record edits pyvenv.cfg (for example its home value) to show how startup reacts to a changed or missing key.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C05",
@@ -1893,7 +2035,10 @@
         }
       ],
       "tools": [],
-      "gap": "The --copies mode (interpreter copied rather than linked) is not run or compared."
+      "gap": "The --copies mode (interpreter copied rather than linked) is not run or compared.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C06",
@@ -1931,7 +2076,10 @@
           "shows": "Displays executable, prefix and base_prefix of the running app server process, read-only."
         }
       ],
-      "gap": "sys.exec_prefix and sys.base_exec_prefix are not printed in any recorded probe."
+      "gap": "sys.exec_prefix and sys.base_exec_prefix are not printed in any recorded probe.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C07",
@@ -1964,7 +2112,10 @@
         }
       ],
       "tools": [],
-      "gap": "The 3.14 behaviour (prefix set during path initialization) is documented only; no 3.14 interpreter was run."
+      "gap": "The 3.14 behaviour (prefix set during path initialization) is documented only; no 3.14 interpreter was run.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C08",
@@ -2001,7 +2152,10 @@
         }
       ],
       "tools": [],
-      "gap": "deactivate, hash -r and prompt restoration are not executed, and no record shows that a child shell cannot change the parent's environment."
+      "gap": "deactivate, hash -r and prompt restoration are not executed, and no record shows that a child shell cannot change the parent's environment.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C09",
@@ -2033,7 +2187,10 @@
         }
       ],
       "tools": [],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C10",
@@ -2071,7 +2228,10 @@
         }
       ],
       "tools": [],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C11",
@@ -2106,7 +2266,10 @@
         }
       ],
       "tools": [],
-      "gap": "No record shows a bare pip on PATH bound to a different interpreter than python; the 'Wrong interpreter' failure is an unrun recipe."
+      "gap": "No record shows a bare pip on PATH bound to a different interpreter than python; the 'Wrong interpreter' failure is an unrun recipe.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C12",
@@ -2134,7 +2297,10 @@
         }
       ],
       "tools": [],
-      "gap": "No trace shows the kernel processing the shebang, and no record shows a wrapper failing after its interpreter path moved."
+      "gap": "No trace shows the kernel processing the shebang, and no record shows a wrapper failing after its interpreter path moved.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C13",
@@ -2172,7 +2338,10 @@
           "shows": "The 'Relocated virtual environment' scenario shows the recipe alongside the recorded relocated-direct and relocated-activation runs."
         }
       ],
-      "gap": "Console-wrapper shebang breakage after a move is explained but not measured, because the relocated venv was created without pip or scripts."
+      "gap": "Console-wrapper shebang breakage after a move is explained but not measured, because the relocated venv was created without pip or scripts.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C14",
@@ -2204,7 +2373,10 @@
         }
       ],
       "tools": [],
-      "gap": "What a venv does not isolate (environment variables, native shared libraries, filesystem permissions, kernel) is stated in one paragraph without any record."
+      "gap": "venv-os-state in gap-probes now records shared OS identity; saying there is no record is obsolete.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "C15",
@@ -2229,7 +2401,10 @@
         }
       ],
       "tools": [],
-      "gap": "Containers themselves are not built or compared; the probe shows only that a venv adds no OS isolation."
+      "gap": "Containers themselves are not built or compared; the probe shows only that a venv adds no OS isolation.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D01",
@@ -2273,7 +2448,10 @@
           "shows": "Shows each pip command phase with its exit code, stdout/stderr, the installed METADATA/RECORD and the filesystem paths pip added; the case can be re-run locally."
         }
       ],
-      "gap": "pip 26.2.2 was measured imported from its wheel file rather than installed, and pip's configuration-file/environment-variable inputs are described but not exercised."
+      "gap": "pip config file/environment/CLI precedence is measured in gap-probes; imported-wheel pip26 traces remain specifically scoped.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D02",
@@ -2292,7 +2470,8 @@
       "walks": [
         "packaging-wheel-build",
         "packaging-requirements-hook",
-        "packaging-egg-info-to-dist-info"
+        "packaging-egg-info-to-dist-info",
+        "setuptools-config-consumer"
       ],
       "evidence": [
         {
@@ -2317,7 +2496,10 @@
           "shows": "Runs real setuptools 84.2.1 Distribution.parse_config_files/set_defaults on a fixed tree and shows the resulting packages, package_dir, py_modules and package_data, optionally building a wheel."
         }
       ],
-      "gap": "setuptools' pyproject.toml configuration loader (config/pyprojecttoml.py, _apply_pyprojecttoml) is not retained or walked; only build_meta, discovery, egg_info/dist_info/bdist_wheel and editable_wheel are."
+      "gap": "Configuration loading, validation, expansion and application to Distribution are source-walked for setuptools 84.2.1; other backends remain outside this capture.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D03",
@@ -2360,7 +2542,10 @@
           "shows": "Lists every member of the recorded regular and editable wheel archives with size, SHA-256 and text content."
         }
       ],
-      "gap": "The separately distributed `wheel` project is only explained; no run installs or uses it (the measured WHEEL file names setuptools as generator)."
+      "gap": "The separately distributed `wheel` project is only explained; no run installs or uses it (the measured WHEEL file names setuptools as generator).",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D04",
@@ -2386,7 +2571,10 @@
         }
       ],
       "tools": [],
-      "gap": "Only one successful build run exists; build's source is not retained or walked and no interactive tool exercises it."
+      "gap": "Only one successful build run exists; build's source is not retained or walked and no interactive tool exercises it.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D05",
@@ -2412,7 +2600,10 @@
           "shows": "The requirement inspector posts a requirement string to /api/requirement, which parses it with packaging.Requirement and evaluates its marker against an editable environment, returning name, normalized name, specifier, extras and marker result."
         }
       ],
-      "gap": "packaging.tags/sys_tags is described but not directly exercised (tag rejection is measured via pip download), and no packaging library source is retained."
+      "gap": "packaging library source is retained under artifacts/dependency-lab/source/packaging-26.4; direct sys_tags breadth remains limited.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D06",
@@ -2447,7 +2638,10 @@
         }
       ],
       "tools": [],
-      "gap": "One download of one project."
+      "gap": "One download of one project.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D07",
@@ -2477,7 +2671,10 @@
         }
       ],
       "tools": [],
-      "gap": "pip's index/finder source (link evaluation, candidate filtering) is not retained or walked, and only one project page on a minimal HTML server is measured."
+      "gap": "pip package_finder.py is retained under artifacts/dependency-lab/source/pip-26.2.2; source-walk breadth and minimal-index scope remain limited.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D08",
@@ -2519,7 +2716,10 @@
           "shows": "Shows each recorded sdist/wheel-from-sdist command with its output and the sdist and wheel member lists per manifest/include-package-data case."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D09",
@@ -2532,7 +2732,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "F5 — Index candidates, wheel tags and native builds"
+          "heading": "F5 \u2014 Index candidates, wheel tags and native builds"
         }
       ],
       "walks": [
@@ -2556,7 +2756,10 @@
           "shows": "Shows the actual members of the recorded regular and editable wheels."
         }
       ],
-      "gap": "Non-Linux built distributions are only download/tag-checked; no foreign-platform binary is executed."
+      "gap": "Non-Linux built distributions are only download/tag-checked; no foreign-platform binary is executed.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D10",
@@ -2595,7 +2798,10 @@
           "shows": "Shows the hook names, arguments and return values that pip's frontend passed to an in-tree backend wrapper."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D11",
@@ -2634,7 +2840,10 @@
           "shows": "Shows per-hook records including the returned requirement list and whether the sentinel was visible in the build context."
         }
       ],
-      "gap": "Only setuptools-based backends are exercised; no alternative backend (flit, hatchling) is measured."
+      "gap": "Only setuptools-based backends are exercised; no alternative backend (flit, hatchling) is measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D12",
@@ -2677,7 +2886,10 @@
           "shows": "Lets the learner edit bounded [project] fields and run a real build, showing the resulting METADATA."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D13",
@@ -2719,7 +2931,10 @@
           "shows": "Runs real setuptools discovery on fixed src-layout or flat-layout trees; buttons set where to lib or remove packages.find to trigger automatic discovery, and the result shows packages/package_dir/py_modules."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "D14",
@@ -2756,7 +2971,10 @@
           "shows": "Shows the installed entry_points.txt, wrapper bytes and the plugin-load probe output."
         }
       ],
-      "gap": "GUI launcher behaviour is only Linux-text-wrapper; Windows launchers are not measured."
+      "gap": "GUI launcher behaviour is only Linux-text-wrapper; Windows launchers are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E01",
@@ -2765,7 +2983,7 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E2 — The build-system table in detail"
+          "heading": "E2 \u2014 The build-system table in detail"
         },
         {
           "file": "content/deep_packaging.md",
@@ -2794,7 +3012,10 @@
           "shows": "Parses the table with tomllib and reports bounded checks (requires must be an array of strings, backend-path must stay in the tree) and a warning when the table is absent."
         }
       ],
-      "gap": "The frontend fallback when [build-system] is absent is shown only in the pip source walk; no recorded run omits the table and the inspector says it does not simulate the fallback."
+      "gap": "pip24-wheel-no-build-system records the fallback; saying there is no run is obsolete.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E02",
@@ -2828,7 +3049,10 @@
           "shows": "Shows the failing provisioning phase, its exit code and pip's error output."
         }
       ],
-      "gap": "The wrong-type case (requires = 'setuptools') is only checked by the inspector's own Python code, not by a real frontend run."
+      "gap": "The wrong-type case (requires = 'setuptools') is only checked by the inspector's own Python code, not by a real frontend run.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E03",
@@ -2861,7 +3085,10 @@
           "shows": "Shows the exit-2 build phase and the BackendUnavailable traceback."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E04",
@@ -2889,7 +3116,10 @@
           "shows": "Shows the configuration, recorded hook calls and the resulting wheel members."
         }
       ],
-      "gap": "The malformed variants (string instead of array, path escaping the tree, path lacking the module) are not run through a real frontend; only the inspector's own path check covers escaping."
+      "gap": "The malformed variants (string instead of array, path escaping the tree, path lacking the module) are not run through a real frontend; only the inspector's own path check covers escaping.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E05",
@@ -2898,14 +3128,16 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E3 — Project identity and descriptive metadata"
+          "heading": "E3 \u2014 Project identity and descriptive metadata"
         },
         {
           "file": "content/deep_packaging.md",
           "heading": "Consumer and phase map"
         }
       ],
-      "walks": [],
+      "walks": [
+        "setuptools-config-consumer"
+      ],
       "evidence": [
         {
           "file": "evidence/workbench/metadata-static.json",
@@ -2919,7 +3151,10 @@
           "shows": "Lets the learner edit an allowed subset of [project] fields (name, version, description, readme, requires-python, dynamic) and run a real build to see the METADATA change."
         }
       ],
-      "gap": "No source walk shows how setuptools reads and validates [project] (its pyproject config modules are not retained)."
+      "gap": "The [project] loading and application path is retained and walked; arbitrary project-code execution stays outside the browser editor.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E06",
@@ -2945,7 +3180,10 @@
           "shows": "The bounded editor accepts a changed name and a real build shows the new Name and wheel filename."
         }
       ],
-      "gap": "Invalid names and listing name in dynamic are not measured."
+      "gap": "Invalid names and listing name in dynamic are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E07",
@@ -2976,7 +3214,10 @@
           "shows": "Shows the configuration and the resulting wheel filename and METADATA Version."
         }
       ],
-      "gap": "A non-string or non-PEP 440 version is not exercised."
+      "gap": "owner-project.version now measures numeric wrong-type validation directly; invalid string versions are a separate remaining variant.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E08",
@@ -3002,7 +3243,10 @@
           "shows": "The bounded editor accepts a changed description and a real build shows the new Summary."
         }
       ],
-      "gap": "Omission and wrong-type description are only described, not run."
+      "gap": "owner-project.description now measures wrong-type validation; omission is still not isolated.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E09",
@@ -3033,7 +3277,10 @@
           "shows": "Shows the build output containing the warning and the resulting METADATA."
         }
       ],
-      "gap": "The field reference says a missing file 'can fail backend processing' and the deep section does not state the measured nonfatal result; the table form and text+file conflict are not measured."
+      "gap": "The field reference now correctly says only warns; text/file conflicts and readme table variants remain unmeasured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E10",
@@ -3064,7 +3311,10 @@
           "shows": "Parses requires-python with packaging.SpecifierSet and warns when it excludes the server interpreter; an invalid specifier is reported as an error."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E11",
@@ -3097,7 +3347,10 @@
           "shows": "Parses requirement strings with the packaging library and runs a bounded teaching resolver over an editable candidate catalog."
         }
       ],
-      "gap": "Malformed dependency strings are only checked by the inspector; the workbench fixes dependencies to packaging>=24."
+      "gap": "Malformed dependency strings are only checked by the inspector; the workbench fixes dependencies to packaging>=24.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E12",
@@ -3134,7 +3387,10 @@
           "shows": "Shows the extra metadata, the [dev] install output and the sentinel import probe."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E13",
@@ -3165,7 +3421,10 @@
           "shows": "Flags a field listed in dynamic that is also set statically, and the metadata-static workbench editor accepts only the fixed attr provider."
         }
       ],
-      "gap": "Only version is exercised as a dynamic field; dynamic dependencies/readme and fields that may not be dynamic (name) are not measured."
+      "gap": "Only version is exercised as a dynamic field; dynamic dependencies/readme and fields that may not be dynamic (name) are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E14",
@@ -3202,7 +3461,10 @@
           "shows": "Shows entry_points.txt, installed wrapper bytes and the plugin load output."
         }
       ],
-      "gap": "A malformed or missing-callable reference is not run, and GUI launcher behaviour on Windows is not measured."
+      "gap": "A malformed or missing-callable reference is not run, and GUI launcher behaviour on Windows is not measured.",
+      "scope_status": "partial",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E15",
@@ -3219,7 +3481,8 @@
         }
       ],
       "walks": [
-        "packaging-discovery"
+        "packaging-discovery",
+        "setuptools-config-consumer"
       ],
       "evidence": [
         {
@@ -3239,7 +3502,10 @@
           "shows": "The bounded editor accepts packages, package-dir, package-data, exclude-package-data and include-package-data and runs a real build."
         }
       ],
-      "gap": "setuptools' loader for [tool.setuptools] is not walked; unsupported keys and wrong types are not run through setuptools validation."
+      "gap": "Setuptools configuration loading is source-walked. The field-owner capture measures wrong types and unknown keys directly in its compiled validator, not a full build for every input.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Pinned source walk added after independent review; matching retained bytes and literal locations are checked by tests.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E16",
@@ -3272,7 +3538,10 @@
           "shows": "Shows the configuration, wheel members and installed module origin."
         }
       ],
-      "gap": "A wrong mapping pointing at missing sources is not measured."
+      "gap": "A wrong mapping pointing at missing sources is not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E17",
@@ -3305,7 +3574,10 @@
           "shows": "Runs real setuptools discovery on a fixed tree and shows the discovered packages; one button removes packages.find to use automatic discovery."
         }
       ],
-      "gap": "Automatic (no packages.find) discovery is only available live in the inspector; no recorded run captures it."
+      "gap": "omit-packages-find is a retained successful automatic-discovery run. The claim that it is live-only is obsolete.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E18",
@@ -3338,7 +3610,10 @@
           "shows": "Edits where/include/exclude in the TOML and shows the package list real setuptools discovers on the fixed tree."
         }
       ],
-      "gap": "The described contrast between 'pkg.*' and 'pkg*' (sibling-prefix matching) is not measured."
+      "gap": "The described contrast between 'pkg.*' and 'pkg*' (sibling-prefix matching) is not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E19",
@@ -3366,7 +3641,10 @@
           "shows": "The fixed src-layout tree contains acme/metrics without __init__.py and a tests directory, so toggling namespaces shows whether real setuptools discovery includes them."
         }
       ],
-      "gap": "Accidental inclusion of tests/data directories is only explorable live; no recorded run captures it."
+      "gap": "Accidental inclusion of tests/data directories is only explorable live; no recorded run captures it.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E20",
@@ -3402,7 +3680,10 @@
           "shows": "Shows the wheel members without message.txt and the runtime FileNotFoundError."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E21",
@@ -3433,7 +3714,10 @@
         }
       ],
       "tools": [],
-      "gap": "The exact tool configuration text is kept only in experiments/packaging_matrix.py, not in the evidence records, and the field labs link these tables to metadata-static, which does not run these tools."
+      "gap": "Tool field labs now link to actual pytest/mypy/Ruff records. Full configuration text is still primarily in the reproducible script.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E22",
@@ -3446,7 +3730,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E1 — Parse TOML, then identify each consumer"
+          "heading": "E1 \u2014 Parse TOML, then identify each consumer"
         }
       ],
       "walks": [
@@ -3475,7 +3759,10 @@
           "shows": "The field ownership reference lists 26 fields, each with 'Who defines and reads it' and 'When it acts'."
         }
       ],
-      "gap": "The reference has no entries for tool.setuptools.packages or tool.setuptools.dynamic (their field-lab notes exist but are never displayed), and reader and definer are merged in one string."
+      "gap": "All 28 field investigations are visible, with defining authority and consuming component shown separately. Tool-specific execution remains bounded.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E23",
@@ -3527,7 +3814,10 @@
           "shows": "Each field investigation lists its field-owners run with the command, exit code and output naming the rejecting schema."
         }
       ],
-      "gap": "The schema identifiers come from setuptools; the specification documents are not retained or fetched, so no section text is quoted."
+      "gap": "The schema identifiers come from setuptools; the specification documents are not retained or fetched, so no section text is quoted.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E24",
@@ -3566,7 +3856,10 @@
           "shows": "The field reference marks each of the 26 fields as PyPA/PEP-standardized or as setuptools-, pytest-, mypy- or Ruff-specific."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E25",
@@ -3575,15 +3868,15 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E3 — Project identity and descriptive metadata"
+          "heading": "E3 \u2014 Project identity and descriptive metadata"
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E4 — Runtime requirements, extras and dynamic fields"
+          "heading": "E4 \u2014 Runtime requirements, extras and dynamic fields"
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E6 — File selection is a multi-stage transformation"
+          "heading": "E6 \u2014 File selection is a multi-stage transformation"
         }
       ],
       "walks": [],
@@ -3605,7 +3898,10 @@
           "shows": "Each field entry has a 'Meaning' line; parsing shows the Python types tomllib produces for each value."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E26",
@@ -3648,7 +3944,10 @@
           "shows": "Each field entry has a 'When it acts' phase line (provisioning, backend loading, metadata generation, discovery, test collection, static analysis)."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E27",
@@ -3657,7 +3956,7 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E6 — File selection is a multi-stage transformation"
+          "heading": "E6 \u2014 File selection is a multi-stage transformation"
         },
         {
           "file": "content/deep_packaging.md",
@@ -3688,7 +3987,10 @@
           "shows": "Lets the learner change an allowed subset of fields and compare the real built wheel and METADATA with the recorded baseline."
         }
       ],
-      "gap": "The field reference has no dedicated 'effect' entry and several fields (description, scripts, gui-scripts, entry-points, pytest/mypy/Ruff) are linked to metadata-static, which does not vary them."
+      "gap": "Name and omitted-script changes are now executed in a renamed distribution capture. Not every field has an independently controlled behavior-change capture; description and some tool/configuration contrasts remain recipes.",
+      "scope_status": "partial",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E28",
@@ -3744,7 +4046,10 @@
           "shows": "Each field has an 'If omitted' line, and a button removes packages.find so real setuptools automatic discovery runs on the fixed tree."
         }
       ],
-      "gap": "One omission per field; other omissions keep their baseline contrasts."
+      "gap": "Only selected omissions have real frontend/build captures and baseline contrasts. This is not one controlled omission experiment for every field.",
+      "scope_status": "partial",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E29",
@@ -3790,7 +4095,10 @@
           "shows": "Reports TOML parse errors from tomllib and bounded type/shape checks for build-system, project fields, requirement grammar and finder settings."
         }
       ],
-      "gap": "Wrong-type values (string requires, numeric version, string or escaping backend-path) are caught only by the inspector's own checks, not by a real frontend/backend run, and the readme reference predicts failure where the measured run only warns."
+      "gap": "Wrong types are measured by direct compiled-validator calls and selected malformed configurations by real builds. End-to-end malformed-input coverage is not exhaustive for every field; missing README behavior is correctly labelled a warning.",
+      "scope_status": "partial",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "E30",
@@ -3829,7 +4137,10 @@
           "shows": "Runs a real local build/install of a bounded edited configuration and shows phase exits, METADATA and wheel members."
         }
       ],
-      "gap": "Six fields (scripts, gui-scripts, entry-points, pytest, mypy, Ruff) link to the metadata-static case, which does not exercise them, although entry-points and packaging-matrix records exist."
+      "gap": "The six bad links described here were corrected: entry-points and packaging-matrix are now used.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F01",
@@ -3872,7 +4183,10 @@
           "shows": "The 'pip install .' option is a schematic stepper whose steps carry values recorded in hook-exchange pip24-install and lifecycle-python312; stepping runs nothing."
         }
       ],
-      "gap": "The isolated `pip install` of the local project is recorded only for Ubuntu pip 24.0 and with a path argument instead of a literal '.'; the pip 26.2.2 `install .` run used --no-build-isolation."
+      "gap": "The isolated `pip install` of the local project is recorded only for Ubuntu pip 24.0 and with a path argument instead of a literal '.'; the pip 26.2.2 `install .` run used --no-build-isolation.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F02",
@@ -3923,7 +4237,10 @@
           "shows": "Shows the members of a real editable wheel (only the __editable__ .pth plus dist-info) next to the regular wheel."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F03",
@@ -3958,7 +4275,10 @@
           "shows": "Displays the recorded build-frontend commands with full stdout and stderr, including the isolated-environment and sdist-then-wheel messages."
         }
       ],
-      "gap": "The build frontend's own source (build package) is not retained or walked, so its isolation and sdist-to-wheel orchestration are shown only through its output."
+      "gap": "The build frontend's own source (build package) is not retained or walked, so its isolation and sdist-to-wheel orchestration are shown only through its output.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F04",
@@ -4003,7 +4323,10 @@
           "shows": "Shows the recorded index request paths, pip verbose output and cache state for the two downloads."
         }
       ],
-      "gap": "No single record runs `pip install <name>` against an index: index lookup is measured with `pip download`, and named installs only from --find-links wheelhouses."
+      "gap": "No single record runs `pip install <name>` against an index: index lookup is measured with `pip download`, and named installs only from --find-links wheelhouses.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F05",
@@ -4048,7 +4371,10 @@
           "shows": "Accepts requirement strings with extras and shows which extra-conditioned edges the bounded teaching search activates."
         }
       ],
-      "gap": "The local `.[dev]` run used --no-build-isolation."
+      "gap": "The local `.[dev]` run used --no-build-isolation.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F06",
@@ -4088,7 +4414,10 @@
         }
       ],
       "tools": [],
-      "gap": "Command dispatch after cli.main is described, not walked."
+      "gap": "Command dispatch after cli.main is described, not walked.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F07",
@@ -4129,7 +4458,10 @@
           "shows": "Shows the recorded index request paths and pip's verbose link evaluation for a named requirement."
         }
       ],
-      "gap": "The code that classifies an argument as a path, URL or requirement name (pip's req constructors and link evaluation) is not retained or walked; only the observable output is recorded."
+      "gap": "The code that classifies an argument as a path, URL or requirement name (pip's req constructors and link evaluation) is not retained or walked; only the observable output is recorded.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F08",
@@ -4189,7 +4521,10 @@
           "shows": "Parses edited pyproject text with tomllib, shows the resulting Python data, runs bounded build-system checks and real setuptools 84.2.1 discovery on a fixed tree, and lists which tool owns each field."
         }
       ],
-      "gap": "Per-user and site config locations are not compared."
+      "gap": "Per-user and site config locations are not compared.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F09",
@@ -4202,7 +4537,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E2 — The build-system table in detail"
+          "heading": "E2 \u2014 The build-system table in detail"
         }
       ],
       "walks": [
@@ -4237,7 +4572,10 @@
           "shows": "Shows the backend hook transcript with the returned build requirement and the runtime probe showing it was not installed into the target."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F10",
@@ -4281,7 +4619,10 @@
           "shows": "Shows each recorded hook call with the hook process's executable, prefix and sys.path inside the pip build environment."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F11",
@@ -4325,7 +4666,10 @@
           "shows": "Shows the hook process's sys.path starting with the temporary pip-build-env site directory."
         }
       ],
-      "gap": "Removal of the temporary environments after the build is described in walks but not recorded."
+      "gap": "Removal of the temporary environments after the build is described in walks but not recorded.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F12",
@@ -4371,7 +4715,10 @@
           "shows": "Shows the failing phase and traceback when the backend reference cannot be imported."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F13",
@@ -4411,7 +4758,10 @@
           "shows": "Lists each backend hook's arguments, working directory, interpreter, sys.path and return value from the recorded or a new run."
         }
       ],
-      "gap": "get_requires_for_build_sdist is described but not called in any record."
+      "gap": "get_requires_for_build_sdist is described but not called in any record.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F14",
@@ -4461,7 +4811,10 @@
           "shows": "Shows the members of the recorded editable wheel."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F15",
@@ -4499,7 +4852,10 @@
           "shows": "Shows the metadata hook's metadata_directory argument and returned basename."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F16",
@@ -4548,7 +4904,10 @@
           "shows": "Runs a bounded search with real packaging version/requirement parsing on an editable catalog and steps through recorded pip resolver rounds for the same examples."
         }
       ],
-      "gap": "Resolver traces use --dry-run, so download and install after resolution are not part of these records."
+      "gap": "Resolver traces use --dry-run, so download and install after resolution are not part of these records.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F17",
@@ -4594,7 +4953,10 @@
           "shows": "Shows the filtered wheel members and the failing import of the excluded subpackage."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F18",
@@ -4644,7 +5006,10 @@
           "shows": "With 'Also build the wheel' checked, builds the edited configuration with real setuptools and lists the wheel entries and METADATA."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F19",
@@ -4677,7 +5042,10 @@
           "shows": "Shows the target filesystem additions and the installed RECORD next to the wheel's own members."
         }
       ],
-      "gap": "Installation of .data scheme members (scripts/headers/data) is described but no specimen wheel contains a .data directory."
+      "gap": "Installation of .data scheme members (scripts/headers/data) is described but no specimen wheel contains a .data directory.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F20",
@@ -4717,7 +5085,10 @@
           "shows": "Shows the native wheel filename and its installed WHEEL tag lines."
         }
       ],
-      "gap": "Tag-matching code (packaging.tags / pip's wheel compatibility check) is not retained or walked."
+      "gap": "Tag-matching code (packaging.tags / pip's wheel compatibility check) is not retained or walked.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F21",
@@ -4761,7 +5132,10 @@
           "shows": "Shows that metadata preparation finished before the Requires-Python rejection."
         }
       ],
-      "gap": "Foreign platform and ABI checks are candidate validation only; no non-Linux or other-ABI binary is executed."
+      "gap": "Foreign platform and ABI checks are candidate validation only; no non-Linux or other-ABI binary is executed.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F22",
@@ -4812,7 +5186,10 @@
         }
       ],
       "tools": [],
-      "gap": "The finder's candidate-preference source is not retained."
+      "gap": "The finder's candidate-preference source is not retained.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F23",
@@ -4852,7 +5229,10 @@
           "shows": "Runs or shows the native build case with its environment overrides, native wheel members (binary .so with SHA-256) and import/call probe."
         }
       ],
-      "gap": "The successful run's compile and link command lines are not captured (pip output is not verbose), and setuptools build_ext source is not walked."
+      "gap": "A new verbose fixed native build captures compiler/linker output and a wrong-initializer-name failure. No external native-library dependency matrix is measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F24",
@@ -4885,7 +5265,10 @@
           "shows": "Shows the generated wrapper bytes, the installed entry_points.txt and the bin/ files added to the target."
         }
       ],
-      "gap": "Windows .exe launchers and GUI-script console behaviour are not measured (Linux only)."
+      "gap": "Windows .exe launchers and GUI-script console behaviour are not measured (Linux only).",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F25",
@@ -4922,7 +5305,10 @@
           "shows": "Shows the installed RECORD, INSTALLER, REQUESTED and direct_url.json bytes for the recorded run."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F26",
@@ -4955,7 +5341,10 @@
           "shows": "Shows the uninstall phase, the failed metadata lookup, the namespace import of the leftover directory and the remaining file list."
         }
       ],
-      "gap": "Rollback staging and commit are shown only in the source walk, not in a recorded run."
+      "gap": "Rollback staging and commit are shown only in the source walk, not in a recorded run.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F27",
@@ -4992,7 +5381,10 @@
           "shows": "Shows the site-packages paths added for the package directory."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F28",
@@ -5022,7 +5414,10 @@
           "shows": "Shows the binary member and installed files of the native wheel."
         }
       ],
-      "gap": "Linking against external shared libraries is not exercised; the extension depends only on libpython symbols."
+      "gap": "Linking against external shared libraries is not exercised; the extension depends only on libpython symbols.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F29",
@@ -5059,7 +5454,10 @@
           "shows": "Lists the dist-info members inside the real regular and editable wheels."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F30",
@@ -5100,7 +5498,10 @@
           "shows": "When building is enabled, shows the METADATA produced by real setuptools for the edited configuration."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F31",
@@ -5131,7 +5532,10 @@
           "shows": "Shows the WHEEL member text of the real regular and editable wheels."
         }
       ],
-      "gap": "How pip reads Root-Is-Purelib to choose purelib or platlib is described in prose and the install-record walk but not isolated in a record."
+      "gap": "How pip reads Root-Is-Purelib to choose purelib or platlib is described in prose and the install-record walk but not isolated in a record.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F32",
@@ -5168,7 +5572,10 @@
           "shows": "Shows the RECORD member of the real regular wheel."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "F33",
@@ -5207,7 +5614,10 @@
           "shows": "Shows the installed entry_points.txt, the plugin discovery and load probe and the generated wrappers."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G01",
@@ -5220,7 +5630,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 — Define the specimen and the question before running a tool"
+          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
         }
       ],
       "walks": [],
@@ -5242,7 +5652,10 @@
           "shows": "The 'Inspect one real requirement' field runs packaging's Requirement parser on the server and returns the name as written, its canonicalize_name form (FDE_Feature becomes fde-feature), extras, specifier and marker result."
         }
       ],
-      "gap": "Name normalization appears only in the app's live packaging call, not in a recorded experiment, and no case shows one distribution providing several import packages."
+      "gap": "Name normalization appears only in the app's live packaging call, not in a recorded experiment, and no case shows one distribution providing several import packages.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G02",
@@ -5275,7 +5688,10 @@
           "shows": "The 'Active edges and constraints' panel lists each active requirement with its origin: '<requested>' for roots or the parent candidate name==version that introduced it."
         }
       ],
-      "gap": "No measured case shows the same distribution being both a direct and a transitive requirement."
+      "gap": "No measured case shows the same distribution being both a direct and a transitive requirement.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G03",
@@ -5312,7 +5728,10 @@
           "shows": "Editable candidate metadata JSON is resolved by a finite search and drawn as an SVG graph of selected nodes and dependency edges."
         }
       ],
-      "gap": "Graphs are 2–4 node synthetic catalogs; no larger or real-world dependency graph is measured."
+      "gap": "Graphs are 2\u20134 node synthetic catalogs; no larger or real-world dependency graph is measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G04",
@@ -5349,7 +5768,10 @@
           "shows": "The candidate-policy selector switches between 'stable unless explicitly requested' and 'allow prereleases', and the decision log states the specifier or prerelease reason each candidate was skipped."
         }
       ],
-      "gap": "The != and === operators listed in the module's table are not among the recorded matcher queries."
+      "gap": "The != and === operators listed in the module's table are not among the recorded matcher queries.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G05",
@@ -5385,7 +5807,10 @@
           "shows": "The target marker environment JSON can be edited; the result lists 'ignored_edges' whose marker evaluated false (e.g. the Windows helper on a linux target)."
         }
       ],
-      "gap": "pip was not run against a foreign marker target (resolver-trace marks marker313win as skipped); the Windows/3.13 outcome comes only from uv resolution and the teaching search."
+      "gap": "pip was not run against a foreign marker target (resolver-trace marks marker313win as skipped); the Windows/3.13 outcome comes only from uv resolution and the teaching search.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G06",
@@ -5427,7 +5852,10 @@
           "shows": "The 'extra' preset resolves fde-feature[fast] and shows the accelerator edge activated by the extra marker."
         }
       ],
-      "gap": "Requesting an extra the distribution does not provide, and combining two extras on one base, are only read from pip source, not run."
+      "gap": "Requesting an extra the distribution does not provide, and combining two extras on one base, are only read from pip source, not run.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G07",
@@ -5440,7 +5868,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H03 — Observe backend negotiation rather than infer it from a progress line"
+          "heading": "H03 \u2014 Observe backend negotiation rather than infer it from a progress line"
         },
         {
           "file": "content/deep_dependencies.md",
@@ -5473,7 +5901,10 @@
           "shows": "Checks [build-system].requires and [project].dependencies as separate fields of the parsed pyproject."
         }
       ],
-      "gap": "Build-constraint files and system-level build needs (compiler, headers) as part of the build graph are only explained."
+      "gap": "Build-constraint files and system-level build needs (compiler, headers) as part of the build graph are only explained.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G08",
@@ -5508,7 +5939,10 @@
           "shows": "Shows the captured install of the local project with its dev extra and can rerun it."
         }
       ],
-      "gap": "The specimen's real dev extra (pytest, mypy) is never installed through the extra (install cases substitute lab-dev-sentinel), and dependency groups are not exercised with uv."
+      "gap": "The specimen's real dev extra (pytest, mypy) is never installed through the extra (install cases substitute lab-dev-sentinel), and dependency groups are not exercised with uv.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G09",
@@ -5551,7 +5985,10 @@
           "shows": "Steps through the teaching search's try/skip/backtrack decisions and, for the chosen preset, through the recorded pip 24.0 and 26.2.2 rounds side by side."
         }
       ],
-      "gap": "One small backtracking scenario against a local wheelhouse with --dry-run; lazy metadata, index latency and larger search spaces are not measured."
+      "gap": "One small backtracking scenario against a local wheelhouse with --dry-run; lazy metadata, index latency and larger search spaces are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G10",
@@ -5593,7 +6030,10 @@
           "shows": "The 'conflict' preset ends with 'No consistent assignment' and the full decision log showing which candidates were exhausted."
         }
       ],
-      "gap": "uv's behaviour on the conflicting roots is not compared."
+      "gap": "uv's behaviour on the conflicting roots is not compared.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G11",
@@ -5624,7 +6064,10 @@
           "shows": "The 'cycle' preset resolves the A/B cycle and its catalog can be edited to make the cycle inconsistent."
         }
       ],
-      "gap": "An inconsistent cycle is exercised only by the teaching resolver's unit test, not by pip."
+      "gap": "An inconsistent cycle is exercised only by the teaching resolver's unit test, not by pip.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G12",
@@ -5657,7 +6100,10 @@
           "shows": "A separate constraints field is applied only to identities already in the active graph."
         }
       ],
-      "gap": "Build-time constraints and constraint interaction with already installed packages are not measured."
+      "gap": "Build-time constraints and constraint interaction with already installed packages are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G13",
@@ -5687,7 +6133,10 @@
         }
       ],
       "tools": [],
-      "gap": "Requirements-file features beyond --hash (nested -r/-c includes, index options, environment variables) are explained but never exercised."
+      "gap": "Requirements-file features beyond --hash (nested -r/-c includes, index options, environment variables) are explained but never exercised.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G14",
@@ -5726,7 +6175,10 @@
           "shows": "Parses pyproject text, validates each [project].dependencies string with packaging's Requirement, checks optional-dependencies shape and requires-python, and shows a metadata preview."
         }
       ],
-      "gap": "Direct-reference (name @ URL) and dynamic dependencies declarations are not measured."
+      "gap": "Direct-reference (name @ URL) and dynamic dependencies declarations are not measured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G15",
@@ -5766,7 +6218,10 @@
           "shows": "Root requirements can be changed between ranges and exact pins and the search rerun."
         }
       ],
-      "gap": "The catalog has one pure-Python wheel per version, so the point that a version pin does not fix which platform artifact is installed is only explained."
+      "gap": "The catalog has one pure-Python wheel per version, so the point that a version pin does not fix which platform artifact is installed is only explained.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G16",
@@ -5816,7 +6271,10 @@
         }
       ],
       "tools": [],
-      "gap": "The lock files were written by uv 0.13.13 and installed with uv 0.11.32; only one platform is tried."
+      "gap": "The lock files were written by uv 0.13.13 and installed with uv 0.11.32; only one platform is tried.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G17",
@@ -5847,7 +6305,10 @@
         }
       ],
       "tools": [],
-      "gap": "Multiple per-platform hashes for one requirement and sdist-hash versus built-wheel identity are explained only."
+      "gap": "Multiple per-platform hashes for one requirement and sdist-hash versus built-wheel identity are explained only.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G18",
@@ -5864,7 +6325,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "F5 — Index candidates, wheel tags and native builds"
+          "heading": "F5 \u2014 Index candidates, wheel tags and native builds"
         }
       ],
       "walks": [],
@@ -5891,7 +6352,10 @@
           "shows": "sys_platform and other marker fields of the target environment can be edited and the active/ignored edges change accordingly."
         }
       ],
-      "gap": "No foreign-platform binary is executed, pip itself is never pointed at a foreign marker target, and the browser resolver's wheel-tag set cannot be changed from the UI (it stays py3-none-any)."
+      "gap": "The UI accepts an explicit supported_tags JSON array and passes it to the model API. A foreign marker/tag decision is not foreign binary execution.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G19",
@@ -5933,7 +6397,10 @@
           "shows": "python_version/python_full_version in the target environment drive both marker evaluation and the Requires-Python check, whose rejection reason appears in the decision log."
         }
       ],
-      "gap": "Only CPython 3.12 actually installs the fixtures; 3.13 results are resolution or download checks only."
+      "gap": "Only CPython 3.12 actually installs the fixtures; 3.13 results are resolution or download checks only.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G20",
@@ -5950,7 +6417,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H07 — Use reproducibility evidence at the appropriate target scope"
+          "heading": "H07 \u2014 Use reproducibility evidence at the appropriate target scope"
         }
       ],
       "walks": [],
@@ -5972,7 +6439,10 @@
         }
       ],
       "tools": [],
-      "gap": "Only a minimal loopback Simple-HTML index is used: no PyPI or JSON API, yanked files, index priority, conditional revalidation (no 304 observed) or uv cache observation."
+      "gap": "public-pypi-download now exercises a public index; the private index-cache collection is still a narrow two-pass cache probe.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G21",
@@ -6003,7 +6473,10 @@
         }
       ],
       "tools": [],
-      "gap": "Offline operation is set by flags (--no-index, --offline, local find-links), not demonstrated under a network-blocked sandbox."
+      "gap": "Offline operation is set by flags (--no-index, --offline, local find-links), not demonstrated under a network-blocked sandbox.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G22",
@@ -6016,7 +6489,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H07 — Use reproducibility evidence at the appropriate target scope"
+          "heading": "H07 \u2014 Use reproducibility evidence at the appropriate target scope"
         },
         {
           "file": "content/deep_integration.md",
@@ -6042,7 +6515,10 @@
         }
       ],
       "tools": [],
-      "gap": "Reconstruction is shown only on the same host and interpreter; OS/toolchain layers and a cross-machine rebuild are not captured."
+      "gap": "Reconstruction is shown only on the same host and interpreter; OS/toolchain layers and a cross-machine rebuild are not captured.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "G23",
@@ -6063,7 +6539,10 @@
         }
       ],
       "tools": [],
-      "gap": "The contrast with requirements.in and the report is left to the reader; no case shows a freeze-based reinstall actually diverging (e.g. on another platform or interpreter)."
+      "gap": "The contrast with requirements.in and the report is left to the reader; no case shows a freeze-based reinstall actually diverging (e.g. on another platform or interpreter).",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "H01",
@@ -6072,11 +6551,11 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 — Define the specimen and the question before running a tool"
+          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H04 — Compare source, archive and installed state"
+          "heading": "H04 \u2014 Compare source, archive and installed state"
         }
       ],
       "walks": [],
@@ -6102,7 +6581,10 @@
           "shows": "Lists the members and SHA-256 of the specimen's real regular and editable wheels."
         }
       ],
-      "gap": ""
+      "gap": "",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "H02",
@@ -6111,7 +6593,7 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H02 — Read the configuration as a set of consumer contracts"
+          "heading": "H02 \u2014 Read the configuration as a set of consumer contracts"
         },
         {
           "file": "content/deep_packaging.md",
@@ -6147,16 +6629,19 @@
           "shows": "Loads the specimen pyproject.toml and shows its parsed dependencies, optional-dependencies and scripts in a metadata preview."
         }
       ],
-      "gap": "No py.typed marker is shipped and tests/ is not type-checked; the declared dev extra (pytest, mypy) is never installed through the extra, since install cases substitute lab-dev-sentinel and the real tools are provisioned separately."
+      "gap": "No py.typed marker is shipped and tests/ is not type-checked; the declared dev extra (pytest, mypy) is never installed through the extra, since install cases substitute lab-dev-sentinel and the real tools are provisioned separately.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "H03",
-      "requirement": "Source → configuration → discovery → resolution → build → wheel → installation → startup → import → execution.",
+      "requirement": "Source \u2192 configuration \u2192 discovery \u2192 resolution \u2192 build \u2192 wheel \u2192 installation \u2192 startup \u2192 import \u2192 execution.",
       "status": "measured",
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H03 — Observe backend negotiation rather than infer it from a progress line"
+          "heading": "H03 \u2014 Observe backend negotiation rather than infer it from a progress line"
         },
         {
           "file": "content/deep_integration.md",
@@ -6200,7 +6685,10 @@
           "shows": "The 'pip install .' operation steps through select project, provision backend, hooks, metadata, resolve, build, install and import, with recorded values attached to most steps (stepping runs nothing)."
         }
       ],
-      "gap": "The phases are captured across separate runs rather than one continuous traced session, and interpreter startup for the regular install is inferred from module origin rather than traced."
+      "gap": "The phases are captured across separate runs rather than one continuous traced session, and interpreter startup for the regular install is inferred from module origin rather than traced.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "H04",
@@ -6209,11 +6697,11 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H06 — Diagnose the earliest violated contract"
+          "heading": "H06 \u2014 Diagnose the earliest violated contract"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H04 — Compare source, archive and installed state"
+          "heading": "H04 \u2014 Compare source, archive and installed state"
         }
       ],
       "walks": [],
@@ -6244,7 +6732,10 @@
           "shows": "Shows per-phase exit codes and output of the deliberate failure and can rerun it."
         }
       ],
-      "gap": "No controlled breakage of interpreter startup or the console wrapper is in the set, and the wrong-root failure card describes a metadata-only wheel whereas its recorded run fails at build with \"'lib' does not exist\"."
+      "gap": "The wrong-root explanation is corrected and a wrong native initializer-name failure is captured. A deliberately broken console callable and interpreter-startup failure remain unmeasured variants.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     },
     {
       "id": "H05",
@@ -6253,31 +6744,34 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H08 — Practise independent explanations using changed conditions"
+          "heading": "H08 \u2014 Practise independent explanations using changed conditions"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 — Define the specimen and the question before running a tool"
+          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
         }
       ],
       "walks": [],
       "evidence": [],
       "tools": [],
-      "gap": "Checked by tests/test_scope.py, an automated test of the tree rather than a recorded run."
+      "gap": "Checked by tests/test_scope.py, an automated test of the tree rather than a recorded run.",
+      "scope_status": "reviewed-with-boundaries",
+      "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
+      "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
     }
   ],
   "constraints": [
     {
       "id": "parts-b-h-depth",
       "constraint": "Complete Parts B to H with the depth of Part A: prerequisites, entry points, state, flow, boundaries, side effects, alternatives, failures, experiments, investigations.",
-      "status": "met",
-      "how": "Per-requirement entries below; 161 of 162 bullets are measured or test-verified, and A21 is partial."
+      "status": "partial",
+      "how": "Substantial source/experiment coverage; per-field omission/malformed variants and alternative-implementation measurement remain partial. Evidence counts do not prove depth."
     },
     {
       "id": "tools-expose-state",
       "constraint": "Improve the interactive tools where they fail to expose internal state, not only add Markdown.",
-      "status": "met",
-      "how": "Milestones 2 to 9 added recorded hook processes, resolver rounds, import state, failure runs and per-field measured runs to the app (CHANGELOG.md). Checked by the Node suites and tests/test_server.py, test_field_labs.py and test_failures.py; no manual browser check was done."
+      "status": "partial",
+      "how": "Model/API/render regressions cover corrected state rules and destinations. Actual browser, layout and accessibility verification remain separately unverified."
     },
     {
       "id": "memory-lab-reference",
@@ -6295,25 +6789,25 @@
       "id": "evidence-preserved",
       "constraint": "Preserve existing evidence.",
       "status": "computed",
-      "how": "Every evidence JSON present at the import commit d14e9b4 must still exist with all its record ids."
+      "how": "Inherited evidence JSON files at d14e9b4 must retain their bytes, as well as their record IDs."
     },
     {
       "id": "evidence-labelled",
       "constraint": "Distinguish source inspection, measured execution, captured historical evidence, teaching models, tests, browser observations and unverified claims.",
       "status": "met",
-      "how": "server.py labels each run ASSISTANT_RUN or captured historical evidence with its interpreter; workbench and failure views show provenance per run; the status vocabulary above is used here. No browser observations are claimed."
+      "how": "Historical captures retain their original provenance. New remediation captures identify their interpreter and distinguish in-process observations from subprocess commands."
     },
     {
       "id": "pinned-sources",
       "constraint": "Use pinned sources and record versions, commands, outputs and exit codes.",
       "status": "met",
-      "how": "content/sources.json holds path, line and SHA-256 for 238 excerpts from CPython 3.12.3, Ubuntu python3.12 3.12.3-1ubuntu0.18, pip 24.0 (Debian), pip 26.2.2 and setuptools 84.2.1; every evidence record stores its command and exit code. tests/test_deep_workbench.py re-hashes the excerpts."
+      "how": "Source excerpts and walks carry exact retained locations and digests. sources/remediation-provenance.json records additional upstream blob identities and wheel provenance; source tests check literal bytes."
     },
     {
       "id": "no-fabrication",
       "constraint": "Do not disable tests, weaken assertions or fabricate evidence.",
       "status": "met",
-      "how": "Every result in evidence/ comes from a script in experiments/ that can be rerun. Milestone 8 reran gap_probes (29 of 29 matching) and the new hook case from a clean clone. Where a test changed to accept an exit-0 record (discovery-empty-root), it now asserts that exit 0 instead."
+      "how": "Inherited captures are preserved; new fixed-code regression runs have separate records. No disabled or weakened baseline assertion is used to hide a changed outcome."
     },
     {
       "id": "no-attribution",
@@ -6324,32 +6818,32 @@
     {
       "id": "git-safety",
       "constraint": "Merge verified PRs into main without bypassing protection or force-pushing main.",
-      "status": "met",
-      "how": "main is unprotected and has no CI. Each milestone was merged as a fast-forward push of a verified branch, and GitHub reports each milestone PR as merged. main was never force-pushed."
+      "status": "not checkable here",
+      "how": "Historical milestone merges are outside this generator. The remediation is prepared on a branch for review; no main merge is implied by this report."
     },
     {
       "id": "offline-app",
       "constraint": "The app works offline with no API keys, and editors do not become code-execution endpoints.",
-      "status": "met",
-      "how": "server.py serves local files and runs only the fixed parsers; tests/test_server.py checks that it refuses arbitrary paths, cross-origin and malformed requests, and does not import an unknown backend."
+      "status": "partial",
+      "how": "Core local-wheel setup and controlled builds are tested; UI assets are local. An actual network-disabled browser session has not been verified."
     },
     {
       "id": "disposable-dirs",
       "constraint": "Run experiments only in disposable directories, never modifying the system Python.",
       "status": "met",
-      "how": "Each experiments/*.py works in tempfile directories with a temporary HOME; pip runs target venvs or --target, and field_owners only unpacks a wheel."
+      "how": "The fixed builder creates its venv and phases with an allowlisted environment, temporary HOME/TMPDIR and pip config disabled. A poisoned host PIP_TARGET/config regression verifies outside directories remain untouched. This is not a general OS sandbox."
     },
     {
       "id": "clean-checkout",
       "constraint": "Verify from a clean checkout.",
-      "status": "met",
-      "how": "Each milestone was cloned fresh from GitHub before merging: MANIFEST_SHA256.json was checked, the Python and Node suites were run and the server routes were called. Milestone 8 also reran its experiments."
+      "status": "not checkable here",
+      "how": "Consult the separately dated remediation verification record for its exact checkout/extraction method; reference validation alone does not establish this."
     },
     {
       "id": "billing",
       "constraint": "Stay within native Claude Duet tasks; no separately billed sessions, overages or purchases.",
       "status": "not checkable here",
-      "how": "The work ran in this Claude Duet task and its subagents. No Claude Code or Cowork session was started and nothing was bought. The repository cannot show this."
+      "how": "Account billing and historical execution routes cannot be established by repository tests."
     },
     {
       "id": "no-mastery",
@@ -6357,5 +6851,6 @@
       "status": "met",
       "how": "Results are labelled ASSISTANT_RUN, and this report describes the repository only."
     }
-  ]
+  ],
+  "review_disposition": "Conditional scope review. Remaining per-field and alternative-implementation scope gaps are explicit below. Core review regressions have new execution/model tests; browser interaction, responsive layout and assistive-technology acceptance remain unverified. Do not infer full acceptance from the measured/test counts."
 }

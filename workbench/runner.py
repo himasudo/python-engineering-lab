@@ -12,7 +12,6 @@ import sys
 import tempfile
 import time
 import tomllib
-import venv
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -44,6 +43,22 @@ CASE_LIST=[
  ('dynamic-build-dependency','Hook-reported build requirement','Observe a second provisioning pass that affects the backend but not runtime requirements.'),
 ]
 CASES={x[0]:dict(id=x[0],title=x[1],question=x[2],evidence='Measured execution when run; saved runs retain original tool versions') for x in CASE_LIST}
+
+
+def isolated_environment(base: Path) -> dict[str, str]:
+    """All phase writes/configuration live in this run, including pip and compiler caches.
+
+    Do not copy os.environ: pip target/prefix/config settings can redirect even a
+    venv's install. The executable is absolute; child tools use the OS tool path.
+    """
+    home, temporary = base / 'home', base / 'tmp'
+    home.mkdir(exist_ok=True)
+    temporary.mkdir(exist_ok=True)
+    return {'PATH': os.defpath, 'HOME': str(home), 'TMPDIR': str(temporary),
+            'LANG': 'C.UTF-8', 'LC_ALL': 'C.UTF-8', 'PYTHONNOUSERSITE': '1',
+            'PIP_CONFIG_FILE': os.devnull, 'PIP_DISABLE_PIP_VERSION_CHECK': '1',
+            'PIP_NO_INDEX': '1', 'PIP_NO_CACHE_DIR': '1',
+            'PIP_FIND_LINKS': str(ROOT / 'artifacts')}
 
 # All Python code below belongs to original fixed specimens. Editor text never supplies code.
 BACKEND='''from setuptools import build_meta as _impl
@@ -170,15 +185,14 @@ def build_case(case:str,text_override=None,retain_artifacts=False):
         validate_override(text_override)
     logs=[];result={'id':case,'title':CASES[case]['title'],'evidence':'Measured execution','versions':{},'commands':logs,'artifacts':[],'hooks':[],'observations':[],'limitations':['Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed.']}
     def run(argv,cwd,phase):
-        context={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME')}
-        context.update(PIP_DISABLE_PIP_VERSION_CHECK='1',PIP_NO_INDEX='1',PIP_FIND_LINKS=str(ROOT/'artifacts'))
+        context=isolated_environment(base)
         toolchain={}
         if case=='native-extension':
             toolchain={'CC':'gcc','CXX':'g++','LDSHARED':'gcc -shared'}
             context.update(toolchain)
         started=time.monotonic()
         p=subprocess.run(list(map(str,argv)),cwd=cwd,env=context,capture_output=True,text=True,timeout=90)
-        logs.append({'phase':phase,'command':list(map(str,argv)),'cwd':str(cwd),'environment_overrides':toolchain,'stdout':p.stdout,'stderr':p.stderr,'exit_code':p.returncode,'elapsed_seconds':round(time.monotonic()-started,4)})
+        logs.append({'phase':phase,'command':list(map(str,argv)),'cwd':str(cwd),'environment_overrides':context,'stdout':p.stdout,'stderr':p.stderr,'exit_code':p.returncode,'elapsed_seconds':round(time.monotonic()-started,4)})
         return p
     def entries(archive):
         with zipfile.ZipFile(archive) as z:
@@ -193,12 +207,17 @@ def build_case(case:str,text_override=None,retain_artifacts=False):
         result['configuration']=(project/'pyproject.toml').read_text()
         # Current available interpreter builds artifacts; exact CPython execution probes are separate.
         result['versions']={'python':sys.version,**{n:md.version(n) for n in ('pip','setuptools','packaging')}}
-        env=base/'target';venv.EnvBuilder(with_pip=True).create(env);python=env/'bin/python'
+        env=base/'target';python=env/'bin/python'
+        created=run([sys.executable,'-I','-m','venv',env],base,'create disposable environment')
+        if created.returncode:
+            result['status']='environment-unavailable';return result
         bootstrap=run([python,'-m','pip','install','--no-index','--find-links',ROOT/'artifacts','pip==26.2.2','setuptools','packaging'],base,'provision target build tools')
         if bootstrap.returncode:
             result['status']='environment-unavailable';return result
         identity=run([python,'-c','import json,sys,importlib.metadata as m; print(json.dumps({"python":sys.version,"executable":sys.executable,"prefix":sys.prefix,"base_prefix":sys.base_prefix,"versions":{n:m.version(n) for n in ["pip","setuptools","packaging"]}}))'],base,'target interpreter and tool identity')
         result['target_identity']=json.loads(identity.stdout) if identity.returncode==0 else None
+        if result['target_identity'] is None:
+            result['status']='environment-unavailable';return result
         result['host_versions']=result.pop('versions')
         result['versions']={'python':result['target_identity']['python'],**result['target_identity']['versions']} if result['target_identity'] else {}
         before={str(p.relative_to(env)) for p in env.rglob('*') if p.is_file()}
@@ -223,7 +242,7 @@ def build_case(case:str,text_override=None,retain_artifacts=False):
                 result['auxiliary_tree']=[str(p.relative_to(project)) for p in (project/'build').rglob('*')] if (project/'build').exists() else []
         else:
             isolation=[] if case in ('requirement-impossible','backend-missing','backend-path','build-hook-transcript','dynamic-build-dependency') else ['--no-build-isolation']
-            verbosity=['--verbose'] if case=='readme-missing' else []
+            verbosity=['--verbose'] if case in ('readme-missing','native-extension') else []
             built=run([python,'-m','pip','wheel','--no-deps',*verbosity,*isolation,project,'--wheel-dir',output],base,'build wheel')
             for p in output.glob('*.whl'):
                 result['artifacts'].append({'kind':'wheel','filename':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'files':entries(p)})
@@ -237,19 +256,29 @@ def build_case(case:str,text_override=None,retain_artifacts=False):
                     install_options=['--no-build-isolation'] if case in ('local-install','local-dev-install') else []
                     installed=run([python,'-m','pip','install','--no-index','--find-links',ROOT/'artifacts',*install_options,install_arg],project if case in ('local-install','local-dev-install') else base,'install local project' if case in ('local-install','local-dev-install') else 'install regular wheel')
                     if installed.returncode==0:
-                        installed_info=run([python,'-c','import json,importlib.metadata as m; d=m.distribution("trace-probe-lab"); print(json.dumps({n:d.read_text(n) for n in ["METADATA","WHEEL","RECORD","entry_points.txt","INSTALLER","direct_url.json","REQUESTED"]}))'],base,'installed metadata and ownership records')
+                        distribution_name=tomllib.loads(result['configuration'])['project']['name']
+                        installed_info=run([python,'-c','import json,sys,importlib.metadata as m; d=m.distribution(sys.argv[1]); print(json.dumps({n:d.read_text(n) for n in ["METADATA","WHEEL","RECORD","entry_points.txt","INSTALLER","direct_url.json","REQUESTED"]}))',distribution_name],base,'installed metadata and ownership records')
                         if installed_info.returncode==0:result['installed_metadata']=json.loads(installed_info.stdout)
                         wrapper=env/'bin/trace-probe'
                         if wrapper.exists():result['generated_wrapper']={'path':str(wrapper),'text':wrapper.read_text(errors='replace')}
-                        probe='import trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(m.version("trace-probe-lab")); print(trace_probe.message())'
+                        probe='import sys,trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(m.version(sys.argv[1])); print(trace_probe.message())'
                         if case=='native-extension':probe+='; from trace_probe import _native; print(_native.__file__); print(_native.add_one(41));\ntry:\n _native.add_one("text")\nexcept TypeError as e: print(type(e).__name__,str(e))'
                         if case=='namespace-package':probe+='; import acme.metrics.counter as c; print(c.VALUE); print(__import__("acme").__spec__)'
                         if case=='include-exclude':probe+='; import trace_probe.kept; import trace_probe.hidden'
                         if case in ('dev-extra','local-dev-install'):probe+='; import lab_dev_sentinel; print(lab_dev_sentinel.__version__)'
                         if case=='entry-points':probe+='; eps=m.entry_points(group="lab.inspectors"); print([(e.name,e.value) for e in eps]); print(next(e for e in eps if e.name=="sample").load()())'
                         if case=='dynamic-build-dependency':probe+='; import importlib.util as u; print("runtime sentinel spec:",u.find_spec("lab_dev_sentinel"))'
-                        run([python,'-c',probe],base,'import/application probe')
-                        run([env/'bin/trace-probe','3.12','>=3.10,<4'],base,'generated console wrapper')
+                        run([python,'-c',probe,distribution_name],base,'import/application probe')
+                        if 'trace-probe' in tomllib.loads(result['configuration'])['project'].get('scripts',{}):
+                            run([env/'bin/trace-probe','3.12','>=3.10,<4'],base,'generated console wrapper')
+                        else:
+                            result['observations'].append({'console_wrapper_declared':False,'console_wrapper_exists':wrapper.exists()})
+                        if case=='native-extension':
+                            wrong_name='import importlib.util,trace_probe._native as n; s=importlib.util.spec_from_file_location("trace_probe._wrong_name",n.__file__); importlib.util.module_from_spec(s)'
+                            p=run([python,'-c',wrong_name],base,'native wrong initialization symbol (expected failure)')
+                            result['observations'].append({'changed_variable':'ModuleSpec.name only; same installed native file',
+                                                           'expected_exit':1,'actual_exit':p.returncode,
+                                                           'missing_symbol_reported':'PyInit__wrong_name' in p.stderr})
                         if case=='uninstall':
                             site=next((env/'lib').glob('python*/site-packages'));retained=site/'trace_probe/user-created.txt';retained.write_text('not an installer-owned file\n')
                             run([python,'-m','pip','uninstall','--yes','trace-probe-lab'],base,'uninstall using records')

@@ -1,0 +1,1227 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-11T14:10:57.221672+00:00",
+  "invocation": [
+    "/workspace/scratch/bcab6bb8ae92/independent-audit/clean-venv/bin/python",
+    "experiments/remediation.py",
+    "--output",
+    "evidence/remediation/experiments.json"
+  ],
+  "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "evidence": "ASSISTANT_RUN; new review regression captures",
+  "limits": [
+    "Current runtime, not an exact Ubuntu 3.12.3 rerun.",
+    "Build records contain actual subprocess commands; other records identify in-process observations.",
+    "No browser execution or native instruction timing is implied."
+  ],
+  "records": [
+    {
+      "id": "renamed-no-script",
+      "kind": "In-process build_case invocation; actual child commands in result",
+      "case": "metadata-static",
+      "passed": true,
+      "result": {
+        "id": "metadata-static",
+        "title": "Static metadata and a regular wheel",
+        "evidence": "Measured execution",
+        "commands": [
+          {
+            "phase": "create disposable environment",
+            "command": [
+              "/workspace/scratch/bcab6bb8ae92/independent-audit/clean-venv/bin/python",
+              "-I",
+              "-m",
+              "venv",
+              "/tmp/fde-workbench-zz1fibzi/target"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 1.7424
+          },
+          {
+            "phase": "provision target build tools",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "pip==26.2.2",
+              "setuptools",
+              "packaging"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nRequirement already satisfied: pip==26.2.2 in ./target/lib/python3.12/site-packages (26.2.2)\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nInstalling collected packages: setuptools, packaging\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.6736
+          },
+          {
+            "phase": "target interpreter and tool identity",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\"]}}))"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-workbench-zz1fibzi/target/bin/python\", \"prefix\": \"/tmp/fde-workbench-zz1fibzi/target\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\"}}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.047
+          },
+          {
+            "phase": "build wheel",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-m",
+              "pip",
+              "wheel",
+              "--no-deps",
+              "--no-build-isolation",
+              "/tmp/fde-workbench-zz1fibzi/project",
+              "--wheel-dir",
+              "/tmp/fde-workbench-zz1fibzi/wheels"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: renamed-audit-probe\n  Building wheel for renamed-audit-probe (pyproject.toml): started\n  Building wheel for renamed-audit-probe (pyproject.toml): finished with status 'done'\n  Created wheel for renamed-audit-probe: filename=renamed_audit_probe-0.1.0-py3-none-any.whl size=2460 sha256=6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e\n  Stored in directory: /tmp/fde-workbench-zz1fibzi/tmp/pip-ephem-wheel-cache-3hl_thef/wheels/a0/73/99/870bf0fef360ee1975f7dd783463d2f5c74b9eb78233909477\nSuccessfully built renamed-audit-probe\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.508
+          },
+          {
+            "phase": "install regular wheel",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "/tmp/fde-workbench-zz1fibzi/wheels/renamed_audit_probe-0.1.0-py3-none-any.whl"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./wheels/renamed_audit_probe-0.1.0-py3-none-any.whl\nRequirement already satisfied: packaging>=24 in ./target/lib/python3.12/site-packages (from renamed-audit-probe==0.1.0) (26.4)\nInstalling collected packages: renamed-audit-probe\nSuccessfully installed renamed-audit-probe-0.1.0\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.2359
+          },
+          {
+            "phase": "installed metadata and ownership records",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; d=m.distribution(sys.argv[1]); print(json.dumps({n:d.read_text(n) for n in [\"METADATA\",\"WHEEL\",\"RECORD\",\"entry_points.txt\",\"INSTALLER\",\"direct_url.json\",\"REQUESTED\"]}))",
+              "renamed-audit-probe"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "{\"METADATA\": \"Metadata-Version: 2.4\\nName: renamed-audit-probe\\nVersion: 0.1.0\\nSummary: Original packaging investigation specimen; unrelated to Note Store\\nRequires-Python: >=3.12\\nDescription-Content-Type: text/markdown\\nRequires-Dist: packaging>=24\\nProvides-Extra: dev\\nRequires-Dist: pytest>=8; extra == \\\"dev\\\"\\nRequires-Dist: mypy>=1.10; extra == \\\"dev\\\"\\n\\n# trace-probe-lab\\n\\nOriginal specimen for the Python Engineering Lab. The distribution name differs\\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\\nversion constraint with the declared runtime dependency `packaging`. Tests use\\nthe standard library; the dev extra also declares pytest and mypy for exploration.\\n\\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\\nwheel, editable-wheel, installation and clean environment results in evidence/.\\n\", \"WHEEL\": \"Wheel-Version: 1.0\\nGenerator: setuptools (84.2.1)\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n\\n\", \"RECORD\": \"renamed_audit_probe-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\\nrenamed_audit_probe-0.1.0.dist-info/METADATA,sha256=hV1u-a8TZ4GlQ0MI0npMdsay2-Fu8TBTFa6Sc5HbWcY,839\\nrenamed_audit_probe-0.1.0.dist-info/RECORD,,\\nrenamed_audit_probe-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\\nrenamed_audit_probe-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\\nrenamed_audit_probe-0.1.0.dist-info/direct_url.json,sha256=nQtjJeISM8JuGJ9jC7UwZymkpIQA-u2lPowEKwDjZKQ,286\\nrenamed_audit_probe-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\\n\", \"entry_points.txt\": null, \"INSTALLER\": \"pip\\n\", \"direct_url.json\": \"{\\\"archive_info\\\": {\\\"hash\\\": \\\"sha256=6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e\\\", \\\"hashes\\\": {\\\"sha256\\\": \\\"6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e\\\"}}, \\\"url\\\": \\\"file:///tmp/fde-workbench-zz1fibzi/wheels/renamed_audit_probe-0.1.0-py3-none-any.whl\\\"}\", \"REQUESTED\": \"\"}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0508
+          },
+          {
+            "phase": "import/application probe",
+            "command": [
+              "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+              "-c",
+              "import sys,trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(m.version(sys.argv[1])); print(trace_probe.message())",
+              "renamed-audit-probe"
+            ],
+            "cwd": "/tmp/fde-workbench-zz1fibzi",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-zz1fibzi/home",
+              "TMPDIR": "/tmp/fde-workbench-zz1fibzi/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "/tmp/fde-workbench-zz1fibzi/target/lib/python3.12/site-packages/trace_probe/__init__.py\n0.1.0\nInspect the installed artifact before trusting the source tree.\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0502
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "wheel",
+            "filename": "renamed_audit_probe-0.1.0-py3-none-any.whl",
+            "sha256": "6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e",
+            "files": [
+              {
+                "path": "trace_probe/__init__.py",
+                "size": 384,
+                "sha256": "552e4bd94451777dc9b6365e99773526370d1dea8f43e67f0ce95c7b3855bdae",
+                "text": "__version__ = \"0.4.2\"\n\"\"\"A small original investigation specimen, not a course assignment solution.\"\"\"\nfrom importlib.resources import files\nfrom packaging.specifiers import SpecifierSet\n\ndef accepts(version: str, constraint: str) -> bool:\n    return version in SpecifierSet(constraint)\n\ndef message() -> str:\n    return files(__package__).joinpath('message.txt').read_text().strip()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/cli.py",
+                "size": 321,
+                "sha256": "cb8ae971109360db9a4958c7a5e046ca3a80b9e0f35a74a82a6825f221688309",
+                "text": "import argparse\nfrom . import accepts, message\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=message())\n    parser.add_argument('version')\n    parser.add_argument('constraint')\n    args = parser.parse_args()\n    print(accepts(args.version, args.constraint))\n\nif __name__ == '__main__':\n    main()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/message.txt",
+                "size": 64,
+                "sha256": "a253f984abb6dd8125f7024978b96a4c9d9b5ca6f069c7facc44f5f5fef6a7c4",
+                "text": "Inspect the installed artifact before trusting the source tree.\n",
+                "binary": false
+              },
+              {
+                "path": "renamed_audit_probe-0.1.0.dist-info/METADATA",
+                "size": 839,
+                "sha256": "855d6ef9af136781a5434308d27a4c76c6b2dbe16ef1305315ae927391db59c6",
+                "text": "Metadata-Version: 2.4\nName: renamed-audit-probe\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+                "binary": false
+              },
+              {
+                "path": "renamed_audit_probe-0.1.0.dist-info/WHEEL",
+                "size": 91,
+                "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+                "text": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+                "binary": false
+              },
+              {
+                "path": "renamed_audit_probe-0.1.0.dist-info/top_level.txt",
+                "size": 12,
+                "sha256": "6b226596709ef339df817299821978024670ce9ef03590c0157610efaa04b1c9",
+                "text": "trace_probe\n",
+                "binary": false
+              },
+              {
+                "path": "renamed_audit_probe-0.1.0.dist-info/RECORD",
+                "size": 576,
+                "sha256": "f6b8e87ed9c69834109fb1dd3ae016bc2d649db9bfecc97e7d4354ef4cb39146",
+                "text": "trace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\nrenamed_audit_probe-0.1.0.dist-info/METADATA,sha256=hV1u-a8TZ4GlQ0MI0npMdsay2-Fu8TBTFa6Sc5HbWcY,839\nrenamed_audit_probe-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\nrenamed_audit_probe-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\nrenamed_audit_probe-0.1.0.dist-info/RECORD,,\n",
+                "binary": false
+              }
+            ]
+          }
+        ],
+        "hooks": [],
+        "observations": [
+          {
+            "console_wrapper_declared": false,
+            "console_wrapper_exists": false
+          }
+        ],
+        "limitations": [
+          "Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed."
+        ],
+        "configuration": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"renamed-audit-probe\"\nversion = \"0.1.0\"\ndescription = \"Original packaging investigation specimen; unrelated to Note Store\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\ndependencies = [\"packaging>=24\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"mypy>=1.10\"]\n\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\nnamespaces = false\n\n[tool.setuptools.package-data]\ntrace_probe = [\"*.txt\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true\n\n",
+        "target_identity": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "executable": "/tmp/fde-workbench-zz1fibzi/target/bin/python",
+          "prefix": "/tmp/fde-workbench-zz1fibzi/target",
+          "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+          "versions": {
+            "pip": "26.2.2",
+            "setuptools": "84.2.1",
+            "packaging": "26.4"
+          }
+        },
+        "host_versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "installed_metadata": {
+          "METADATA": "Metadata-Version: 2.4\nName: renamed-audit-probe\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+          "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+          "RECORD": "renamed_audit_probe-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\nrenamed_audit_probe-0.1.0.dist-info/METADATA,sha256=hV1u-a8TZ4GlQ0MI0npMdsay2-Fu8TBTFa6Sc5HbWcY,839\nrenamed_audit_probe-0.1.0.dist-info/RECORD,,\nrenamed_audit_probe-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\nrenamed_audit_probe-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\nrenamed_audit_probe-0.1.0.dist-info/direct_url.json,sha256=nQtjJeISM8JuGJ9jC7UwZymkpIQA-u2lPowEKwDjZKQ,286\nrenamed_audit_probe-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\n",
+          "entry_points.txt": null,
+          "INSTALLER": "pip\n",
+          "direct_url.json": "{\"archive_info\": {\"hash\": \"sha256=6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e\", \"hashes\": {\"sha256\": \"6b4fe94265cd0e2b1d9149988f7f453aa552d69963c3a03b7564dbe44e9cb62e\"}}, \"url\": \"file:///tmp/fde-workbench-zz1fibzi/wheels/renamed_audit_probe-0.1.0-py3-none-any.whl\"}",
+          "REQUESTED": ""
+        },
+        "filesystem": {
+          "added": [
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/INSTALLER",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/METADATA",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/RECORD",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/REQUESTED",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/WHEEL",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/direct_url.json",
+            "lib/python3.12/site-packages/renamed_audit_probe-0.1.0.dist-info/top_level.txt",
+            "lib/python3.12/site-packages/trace_probe/__init__.py",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/__init__.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/cli.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/cli.py",
+            "lib/python3.12/site-packages/trace_probe/message.txt"
+          ],
+          "removed": [],
+          "limitation": "Relative paths from one disposable target; target removed after evidence capture."
+        },
+        "status": "captured",
+        "phase_exit_codes": {
+          "create disposable environment": 0,
+          "provision target build tools": 0,
+          "target interpreter and tool identity": 0,
+          "build wheel": 0,
+          "install regular wheel": 0,
+          "installed metadata and ownership records": 0,
+          "import/application probe": 0
+        },
+        "interpretation": "Read the actual phase exits and output. Deliberate failures are evidence, not automatically defects in this experiment."
+      }
+    },
+    {
+      "id": "native-loader-failure",
+      "kind": "In-process build_case invocation; actual child commands in result",
+      "case": "native-extension",
+      "passed": true,
+      "result": {
+        "id": "native-extension",
+        "title": "Compile a native Python module",
+        "evidence": "Measured execution",
+        "commands": [
+          {
+            "phase": "create disposable environment",
+            "command": [
+              "/workspace/scratch/bcab6bb8ae92/independent-audit/clean-venv/bin/python",
+              "-I",
+              "-m",
+              "venv",
+              "/tmp/fde-workbench-6iy2chgu/target"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 1.641
+          },
+          {
+            "phase": "provision target build tools",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "pip==26.2.2",
+              "setuptools",
+              "packaging"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nRequirement already satisfied: pip==26.2.2 in ./target/lib/python3.12/site-packages (26.2.2)\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nInstalling collected packages: setuptools, packaging\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.6187
+          },
+          {
+            "phase": "target interpreter and tool identity",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\"]}}))"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-workbench-6iy2chgu/target/bin/python\", \"prefix\": \"/tmp/fde-workbench-6iy2chgu/target\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\"}}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0472
+          },
+          {
+            "phase": "build wheel",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-m",
+              "pip",
+              "wheel",
+              "--no-deps",
+              "--verbose",
+              "--no-build-isolation",
+              "/tmp/fde-workbench-6iy2chgu/project",
+              "--wheel-dir",
+              "/tmp/fde-workbench-6iy2chgu/wheels"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl size=9917 sha256=3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927\n  Stored in directory: /tmp/fde-workbench-6iy2chgu/tmp/pip-ephem-wheel-cache-_nopr3ov/wheels/71/ff/e5/e30bba0ed07ad8ca54be53bd7f70c90f4cef056b9a517f3935\nSuccessfully built trace-probe-lab\n",
+            "stderr": "  Running command Preparing metadata (pyproject.toml)\n  running dist_info\n  creating /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info\n  writing /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/PKG-INFO\n  writing dependency_links to /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/dependency_links.txt\n  writing entry points to /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/entry_points.txt\n  writing requirements to /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/requires.txt\n  writing top-level names to /tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/top_level.txt\n  writing manifest file '/tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/SOURCES.txt'\n  reading manifest file '/tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/SOURCES.txt'\n  writing manifest file '/tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab.egg-info/SOURCES.txt'\n  creating '/tmp/fde-workbench-6iy2chgu/tmp/pip-modern-metadata-rcon4uhp/trace_probe_lab-0.1.0.dist-info'\n  Running command Building wheel for trace-probe-lab (pyproject.toml)\n  running bdist_wheel\n  running build\n  running build_py\n  creating build/lib.linux-x86_64-cpython-312/trace_probe\n  copying src/trace_probe/__init__.py -> build/lib.linux-x86_64-cpython-312/trace_probe\n  copying src/trace_probe/cli.py -> build/lib.linux-x86_64-cpython-312/trace_probe\n  running egg_info\n  creating src/trace_probe_lab.egg-info\n  writing src/trace_probe_lab.egg-info/PKG-INFO\n  writing dependency_links to src/trace_probe_lab.egg-info/dependency_links.txt\n  writing entry points to src/trace_probe_lab.egg-info/entry_points.txt\n  writing requirements to src/trace_probe_lab.egg-info/requires.txt\n  writing top-level names to src/trace_probe_lab.egg-info/top_level.txt\n  writing manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\n  reading manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\n  writing manifest file 'src/trace_probe_lab.egg-info/SOURCES.txt'\n  copying src/trace_probe/message.txt -> build/lib.linux-x86_64-cpython-312/trace_probe\n  running build_ext\n  building 'trace_probe._native' extension\n  gcc -fno-strict-overflow -Wsign-compare -Wunreachable-code -DNDEBUG -g -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -I/tmp/fde-workbench-6iy2chgu/target/include -I/opt/codex/runtimes/codex-primary-runtime/dependencies/python/include/python3.12 -c native.c -o build/temp.linux-x86_64-cpython-312/native.o\n  gcc -shared build/temp.linux-x86_64-cpython-312/native.o -L/install/lib -o build/lib.linux-x86_64-cpython-312/trace_probe/_native.cpython-312-x86_64-linux-gnu.so\n  installing to build/bdist.linux-x86_64/wheel\n  running install\n  running install_lib\n  creating build/bdist.linux-x86_64/wheel\n  creating build/bdist.linux-x86_64/wheel/trace_probe\n  copying build/lib.linux-x86_64-cpython-312/trace_probe/_native.cpython-312-x86_64-linux-gnu.so -> build/bdist.linux-x86_64/wheel/./trace_probe\n  copying build/lib.linux-x86_64-cpython-312/trace_probe/message.txt -> build/bdist.linux-x86_64/wheel/./trace_probe\n  copying build/lib.linux-x86_64-cpython-312/trace_probe/cli.py -> build/bdist.linux-x86_64/wheel/./trace_probe\n  copying build/lib.linux-x86_64-cpython-312/trace_probe/__init__.py -> build/bdist.linux-x86_64/wheel/./trace_probe\n  running install_egg_info\n  Copying src/trace_probe_lab.egg-info to build/bdist.linux-x86_64/wheel/./trace_probe_lab-0.1.0-py3.12.egg-info\n  running install_scripts\n  creating build/bdist.linux-x86_64/wheel/trace_probe_lab-0.1.0.dist-info/WHEEL\n  creating '/tmp/fde-workbench-6iy2chgu/tmp/pip-ephem-wheel-cache-_nopr3ov/wheels/71/ff/e5/e30bba0ed07ad8ca54be53bd7f70c90f4cef056b9a517f3935/tmp0no0h5fz/.tmp-g6di6_wi/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\n  adding 'trace_probe/__init__.py'\n  adding 'trace_probe/_native.cpython-312-x86_64-linux-gnu.so'\n  adding 'trace_probe/cli.py'\n  adding 'trace_probe/message.txt'\n  adding 'trace_probe_lab-0.1.0.dist-info/METADATA'\n  adding 'trace_probe_lab-0.1.0.dist-info/WHEEL'\n  adding 'trace_probe_lab-0.1.0.dist-info/entry_points.txt'\n  adding 'trace_probe_lab-0.1.0.dist-info/top_level.txt'\n  adding 'trace_probe_lab-0.1.0.dist-info/RECORD'\n  removing build/bdist.linux-x86_64/wheel\n",
+            "exit_code": 0,
+            "elapsed_seconds": 0.737
+          },
+          {
+            "phase": "install regular wheel",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "/tmp/fde-workbench-6iy2chgu/wheels/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./wheels/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl\nRequirement already satisfied: packaging>=24 in ./target/lib/python3.12/site-packages (from trace-probe-lab==0.1.0) (26.4)\nInstalling collected packages: trace-probe-lab\nSuccessfully installed trace-probe-lab-0.1.0\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.2534
+          },
+          {
+            "phase": "installed metadata and ownership records",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; d=m.distribution(sys.argv[1]); print(json.dumps({n:d.read_text(n) for n in [\"METADATA\",\"WHEEL\",\"RECORD\",\"entry_points.txt\",\"INSTALLER\",\"direct_url.json\",\"REQUESTED\"]}))",
+              "trace-probe-lab"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "{\"METADATA\": \"Metadata-Version: 2.4\\nName: trace-probe-lab\\nVersion: 0.1.0\\nSummary: Original packaging investigation specimen; unrelated to Note Store\\nRequires-Python: >=3.12\\nDescription-Content-Type: text/markdown\\nRequires-Dist: packaging>=24\\nProvides-Extra: dev\\nRequires-Dist: pytest>=8; extra == \\\"dev\\\"\\nRequires-Dist: mypy>=1.10; extra == \\\"dev\\\"\\n\\n# trace-probe-lab\\n\\nOriginal specimen for the Python Engineering Lab. The distribution name differs\\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\\nversion constraint with the declared runtime dependency `packaging`. Tests use\\nthe standard library; the dev extra also declares pytest and mypy for exploration.\\n\\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\\nwheel, editable-wheel, installation and clean environment results in evidence/.\\n\", \"WHEEL\": \"Wheel-Version: 1.0\\nGenerator: setuptools (84.2.1)\\nRoot-Is-Purelib: false\\nTag: cp312-cp312-linux_x86_64\\n\\n\", \"RECORD\": \"../../../bin/trace-probe,sha256=94xnctap5F6SO_FGq6OEet65Eui7MPlLjFpVlhuT54s,191\\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\\ntrace_probe/_native.cpython-312-x86_64-linux-gnu.so,sha256=kD95CnvPeQY9GHqJxM_aRCPNaFabN_bczME_iu8jHac,25056\\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\\ntrace_probe_lab-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\\ntrace_probe_lab-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=KvEm3m986MUgN25Ot5ZME71O6DnUcICp_kMbkAy9Dfo,104\\ntrace_probe_lab-0.1.0.dist-info/direct_url.json,sha256=3wGf3Ze103CXN_fUls5Mx1cwBMQuZbJV1hUIN02fgN4,294\\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\\n\", \"entry_points.txt\": \"[console_scripts]\\ntrace-probe = trace_probe.cli:main\\n\", \"INSTALLER\": \"pip\\n\", \"direct_url.json\": \"{\\\"archive_info\\\": {\\\"hash\\\": \\\"sha256=3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927\\\", \\\"hashes\\\": {\\\"sha256\\\": \\\"3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927\\\"}}, \\\"url\\\": \\\"file:///tmp/fde-workbench-6iy2chgu/wheels/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl\\\"}\", \"REQUESTED\": \"\"}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0502
+          },
+          {
+            "phase": "import/application probe",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-c",
+              "import sys,trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(m.version(sys.argv[1])); print(trace_probe.message()); from trace_probe import _native; print(_native.__file__); print(_native.add_one(41));\ntry:\n _native.add_one(\"text\")\nexcept TypeError as e: print(type(e).__name__,str(e))",
+              "trace-probe-lab"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "/tmp/fde-workbench-6iy2chgu/target/lib/python3.12/site-packages/trace_probe/__init__.py\n0.1.0\nInspect the installed artifact before trusting the source tree.\n/tmp/fde-workbench-6iy2chgu/target/lib/python3.12/site-packages/trace_probe/_native.cpython-312-x86_64-linux-gnu.so\n42\nTypeError can only concatenate str (not \"int\") to str\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0561
+          },
+          {
+            "phase": "generated console wrapper",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/trace-probe",
+              "3.12",
+              ">=3.10,<4"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "True\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0518
+          },
+          {
+            "phase": "native wrong initialization symbol (expected failure)",
+            "command": [
+              "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+              "-c",
+              "import importlib.util,trace_probe._native as n; s=importlib.util.spec_from_file_location(\"trace_probe._wrong_name\",n.__file__); importlib.util.module_from_spec(s)"
+            ],
+            "cwd": "/tmp/fde-workbench-6iy2chgu",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-6iy2chgu/home",
+              "TMPDIR": "/tmp/fde-workbench-6iy2chgu/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "CC": "gcc",
+              "CXX": "g++",
+              "LDSHARED": "gcc -shared"
+            },
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<frozen importlib._bootstrap>\", line 813, in module_from_spec\n  File \"<frozen importlib._bootstrap_external>\", line 1293, in create_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\nImportError: dynamic module does not define module export function (PyInit__wrong_name)\n",
+            "exit_code": 1,
+            "elapsed_seconds": 0.0396
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "wheel",
+            "filename": "trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl",
+            "sha256": "3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927",
+            "files": [
+              {
+                "path": "trace_probe/__init__.py",
+                "size": 384,
+                "sha256": "552e4bd94451777dc9b6365e99773526370d1dea8f43e67f0ce95c7b3855bdae",
+                "text": "__version__ = \"0.4.2\"\n\"\"\"A small original investigation specimen, not a course assignment solution.\"\"\"\nfrom importlib.resources import files\nfrom packaging.specifiers import SpecifierSet\n\ndef accepts(version: str, constraint: str) -> bool:\n    return version in SpecifierSet(constraint)\n\ndef message() -> str:\n    return files(__package__).joinpath('message.txt').read_text().strip()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/_native.cpython-312-x86_64-linux-gnu.so",
+                "size": 25056,
+                "sha256": "903f790a7bcf79063d187a89c4cfda4423cd68569b37f6dcccc13f8aef231da7",
+                "text": null,
+                "binary": true
+              },
+              {
+                "path": "trace_probe/cli.py",
+                "size": 321,
+                "sha256": "cb8ae971109360db9a4958c7a5e046ca3a80b9e0f35a74a82a6825f221688309",
+                "text": "import argparse\nfrom . import accepts, message\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=message())\n    parser.add_argument('version')\n    parser.add_argument('constraint')\n    args = parser.parse_args()\n    print(accepts(args.version, args.constraint))\n\nif __name__ == '__main__':\n    main()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/message.txt",
+                "size": 64,
+                "sha256": "a253f984abb6dd8125f7024978b96a4c9d9b5ca6f069c7facc44f5f5fef6a7c4",
+                "text": "Inspect the installed artifact before trusting the source tree.\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/METADATA",
+                "size": 835,
+                "sha256": "0859d934add495160a62bd3917de94c3a010b7133031c308839f052b2f1ad8ff",
+                "text": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+                "size": 104,
+                "sha256": "2af126de6f7ce8c520376e4eb7964c13bd4ee839d47080a9fe431b900cbd0dfa",
+                "text": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: false\nTag: cp312-cp312-linux_x86_64\n\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+                "size": 53,
+                "sha256": "06b55f766830c5313553b3a280bbedfc994ebf34e784b5d8d0626614e92da10a",
+                "text": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+                "size": 12,
+                "sha256": "6b226596709ef339df817299821978024670ce9ef03590c0157610efaa04b1c9",
+                "text": "trace_probe\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/RECORD",
+                "size": 773,
+                "sha256": "3608d6341cdd94a7945eb2188d7cf962f71a398dc75739f51629d4023ada1502",
+                "text": "trace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/_native.cpython-312-x86_64-linux-gnu.so,sha256=kD95CnvPeQY9GHqJxM_aRCPNaFabN_bczME_iu8jHac,25056\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=KvEm3m986MUgN25Ot5ZME71O6DnUcICp_kMbkAy9Dfo,104\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\n",
+                "binary": false
+              }
+            ]
+          }
+        ],
+        "hooks": [],
+        "observations": [
+          {
+            "changed_variable": "ModuleSpec.name only; same installed native file",
+            "expected_exit": 1,
+            "actual_exit": 1,
+            "missing_symbol_reported": true
+          }
+        ],
+        "limitations": [
+          "Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed."
+        ],
+        "configuration": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"trace-probe-lab\"\nversion = \"0.1.0\"\ndescription = \"Original packaging investigation specimen; unrelated to Note Store\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\ndependencies = [\"packaging>=24\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"mypy>=1.10\"]\n\n[project.scripts]\ntrace-probe = \"trace_probe.cli:main\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\nnamespaces = false\n\n[tool.setuptools.package-data]\ntrace_probe = [\"*.txt\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true\n\n",
+        "target_identity": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "executable": "/tmp/fde-workbench-6iy2chgu/target/bin/python",
+          "prefix": "/tmp/fde-workbench-6iy2chgu/target",
+          "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+          "versions": {
+            "pip": "26.2.2",
+            "setuptools": "84.2.1",
+            "packaging": "26.4"
+          }
+        },
+        "host_versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "installed_metadata": {
+          "METADATA": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+          "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: false\nTag: cp312-cp312-linux_x86_64\n\n",
+          "RECORD": "../../../bin/trace-probe,sha256=94xnctap5F6SO_FGq6OEet65Eui7MPlLjFpVlhuT54s,191\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\ntrace_probe/_native.cpython-312-x86_64-linux-gnu.so,sha256=kD95CnvPeQY9GHqJxM_aRCPNaFabN_bczME_iu8jHac,25056\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\ntrace_probe_lab-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\ntrace_probe_lab-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=KvEm3m986MUgN25Ot5ZME71O6DnUcICp_kMbkAy9Dfo,104\ntrace_probe_lab-0.1.0.dist-info/direct_url.json,sha256=3wGf3Ze103CXN_fUls5Mx1cwBMQuZbJV1hUIN02fgN4,294\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\n",
+          "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+          "INSTALLER": "pip\n",
+          "direct_url.json": "{\"archive_info\": {\"hash\": \"sha256=3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927\", \"hashes\": {\"sha256\": \"3d4f2ce5e40343e464e547314ca7c7c2c37acee3356752f592c3e643442e4927\"}}, \"url\": \"file:///tmp/fde-workbench-6iy2chgu/wheels/trace_probe_lab-0.1.0-cp312-cp312-linux_x86_64.whl\"}",
+          "REQUESTED": ""
+        },
+        "generated_wrapper": {
+          "path": "/tmp/fde-workbench-6iy2chgu/target/bin/trace-probe",
+          "text": "#!/tmp/fde-workbench-6iy2chgu/target/bin/python\nimport sys\nfrom trace_probe.cli import main\nif __name__ == '__main__':\n    sys.argv[0] = sys.argv[0].removesuffix('.exe')\n    sys.exit(main())\n"
+        },
+        "filesystem": {
+          "added": [
+            "bin/trace-probe",
+            "lib/python3.12/site-packages/trace_probe/__init__.py",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/__init__.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/cli.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/_native.cpython-312-x86_64-linux-gnu.so",
+            "lib/python3.12/site-packages/trace_probe/cli.py",
+            "lib/python3.12/site-packages/trace_probe/message.txt",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/INSTALLER",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/METADATA",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/RECORD",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/REQUESTED",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/WHEEL",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/direct_url.json",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/top_level.txt"
+          ],
+          "removed": [],
+          "limitation": "Relative paths from one disposable target; target removed after evidence capture."
+        },
+        "status": "captured",
+        "phase_exit_codes": {
+          "create disposable environment": 0,
+          "provision target build tools": 0,
+          "target interpreter and tool identity": 0,
+          "build wheel": 0,
+          "install regular wheel": 0,
+          "installed metadata and ownership records": 0,
+          "import/application probe": 0,
+          "generated console wrapper": 0,
+          "native wrong initialization symbol (expected failure)": 1
+        },
+        "interpretation": "Read the actual phase exits and output. Deliberate failures are evidence, not automatically defects in this experiment."
+      }
+    },
+    {
+      "id": "pip-target-contained",
+      "passed": true,
+      "outside_directory_created": false,
+      "kind": "In-process build_case invocation; inherited PIP_TARGET ignored",
+      "result": {
+        "id": "metadata-static",
+        "title": "Static metadata and a regular wheel",
+        "evidence": "Measured execution",
+        "commands": [
+          {
+            "phase": "create disposable environment",
+            "command": [
+              "/workspace/scratch/bcab6bb8ae92/independent-audit/clean-venv/bin/python",
+              "-I",
+              "-m",
+              "venv",
+              "/tmp/fde-workbench-ukx9hrs6/target"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 1.9402
+          },
+          {
+            "phase": "provision target build tools",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "pip==26.2.2",
+              "setuptools",
+              "packaging"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nRequirement already satisfied: pip==26.2.2 in ./target/lib/python3.12/site-packages (26.2.2)\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/setuptools-84.2.1-py3-none-any.whl\nProcessing /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts/packaging-26.4-py3-none-any.whl\nInstalling collected packages: setuptools, packaging\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.7471
+          },
+          {
+            "phase": "target interpreter and tool identity",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"versions\":{n:m.version(n) for n in [\"pip\",\"setuptools\",\"packaging\"]}}))"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "{\"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/tmp/fde-workbench-ukx9hrs6/target/bin/python\", \"prefix\": \"/tmp/fde-workbench-ukx9hrs6/target\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"versions\": {\"pip\": \"26.2.2\", \"setuptools\": \"84.2.1\", \"packaging\": \"26.4\"}}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0526
+          },
+          {
+            "phase": "build wheel",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-m",
+              "pip",
+              "wheel",
+              "--no-deps",
+              "--no-build-isolation",
+              "/tmp/fde-workbench-ukx9hrs6/project",
+              "--wheel-dir",
+              "/tmp/fde-workbench-ukx9hrs6/wheels"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./project\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: trace-probe-lab\n  Building wheel for trace-probe-lab (pyproject.toml): started\n  Building wheel for trace-probe-lab (pyproject.toml): finished with status 'done'\n  Created wheel for trace-probe-lab: filename=trace_probe_lab-0.1.0-py3-none-any.whl size=2678 sha256=cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331\n  Stored in directory: /tmp/fde-workbench-ukx9hrs6/tmp/pip-ephem-wheel-cache-2ovj83t0/wheels/34/65/b0/df06645c6174f1ac3d1062072cb746316f4b24fd10a14886f5\nSuccessfully built trace-probe-lab\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.6608
+          },
+          {
+            "phase": "install regular wheel",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-m",
+              "pip",
+              "install",
+              "--no-index",
+              "--find-links",
+              "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts",
+              "/tmp/fde-workbench-ukx9hrs6/wheels/trace_probe_lab-0.1.0-py3-none-any.whl"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "Looking in links: /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts, /workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts\nProcessing ./wheels/trace_probe_lab-0.1.0-py3-none-any.whl\nRequirement already satisfied: packaging>=24 in ./target/lib/python3.12/site-packages (from trace-probe-lab==0.1.0) (26.4)\nInstalling collected packages: trace-probe-lab\nSuccessfully installed trace-probe-lab-0.1.0\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.2638
+          },
+          {
+            "phase": "installed metadata and ownership records",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-c",
+              "import json,sys,importlib.metadata as m; d=m.distribution(sys.argv[1]); print(json.dumps({n:d.read_text(n) for n in [\"METADATA\",\"WHEEL\",\"RECORD\",\"entry_points.txt\",\"INSTALLER\",\"direct_url.json\",\"REQUESTED\"]}))",
+              "trace-probe-lab"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "{\"METADATA\": \"Metadata-Version: 2.4\\nName: trace-probe-lab\\nVersion: 0.1.0\\nSummary: Original packaging investigation specimen; unrelated to Note Store\\nRequires-Python: >=3.12\\nDescription-Content-Type: text/markdown\\nRequires-Dist: packaging>=24\\nProvides-Extra: dev\\nRequires-Dist: pytest>=8; extra == \\\"dev\\\"\\nRequires-Dist: mypy>=1.10; extra == \\\"dev\\\"\\n\\n# trace-probe-lab\\n\\nOriginal specimen for the Python Engineering Lab. The distribution name differs\\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\\nversion constraint with the declared runtime dependency `packaging`. Tests use\\nthe standard library; the dev extra also declares pytest and mypy for exploration.\\n\\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\\nwheel, editable-wheel, installation and clean environment results in evidence/.\\n\", \"WHEEL\": \"Wheel-Version: 1.0\\nGenerator: setuptools (84.2.1)\\nRoot-Is-Purelib: true\\nTag: py3-none-any\\n\\n\", \"RECORD\": \"../../../bin/trace-probe,sha256=tEfFN9aBEio3Vj-8-_kTM4m3dpmODy-FE2-Z0TSXknI,191\\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\\ntrace_probe_lab-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\\ntrace_probe_lab-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\\ntrace_probe_lab-0.1.0.dist-info/direct_url.json,sha256=LYm4J3rt0OZNQ9BQSoJpXKRBoAa3pgh_lFLxuPnyKi0,282\\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\\n\", \"entry_points.txt\": \"[console_scripts]\\ntrace-probe = trace_probe.cli:main\\n\", \"INSTALLER\": \"pip\\n\", \"direct_url.json\": \"{\\\"archive_info\\\": {\\\"hash\\\": \\\"sha256=cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331\\\", \\\"hashes\\\": {\\\"sha256\\\": \\\"cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331\\\"}}, \\\"url\\\": \\\"file:///tmp/fde-workbench-ukx9hrs6/wheels/trace_probe_lab-0.1.0-py3-none-any.whl\\\"}\", \"REQUESTED\": \"\"}\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0501
+          },
+          {
+            "phase": "import/application probe",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+              "-c",
+              "import sys,trace_probe,importlib.metadata as m; print(trace_probe.__file__); print(m.version(sys.argv[1])); print(trace_probe.message())",
+              "trace-probe-lab"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "/tmp/fde-workbench-ukx9hrs6/target/lib/python3.12/site-packages/trace_probe/__init__.py\n0.1.0\nInspect the installed artifact before trusting the source tree.\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0512
+          },
+          {
+            "phase": "generated console wrapper",
+            "command": [
+              "/tmp/fde-workbench-ukx9hrs6/target/bin/trace-probe",
+              "3.12",
+              ">=3.10,<4"
+            ],
+            "cwd": "/tmp/fde-workbench-ukx9hrs6",
+            "environment_overrides": {
+              "PATH": "/bin:/usr/bin",
+              "HOME": "/tmp/fde-workbench-ukx9hrs6/home",
+              "TMPDIR": "/tmp/fde-workbench-ukx9hrs6/tmp",
+              "LANG": "C.UTF-8",
+              "LC_ALL": "C.UTF-8",
+              "PYTHONNOUSERSITE": "1",
+              "PIP_CONFIG_FILE": "/dev/null",
+              "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+              "PIP_NO_INDEX": "1",
+              "PIP_NO_CACHE_DIR": "1",
+              "PIP_FIND_LINKS": "/workspace/scratch/bcab6bb8ae92/python-engineering-lab/artifacts"
+            },
+            "stdout": "True\n",
+            "stderr": "",
+            "exit_code": 0,
+            "elapsed_seconds": 0.0429
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "wheel",
+            "filename": "trace_probe_lab-0.1.0-py3-none-any.whl",
+            "sha256": "cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331",
+            "files": [
+              {
+                "path": "trace_probe/__init__.py",
+                "size": 384,
+                "sha256": "552e4bd94451777dc9b6365e99773526370d1dea8f43e67f0ce95c7b3855bdae",
+                "text": "__version__ = \"0.4.2\"\n\"\"\"A small original investigation specimen, not a course assignment solution.\"\"\"\nfrom importlib.resources import files\nfrom packaging.specifiers import SpecifierSet\n\ndef accepts(version: str, constraint: str) -> bool:\n    return version in SpecifierSet(constraint)\n\ndef message() -> str:\n    return files(__package__).joinpath('message.txt').read_text().strip()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/cli.py",
+                "size": 321,
+                "sha256": "cb8ae971109360db9a4958c7a5e046ca3a80b9e0f35a74a82a6825f221688309",
+                "text": "import argparse\nfrom . import accepts, message\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=message())\n    parser.add_argument('version')\n    parser.add_argument('constraint')\n    args = parser.parse_args()\n    print(accepts(args.version, args.constraint))\n\nif __name__ == '__main__':\n    main()\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe/message.txt",
+                "size": 64,
+                "sha256": "a253f984abb6dd8125f7024978b96a4c9d9b5ca6f069c7facc44f5f5fef6a7c4",
+                "text": "Inspect the installed artifact before trusting the source tree.\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/METADATA",
+                "size": 835,
+                "sha256": "0859d934add495160a62bd3917de94c3a010b7133031c308839f052b2f1ad8ff",
+                "text": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/WHEEL",
+                "size": 91,
+                "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa",
+                "text": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+                "size": 53,
+                "sha256": "06b55f766830c5313553b3a280bbedfc994ebf34e784b5d8d0626614e92da10a",
+                "text": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/top_level.txt",
+                "size": 12,
+                "sha256": "6b226596709ef339df817299821978024670ce9ef03590c0157610efaa04b1c9",
+                "text": "trace_probe\n",
+                "binary": false
+              },
+              {
+                "path": "trace_probe_lab-0.1.0.dist-info/RECORD",
+                "size": 663,
+                "sha256": "af30d40c9cafa642a0bb99b8e0b0a1683bbedbaedaa0ea2e78ff134192288602",
+                "text": "trace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\n",
+                "binary": false
+              }
+            ]
+          }
+        ],
+        "hooks": [],
+        "observations": [],
+        "limitations": [
+          "Fixed original specimen and local wheelhouse. This is not a general code execution sandbox. No public index or learner files are accessed."
+        ],
+        "configuration": "[build-system]\nrequires = [\"setuptools>=77\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"trace-probe-lab\"\nversion = \"0.1.0\"\ndescription = \"Original packaging investigation specimen; unrelated to Note Store\"\nreadme = \"README.md\"\nrequires-python = \">=3.12\"\ndependencies = [\"packaging>=24\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\", \"mypy>=1.10\"]\n\n[project.scripts]\ntrace-probe = \"trace_probe.cli:main\"\n\n[tool.setuptools.packages.find]\nwhere = [\"src\"]\nnamespaces = false\n\n[tool.setuptools.package-data]\ntrace_probe = [\"*.txt\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\n\n[tool.mypy]\nstrict = true\n\n",
+        "target_identity": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "executable": "/tmp/fde-workbench-ukx9hrs6/target/bin/python",
+          "prefix": "/tmp/fde-workbench-ukx9hrs6/target",
+          "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
+          "versions": {
+            "pip": "26.2.2",
+            "setuptools": "84.2.1",
+            "packaging": "26.4"
+          }
+        },
+        "host_versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "versions": {
+          "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+          "pip": "26.2.2",
+          "setuptools": "84.2.1",
+          "packaging": "26.4"
+        },
+        "installed_metadata": {
+          "METADATA": "Metadata-Version: 2.4\nName: trace-probe-lab\nVersion: 0.1.0\nSummary: Original packaging investigation specimen; unrelated to Note Store\nRequires-Python: >=3.12\nDescription-Content-Type: text/markdown\nRequires-Dist: packaging>=24\nProvides-Extra: dev\nRequires-Dist: pytest>=8; extra == \"dev\"\nRequires-Dist: mypy>=1.10; extra == \"dev\"\n\n# trace-probe-lab\n\nOriginal specimen for the Python Engineering Lab. The distribution name differs\nfrom the import name intentionally. `trace-probe 3.12 '>=3.10,<4'` evaluates a\nversion constraint with the declared runtime dependency `packaging`. Tests use\nthe standard library; the dev extra also declares pytest and mypy for exploration.\n\nBuild from its parent with `python experiments/lifecycle.py`. This records actual\nwheel, editable-wheel, installation and clean environment results in evidence/.\n",
+          "WHEEL": "Wheel-Version: 1.0\nGenerator: setuptools (84.2.1)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n",
+          "RECORD": "../../../bin/trace-probe,sha256=tEfFN9aBEio3Vj-8-_kTM4m3dpmODy-FE2-Z0TSXknI,191\ntrace_probe/__init__.py,sha256=VS5L2URRd33JtjZemXc1JjcNHeqPQ-Z_DOlcezhVva4,384\ntrace_probe/__pycache__/__init__.cpython-312.pyc,,\ntrace_probe/__pycache__/cli.cpython-312.pyc,,\ntrace_probe/cli.py,sha256=y4rpcRCTYNuaSVjHpeBGyjqAueDzWnSoKmgl8iFogwk,321\ntrace_probe/message.txt,sha256=olP5hKu23YEl9wJJeLlqTJ2bXKbwacf6zET19f72p8Q,64\ntrace_probe_lab-0.1.0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4\ntrace_probe_lab-0.1.0.dist-info/METADATA,sha256=CFnZNK3UlRYKYr05F96Uw6AQtxMwMcMIg58FKy8a2P8,835\ntrace_probe_lab-0.1.0.dist-info/RECORD,,\ntrace_probe_lab-0.1.0.dist-info/REQUESTED,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\ntrace_probe_lab-0.1.0.dist-info/WHEEL,sha256=mOdXR9C3wMVov7cSY8PY-XCzo3SmmWCHvGQr5csJoao,91\ntrace_probe_lab-0.1.0.dist-info/direct_url.json,sha256=LYm4J3rt0OZNQ9BQSoJpXKRBoAa3pgh_lFLxuPnyKi0,282\ntrace_probe_lab-0.1.0.dist-info/entry_points.txt,sha256=BrVfdmgwxTE1U7OigLvt_JlOvzTnhLXY0GJmFOktoQo,53\ntrace_probe_lab-0.1.0.dist-info/top_level.txt,sha256=ayJllnCe8znfgXKZghl4AkZwzp7wNZDAFXYQ76oEsck,12\n",
+          "entry_points.txt": "[console_scripts]\ntrace-probe = trace_probe.cli:main\n",
+          "INSTALLER": "pip\n",
+          "direct_url.json": "{\"archive_info\": {\"hash\": \"sha256=cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331\", \"hashes\": {\"sha256\": \"cf98b1f43a45dfd8e4ff32ab66d18d470d7dd27a03c5492af732c3deb50ce331\"}}, \"url\": \"file:///tmp/fde-workbench-ukx9hrs6/wheels/trace_probe_lab-0.1.0-py3-none-any.whl\"}",
+          "REQUESTED": ""
+        },
+        "generated_wrapper": {
+          "path": "/tmp/fde-workbench-ukx9hrs6/target/bin/trace-probe",
+          "text": "#!/tmp/fde-workbench-ukx9hrs6/target/bin/python\nimport sys\nfrom trace_probe.cli import main\nif __name__ == '__main__':\n    sys.argv[0] = sys.argv[0].removesuffix('.exe')\n    sys.exit(main())\n"
+        },
+        "filesystem": {
+          "added": [
+            "bin/trace-probe",
+            "lib/python3.12/site-packages/trace_probe/__init__.py",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/__init__.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/__pycache__/cli.cpython-312.pyc",
+            "lib/python3.12/site-packages/trace_probe/cli.py",
+            "lib/python3.12/site-packages/trace_probe/message.txt",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/INSTALLER",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/METADATA",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/RECORD",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/REQUESTED",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/WHEEL",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/direct_url.json",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/entry_points.txt",
+            "lib/python3.12/site-packages/trace_probe_lab-0.1.0.dist-info/top_level.txt"
+          ],
+          "removed": [],
+          "limitation": "Relative paths from one disposable target; target removed after evidence capture."
+        },
+        "status": "captured",
+        "phase_exit_codes": {
+          "create disposable environment": 0,
+          "provision target build tools": 0,
+          "target interpreter and tool identity": 0,
+          "build wheel": 0,
+          "install regular wheel": 0,
+          "installed metadata and ownership records": 0,
+          "import/application probe": 0,
+          "generated console wrapper": 0
+        },
+        "interpretation": "Read the actual phase exits and output. Deliberate failures are evidence, not automatically defects in this experiment."
+      }
+    },
+    {
+      "id": "dispatch-after-type-error",
+      "passed": true,
+      "kind": "In-process fixed-code observation; no native debugger tracing",
+      "before": " 59           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP                0 (+)\n              8 CACHE                    0 (counter: 17)\n             10 RETURN_VALUE\n",
+      "after_warmup": " 59           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP_ADD_INT        0 (+)\n              8 CACHE                    0 (counter: 832)\n             10 RETURN_VALUE\n",
+      "error": {
+        "type": "TypeError",
+        "message": "can only concatenate str (not \"int\") to str"
+      },
+      "after_failure": " 59           0 RESUME                   0\n              2 LOAD_FAST__LOAD_CONST     0 (x)\n              4 LOAD_CONST               1 (1)\n              6 BINARY_OP_ADD_INT        0 (+)\n              8 CACHE                    0 (counter: 816)\n             10 RETURN_VALUE\n"
+    },
+    {
+      "id": "zip-precedence-and-directory-entry",
+      "passed": true,
+      "origin": "/tmp/lab-zip-pth-flfpt4r5/lib.zip/audit_leaf.pyc",
+      "value": "bytecode",
+      "namespace_without_entry_missing": true
+    },
+    {
+      "id": "pth-relative-normalization",
+      "passed": true,
+      "paths_added": [
+        "/tmp/lab-zip-pth-flfpt4r5/site",
+        "/tmp/lab-zip-pth-flfpt4r5/src"
+      ]
+    }
+  ]
+}

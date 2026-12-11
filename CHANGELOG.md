@@ -1,5 +1,18 @@
 # Change log
 
+## 2026-12-11 — Independent review remediation
+
+- Filter inherited pip/Python/compiler configuration before creating disposable build environments; record the effective environment. Correct edited distribution-name and omitted-script probes.
+- Separate parsing, bounded checks, discovery and build outcomes. Failed wheel builds now fail the result and never predict a metadata-only artifact.
+- Correct ZIP precedence, child-package handling and namespace directory rules; normalize relative `.pth` entries. Add differential execution records.
+- Expose all 28 field investigations with specification ownership and actual consumers; repair integration evidence destinations and reject nonexistent walk/experiment IDs. Add supported wheel-tag editing.
+- Add pinned dispatch, native-loader, C-callable and setuptools configuration-consumer walks, retained sources and bounded explanations; retain verbose native compiler/linker commands and a real missing-initializer failure. Correct generic pip exit-status and interpreter-cache wording.
+- Separate historical evidence from computed current inventory; replace inflated coverage acceptance with explicit scope/correctness/browser axes. Preserve inherited evidence and identify material partial scope.
+- Make npm test discover the complete suite. Verify all fixed build cases, HTTP APIs, rendered internal links and clean offline extraction with new captures. Browser/layout/accessibility QA remains unverified. The skip-link finding was a false positive; its existing behavior now has a regression check.
+
+See [REMEDIATION_2026-12-11.md](REMEDIATION_2026-12-11.md) and `evidence/remediation/verification.json` for commands, results and limits.
+
+
 ## 2026-12-11 — field owners measured and the acceptance report (milestone 9)
 
 Base: `439c923`. Audit rows R32 and R33.

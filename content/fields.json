@@ -6,7 +6,9 @@
     "meaning": "Array of Python requirement strings needed to run the backend. Not the application runtime dependencies.",
     "omitted": "A present build-system table must include requires. Absence of the entire table is a distinct fallback/tool-only case.",
     "failure": "Wrong type or unsatisfiable requirement can fail before backend import.",
-    "verify": "Run pip with -v in a disposable project; inspect build dependency installation separately from target packages."
+    "verify": "Run pip with -v in a disposable project; inspect build dependency installation separately from target packages.",
+    "defined_by": "Packaging build-system specification",
+    "read_by": "Frontend"
   },
   {
     "name": "build-system.build-backend",
@@ -15,7 +17,9 @@
     "meaning": "Module or module:object reference implementing build hooks, such as setuptools.build_meta.",
     "omitted": "Fallback behavior depends on the frontend and project; not necessarily an invalid TOML file.",
     "failure": "Import error if backend cannot be loaded in its build context.",
-    "verify": "Compare an invalid module with a valid backend whose requirements are intentionally impossible; preserve stderr."
+    "verify": "Compare an invalid module with a valid backend whose requirements are intentionally impossible; preserve stderr.",
+    "defined_by": "PEP 517 backend-reference protocol",
+    "read_by": "Frontend/hook runner"
   },
   {
     "name": "build-system.backend-path",
@@ -24,7 +28,9 @@
     "meaning": "List of source-tree-relative paths for an in-tree backend; paths must resolve inside the source tree.",
     "omitted": "Backend loads from the normal build context.",
     "failure": "Escaping source tree or no backend at declared paths violates the contract.",
-    "verify": "Inspect verbose backend loading; do not mistake it for application package-dir or runtime PYTHONPATH."
+    "verify": "Inspect verbose backend loading; do not mistake it for application package-dir or runtime PYTHONPATH.",
+    "defined_by": "PEP 517 in-tree backend interface",
+    "read_by": "Hook runner"
   },
   {
     "name": "project.name",
@@ -33,7 +39,9 @@
     "meaning": "Distribution identity, independent of import package and CLI names.",
     "omitted": "Required for standardized project metadata.",
     "failure": "Invalid/missing name fails metadata validation.",
-    "verify": "Inspect Name in wheel METADATA and compare importlib.metadata.version with import trace_probe."
+    "verify": "Inspect Name in wheel METADATA and compare importlib.metadata.version with import trace_probe.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.version",
@@ -42,7 +50,9 @@
     "meaning": "Static PEP 440 version or a dynamic field supplied by backend.",
     "omitted": "Must be supplied dynamically when not static.",
     "failure": "Invalid version, absent version, or static+dynamic conflict.",
-    "verify": "Compare Version in METADATA to project config; edit source without reinstalling to observe stale metadata."
+    "verify": "Compare Version in METADATA to project config; edit source without reinstalling to observe stale metadata.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.description",
@@ -51,7 +61,9 @@
     "meaning": "Short project summary stored as metadata.",
     "omitted": "No short description supplied.",
     "failure": "Wrong value type is invalid.",
-    "verify": "Open Summary in METADATA."
+    "verify": "Open Summary in METADATA.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.readme",
@@ -60,7 +72,9 @@
     "meaning": "Long description from a file or a text/file table with content type.",
     "omitted": "No long description declared.",
     "failure": "setuptools 84.2.1 only warns when the file is missing (\"cannot be found\") and builds a wheel with no description body (workbench readme-missing); other backends may reject it. A text/file table with both keys is invalid.",
-    "verify": "Build from sdist and inspect Description-Content-Type and body in METADATA."
+    "verify": "Build from sdist and inspect Description-Content-Type and body in METADATA.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.requires-python",
@@ -69,7 +83,9 @@
     "meaning": "Specifier describing supported Python interpreters; does not choose an interpreter.",
     "omitted": "No declared interpreter restriction.",
     "failure": "Unsupported interpreter is rejected by installer; invalid specifier fails validation.",
-    "verify": "Inspect Requires-Python; compare with python --version and attempt a controlled unsupported bound."
+    "verify": "Inspect Requires-Python; compare with python --version and attempt a controlled unsupported bound.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.dependencies",
@@ -78,7 +94,9 @@
     "meaning": "Array of runtime distribution requirement strings.",
     "omitted": "No dependencies declared.",
     "failure": "Invalid syntax or incompatible constraints.",
-    "verify": "Inspect Requires-Dist, then run pip check in the installed environment."
+    "verify": "Inspect Requires-Dist, then run pip check in the installed environment.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.optional-dependencies",
@@ -87,7 +105,9 @@
     "meaning": "Extra-name tables containing additional published runtime requirements.",
     "omitted": "No extras.",
     "failure": "Malformed requirement or invalid structure; named extra may not exist.",
-    "verify": "Inspect Provides-Extra and conditional Requires-Dist; install a quoted .[dev] in a disposable venv."
+    "verify": "Inspect Provides-Extra and conditional Requires-Dist; install a quoted .[dev] in a disposable venv.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.dynamic",
@@ -96,7 +116,9 @@
     "meaning": "Names of metadata fields delegated to the backend.",
     "omitted": "All required fields must be static.",
     "failure": "A field also set statically cannot be dynamic; backend must provide required values.",
-    "verify": "Compare generated metadata across backend inputs and check errors for duplicate ownership."
+    "verify": "Compare generated metadata across backend inputs and check errors for duplicate ownership.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.scripts",
@@ -105,7 +127,9 @@
     "meaning": "Console command \u2192 module:callable mapping, consumed by installer through entry-point metadata.",
     "omitted": "No console wrappers generated.",
     "failure": "Invalid reference or a missing callable may fail at configuration or execution.",
-    "verify": "Inspect entry_points.txt and installed bin/trace-probe; edit config and compare before/after reinstall."
+    "verify": "Inspect entry_points.txt and installed bin/trace-probe; edit config and compare before/after reinstall.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.gui-scripts",
@@ -114,7 +138,9 @@
     "meaning": "Entry-point mapping for GUI command wrappers; platform behavior differs.",
     "omitted": "No GUI wrappers.",
     "failure": "Bad object reference or platform-specific launcher behavior.",
-    "verify": "Inspect entry-point group and generated launcher on the actual target OS."
+    "verify": "Inspect entry-point group and generated launcher on the actual target OS.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "project.entry-points",
@@ -123,7 +149,9 @@
     "meaning": "Nested plugin-group mappings read by consumers through metadata APIs.",
     "omitted": "No plugin advertisements.",
     "failure": "Conflicting reserved groups or bad references.",
-    "verify": "Query importlib.metadata.entry_points; loading an entry point executes imports, so inspect before loading."
+    "verify": "Query importlib.metadata.entry_points; loading an entry point executes imports, so inspect before loading.",
+    "defined_by": "Standardized project metadata",
+    "read_by": "Supporting backend; later installer/metadata consumer"
   },
   {
     "name": "tool.setuptools.package-dir",
@@ -132,7 +160,9 @@
     "meaning": "Mapping of package names to source directories; empty-string key can set a common source root.",
     "omitted": "Discovery/layout defaults apply.",
     "failure": "Wrong mapping can search the wrong directory or omit intended files.",
-    "verify": "Build real wheel and inspect its package paths; explorer parses but does not apply arbitrary mappings."
+    "verify": "Build real wheel and inspect its package paths; explorer parses but does not apply arbitrary mappings.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.packages.find.where",
@@ -141,7 +171,9 @@
     "meaning": "Roots where setuptools package discovery searches.",
     "omitted": "Common explicit finder default is project root; auto-discovery can behave differently.",
     "failure": "In setuptools 84.2.1 a root that does not exist stops the build (\"'egg_base' option: 'lib' does not exist\", workbench wrong-root); a root that exists but holds no package builds a wheel with only dist-info files (gap-probes discovery-empty-root), which installs while the import fails.",
-    "verify": "Compare actual finder output and wheel archive paths; test import outside checkout."
+    "verify": "Compare actual finder output and wheel archive paths; test import outside checkout.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.packages.find.include",
@@ -150,7 +182,9 @@
     "meaning": "Glob-style package-name inclusion patterns; subpackages may need their own match.",
     "omitted": "All eligible discovered packages included.",
     "failure": "A narrow pattern can unintentionally exclude subpackages.",
-    "verify": "Set include=[\"trace_probe*\"] versus an unrelated name and inspect discovery."
+    "verify": "Set include=[\"trace_probe*\"] versus an unrelated name and inspect discovery.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.packages.find.exclude",
@@ -159,7 +193,9 @@
     "meaning": "Glob-style package-name exclusion patterns, not filesystem delete instructions.",
     "omitted": "No explicit exclusions.",
     "failure": "Overbroad pattern can exclude application packages.",
-    "verify": "Set exclude=[\"trace_probe*\"] and inspect wheel contents."
+    "verify": "Set exclude=[\"trace_probe*\"] and inspect wheel contents.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.packages.find.namespaces",
@@ -168,7 +204,9 @@
     "meaning": "Whether implicit namespace discovery considers directories without __init__.py.",
     "omitted": "True for the pyproject find configuration used here.",
     "failure": "Unexpected nonpackage directories can be included when discovery is too broad.",
-    "verify": "Toggle the field and inspect acme.metrics in the fixed discovery tree."
+    "verify": "Toggle the field and inspect acme.metrics in the fixed discovery tree.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.package-data",
@@ -177,7 +215,9 @@
     "meaning": "Mapping from package names to non-code file patterns.",
     "omitted": "Other defaults and sdist inclusion may still add data; do not assume no data ever.",
     "failure": "A resource can work in checkout yet disappear from built wheel.",
-    "verify": "Inspect message.txt in the wheel and execute importlib.resources from a clean install."
+    "verify": "Inspect message.txt in the wheel and execute importlib.resources from a clean install.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.include-package-data",
@@ -186,7 +226,9 @@
     "meaning": "Include package data according to backend selection/manifest rules.",
     "omitted": "For pyproject-based setuptools configurations, defaults differ from older setup.py behavior; inspect actual backend.",
     "failure": "Missing sdist inputs can make downstream wheel builds incomplete.",
-    "verify": "Compare sdist members and wheel members rather than source checkout alone."
+    "verify": "Compare sdist members and wheel members rather than source checkout alone.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.setuptools.exclude-package-data",
@@ -195,7 +237,9 @@
     "meaning": "Explicit patterns excluding package data after other selection rules.",
     "omitted": "No explicit data exclusions.",
     "failure": "An exclusion can remove a resource the application expects.",
-    "verify": "Add message.txt exclusion in disposable copy and run installed-resource test."
+    "verify": "Add message.txt exclusion in disposable copy and run installed-resource test.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
   },
   {
     "name": "tool.pytest.ini_options",
@@ -204,7 +248,9 @@
     "meaning": "Settings such as testpaths and addopts; no package installation takes place.",
     "omitted": "pytest default collection behavior applies.",
     "failure": "Bad paths can collect nothing; tests can import a checkout and mask wheel failures.",
-    "verify": "Compare collection and module origins in clean installed-wheel environment."
+    "verify": "Compare collection and module origins in clean installed-wheel environment.",
+    "defined_by": "pytest schema",
+    "read_by": "pytest"
   },
   {
     "name": "tool.mypy",
@@ -213,7 +259,9 @@
     "meaning": "Settings such as strict and files; no runtime type enforcement.",
     "omitted": "mypy defaults apply.",
     "failure": "Wrong config path or unsupported keys can prevent expected checks.",
-    "verify": "Run python -m mypy --strict src and retain exit status; pass deliberately invalid typed code separately."
+    "verify": "Run python -m mypy --strict src and retain exit status; pass deliberately invalid typed code separately.",
+    "defined_by": "mypy schema",
+    "read_by": "mypy"
   },
   {
     "name": "tool.ruff",
@@ -222,7 +270,9 @@
     "meaning": "Tool-defined options, including nested lint settings; requires-python can inform tool defaults where supported.",
     "omitted": "Ruff defaults apply.",
     "failure": "Tool schema evolves; invalid keys can fail configuration.",
-    "verify": "Record ruff --version and inspect ruff check output for this project."
+    "verify": "Record ruff --version and inspect ruff check output for this project.",
+    "defined_by": "Ruff schema",
+    "read_by": "Ruff"
   },
   {
     "name": "dependency-groups",
@@ -231,6 +281,30 @@
     "meaning": "Named lists of development/workflow requirements, distinct from published extras.",
     "omitted": "No local groups declared.",
     "failure": "Tool/version may not support requested group syntax.",
-    "verify": "Inspect exact tool help and compare published METADATA: groups are not automatically Provides-Extra."
+    "verify": "Inspect exact tool help and compare published METADATA: groups are not automatically Provides-Extra.",
+    "defined_by": "Dependency-groups specification",
+    "read_by": "Supporting workflow tool"
+  },
+  {
+    "name": "tool.setuptools.packages",
+    "owner": "Setuptools-specific schema; Setuptools backend/commands",
+    "phase": "Discovery / artifact file selection",
+    "meaning": "An explicit package-name list or a find directive. Lists disable automatic selection; find applies qualified-name patterns and namespace rules.",
+    "omitted": "Automatic discovery applies when packages/py_modules are not explicitly configured.",
+    "failure": "Invalid package list/schema or missing declared package source.",
+    "verify": "Compare explicit lists, automatic discovery and include/exclude captures; inspect wheel membership.",
+    "defined_by": "Setuptools-specific schema",
+    "read_by": "Setuptools backend/commands"
+  },
+  {
+    "name": "tool.setuptools.dynamic.version",
+    "owner": "Setuptools dynamic-metadata schema; Setuptools",
+    "phase": "Metadata preparation",
+    "meaning": "A setuptools provider for a project version delegated through project.dynamic. A literal attr may be read statically; fallback importing code is a build-time operation.",
+    "omitted": "No provider is supplied by this key.",
+    "failure": "Unresolvable attr/provider, conflicting ownership, evaluation failure.",
+    "verify": "Open dynamic-version and compare the configured attribute, generated Version and installed distribution metadata.",
+    "defined_by": "Setuptools dynamic-metadata schema",
+    "read_by": "Setuptools"
   }
 ]
