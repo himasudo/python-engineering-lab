@@ -1,7 +1,7 @@
 {
   ".gitignore": "5258da15dc1bd407c5e3655d4e4e49214e404ab595637ee36e6b0e386fb4b289",
   "AUDIT_2026-12-11.md": "6c1e39f761fb60c0cdfa56b3dde3969be8cdcf6381a8057dfb988d4b4488a2b7",
-  "CHANGELOG.md": "21e5e6465e705356669e32fa59cee06f6b208f574f3e672139127a0096ccc3ca",
+  "CHANGELOG.md": "c30f1c8c80d26d8dbee91711c99a5783f05ac1e11874432f826cae4d0bf85442",
   "CLAUDE.md": "ba68a4b2f3a8b05e3d4a577eb1c6c2a225a9b195788a816a703db3efc983a2fc",
   "COVERAGE.md": "99fb05f1b42da4c71f2eeec5b93ccd3240d829ad62e461dcdd8c56df3aa71593",
   "Claude_Duet_Lab_Handoff.md": "72b3b39abdf87c319bcfbb79fd8d3b24f11dc0c61f2624766fc92309604d3711",
@@ -98,7 +98,7 @@
   "content/deep_dependencies.md": "2c05f6b67565e6349b59bdbc968a5ed26e684fa03b63035d54b76ecd2f5044ba",
   "content/deep_execution.md": "dfdd06459f476ee77007dae38cf79a9de472da8b41a16afe929f5f3b97edfd81",
   "content/deep_imports_env.md": "aab33fd13ec88a73162c5820a5a503477d2550a9842c3f08dd378ff1838ab527",
-  "content/deep_integration.md": "126584f20104637ca3f0d5e9f08b061f40f9fa8393ce1687e2e0d548e6acbdbd",
+  "content/deep_integration.md": "fa62adf6db6b63a02839044770801df14899d0dd6716dfd65743dc4fd628616c",
   "content/deep_packaging.md": "5a9785726f740e35e14368d47ed1aeaf3a445dfc6c84aa8c2b3afc44038af266",
   "content/dependency_examples.json": "ae6cc3f77d8d7808f01067c3f4c8e4d2a401bd66721fd4bc78d1d365630ec034",
   "content/execution_walks.json": "9dcbd482f79f58f97fd5fe235ede342b95412e751ecb9d10291998ab4cb1ac69",

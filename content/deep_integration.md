@@ -124,7 +124,7 @@ The lab holds three builds of the unchanged specimen, all 2,663 bytes, with thre
 | both with `SOURCE_DATE_EPOCH=315532800` | yes | none | none |
 | touched copy, `SOURCE_DATE_EPOCH` set | yes | none | none |
 | `message.txt` edited, `SOURCE_DATE_EPOCH` set | no | `message.txt`, `RECORD` | none |
-| retained lifecycle wheel and a new build | no | none | the five dist-info files |
+| retained lifecycle wheel and a new build | no | none | the five dist-info files in the recorded run; a fresh clone also changes the three source files' timestamps |
 
 - **Cause:** every member's contents matched. The hash changed because each zip entry stores a timestamp: source members carry the file's modification time and the generated dist-info files carry the time they were written.
 - **Fix measured here:** with `SOURCE_DATE_EPOCH` set, every member was stamped 1980-01-01 00:00:00 and repeated builds were byte-identical. A real content change still changed the hash.

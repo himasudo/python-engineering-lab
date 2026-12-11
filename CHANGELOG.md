@@ -11,6 +11,10 @@ Base: `644a115`. Audit rows R22 to R24 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.m
 - `experiments/wheel_reproducibility.py` and `evidence/wheel-reproducibility.json` (ASSISTANT_RUN): seven builds of the specimen compared member by member. Without `SOURCE_DATE_EPOCH` only zip timestamps differ; with it repeated builds are byte-identical and a content edit still shows. `tests/test_wheel_reproducibility.py` (4).
 - deep_integration: measured subsections in H03 (the hook exchange inside an install), H05 (phase order and module origin) and H07 (why one source gave three wheel hashes).
 
+### Verified (ASSISTANT_RUN, clean clone of the branch)
+
+- Manifest, 163 Python tests and 45 Node tests passed. Rerunning `hook_exchange.py` gave the same exit codes, hook sequences and return values for all 8 cases; the only change in `output.json` was the random temporary filename in the missing-backend traceback. Rerunning `wheel_reproducibility.py` gave the same `SOURCE_DATE_EPOCH` wheel hash (`9bbf08a8…`) as the recorded run, from a different checkout. The retained-wheel comparison there also showed source timestamps differing, because the clone's files have new mtimes; H07 states this.
+
 ### Still limited
 
 - The explorer's recorded values come from two separate runs (hook-exchange and lifecycle-python312), not one continuous session; each value names its run. Only pip 24.0 with setuptools 84.2.1 and wheels were measured for reproducibility. No manual browser check was done.
