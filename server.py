@@ -56,6 +56,8 @@ def depth_documents():
 
 EXPERIMENT_FILES=[('execution','Exact CPython execution and memory','evidence/execution-deep.json'),('imports','Import machinery and venv probes','evidence/imports-deep.json'),('dependencies','Actual pip and uv resolution','evidence/dependencies-deep.json'),('data-tools','Package-data matrix and configuration consumers','evidence/packaging-matrix.json'),('index-cache','Actual Simple index requests and cache state','evidence/index-cache.json'),('native-tags','Actual native wheel target rejection','evidence/native-tags.json'),('specimen-types','Strict type-check of the original specimen','evidence/specimen-types.json'),('cpython-build','Exact CPython build provenance','evidence/cpython-build.json'),('workbench-verification','Packaging case acceptance checks','evidence/workbench/verification.json'),('lifecycle','Original build/install lifecycle','evidence/lifecycle.json'),('build-frontend','Actual PyPA build frontend','evidence/build-frontend.json'),('native','C native compile and disassembly','evidence/native.json'),('native-trace','Release/debug CPython 3.12.3: strace, GDB, allocator and GIL','evidence/native-trace.json'),('native-trials','Repeated native trials and GIL futex attribution','evidence/native-trials.json'),('ubuntu-env','Ubuntu python3.12: PEP 668, ensurepip, dist-packages, activate quoting','evidence/ubuntu-env.json'),('import-machinery','Ubuntu python3.12 import state: meta_path, finder cache, startup modules, .pth rules','evidence/import-machinery.json'),('backend-internals','setuptools 84.2.1 hooks: egg-info to dist-info and editable strategy selection','evidence/backend-internals.json'),('lifecycle-python312','Ubuntu python3.12 + pip 24.0: build, isolated pip wheel, venv install, editable install','evidence/lifecycle-python312/lifecycle.json'),('wheel-provenance','Lab wheels compared byte for byte with PyPI','evidence/wheel-provenance.json'),('hook-exchange','pip 24.0 and 26.2.2: build environment, hook subprocess, input.json and output.json','evidence/hook-exchange.json'),('resolver-trace','pip 24.0 and 26.2.2 resolver: rounds, preferences, conflicts and backjumps','evidence/resolver-trace.json'),('wheel-reproducibility','Repeated wheel builds: what changes the SHA-256 and what SOURCE_DATE_EPOCH fixes','evidence/wheel-reproducibility.json'),('gap-probes','Probes for import paths, shell exec, memory maps, sdist fallback, pip config, lock files and venv limits','evidence/gap-probes.json'),('field-owners','Which schema setuptools 84.2.1 checks each pyproject.toml field against','evidence/field-owners.json')]
 
+EXPERIMENT_FILES.append(('remediation', 'Independent-review regressions: containment, edited metadata, native loader and imports', 'evidence/remediation/experiments.json'))
+
 def resolve_observation(spec):
     """Read one value from a recorded evidence file; the walk stores only a pointer, never a copy."""
     loaded=json.loads((ROOT/spec['file']).read_text());records=loaded['records'] if isinstance(loaded,dict) else loaded
@@ -182,7 +184,7 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
     if not isinstance(build_wheel,bool):raise ValueError('build must be true or false')
     try:data=tomllib.loads(text)
     except tomllib.TOMLDecodeError as e:
-        return dict(ok=False,parse_error=str(e),evidence='Measured execution: Python tomllib')
+        return dict(ok=False,parse_error=str(e),stages={'parse':'failed','checks':'not-run','discovery':'not-run','build':'not-run'},evidence='Measured execution: Python tomllib')
     warnings=[];errors=[]
     build=data.get('build-system');project=data.get('project',{})
     if not isinstance(project,dict):raise ValueError('project must be a table')
@@ -222,6 +224,7 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
                 if not spec.contains(platform.python_version()):warnings.append('requires-python excludes the app server interpreter.')
             except Exception as e:errors.append('Invalid requires-python: '+str(e))
     except ImportError:warnings.append('packaging not installed; requirement grammar not validated.')
+    checks_failed=bool(errors)
     found=[];discovery='not run';setuptools_result=None
     if isinstance(build,dict) and build.get('build-backend')=='setuptools.build_meta':
         tool=data.get('tool',{})
@@ -244,11 +247,19 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
         warnings.extend(setuptools_result.get('notes',[]))
         if setuptools_result.get('discovery'):
             found=setuptools_result['discovery']['packages'];discovery=setuptools_result['evidence']
-            if not found and not setuptools_result['discovery']['py_modules']:warnings.append('setuptools found no packages or modules in the fixed tree: the wheel would hold metadata only.')
+            if not found and not setuptools_result['discovery']['py_modules']:
+                if setuptools_result.get('wheel'):warnings.append('The built wheel contains no discovered packages or modules; inspect its actual entries.')
+                else:warnings.append('Discovery found no packages or modules. This alone does not establish whether a wheel can be built.')
         elif setuptools_result.get('discovery_error'):
             e=setuptools_result['discovery_error'];errors.append('setuptools '+e['type']+': '+e['message'].split('\n')[0]);discovery=setuptools_result.get('evidence',discovery)
         else:discovery='Unavailable: '+str(setuptools_result.get('reason') or setuptools_result.get('child_error','setuptools did not report'))
+        if setuptools_result.get('build_error'):
+            e=setuptools_result['build_error'];errors.append('Wheel build '+e['type']+': '+e['message'])
+    stages={'parse':'passed','checks':'failed' if checks_failed else 'passed',
+            'discovery':('failed' if setuptools_result.get('discovery_error') else 'passed' if setuptools_result.get('discovery') else 'unavailable') if setuptools_result else 'not-run',
+            'build':('failed' if setuptools_result.get('build_error') else 'passed' if setuptools_result.get('wheel') else 'unavailable') if build_wheel and setuptools_result else 'not-run'}
     return dict(ok=not errors,parsed=data,errors=errors,warnings=warnings,packages=sorted(set(found)),discovery=discovery,setuptools=setuptools_result,
+                stages=stages,
                 metadata_preview={k:project.get(k) for k in ['name','version','requires-python','dependencies','optional-dependencies','scripts']},
                 evidence='Measured TOML parsing; bounded schema checks; metadata is an illustrative mapping, not generated METADATA',
                 limitation='Discovery and the optional wheel build run real setuptools 84.2.1 on a fixed tree in a temporary directory; configuration that would import project code (tool.setuptools.dynamic, cmdclass) is not passed on. No installation, dependency resolution or network access. Not a complete pyproject schema validator.')
@@ -294,6 +305,30 @@ def field_labs_with_evidence():
         runs=measured_runs(lab.get('measured',[]))
         if runs:lab['measured_runs']=runs
     return labs
+
+
+def current_evidence_summary():
+    """Inventory is computed now; execution results always retain their own provenance."""
+    docs, walks = depth_documents(), source_walks()
+    verification = ROOT / 'evidence/review-followup/verification.json'
+    if not verification.exists():
+        verification = ROOT / 'evidence/remediation/verification.json'
+    return {
+        'meaning': 'Current file inventory, not a fresh experiment or test run',
+        'deep_material': {'modules': len(docs), 'sections': sum(len(d['sections']) for d in docs),
+                          'walks': len(walks), 'walk_steps': sum(len(w['steps']) for w in walks),
+                          'source_locations': len(json.loads((ROOT / 'content/sources.json').read_text()))},
+        'native_evidence': {'trace': 'evidence/native-trace.json', 'trials': 'evidence/native-trials.json',
+                            'scope': 'Recorded release/debug measurements exist; current tool availability is not inferred.'},
+        'recorded_verification': json.loads(verification.read_text()) if verification.exists() else None,
+    }
+
+
+def evidence_summary():
+    return {'current': current_evidence_summary(),
+            'historical': {'file': 'evidence/summary.json', 'baseline_commit': 'd14e9b4',
+                           'meaning': 'Preserved import snapshot. Its counts and environment limits are historical.',
+                           'data': json.loads((ROOT / 'evidence/summary.json').read_text())}}
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT/'web'),**kwargs)
@@ -341,6 +376,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path=='/api/traces':return self.respond(execution_traces())
         if path=='/api/failures':return self.respond(failures_with_evidence())
         if path=='/api/runtime':return self.respond(inspect_runtime())
+        if path=='/api/evidence':return self.respond(evidence_summary())
         if path=='/api/specimen':
             from workbench.discovery import TREES
             return self.respond({'toml':(ROOT/'specimen/pyproject.toml').read_text(),'trees':{k:{'title':v['title'],'files':sorted(v['files']),'question':v['question']} for k,v in TREES.items()}})

@@ -1,0 +1,7 @@
+Looking in links: /workspace/scratch/bcab6bb8ae92/remediation-clean-checkout/artifacts
+Requirement already satisfied: pip==26.2.2 in /workspace/scratch/bcab6bb8ae92/remediation-verify-venv/lib/python3.12/site-packages (from -r requirements-lab.txt (line 2)) (26.2.2)
+Processing ./artifacts/setuptools-84.2.1-py3-none-any.whl (from -r requirements-lab.txt (line 3))
+Processing ./artifacts/packaging-26.4-py3-none-any.whl (from -r requirements-lab.txt (line 4))
+Installing collected packages: setuptools, packaging
+
+Successfully installed packaging-26.4 setuptools-84.2.1

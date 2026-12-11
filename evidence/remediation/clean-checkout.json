@@ -1,0 +1,119 @@
+{
+  "observer": "ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T14:25:02.387813+00:00",
+  "method": "Separate git clone --no-hardlinks from local branch; clean before checks, fresh venv provisioned from included offline wheelhouse. Same OS as review.",
+  "manifest_files_verified": 495,
+  "commands": [
+    {
+      "phase": "create-venv",
+      "command": [
+        "/workspace/scratch/bcab6bb8ae92/independent-audit/clean-venv/bin/python",
+        "-I",
+        "-m",
+        "venv",
+        "/workspace/scratch/bcab6bb8ae92/remediation-verify-venv"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-create-venv.log"
+    },
+    {
+      "phase": "install",
+      "command": [
+        "/workspace/scratch/bcab6bb8ae92/remediation-verify-venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout/artifacts",
+        "-r",
+        "requirements-lab.txt"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-install.log"
+    },
+    {
+      "phase": "python-tests",
+      "command": [
+        "/workspace/scratch/bcab6bb8ae92/remediation-verify-venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-python-tests.log"
+    },
+    {
+      "phase": "javascript-tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "--test",
+        "tests/app_navigation.test.mjs",
+        "tests/core.test.mjs",
+        "tests/import_model.test.mjs",
+        "tests/import_ui.test.mjs",
+        "tests/lifecycle_observed.test.mjs",
+        "tests/markdown.test.mjs",
+        "tests/reader_links.test.mjs",
+        "tests/resolver_trace.test.mjs",
+        "tests/walk_observed.test.mjs"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-javascript-tests.log"
+    },
+    {
+      "phase": "acceptance",
+      "command": [
+        "/workspace/scratch/bcab6bb8ae92/remediation-verify-venv/bin/python",
+        "tools/acceptance_report.py",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-acceptance.log"
+    },
+    {
+      "phase": "ubuntu-lines",
+      "command": [
+        "/workspace/scratch/bcab6bb8ae92/remediation-verify-venv/bin/python",
+        "tools/ubuntu_walk_lines.py",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/bcab6bb8ae92/remediation-clean-checkout",
+      "exit_code": 0,
+      "log": "evidence/remediation/clean-checkout-ubuntu-lines.log"
+    }
+  ],
+  "environment": {
+    "PATH": "/bin:/usr/bin",
+    "HOME": "/workspace/scratch/bcab6bb8ae92/remediation-verify-home",
+    "TMPDIR": "/workspace/scratch/bcab6bb8ae92/remediation-verify-home/tmp",
+    "PIP_CONFIG_FILE": "/dev/null",
+    "PIP_NO_INDEX": "1",
+    "PIP_NO_CACHE_DIR": "1",
+    "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "working_tree_after": "",
+  "all_passed": true,
+  "python": {
+    "run": 203,
+    "passed": 196,
+    "skipped": 7
+  },
+  "javascript": {
+    "run": 52,
+    "passed": 52
+  },
+  "local_commit": "ad67a9aa3871bb29ee07d847643bb29a0884695f",
+  "equivalent_published_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3",
+  "tested_tree": "a6bcf847eb608625b3237d6b212882b9cdbbb8d4",
+  "equivalence": "GitHub-created code commit tree SHA exactly matches the independently tested local clone tree; commit metadata differs."
+}

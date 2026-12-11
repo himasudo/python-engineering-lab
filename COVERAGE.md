@@ -2,9 +2,9 @@
 
 11 December 2026, Asia/Kolkata. This report supersedes the first implementation's report, retained under reports/v1/. It describes the original supplementary Python Engineering Lab, not the paid course or learner mastery.
 
-The initial module now has five deep-reader modules covering Parts A–H, 86 navigable sections, approximately 44,800 words of deep material, 35 source walkthroughs with 211 verified locations, and 238 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
+The initial module now has five deep-reader modules covering Parts A–H, 89 navigable sections, approximately 46,500 words of deep material, 39 source walkthroughs with 237 verified locations, and 264 unique literal source excerpts (import commit `d14e9b4`: 74 sections, about 32,400 words, 28 walkthroughs, 153 locations, 180 excerpts). The shorter 39-section orientation remains available separately. Counts describe artifact structure; they are not evidence of educational completeness by themselves.
 
-[REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) maps 162 technical bullets/integration requirements to explanatory modules and retained experiment collections. Each cited collection specifies the exact variant and runtime measured. [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) goes one step further: for each bullet it names the record that shows it, says what that record shows, and states the remaining gap.
+[REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) maps 162 technical bullets/integration requirements to explanatory modules and retained experiment collections. Each cited collection specifies the exact variant and runtime measured. [ACCEPTANCE_REPORT.md](ACCEPTANCE_REPORT.md) separates evidence existence, scope, correctness checks and browser verification. It does not calculate a completion percentage. For each bullet, it it names the record that shows it, says what that record shows, and states the remaining gap.
 
 ## Technical coverage
 
@@ -39,17 +39,18 @@ Milestone 8 added `evidence/gap-probes.json` (29 measured probes) across A to G;
 | Pyproject explorer | Real tomllib parsing plus real setuptools 84.2.1 discovery on five fixed trees (src layout, flat layout, ambiguous flat layout, single module, missing `__init__.py`), with an optional real wheel build; settings that would import project code are dropped. Transfer into bounded actual build/install experiments. |
 | Dependency explorer | Editable real-version candidate metadata, requirements/constraints/target fields, explicit prerelease policy, active directed graph and reversible decision log; actual pip/uv evidence linked. |
 | Wheel explorer | Actual regular, editable and native artifact records, metadata/member hashes, binary identification; installed additions separately retained. |
-| Source explorer | 35 sequential walkthroughs, 211 exact symbol locations, full retained files and hashes; 238 excerpt catalog entries. |
+| Source explorer | 39 sequential walkthroughs, 237 exact symbol locations, full retained files and hashes; 264 excerpt catalog entries. |
 | Failure laboratory | 15 prediction/reveal entries (12 original plus PEP 668, disabled ensurepip, Debian uninstall). 11 show their recorded runs (command, exit status, output) with provenance: inherited capture or ASSISTANT_RUN on Ubuntu python3.12. 4 remain unverified recipes. |
 | Navigation/usability | Deep content split into 86 sections, searchable sidebar, semantic rendered tables/headings/code, light/dark themes, responsive CSS, copy controls and focus/skip behavior. |
 
 ## Verification scope
 
-- Python application/API/content/source/artifact tests: retained in evidence/server-tests-v2.log.
-- JavaScript model and Markdown tests: retained in evidence/model-tests-v2.log.
-- Packaging acceptance assertions: evidence/workbench/verification.json.
+- Current Python suite: evidence/review-followup/python-tests.log (204 run, 7 tool-dependent skips).
+- Current complete JavaScript suite: evidence/review-followup/javascript-tests.log (53 passing). `npm test` discovers all test files.
+- All 25 fixed build cases rerun without replacing inherited captures: evidence/remediation/workbench/verification.json. Individual inherited phase outcomes are compared; this does not prove full semantic equivalence.
 - Exact-runtime, import, dependency, data/tool and compatibility assertions: their individual evidence collections.
-- Browser verification: evidence/browser-qa-v2.json records observed interactions separately from automated tests.
+- Latest HTTP APIs, rendered internal destinations and a live edited build: evidence/review-followup/http/verification.json. The follow-up also records a real native build with compiler tools outside the default PATH (evidence/review-followup/native-toolchain.json). Node rendering/handler stubs do not constitute browser verification.
+- Browser verification: evidence/browser-qa-v2.json is historical. The current review could not execute an actual browser; responsive layout, accessibility, keyboard navigation and browser-console/network inspection remain unverified.
 
 Passing these checks verifies particular software/evidence contracts. It does not certify every explanation as exhaustive, establish learner mastery or represent a formal accessibility audit.
 
@@ -58,3 +59,7 @@ Passing these checks verifies particular software/evidence contracts. It does no
 The original brief permits reproducible local recipes when system-level tools cannot run. The workspace that produced the original evidence blocked ptrace and lacked GDB; no bypass was attempted. A later workspace permitted both: `evidence/native-trace.json` (sections A18–A22 of the execution module) now holds measured strace and GDB output for CPython 3.12.3, and `evidence/native-trials.json` repeats the timing and count measurements and attributes GIL futex calls to source lines. Physical page-table/hardware traces and foreign-platform native execution are not claimed; generic hardware mechanisms are referenced to the Memory Systems Lab (see [AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
 
 A general CPython emulator, arbitrary-code sandbox, every possible backend/schema and production pip/uv resolver are not implemented. The requested educational mechanisms are explained with explicit model scope and real controlled evidence, rather than pretending those bounded tools reproduce entire production systems. See [LIMITATIONS.md](LIMITATIONS.md) for precise interpretation.
+
+## Independent-review disposition
+
+[REMEDIATION_2026-12-11.md](REMEDIATION_2026-12-11.md) records fixes and the corrected skip-link false positive. A21 and E14/E27/E28/E29 retain material partial scope; the other 157 requirements are reviewed with stated boundaries, not certified complete. The broad bounded editor/model and platform limits are reasonable scope boundaries only when stated explicitly. New A26/A27 and E7 sections follow dispatch, extension loading and configuration consumers into pinned source. New captures distinguish actual loader failures and compiler commands from source explanations.

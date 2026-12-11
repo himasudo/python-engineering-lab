@@ -1,0 +1,112 @@
+[
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Python/generated_cases.c.h",
+    "upstream_blob": "d5e3ce28ce264bd02e1b3312fe22978196202b52",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Python/generated_cases.c.h",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "2921e577226f404a00a7e19eaabb2ee58fbeeefb69f02f13e6901ffce0cf595f",
+    "git_blob": "d5e3ce28ce264bd02e1b3312fe22978196202b52"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Python/opcode_targets.h",
+    "upstream_blob": "3add06362711c95d5be639600d5b5063c63f3574",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Python/opcode_targets.h",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "56e32cac65295cddfa90ecef1e2f63ebf79eda4318329fb50631e0ebd7379258",
+    "git_blob": "3add06362711c95d5be639600d5b5063c63f3574"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Python/import.c",
+    "upstream_blob": "db70909982fa3eb2a9f64ce06543cd45f9d0c41a",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Python/import.c",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "8b0473e3972d22ed745e44fb3c61d34328e4cd9813e22dd8f4f4d818fc4410c7",
+    "git_blob": "db70909982fa3eb2a9f64ce06543cd45f9d0c41a"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Python/importdl.c",
+    "upstream_blob": "3a3a30ddbdcdb5c88ba560d916579872d36c9a29",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Python/importdl.c",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "4c7022151e500d93a4383e70cd8d5170fb307863e67143819a66ae6c960c9234",
+    "git_blob": "3a3a30ddbdcdb5c88ba560d916579872d36c9a29"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Python/dynload_shlib.c",
+    "upstream_blob": "6761bba457983bd215e3d5055f4966572d1a951e",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Python/dynload_shlib.c",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "6b78ca8ca5ebe73deba0576ea17b4df48434741d16b8ef34952498638c4cc220",
+    "git_blob": "6761bba457983bd215e3d5055f4966572d1a951e"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Objects/methodobject.c",
+    "upstream_blob": "51752dec3dd08c3dcf9104baf215cd7ddf92f1b8",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Objects/methodobject.c",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "195354540ad127b4feca953ed55fbe0d9f3aa0e1d345a2a48bc0a381031a1bd0",
+    "git_blob": "51752dec3dd08c3dcf9104baf215cd7ddf92f1b8"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Lib/zipimport.py",
+    "upstream_blob": "a7333a4c4906dea86b88208dffa37becb6b30a45",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/zipimport.py",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "4ac94d92219c2e1c0d67ad3fff3753ec3a3756af62a36a2f696f02cd12d518f0",
+    "git_blob": "a7333a4c4906dea86b88208dffa37becb6b30a45"
+  },
+  {
+    "project": "CPython",
+    "version": "v3.12.3",
+    "path": "sources/cpython-3.12.3/Include/cpython/object.h",
+    "upstream_blob": "ae7f780a93182af692594712db8c09e3f99de49d",
+    "url": "https://github.com/python/cpython/blob/v3.12.3/Include/cpython/object.h",
+    "license": "sources/cpython-3.12.3/LICENSE",
+    "sha256": "f412fd84202ef228e6bf239c9a5a408b8d8623481a15452f8f3331dfc6342134",
+    "git_blob": "ae7f780a93182af692594712db8c09e3f99de49d"
+  },
+  {
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+    "origin": "artifacts/setuptools-84.2.1-py3-none-any.whl",
+    "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py",
+    "license": "sources/setuptools-84.2.1/licenses/LICENSE",
+    "sha256": "c1522359cb685139f140d9ce8c5995aa59290d3596c52c757a6529638d2726a2",
+    "git_blob": "8b62227b90cedfe346999a49d4db26aa4723919d"
+  },
+  {
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "sources/setuptools-84.2.1/setuptools/config/_apply_pyprojecttoml.py",
+    "origin": "artifacts/setuptools-84.2.1-py3-none-any.whl",
+    "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/_apply_pyprojecttoml.py",
+    "license": "sources/setuptools-84.2.1/licenses/LICENSE",
+    "sha256": "b1c202bd93feef9f4fe44033b546d16f2f1321bca69f2d95df74580e202989c7",
+    "git_blob": "286ed43cb8f5207f12eca4eec6315e3a8c08c11a"
+  },
+  {
+    "project": "setuptools",
+    "version": "84.2.1",
+    "path": "sources/setuptools-84.2.1/setuptools/config/expand.py",
+    "origin": "artifacts/setuptools-84.2.1-py3-none-any.whl",
+    "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/expand.py",
+    "license": "sources/setuptools-84.2.1/licenses/LICENSE",
+    "sha256": "aff32ac039c0964dc66aa023d77cb4a58a82e4cf444c583fcb831a0423b6c78b",
+    "git_blob": "5b95d8f6507444aca58a2791f097fd643e558a21"
+  }
+]

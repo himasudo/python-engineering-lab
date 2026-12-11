@@ -735,7 +735,7 @@
         "version": "26.2.2",
         "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_vendor/pyproject_hooks/_in_process/__init__.py#L18",
         "excerpt": "    def _in_proc_script_path():\n        return resources.as_file(\n            resources.files(__package__).joinpath(\"_in_process.py\")\n        )",
-        "explanation": "The child runs a script file, not an import of pip. as_file returns the real path when the package is a directory and extracts a temporary copy when it is inside a zip. Running pip from its wheel file is what produced the tmp…_in_process.py names in the pip 26.2.2 records.",
+        "explanation": "The child runs a script file, not an import of pip. as_file returns the real path when the package is a directory and extracts a temporary copy when it is inside a zip. Running pip from its wheel file is what produced the tmp\u2026_in_process.py names in the pip 26.2.2 records.",
         "inputs": [
           "__package__"
         ],
@@ -2585,5 +2585,112 @@
       }
     ],
     "url": "https://github.com/pypa/pip/blob/26.2.2/src/pip/_internal/req/req_uninstall.py"
+  },
+  {
+    "id": "setuptools-config-consumer",
+    "title": "TOML \u2192 validation/expansion \u2192 Distribution state \u2192 commands",
+    "version": "84.2.1",
+    "path": "setuptools/config/pyprojecttoml.py",
+    "source_file": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+    "steps": [
+      {
+        "path": "setuptools/config/pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "def apply_configuration(",
+        "line": 64,
+        "excerpt": "\ndef apply_configuration(\n    dist: Distribution,\n    filepath: StrPath,\n    ignore_option_errors: bool = False,\n) -> Distribution:\n    \"\"\"Apply the configuration from a ``pyproject.toml`` file into an existing\n    distribution object.\n    \"\"\"\n    config = read_configuration(filepath, True, ignore_option_errors, dist)\n    return _apply(dist, config, filepath)\n\n\ndef read_configuration(\n    filepath: StrPath,\n    expand: bool = True,\n    ignore_option_errors: bool = False,\n    dist: Distribution | None = None,\n) -> dict[str, Any]:\n    \"\"\"Read given configuration file and returns options from it as a dict.\n\n    :param str|unicode filepath: Path to configuration file in the ``pyproject.toml``\n        format.\n\n    :param bool expand: Whether to expand directives and other computed values",
+        "sha256": "c1522359cb685139f140d9ce8c5995aa59290d3596c52c757a6529638d2726a2",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L64",
+        "explanation": "Read/expand the configuration and apply it to the existing Distribution.",
+        "inputs": "Distribution instance and pyproject path",
+        "state": "Read/expand the configuration and apply it to the existing Distribution.",
+        "outputs": "Updated Distribution",
+        "failure_boundary": "TOML parsing alone is not backend acceptance.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      },
+      {
+        "path": "setuptools/config/pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "asdict = load_file(filepath) or {}",
+        "line": 108,
+        "excerpt": "\n    asdict = load_file(filepath) or {}\n    project_table = asdict.get(\"project\", {})\n    tool_table = asdict.get(\"tool\", {})\n    setuptools_table = tool_table.get(\"setuptools\", {})\n    if not asdict or not (project_table or setuptools_table):\n        return {}  # User is not using pyproject to configure setuptools\n\n    if \"setuptools\" in asdict.get(\"tools\", {}):\n        # let the user know they probably have a typo in their metadata\n        _ToolsTypoInMetadata.emit()\n\n    if \"distutils\" in tool_table:\n        _ExperimentalConfiguration.emit(subject=\"[tool.distutils]\")\n\n    # There is an overall sense in the community that making include_package_data=True\n    # the default would be an improvement.\n    # `ini2toml` backfills include_package_data=False when nothing is explicitly given,\n    # therefore setting a default here is backwards compatible.\n    if dist and dist.include_package_data is not None:\n        setuptools_table.setdefault(\"include-package-data\", dist.include_package_data)\n    else:\n        setuptools_table.setdefault(\"include-package-data\", True)\n    # Persist changes:\n    asdict[\"tool\"] = tool_table",
+        "sha256": "c1522359cb685139f140d9ce8c5995aa59290d3596c52c757a6529638d2726a2",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L108",
+        "explanation": "Parse project and setuptools tables; unrelated tool tables are not interpreted as backend configuration.",
+        "inputs": "TOML file bytes",
+        "state": "Parse project and setuptools tables; unrelated tool tables are not interpreted as backend configuration.",
+        "outputs": "Typed dictionaries",
+        "failure_boundary": "Malformed TOML differs from schema-invalid data.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      },
+      {
+        "path": "setuptools/config/pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "validate(subset, filepath)",
+        "line": 149,
+        "excerpt": "        subset = {\"project\": project_table, \"tool\": {\"setuptools\": setuptools_table}}\n        validate(subset, filepath)\n\n    if expand:\n        root_dir = os.path.dirname(filepath)\n        return expand_configuration(asdict, root_dir, ignore_option_errors, dist)\n\n    return asdict\n\n\ndef expand_configuration(\n    config: dict,\n    root_dir: StrPath | None = None,\n    ignore_option_errors: bool = False,\n    dist: Distribution | None = None,\n) -> dict:\n    \"\"\"Given a configuration with unresolved fields (e.g. dynamic, cmdclass, ...)\n    find their final values.\n\n    :param dict config: Dict containing the configuration for the distribution\n    :param str root_dir: Top-level directory for the distribution/project\n        (the same directory where ``pyproject.toml`` is place)\n    :param bool ignore_option_errors: see :func:`read_configuration`\n    :param Distribution|None: Distribution object to which the configuration refers.\n        If not given a dummy object will be created and discarded after the",
+        "sha256": "c1522359cb685139f140d9ce8c5995aa59290d3596c52c757a6529638d2726a2",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L149",
+        "explanation": "Validate the backend-relevant subset after setting applicable defaults.",
+        "inputs": "Project table and setuptools settings",
+        "state": "Validate the backend-relevant subset after setting applicable defaults.",
+        "outputs": "Validated configuration or a configuration error",
+        "failure_boundary": "The separate field-owner probe calls the compiled validator directly, not this full loading path.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      },
+      {
+        "path": "setuptools/config/pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "def _expand_packages(self):",
+        "line": 231,
+        "excerpt": "\n    def _expand_packages(self):\n        packages = self.setuptools_cfg.get(\"packages\")\n        if packages is None or isinstance(packages, (list, tuple)):\n            return\n\n        find = packages.get(\"find\")\n        if isinstance(find, dict):\n            find[\"root_dir\"] = self.root_dir\n            find[\"fill_package_dir\"] = self.setuptools_cfg.setdefault(\"package-dir\", {})\n            with _ignore_errors(self.ignore_option_errors):\n                self.setuptools_cfg[\"packages\"] = _expand.find_packages(**find)\n\n    def _expand_data_files(self):\n        data_files = partial(_expand.canonic_data_files, root_dir=self.root_dir)\n        self._process_field(self.setuptools_cfg, \"data-files\", data_files)\n\n    def _expand_cmdclass(self, package_dir: Mapping[str, str]):\n        root_dir = self.root_dir\n        cmdclass = partial(_expand.cmdclass, package_dir=package_dir, root_dir=root_dir)\n        self._process_field(self.setuptools_cfg, \"cmdclass\", cmdclass)\n\n    def _expand_all_dynamic(self, dist: Distribution, package_dir: Mapping[str, str]):\n        special = (  # need special handling\n            \"version\",",
+        "sha256": "c1522359cb685139f140d9ce8c5995aa59290d3596c52c757a6529638d2726a2",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/pyprojecttoml.py#L231",
+        "explanation": "Expand an explicit find directive against the root and fill package-dir; lists and absent settings follow other paths.",
+        "inputs": "where/include/exclude/namespaces",
+        "state": "Expand an explicit find directive against the root and fill package-dir; lists and absent settings follow other paths.",
+        "outputs": "Package list and mapping used by commands",
+        "failure_boundary": "A discovery result still does not establish a successful wheel build.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      },
+      {
+        "path": "setuptools/config/_apply_pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/_apply_pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "def _apply_project_table(",
+        "line": 69,
+        "excerpt": "\ndef _apply_project_table(dist: Distribution, config: dict, root_dir: StrPath):\n    orig_config = config.get(\"project\", {})\n    if not orig_config:\n        return  # short-circuit\n\n    project_table = {k: _static.attempt_conversion(v) for k, v in orig_config.items()}\n    _handle_missing_dynamic(dist, project_table)\n    _unify_entry_points(project_table)\n\n    for field, value in project_table.items():\n        norm_key = json_compatible_key(field)\n        corresp = PYPROJECT_CORRESPONDENCE.get(norm_key, norm_key)\n        if callable(corresp):\n            corresp(dist, value, root_dir)\n        else:\n            _set_config(dist, corresp, value)\n\n\ndef _apply_tool_table(dist: Distribution, config: dict, filename: StrPath):\n    tool_table = config.get(\"tool\", {}).get(\"setuptools\", {})\n    if not tool_table:\n        return  # short-circuit\n\n    if \"license-files\" in tool_table:",
+        "sha256": "b1c202bd93feef9f4fe44033b546d16f2f1321bca69f2d95df74580e202989c7",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/_apply_pyprojecttoml.py#L69",
+        "explanation": "Normalize field names, reconcile dynamic ownership and translate values into Distribution metadata/configuration.",
+        "inputs": "Parsed/expanded project fields",
+        "state": "Normalize field names, reconcile dynamic ownership and translate values into Distribution metadata/configuration.",
+        "outputs": "Metadata fields, requirements and entry points",
+        "failure_boundary": "A declaration both static and dynamic is a separate ownership error.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      },
+      {
+        "path": "setuptools/config/_apply_pyprojecttoml.py",
+        "source_file": "sources/setuptools-84.2.1/setuptools/config/_apply_pyprojecttoml.py",
+        "version": "84.2.1",
+        "symbol": "def _apply_tool_table(",
+        "line": 87,
+        "excerpt": "\ndef _apply_tool_table(dist: Distribution, config: dict, filename: StrPath):\n    tool_table = config.get(\"tool\", {}).get(\"setuptools\", {})\n    if not tool_table:\n        return  # short-circuit\n\n    if \"license-files\" in tool_table:\n        if \"license-files\" in config.get(\"project\", {}):\n            # https://github.com/pypa/setuptools/pull/4837#discussion_r2004983349\n            raise InvalidConfigError(\n                \"'project.license-files' is defined already. \"\n                \"Remove 'tool.setuptools.license-files'.\"\n            )\n\n        pypa_guides = \"guides/writing-pyproject-toml/#license-files\"\n        SetuptoolsDeprecationWarning.emit(\n            \"'tool.setuptools.license-files' is deprecated in favor of \"\n            \"'project.license-files' (available on setuptools>=77.0.0).\",\n            see_url=f\"https://packaging.python.org/en/latest/{pypa_guides}\",\n            due_date=(2027, 2, 18),  # Warning introduced on 2025-02-18\n        )\n\n    for field, value in tool_table.items():\n        norm_key = json_compatible_key(field)\n",
+        "sha256": "b1c202bd93feef9f4fe44033b546d16f2f1321bca69f2d95df74580e202989c7",
+        "url": "https://github.com/pypa/setuptools/blob/v84.2.1/setuptools/config/_apply_pyprojecttoml.py#L87",
+        "explanation": "Apply setuptools-owned settings rather than treating them as standardized project metadata.",
+        "inputs": "tool.setuptools",
+        "state": "Apply setuptools-owned settings rather than treating them as standardized project metadata.",
+        "outputs": "Distribution and command configuration",
+        "failure_boundary": "Another tool owns pytest/mypy/Ruff semantics.",
+        "evidence": "Source-code inspection; no debugger execution is implied"
+      }
+    ],
+    "scope": "Setuptools 84.2.1 from the retained wheel. Dynamic/cmdclass imports are identified in source but dropped by the bounded browser discovery inspector.",
+    "evidence": "Pinned source inspection; representative branch, not a measured call stack"
   }
 ]

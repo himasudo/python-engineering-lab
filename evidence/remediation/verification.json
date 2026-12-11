@@ -1,0 +1,76 @@
+{
+  "observer": "ASSISTANT_RUN",
+  "captured_utc": "2026-12-11T14:24:07.468568+00:00",
+  "baseline_commit": "3009a8d547dfb6b88a64477ff51c87f275a8b108",
+  "runtime": {
+    "python": "3.12.16",
+    "node": "v24.24.0"
+  },
+  "suites": [
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "tests_run": 203,
+      "passed": 196,
+      "skipped": 7,
+      "failed": 0,
+      "log": "evidence/remediation/python-tests.log"
+    },
+    {
+      "command": "npm test",
+      "tests_run": 52,
+      "passed": 52,
+      "skipped": 0,
+      "failed": 0,
+      "log": "evidence/remediation/javascript-tests.log"
+    }
+  ],
+  "initial_failure": {
+    "log": "evidence/remediation/python-tests-initial.log",
+    "reason": "Two new native-loader walk steps initially lacked Ubuntu source-line metadata. Generated the metadata and reran the complete suite successfully."
+  },
+  "fixed_cases": {
+    "command": "python tools/verify_workbench_review.py --output evidence/remediation/workbench",
+    "report": "evidence/remediation/workbench/verification.json",
+    "cases": 25,
+    "all_passed": true,
+    "meaning": "Compare each inherited phase outcome; raw commands/outputs preserved separately. Not full semantic equivalence."
+  },
+  "http_and_node": {
+    "command": "python tools/verify_http_review.py --output evidence/remediation/http",
+    "report": "evidence/remediation/http/verification.json",
+    "api_routes": 16,
+    "rendered_states": 683,
+    "retained_file_requests": 88,
+    "all_passed": true
+  },
+  "offline_installation_and_extraction": {
+    "command": "python tools/build_bundle.py",
+    "report": "evidence/remediation/clean-bundle.json",
+    "exit_code": 0,
+    "method": "Fresh venv installs requirements-lab.txt with --no-index from extracted bundled wheels; manifest, local HTTP APIs and a real packaging build checked."
+  },
+  "inherited_evidence": {
+    "baseline_commit": "3009a8d547dfb6b88a64477ff51c87f275a8b108",
+    "files_compared_byte_for_byte": 93,
+    "changed": []
+  },
+  "clean_checkout": {
+    "status": "passed",
+    "report": "evidence/remediation/clean-checkout.json",
+    "equivalent_published_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3",
+    "local_commit": "ad67a9aa3871bb29ee07d847643bb29a0884695f",
+    "tree": "a6bcf847eb608625b3237d6b212882b9cdbbb8d4",
+    "method": "Separate git clone --no-hardlinks from local branch; clean before checks, fresh venv provisioned from included offline wheelhouse. Same OS as review.",
+    "all_passed": true
+  },
+  "github_actions": "No outcome asserted; inspect PR run separately.",
+  "browser": {
+    "status": "UNVERIFIED",
+    "reason": "Local browser binary unavailable; cloud browser could not reach loopback app. Node render/DOM stubs and HTTP are not browser evidence."
+  },
+  "limits": [
+    "Same workspace Linux and CPython 3.12.16, not exact 3.12.3 experiment reruns or foreign-platform execution.",
+    "No learner evidence or mastery inferred."
+  ],
+  "code_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3"
+}
