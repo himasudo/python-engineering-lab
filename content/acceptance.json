@@ -15,7 +15,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A01 \u2014 Establish the layers before following a command"
+          "heading": "A01 — Establish the layers before following a command"
         },
         {
           "file": "content/deep_execution.md",
@@ -27,7 +27,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [
@@ -43,7 +43,7 @@
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "GDB backtrace of python3.12d running a script file shows the native path main \u2192 Py_BytesMain \u2192 pymain_main \u2192 Py_RunMain \u2192 pymain_run_python \u2192 pymain_run_file \u2192 pyrun_file \u2192 run_mod \u2192 PyEval_EvalCode \u2192 _PyEval_EvalFrameDefault."
+          "shows": "GDB backtrace of python3.12d running a script file shows the native path main → Py_BytesMain → pymain_main → Py_RunMain → pymain_run_python → pymain_run_file → pyrun_file → run_mod → PyEval_EvalCode → _PyEval_EvalFrameDefault."
         },
         {
           "file": "evidence/gap-probes.json",
@@ -77,7 +77,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -119,7 +119,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -199,7 +199,7 @@
         {
           "file": "evidence/native-trace.json",
           "record": "elf-release",
-          "shows": "The readelf output's section-to-segment table for /usr/bin/python3.12 places .init .plt .text .fini in the R+X segment and .init_array \u2026 .data .PyRuntime .probes .bss in the RW segment, with .tbss and notes in non-LOAD headers."
+          "shows": "The readelf output's section-to-segment table for /usr/bin/python3.12 places .init .plt .text .fini in the R+X segment and .init_array … .data .PyRuntime .probes .bss in the RW segment, with .tbss and notes in non-LOAD headers."
         },
         {
           "file": "evidence/native.json",
@@ -285,7 +285,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -336,7 +336,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [],
@@ -417,7 +417,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A17 \u2014 Decode the measured native instructions without confusing their addresses with Python state"
+          "heading": "A17 — Decode the measured native instructions without confusing their addresses with Python state"
         },
         {
           "file": "content/deep_execution.md",
@@ -429,7 +429,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A23 \u2014 The shell's PATH lookup, one process's map and CPython's own machine code, measured"
+          "heading": "A23 — The shell's PATH lookup, one process's map and CPython's own machine code, measured"
         }
       ],
       "walks": [
@@ -465,7 +465,7 @@
       "explanation": [
         {
           "file": "content/deep_execution.md",
-          "heading": "A05 \u2014 CPython initialization constructs an interpreter before your script runs"
+          "heading": "A05 — CPython initialization constructs an interpreter before your script runs"
         },
         {
           "file": "content/deep_execution.md",
@@ -483,12 +483,12 @@
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "The debug-build backtrace contains main \u2192 Py_BytesMain \u2192 pymain_main \u2192 Py_RunMain \u2192 pymain_run_python \u2192 pymain_run_file \u2192 pymain_run_file_obj, matching the cli-runtime walk."
+          "shows": "The debug-build backtrace contains main → Py_BytesMain → pymain_main → Py_RunMain → pymain_run_python → pymain_run_file → pymain_run_file_obj, matching the cli-runtime walk."
         },
         {
           "file": "evidence/native-trace.json",
           "record": "arena-origin-strace-k",
-          "shows": "strace -k stacks for the startup 1 MiB anonymous mmaps include Py_InitializeFromConfig \u2190 Py_BytesMain (via PyDict_New/_PyObject_GC_New), showing allocation during initialization before user code."
+          "shows": "strace -k stacks for the startup 1 MiB anonymous mmaps include Py_InitializeFromConfig ← Py_BytesMain (via PyDict_New/_PyObject_GC_New), showing allocation during initialization before user code."
         },
         {
           "file": "evidence/execution-deep.json",
@@ -522,7 +522,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A24 \u2014 Interpreter and thread state as objects with ids, measured"
+          "heading": "A24 — Interpreter and thread state as objects with ids, measured"
         }
       ],
       "walks": [
@@ -840,7 +840,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A20 \u2014 Python frames and C frames, measured with GDB and strace -k"
+          "heading": "A20 — Python frames and C frames, measured with GDB and strace -k"
         },
         {
           "file": "content/deep_execution.md",
@@ -903,7 +903,7 @@
         {
           "file": "evidence/native-trace.json",
           "record": "gdb-eval-frames-inline",
-          "shows": "The breakpoint on builtin_len is reached through cfunction_vectorcall_O \u2190 _PyObject_VectorcallTstate \u2190 PyObject_Vectorcall called from _PyEval_EvalFrameDefault."
+          "shows": "The breakpoint on builtin_len is reached through cfunction_vectorcall_O ← _PyObject_VectorcallTstate ← PyObject_Vectorcall called from _PyEval_EvalFrameDefault."
         },
         {
           "file": "evidence/execution-deep.json",
@@ -942,7 +942,7 @@
         },
         {
           "file": "content/deep_execution.md",
-          "heading": "A25 \u2014 Other implementations of the language: what carries over, not executed here"
+          "heading": "A25 — Other implementations of the language: what carries over, not executed here"
         }
       ],
       "walks": [],
@@ -2732,7 +2732,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "F5 \u2014 Index candidates, wheel tags and native builds"
+          "heading": "F5 — Index candidates, wheel tags and native builds"
         }
       ],
       "walks": [
@@ -2983,7 +2983,7 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E2 \u2014 The build-system table in detail"
+          "heading": "E2 — The build-system table in detail"
         },
         {
           "file": "content/deep_packaging.md",
@@ -3128,7 +3128,7 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E3 \u2014 Project identity and descriptive metadata"
+          "heading": "E3 — Project identity and descriptive metadata"
         },
         {
           "file": "content/deep_packaging.md",
@@ -3730,7 +3730,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E1 \u2014 Parse TOML, then identify each consumer"
+          "heading": "E1 — Parse TOML, then identify each consumer"
         }
       ],
       "walks": [
@@ -3868,15 +3868,15 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E3 \u2014 Project identity and descriptive metadata"
+          "heading": "E3 — Project identity and descriptive metadata"
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E4 \u2014 Runtime requirements, extras and dynamic fields"
+          "heading": "E4 — Runtime requirements, extras and dynamic fields"
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E6 \u2014 File selection is a multi-stage transformation"
+          "heading": "E6 — File selection is a multi-stage transformation"
         }
       ],
       "walks": [],
@@ -3956,7 +3956,7 @@
       "explanation": [
         {
           "file": "content/deep_packaging.md",
-          "heading": "E6 \u2014 File selection is a multi-stage transformation"
+          "heading": "E6 — File selection is a multi-stage transformation"
         },
         {
           "file": "content/deep_packaging.md",
@@ -4537,7 +4537,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "E2 \u2014 The build-system table in detail"
+          "heading": "E2 — The build-system table in detail"
         }
       ],
       "walks": [
@@ -5630,7 +5630,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
+          "heading": "H01 — Define the specimen and the question before running a tool"
         }
       ],
       "walks": [],
@@ -5728,7 +5728,7 @@
           "shows": "Editable candidate metadata JSON is resolved by a finite search and drawn as an SVG graph of selected nodes and dependency edges."
         }
       ],
-      "gap": "Graphs are 2\u20134 node synthetic catalogs; no larger or real-world dependency graph is measured.",
+      "gap": "Graphs are 2–4 node synthetic catalogs; no larger or real-world dependency graph is measured.",
       "scope_status": "reviewed-with-boundaries",
       "correctness_verification": "Existing source and retained captures; new execution is limited to the explicitly identified remediation cases. Reference validity alone is not semantic verification.",
       "interaction_verification": "Browser-unverified. API, model and render regressions are separate evidence; no visual or assistive-technology pass is inferred."
@@ -5868,7 +5868,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H03 \u2014 Observe backend negotiation rather than infer it from a progress line"
+          "heading": "H03 — Observe backend negotiation rather than infer it from a progress line"
         },
         {
           "file": "content/deep_dependencies.md",
@@ -6325,7 +6325,7 @@
         },
         {
           "file": "content/deep_packaging.md",
-          "heading": "F5 \u2014 Index candidates, wheel tags and native builds"
+          "heading": "F5 — Index candidates, wheel tags and native builds"
         }
       ],
       "walks": [],
@@ -6417,7 +6417,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H07 \u2014 Use reproducibility evidence at the appropriate target scope"
+          "heading": "H07 — Use reproducibility evidence at the appropriate target scope"
         }
       ],
       "walks": [],
@@ -6489,7 +6489,7 @@
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H07 \u2014 Use reproducibility evidence at the appropriate target scope"
+          "heading": "H07 — Use reproducibility evidence at the appropriate target scope"
         },
         {
           "file": "content/deep_integration.md",
@@ -6551,11 +6551,11 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
+          "heading": "H01 — Define the specimen and the question before running a tool"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H04 \u2014 Compare source, archive and installed state"
+          "heading": "H04 — Compare source, archive and installed state"
         }
       ],
       "walks": [],
@@ -6593,7 +6593,7 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H02 \u2014 Read the configuration as a set of consumer contracts"
+          "heading": "H02 — Read the configuration as a set of consumer contracts"
         },
         {
           "file": "content/deep_packaging.md",
@@ -6636,12 +6636,12 @@
     },
     {
       "id": "H03",
-      "requirement": "Source \u2192 configuration \u2192 discovery \u2192 resolution \u2192 build \u2192 wheel \u2192 installation \u2192 startup \u2192 import \u2192 execution.",
+      "requirement": "Source → configuration → discovery → resolution → build → wheel → installation → startup → import → execution.",
       "status": "measured",
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H03 \u2014 Observe backend negotiation rather than infer it from a progress line"
+          "heading": "H03 — Observe backend negotiation rather than infer it from a progress line"
         },
         {
           "file": "content/deep_integration.md",
@@ -6697,11 +6697,11 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H06 \u2014 Diagnose the earliest violated contract"
+          "heading": "H06 — Diagnose the earliest violated contract"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H04 \u2014 Compare source, archive and installed state"
+          "heading": "H04 — Compare source, archive and installed state"
         }
       ],
       "walks": [],
@@ -6744,11 +6744,11 @@
       "explanation": [
         {
           "file": "content/deep_integration.md",
-          "heading": "H08 \u2014 Practise independent explanations using changed conditions"
+          "heading": "H08 — Practise independent explanations using changed conditions"
         },
         {
           "file": "content/deep_integration.md",
-          "heading": "H01 \u2014 Define the specimen and the question before running a tool"
+          "heading": "H01 — Define the specimen and the question before running a tool"
         }
       ],
       "walks": [],
@@ -6836,8 +6836,8 @@
     {
       "id": "clean-checkout",
       "constraint": "Verify from a clean checkout.",
-      "status": "not checkable here",
-      "how": "Consult the separately dated remediation verification record for its exact checkout/extraction method; reference validation alone does not establish this."
+      "status": "met",
+      "how": "Separate clean local Git clone, manifest verification, fresh offline-installed venv, both complete suites, acceptance consistency and Ubuntu line checks passed. The tested tree exactly matches published code commit b629c1cfb81662549fa81b171a70c0a6cd533da3. See evidence/remediation/clean-checkout.json. Same OS; browser verification remains absent."
     },
     {
       "id": "billing",

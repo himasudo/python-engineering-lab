@@ -1,6 +1,6 @@
 # Independent-review remediation — 11 December 2026
 
-Baseline: main `3009a8d547dfb6b88a64477ff51c87f275a8b108`. Thirteen findings required changes; F07 was a false positive. No inherited experiment output was replaced. No learner mastery or browser acceptance is inferred.
+Baseline: main `3009a8d547dfb6b88a64477ff51c87f275a8b108`. Published code commit: `b629c1cfb81662549fa81b171a70c0a6cd533da3` (tree-identical to the independently tested local clone). Thirteen findings required changes; F07 was a false positive. No inherited experiment output was replaced. No learner mastery or browser acceptance is inferred.
 
 | Finding | Disposition |
 | --- | --- |

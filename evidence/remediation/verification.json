@@ -55,7 +55,13 @@
     "changed": []
   },
   "clean_checkout": {
-    "status": "pending separate commit-pinned clone verification"
+    "status": "passed",
+    "report": "evidence/remediation/clean-checkout.json",
+    "equivalent_published_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3",
+    "local_commit": "ad67a9aa3871bb29ee07d847643bb29a0884695f",
+    "tree": "a6bcf847eb608625b3237d6b212882b9cdbbb8d4",
+    "method": "Separate git clone --no-hardlinks from local branch; clean before checks, fresh venv provisioned from included offline wheelhouse. Same OS as review.",
+    "all_passed": true
   },
   "github_actions": "No outcome asserted; inspect PR run separately.",
   "browser": {
@@ -65,5 +71,6 @@
   "limits": [
     "Same workspace Linux and CPython 3.12.16, not exact 3.12.3 experiment reruns or foreign-platform execution.",
     "No learner evidence or mastery inferred."
-  ]
+  ],
+  "code_commit": "b629c1cfb81662549fa81b171a70c0a6cd533da3"
 }
