@@ -218,7 +218,7 @@ python3 -m unittest tests.test_native_live                           # a few sec
 
 **Limits:** Shared 4-vCPU virtual machine; traced runs are slowed by tracing; line attribution uses the debug build. Missing tools produce skipped records with the reason.
 
-## 11. Deliberately break packaging (12 variants)
+## 12. Deliberately break packaging (12 variants)
 
 **Question:** Which phase first violates its contract?
 
@@ -231,3 +231,11 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** Capture stdout, stderr and status, inspect the artifact or runtime identity appropriate to the phase, then change only the predicted cause. Return to the original input to verify the result is causal.
 
 **Limits:** Most failure variants are recipes, not independently captured real backend executions. The namespace/import/resolver simulations are tested separately and remain explicitly simplified.
+
+## 13. Ubuntu's python3.12 layer (measured, ASSISTANT_RUN)
+
+**Commands:** `python3 experiments/ubuntu_env.py [--python /usr/bin/python3.12]` writes `evidence/ubuntu-env.json` (29 records).
+
+**Observe/why:** On the distribution interpreter: site directories and install schemes with and without `DEB_PYTHON_INSTALL_LAYOUT=deb`; pip's PEP 668 block and the four ways past it (all `--dry-run --no-index` with the setuptools wheel from `/usr/share/python-wheels`); `ensurepip` refusing to run outside a venv (`--root` is a temporary directory); where a new venv's pip comes from; `--system-site-packages` path order; `activate` generated for a directory named with `$(touch PWNED)`, sourced with Ubuntu's quoting and with upstream text substitution; `sys.path[0]` for script, `-c`, stdin, `-m`, `-P` and `-I`; `None` importer-cache entries; an import by `nobody` from a root-owned directory; pip uninstall without RECORD and from outside the environment. Imports section 15 explains each result with patched-source line numbers.
+
+**Limits:** Captured on Ubuntu 24.04.5 in a container, not on Linux Mint. Nothing outside temporary directories is written. The missing-`python3.12-venv` case is source inspection only. The upstream `activate` row reruns reconstructed upstream text, not an unpatched venv builder.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-11T10:43:35Z",
+  "captured_utc": "2026-12-11T10:46:02Z",
   "interpreter": "/usr/bin/python3.12",
   "host": {
     "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
@@ -545,7 +545,7 @@
         "pip",
         "install",
         "--report",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/report.json",
+        "/tmp/lab-ubuntu-env-u8okm5r5/report.json",
         "--dry-run",
         "--no-index",
         "--no-deps",
@@ -569,7 +569,7 @@
         "pip",
         "install",
         "--target",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/target",
+        "/tmp/lab-ubuntu-env-u8okm5r5/target",
         "--dry-run",
         "--no-index",
         "--no-deps",
@@ -656,7 +656,7 @@
         "-m",
         "ensurepip",
         "--root",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/ensurepip-root"
+        "/tmp/lab-ubuntu-env-u8okm5r5/ensurepip-root"
       ],
       "cwd": null,
       "exit_code": 1,
@@ -674,7 +674,7 @@
         "/usr/bin/python3.12",
         "-m",
         "venv",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip"
+        "/tmp/lab-ubuntu-env-u8okm5r5/with-pip"
       ],
       "cwd": null,
       "exit_code": 0,
@@ -690,7 +690,7 @@
         "lib64 -> lib",
         "pyvenv.cfg"
       ],
-      "pyvenv_cfg": "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /usr/bin/python3.12\ncommand = /usr/bin/python3.12 -m venv /tmp/lab-ubuntu-env-2pu9k0kz/with-pip\n",
+      "pyvenv_cfg": "home = /usr/bin\ninclude-system-site-packages = false\nversion = 3.12.3\nexecutable = /usr/bin/python3.12\ncommand = /usr/bin/python3.12 -m venv /tmp/lab-ubuntu-env-u8okm5r5/with-pip\n",
       "installed": [
         "pip",
         "pip-24.0.dist-info"
@@ -700,7 +700,7 @@
       "id": "venv-ensurepip-source",
       "question": "Which wheel would ensurepip use inside the venv?",
       "command": [
-        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin/python",
         "-c",
         "\nimport ensurepip, json, sys\nprint(json.dumps({k: v._asdict() for k, v in ensurepip._get_packages().items()}))"
       ],
@@ -723,21 +723,21 @@
       "id": "venv-paths",
       "question": "Inside the venv: site directories, scheme and sys.path.",
       "command": [
-        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin/python",
         "-c",
         "\nimport json, site, sys, sysconfig\nprint(json.dumps({\"getsitepackages\": site.getsitepackages(), \"ENABLE_USER_SITE\": site.ENABLE_USER_SITE,\n                  \"user_site\": site.getusersitepackages(), \"sys_path\": sys.path,\n                  \"preferred_prefix_scheme\": sysconfig.get_preferred_scheme(\"prefix\"),\n                  \"default_scheme\": sysconfig.get_default_scheme(),\n                  \"scheme_names\": sysconfig.get_scheme_names(),\n                  \"paths\": sysconfig.get_paths(),\n                  \"posix_prefix_purelib\": sysconfig.get_paths(\"posix_prefix\")[\"purelib\"]}))"
       ],
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "{\"getsitepackages\": [\"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/dist-packages\"], \"ENABLE_USER_SITE\": false, \"user_site\": \"/root/.local/lib/python3.12/site-packages\", \"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\"], \"preferred_prefix_scheme\": \"venv\", \"default_scheme\": \"venv\", \"scheme_names\": [\"deb_system\", \"nt\", \"nt_user\", \"nt_venv\", \"osx_framework_user\", \"posix_home\", \"posix_local\", \"posix_prefix\", \"posix_user\", \"posix_venv\", \"venv\"], \"paths\": {\"stdlib\": \"/usr/lib/python3.12\", \"platstdlib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12\", \"purelib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"platlib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\", \"include\": \"/usr/include/python3.12\", \"platinclude\": \"/usr/include/python3.12\", \"scripts\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin\", \"data\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip\"}, \"posix_prefix_purelib\": \"/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages\"}\n",
+      "stdout": "{\"getsitepackages\": [\"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/dist-packages\"], \"ENABLE_USER_SITE\": false, \"user_site\": \"/root/.local/lib/python3.12/site-packages\", \"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages\"], \"preferred_prefix_scheme\": \"venv\", \"default_scheme\": \"venv\", \"scheme_names\": [\"deb_system\", \"nt\", \"nt_user\", \"nt_venv\", \"osx_framework_user\", \"posix_home\", \"posix_local\", \"posix_prefix\", \"posix_user\", \"posix_venv\", \"venv\"], \"paths\": {\"stdlib\": \"/usr/lib/python3.12\", \"platstdlib\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12\", \"purelib\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages\", \"platlib\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages\", \"include\": \"/usr/include/python3.12\", \"platinclude\": \"/usr/include/python3.12\", \"scripts\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin\", \"data\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip\"}, \"posix_prefix_purelib\": \"/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages\"}\n",
       "stderr": "",
       "data": {
         "getsitepackages": [
-          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/local/lib/python3.12/dist-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3/dist-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/dist-packages"
+          "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/local/lib/python3.12/dist-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3/dist-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/dist-packages"
         ],
         "ENABLE_USER_SITE": false,
         "user_site": "/root/.local/lib/python3.12/site-packages",
@@ -746,7 +746,7 @@
           "/usr/lib/python312.zip",
           "/usr/lib/python3.12",
           "/usr/lib/python3.12/lib-dynload",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages"
+          "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages"
         ],
         "preferred_prefix_scheme": "venv",
         "default_scheme": "venv",
@@ -765,15 +765,15 @@
         ],
         "paths": {
           "stdlib": "/usr/lib/python3.12",
-          "platstdlib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12",
-          "purelib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
-          "platlib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages",
+          "platstdlib": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12",
+          "purelib": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages",
+          "platlib": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages",
           "include": "/usr/include/python3.12",
           "platinclude": "/usr/include/python3.12",
-          "scripts": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin",
-          "data": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip"
+          "scripts": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin",
+          "data": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip"
         },
-        "posix_prefix_purelib": "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/lib/python3.12/site-packages"
+        "posix_prefix_purelib": "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/lib/python3.12/site-packages"
       },
       "evidence": "Measured execution"
     },
@@ -781,7 +781,7 @@
       "id": "venv-pip-not-blocked",
       "question": "Does PEP 668 apply inside the venv?",
       "command": [
-        "/tmp/lab-ubuntu-env-2pu9k0kz/with-pip/bin/python",
+        "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin/python",
         "-m",
         "pip",
         "install",
@@ -799,6 +799,26 @@
       "evidence": "Measured execution"
     },
     {
+      "id": "uninstall-no-record",
+      "question": "pip uninstall of a distribution whose dist-info has INSTALLER=debian and no RECORD (made inside the venv).",
+      "command": [
+        "/tmp/lab-ubuntu-env-u8okm5r5/with-pip/bin/python",
+        "-m",
+        "pip",
+        "uninstall",
+        "-y",
+        "labdebianlike"
+      ],
+      "cwd": null,
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stdout": "Found existing installation: labdebianlike 1.0\n",
+      "stderr": "ERROR: Cannot uninstall labdebianlike 1.0, RECORD file not found. Hint: The package was installed by debian.\n",
+      "evidence": "Measured execution",
+      "module_still_present": true
+    },
+    {
       "id": "venv-system-site",
       "question": "What does --system-site-packages add to sys.path?",
       "command": [
@@ -807,7 +827,7 @@
         "venv",
         "--without-pip",
         "--system-site-packages",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/system-site"
+        "/tmp/lab-ubuntu-env-u8okm5r5/system-site"
       ],
       "cwd": null,
       "exit_code": 0,
@@ -821,7 +841,7 @@
       "id": "venv-system-site-path",
       "question": "sys.path and getsitepackages inside a --system-site-packages venv",
       "command": [
-        "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/bin/python",
+        "/tmp/lab-ubuntu-env-u8okm5r5/system-site/bin/python",
         "-c",
         "\nimport json, site, sys\nprint(json.dumps({\"sys_path\": sys.path, \"getsitepackages\": site.getsitepackages()}))"
       ],
@@ -829,7 +849,7 @@
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "{\"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"getsitepackages\": [\"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/dist-packages\", \"/usr/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"]}\n",
+      "stdout": "{\"sys_path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"getsitepackages\": [\"/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/site-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/system-site/local/lib/python3.12/dist-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3/dist-packages\", \"/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/dist-packages\", \"/usr/lib/python3.12/site-packages\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\", \"/usr/lib/python3.12/dist-packages\"]}\n",
       "stderr": "",
       "evidence": "Measured execution",
       "data": {
@@ -838,21 +858,59 @@
           "/usr/lib/python312.zip",
           "/usr/lib/python3.12",
           "/usr/lib/python3.12/lib-dynload",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/site-packages",
           "/usr/local/lib/python3.12/dist-packages",
           "/usr/lib/python3/dist-packages"
         ],
         "getsitepackages": [
-          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/site-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/local/lib/python3.12/dist-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3/dist-packages",
-          "/tmp/lab-ubuntu-env-2pu9k0kz/system-site/lib/python3.12/dist-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/site-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/system-site/local/lib/python3.12/dist-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3/dist-packages",
+          "/tmp/lab-ubuntu-env-u8okm5r5/system-site/lib/python3.12/dist-packages",
           "/usr/lib/python3.12/site-packages",
           "/usr/local/lib/python3.12/dist-packages",
           "/usr/lib/python3/dist-packages",
           "/usr/lib/python3.12/dist-packages"
         ]
       }
+    },
+    {
+      "id": "venv-system-site-pip",
+      "question": "A --system-site-packages venv with pip, to test uninstalling a Debian package from inside it.",
+      "command": [
+        "/usr/bin/python3.12",
+        "-m",
+        "venv",
+        "--system-site-packages",
+        "/tmp/lab-ubuntu-env-u8okm5r5/system-site-pip"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "",
+      "stderr": "",
+      "evidence": "Measured execution"
+    },
+    {
+      "id": "uninstall-outside-env",
+      "question": "From inside that venv, `pip uninstall -y distro` (installed by Debian in /usr/lib/python3/dist-packages): what happens?",
+      "command": [
+        "/tmp/lab-ubuntu-env-u8okm5r5/system-site-pip/bin/python",
+        "-m",
+        "pip",
+        "uninstall",
+        "-y",
+        "distro"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "Found existing installation: distro 1.9.0\nNot uninstalling distro at /usr/lib/python3/dist-packages, outside environment /tmp/lab-ubuntu-env-u8okm5r5/system-site-pip\nCan't uninstall 'distro'. No files were found to uninstall.\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "debian_copy_still_present": true
     },
     {
       "id": "activate-patched",
@@ -862,7 +920,7 @@
         "-m",
         "venv",
         "--without-pip",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x"
+        "/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x"
       ],
       "cwd": null,
       "exit_code": 0,
@@ -873,8 +931,8 @@
       "evidence": "Measured execution",
       "activate_lines": [
         "        PS1=\"${_OLD_VIRTUAL_PS1:-}\"",
-        "    export VIRTUAL_ENV=$(cygpath '/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x')",
-        "    export VIRTUAL_ENV='/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x'",
+        "    export VIRTUAL_ENV=$(cygpath '/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x')",
+        "    export VIRTUAL_ENV='/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x'",
         "PATH=\"$VIRTUAL_ENV/\"bin\":$PATH\"",
         "    _OLD_VIRTUAL_PS1=\"${PS1:-}\"",
         "    PS1='(env $(touch PWNED) x) '\"${PS1:-}\""
@@ -888,13 +946,13 @@
         "--noprofile",
         "--norc",
         "-c",
-        ". '/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x/bin/activate'; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
+        ". '/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x/bin/activate'; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
       ],
-      "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/work-patched",
+      "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/work-patched",
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\n",
+      "stdout": "/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x\n",
       "stderr": "",
       "evidence": "Measured execution",
       "marker_created": false
@@ -907,20 +965,20 @@
         "--noprofile",
         "--norc",
         "-c",
-        ". /tmp/lab-ubuntu-env-2pu9k0kz/activate-upstream; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
+        ". /tmp/lab-ubuntu-env-u8okm5r5/activate-upstream; printf \"%s\\n\" \"$VIRTUAL_ENV\"; ls -A"
       ],
-      "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/work-upstream",
+      "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/work-upstream",
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "/tmp/lab-ubuntu-env-2pu9k0kz/env  x\nPWNED\n",
+      "stdout": "/tmp/lab-ubuntu-env-u8okm5r5/env  x\nPWNED\n",
       "stderr": "",
       "evidence": "Measured execution",
       "note": "Upstream template from `patch -R` of the activate hunk of patches/CVE-2024-9287.patch applied to the retained patched copy; substitution reproduces upstream replace_variables (str.replace, no quoting). The venv builder itself was not run unpatched.",
       "marker_created": true,
       "activate_lines": [
-        "    export VIRTUAL_ENV=$(cygpath \"/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\")",
-        "    export VIRTUAL_ENV=\"/tmp/lab-ubuntu-env-2pu9k0kz/env $(touch PWNED) x\""
+        "    export VIRTUAL_ENV=$(cygpath \"/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x\")",
+        "    export VIRTUAL_ENV=\"/tmp/lab-ubuntu-env-u8okm5r5/env $(touch PWNED) x\""
       ]
     },
     {
@@ -931,12 +989,12 @@
         "script": {
           "command": [
             "/usr/bin/python3.12",
-            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+            "/tmp/lab-ubuntu-env-u8okm5r5/launch/show.py"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
-            "path0": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+            "path0": "/tmp/lab-ubuntu-env-u8okm5r5/launch",
             "safe_path": false,
             "isolated": 0
           },
@@ -946,9 +1004,9 @@
           "command": [
             "/usr/bin/python3.12",
             "-P",
-            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+            "/tmp/lab-ubuntu-env-u8okm5r5/launch/show.py"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
             "path0": "/usr/lib/python312.zip",
@@ -961,9 +1019,9 @@
           "command": [
             "/usr/bin/python3.12",
             "-I",
-            "/tmp/lab-ubuntu-env-2pu9k0kz/launch/show.py"
+            "/tmp/lab-ubuntu-env-u8okm5r5/launch/show.py"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
             "path0": "/usr/lib/python312.zip",
@@ -978,7 +1036,7 @@
             "-c",
             "import json,sys;print(json.dumps({\"path0\":sys.path[0],\"safe_path\":sys.flags.safe_path,\"isolated\":sys.flags.isolated}))"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
             "path0": "",
@@ -994,7 +1052,7 @@
             "-c",
             "import json,sys;print(json.dumps({\"path0\":sys.path[0],\"safe_path\":sys.flags.safe_path,\"isolated\":sys.flags.isolated}))"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
             "path0": "/usr/lib/python312.zip",
@@ -1009,10 +1067,10 @@
             "-m",
             "show"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/launch",
           "exit_code": 0,
           "result": {
-            "path0": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+            "path0": "/tmp/lab-ubuntu-env-u8okm5r5/launch",
             "safe_path": false,
             "isolated": 0
           },
@@ -1025,7 +1083,7 @@
             "-m",
             "show"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/launch",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/launch",
           "exit_code": 1,
           "result": null,
           "stderr": "/usr/bin/python3.12: No module named show\n"
@@ -1035,7 +1093,7 @@
             "/usr/bin/python3.12",
             "-"
           ],
-          "cwd": "/tmp/lab-ubuntu-env-2pu9k0kz/cwd",
+          "cwd": "/tmp/lab-ubuntu-env-u8okm5r5/cwd",
           "exit_code": 0,
           "result": {
             "path0": "",
@@ -1057,13 +1115,13 @@
         "/usr/bin/python3.12",
         "-c",
         "import sys,json;sys.path.insert(0,sys.argv[1]);import leaf;print(json.dumps({\"value\":leaf.VALUE,\"cached\":leaf.__cached__}))",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/readonly"
+        "/tmp/lab-ubuntu-env-u8okm5r5/readonly"
       ],
       "cwd": null,
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-2pu9k0kz/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
+      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-u8okm5r5/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
       "stderr": "",
       "evidence": "Measured execution",
       "pycache_exists_after": false
@@ -1075,13 +1133,13 @@
         "/usr/bin/python3.12",
         "-c",
         "import sys,json;sys.path.insert(0,sys.argv[1]);import leaf;print(json.dumps({\"value\":leaf.VALUE,\"cached\":leaf.__cached__}))",
-        "/tmp/lab-ubuntu-env-2pu9k0kz/readonly"
+        "/tmp/lab-ubuntu-env-u8okm5r5/readonly"
       ],
       "cwd": null,
       "exit_code": 0,
       "expected_exit": 0,
       "passed": true,
-      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-2pu9k0kz/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
+      "stdout": "{\"value\": 1, \"cached\": \"/tmp/lab-ubuntu-env-u8okm5r5/readonly/__pycache__/leaf.cpython-312.pyc\"}\n",
       "stderr": "",
       "evidence": "Measured execution",
       "pycache_after": [

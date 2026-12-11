@@ -8,6 +8,7 @@ Revision 2, 11 December 2026. Supersedes the first version retained under report
 - Deep execution/import probes: an actual privately compiled **CPython3.12.3, 64-bit Py_DEBUG=1**, GCC14.2.0. Build commands/archive digest and identity are retained. Debug-layout/allocator observations are not silently treated as release-build byte counts.
 - App server, packaging and dependency probes: **CPython3.12.16** in this execution workspace, not the learner's laptop. Each target venv's actual executable/prefix/tool versions are recorded separately from host versions.
 - Source-inspected/captured main tools: pip26.2.2, setuptools84.2.1, wheel0.48.0, packaging26.4; build1.6.1 and pyproject_hooks1.3.3; uv0.13.13; pytest9.2.0, mypy2.4.1 and Ruff0.17.7.
+- Ubuntu layer probes (`evidence/ubuntu-env.json`): Ubuntu's `/usr/bin/python3.12` 3.12.3-1ubuntu0.18 with python3-pip 24.0+dfsg-1ubuntu1.3, on Ubuntu 24.04.5 in a container. Linux Mint 22 uses the same noble packages; nothing here was captured on Mint.
 - Official living documentation can change. Exact implementation reasoning is tied to retained versioned bytes and hashes, with the 3.14 prefix change explicitly distinguished from 3.12.
 
 ## What is real execution

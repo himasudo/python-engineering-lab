@@ -1,0 +1,33 @@
+{
+  "package": "python3-pip",
+  "version": "24.0+dfsg-1ubuntu1.3",
+  "distribution": "Ubuntu 24.04 (noble)",
+  "evidence": "Source-code inspection",
+  "note": "Copied from the installed python3-pip package on the capture host; these are the files that run when the learner types pip on Ubuntu 24.04 or Linux Mint 22 with python3-pip installed. Line numbers in the lab refer to these copies.",
+  "files": {
+    "licenses/copyright": {
+      "copied_from": "/usr/share/doc/python3-pip/copyright",
+      "sha256": "e8945857357ef1399a575fcd6b92f1957a5e49edcd65779002dde0bce84f3c1a"
+    },
+    "pip/_internal/commands/install.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/commands/install.py",
+      "sha256": "5710ddf810f76b6ec0a5e13638adf8adf0574ba668db0b5e98af7e1c2c0fab13"
+    },
+    "pip/_internal/commands/uninstall.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/commands/uninstall.py",
+      "sha256": "388a8ef6da9a758f243381f08457f543ad9f508a7bbfc283ad3468f3258ccfb6"
+    },
+    "pip/_internal/exceptions.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/exceptions.py",
+      "sha256": "4e617588d1449de49669e9b0960e9ae5ba4fbaad9c3072bb775f92be3b101dbd"
+    },
+    "pip/_internal/utils/misc.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/misc.py",
+      "sha256": "7cd5f069e7a292f9d4b7808f30520be3e2106d90f1c638f88c3a730a2e19b0ec"
+    },
+    "pip/_internal/utils/virtualenv.py": {
+      "copied_from": "/usr/lib/python3/dist-packages/pip/_internal/utils/virtualenv.py",
+      "sha256": "4ba7fb72c628ad1a620fa72f9f78c849961cdc8f0f242e371f988c1694401035"
+    }
+  }
+}

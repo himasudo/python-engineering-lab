@@ -1,5 +1,27 @@
 # Change log
 
+## 2026-12-11 — Ubuntu's python3.12 layer (Parts B to D)
+
+Base: `1765187`. Closes most of audit row R9 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- `experiments/ubuntu_env.py` and `evidence/ubuntu-env.json` (29 records, ASSISTANT_RUN on Ubuntu 24.04.5, python3.12 3.12.3-1ubuntu0.18): installed stdlib files equal the retained patched copies; `site.getsitepackages()` and install schemes (`posix_local`, `deb_system`, `venv`); PEP 668 block and its four exemptions (all dry runs); `ensurepip` disabled outside a venv; venv pip seeded from `/usr/share/python-wheels`; `--system-site-packages` path order; activate quoting for a path containing `$(touch PWNED)` (Ubuntu patched versus upstream text substitution); `sys.path[0]` for script, `-c`, stdin, `-m`, `-P`, `-I`; `None` importer-cache entry; import by an unprivileged user from a root-owned directory; pip uninstall without RECORD and from outside the environment.
+- Imports section 15, "Ubuntu's python3.12 layer" (sections renumbered: 16 diagnosis, 17 practice). 80 sections, about 39,000 words.
+- `sources/pip-24.0-debian/`: Debian's pip 24.0 files for the PEP 668 and uninstall walkthroughs, with `SOURCE.json` hashes. `sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/installed/EXTERNALLY-MANAGED`.
+- `tools/ubuntu_walk_lines.py`: adds the Ubuntu line, offset and whether the excerpt and definition are unchanged to every walk step in a file Ubuntu patches (31 steps). The source walk shows that line and links the patched file; `venv` `install_scripts` is flagged as changed by an Ubuntu patch.
+- `tests/test_ubuntu_env.py`: 15 tests on the retained evidence, cited line numbers, retained hashes and walk fields; 2 live tests when `/usr/bin/python3.12` is an Ubuntu package (skipped otherwise or with `LAB_SKIP_LIVE=1`).
+- `/api/experiments` collection `ubuntu-env`.
+
+### Corrected
+
+- `experiments/README.md`: duplicate section number 11 (the packaging-failures section is now 12); new section 13.
+- Counts in README, COVERAGE and `tools/build_bundle.py` (80 sections). `tools/coverage_matrix.py`: Parts B, C and D list `ubuntu-env.json`.
+
+### Still limited
+
+- Not captured on Linux Mint 22 itself. The missing-`python3.12-venv` path is source inspection only. The upstream `activate` row reruns reconstructed upstream text, not an unpatched builder.
+
 ## 2026-12-11 — Review findings on the native evidence (second pass)
 
 Base: `ac3b839`. Findings and status: [AUDIT_2026-12-11.md](AUDIT_2026-12-11.md) section 6.

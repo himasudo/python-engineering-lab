@@ -97,7 +97,15 @@
         "explanation": "PathFinder is a meta-path finder, not the directory scanner itself.",
         "excerpt": "# Finders #####################################################################\n\nclass PathFinder:\n\n    \"\"\"Meta path finder for sys.path and package __path__ attributes.\"\"\"\n\n    @staticmethod\n    def invalidate_caches():\n        \"\"\"Call the invalidate_caches() method on all path entry finders\n        stored in sys.path_importer_caches (where implemented).\"\"\"\n        for name, finder in list(sys.path_importer_cache.items()):\n            # Drop entry if finder name is a relative path. The current\n            # working directory may have changed.\n            if finder is None or not _path_isabs(name):\n                del sys.path_importer_cache[name]\n            elif hasattr(finder, 'invalidate_caches'):\n                finder.invalidate_caches()\n        # Also invalidate the caches of _NamespacePaths\n        # https://bugs.python.org/issue45703\n        _NamespacePath._epoch += 1\n",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1434"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1434",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1434,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def find_spec(cls, fullname, path=None, target=None):",
@@ -107,7 +115,15 @@
         "explanation": "Use sys.path when no package path is supplied, then inspect the collected result.",
         "excerpt": "\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n\n        The search is based on sys.path_hooks and sys.path_importer_cache.\n        \"\"\"\n        if path is None:\n            path = sys.path\n        spec = cls._get_spec(fullname, path, target)\n        if spec is None:\n            return None\n        elif spec.loader is None:\n            namespace_path = spec.submodule_search_locations\n            if namespace_path:\n                # We found at least one namespace path.  Return a spec which\n                # can create the namespace package.\n                spec.origin = None\n                spec.submodule_search_locations = _NamespacePath(fullname, namespace_path, cls._get_spec)\n                return spec\n            else:",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1521"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1521",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1521,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def _get_spec(cls, fullname, path, target=None):",
@@ -117,7 +133,15 @@
         "explanation": "Walk ordered string path entries; immediately accept loader-bearing specs and accumulate provisional namespace portions.",
         "excerpt": "\n    @classmethod\n    def _get_spec(cls, fullname, path, target=None):\n        \"\"\"Find the loader or namespace_path for this module/package name.\"\"\"\n        # If this ends up being a namespace package, namespace_path is\n        #  the list of paths that will become its __path__\n        namespace_path = []\n        for entry in path:\n            if not isinstance(entry, str):\n                continue\n            finder = cls._path_importer_cache(entry)\n            if finder is not None:\n                spec = finder.find_spec(fullname, target)\n                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1492"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1492",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1492,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def _path_importer_cache(cls, path):",
@@ -127,7 +151,15 @@
         "explanation": "Resolve an empty entry through cwd, reuse a cached finder or ask path hooks, then cache even a None outcome.",
         "excerpt": "\n    @classmethod\n    def _path_importer_cache(cls, path):\n        \"\"\"Get the finder for the path entry from sys.path_importer_cache.\n\n        If the path entry is not in the cache, find the appropriate finder\n        and cache it. If no finder is available, store None.\n\n        \"\"\"\n        if path == '':\n            try:\n                path = _os.getcwd()\n            except FileNotFoundError:\n                # Don't cache the failure as the cwd can easily change to\n                # a valid directory later on.\n                return None\n        try:\n            finder = sys.path_importer_cache[path]\n        except KeyError:\n            finder = cls._path_hooks(path)\n            sys.path_importer_cache[path] = finder",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1470"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1470",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1470,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def _path_hooks(path):",
@@ -137,7 +169,15 @@
         "explanation": "Ask hooks in order; ImportError declines an entry, while a returned finder accepts it.",
         "excerpt": "\n    @staticmethod\n    def _path_hooks(path):\n        \"\"\"Search sys.path_hooks for a finder for 'path'.\"\"\"\n        if sys.path_hooks is not None and not sys.path_hooks:\n            _warnings.warn('sys.path_hooks is empty', ImportWarning)\n        for hook in sys.path_hooks:\n            try:\n                return hook(path)\n            except ImportError:\n                continue\n        else:\n            return None\n\n    @classmethod\n    def _path_importer_cache(cls, path):\n        \"\"\"Get the finder for the path entry from sys.path_importer_cache.\n\n        If the path entry is not in the cache, find the appropriate finder\n        and cache it. If no finder is available, store None.\n",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1457"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1457",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1457,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "class FileFinder:",
@@ -147,7 +187,15 @@
         "explanation": "FileFinder stores directory/suffix loader state for a filesystem path.",
         "excerpt": "\n\nclass FileFinder:\n\n    \"\"\"File-based finder.\n\n    Interactions with the file system are cached for performance, being\n    refreshed when the directory the finder is handling has been modified.\n\n    \"\"\"\n\n    def __init__(self, path, *loader_details):\n        \"\"\"Initialize with the path to search on and a variable number of\n        2-tuples containing the loader and the file suffixes the loader\n        recognizes.\"\"\"\n        loaders = []\n        for loader, suffixes in loader_details:\n            loaders.extend((suffix, loader) for suffix in suffixes)\n        self._loaders = loaders\n        # Base (directory) path\n        if not path or path == '.':",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1558"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1558",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1558,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def find_spec(self, fullname, target=None):",
@@ -157,7 +205,15 @@
         "explanation": "Refresh directory candidates as needed; probe package initializers, then module suffixes, then return a namespace portion.",
         "excerpt": "                                       submodule_search_locations=smsl)\n\n    def find_spec(self, fullname, target=None):\n        \"\"\"Try to find a spec for the specified module.\n\n        Returns the matching spec, or None if not found.\n        \"\"\"\n        is_namespace = False\n        tail_module = fullname.rpartition('.')[2]\n        try:\n            mtime = _path_stat(self.path or _os.getcwd()).st_mtime\n        except OSError:\n            mtime = -1\n        if mtime != self._path_mtime:\n            self._fill_cache()\n            self._path_mtime = mtime\n        # tail_module keeps the original casing, for __file__ and friends\n        if _relax_case():\n            cache = self._relaxed_path_cache\n            cache_module = tail_module.lower()\n        else:",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1593"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1593",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1593,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def path_hook(cls, *loader_details):",
@@ -167,7 +223,15 @@
         "explanation": "Construct a hook accepting directory entries and returning a FileFinder with its supported loader associations.",
         "excerpt": "\n    @classmethod\n    def path_hook(cls, *loader_details):\n        \"\"\"A class method which returns a closure to use on sys.path_hook\n        which will return an instance using the specified loaders and the path\n        called on the closure.\n\n        If the path called on the closure is not a directory, ImportError is\n        raised.\n\n        \"\"\"\n        def path_hook_for_FileFinder(path):\n            \"\"\"Path hook for importlib.machinery.FileFinder.\"\"\"\n            if not _path_isdir(path):\n                raise ImportError('only directories are supported', path=path)\n            return cls(path, *loader_details)\n\n        return path_hook_for_FileFinder\n\n    def __repr__(self):\n        return f'FileFinder({self.path!r})'",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1676"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1676",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1676,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       }
     ]
   },
@@ -188,7 +252,14 @@
         "explanation": "Initialize a list of provisional portions for the fullname.",
         "excerpt": "        # If this ends up being a namespace package, namespace_path is\n        #  the list of paths that will become its __path__\n        namespace_path = []\n        for entry in path:\n            if not isinstance(entry, str):\n                continue\n            finder = cls._path_importer_cache(entry)\n            if finder is not None:\n                spec = finder.find_spec(fullname, target)\n                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.\n                #  Remember these path entries (if any) for when we\n                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1496"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1496",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1496,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "if spec.loader is not None:",
@@ -198,7 +269,14 @@
         "explanation": "A finder result with an actual loader returns immediately, including a regular package later in search order.",
         "excerpt": "                if spec is None:\n                    continue\n                if spec.loader is not None:\n                    return spec\n                portions = spec.submodule_search_locations\n                if portions is None:\n                    raise ImportError('spec missing loader')\n                # This is possibly part of a namespace package.\n                #  Remember these path entries (if any) for when we\n                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)\n        else:\n            spec = _bootstrap.ModuleSpec(fullname, None)\n            spec.submodule_search_locations = namespace_path\n            return spec\n\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1505"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1505",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1505,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "namespace_path.extend(portions)",
@@ -208,7 +286,14 @@
         "explanation": "Only no-loader package portions are accumulated while the search continues.",
         "excerpt": "                #  create a namespace package, and continue iterating\n                #  on path.\n                namespace_path.extend(portions)\n        else:\n            spec = _bootstrap.ModuleSpec(fullname, None)\n            spec.submodule_search_locations = namespace_path\n            return spec\n\n    @classmethod\n    def find_spec(cls, fullname, path=None, target=None):\n        \"\"\"Try to find a spec for 'fullname' on sys.path or 'path'.\n\n        The search is based on sys.path_hooks and sys.path_importer_cache.\n        \"\"\"\n        if path is None:\n            path = sys.path\n        spec = cls._get_spec(fullname, path, target)\n        if spec is None:\n            return None\n        elif spec.loader is None:\n            namespace_path = spec.submodule_search_locations",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1514"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1514",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1514,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "spec.submodule_search_locations = _NamespacePath",
@@ -218,7 +303,14 @@
         "explanation": "After search finds only portions, create namespace path machinery rather than executing an __init__.py.",
         "excerpt": "                # can create the namespace package.\n                spec.origin = None\n                spec.submodule_search_locations = _NamespacePath(fullname, namespace_path, cls._get_spec)\n                return spec\n            else:\n                return None\n        else:\n            return spec\n\n    @staticmethod\n    def find_distributions(*args, **kwargs):\n        \"\"\"\n        Find distributions.\n\n        Return an iterable of all Distribution instances capable of\n        loading the metadata for packages matching ``context.name``\n        (or all names if ``None`` indicated) along the paths in the list\n        of directories ``context.path``.\n        \"\"\"\n        from importlib.metadata import MetadataPathFinder\n        return MetadataPathFinder.find_distributions(*args, **kwargs)",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1537"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1537",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1537,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "module = sys.modules.get(name, _NEEDS_LOADING)",
@@ -249,7 +341,15 @@
         "explanation": "Begin the SourceLoader path by finding source and candidate cache paths.",
         "excerpt": "                                        dont_inherit=True, optimize=_optimize)\n\n    def get_code(self, fullname):\n        \"\"\"Concrete implementation of InspectLoader.get_code.\n\n        Reading of bytecode requires path_stats to be implemented. To write\n        bytecode, set_data must also be implemented.\n\n        \"\"\"\n        source_path = self.get_filename(fullname)\n        source_mtime = None\n        source_bytes = None\n        source_hash = None\n        hash_based = False\n        check_source = True\n        try:\n            bytecode_path = cache_from_source(source_path)\n        except NotImplementedError:\n            bytecode_path = None\n        else:\n            try:",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1062"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1062",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1062,
+          "offset": 0,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "flags = _classify_pyc(data, fullname, exc_details)",
@@ -259,7 +359,14 @@
         "explanation": "Classify header; the code payload starts after 16 bytes.",
         "excerpt": "                    }\n                    try:\n                        flags = _classify_pyc(data, fullname, exc_details)\n                        bytes_data = memoryview(data)[16:]\n                        hash_based = flags & 0b1 != 0\n                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1096"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1096",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1096,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "hash_based = flags & 0b1 != 0",
@@ -269,7 +376,14 @@
         "explanation": "Select hash versus timestamp validation based on flag bits.",
         "excerpt": "                        flags = _classify_pyc(data, fullname, exc_details)\n                        bytes_data = memoryview(data)[16:]\n                        hash_based = flags & 0b1 != 0\n                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1098"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1098",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1098,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "if (_imp.check_hash_based_pycs != 'never'",
@@ -279,7 +393,14 @@
         "explanation": "Combine cache checkedness with the interpreter policy. If required, hash current source bytes and compare.",
         "excerpt": "                        if hash_based:\n                            check_source = flags & 0b10 != 0\n                            if (_imp.check_hash_based_pycs != 'never' and\n                                (check_source or\n                                 _imp.check_hash_based_pycs == 'always')):\n                                source_bytes = self.get_data(source_path)\n                                source_hash = _imp.source_hash(\n                                    _RAW_MAGIC_NUMBER,\n                                    source_bytes,\n                                )\n                                _validate_hash_pyc(data, source_hash, fullname,\n                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,\n                                exc_details,\n                            )\n                    except (ImportError, EOFError):",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1101"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1101",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1101,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "_validate_timestamp_pyc(",
@@ -289,7 +410,14 @@
         "explanation": "Timestamp mode compares source mtime and size; same-size preserved-mtime changes are a controlled stale-cache counterexample.",
         "excerpt": "                                                   exc_details)\n                        else:\n                            _validate_timestamp_pyc(\n                                data,\n                                source_mtime,\n                                st['size'],\n                                fullname,\n                                exc_details,\n                            )\n                    except (ImportError, EOFError):\n                        pass\n                    else:\n                        _bootstrap._verbose_message('{} matches {}', bytecode_path,\n                                                    source_path)\n                        return _compile_bytecode(bytes_data, name=fullname,\n                                                 bytecode_path=bytecode_path,\n                                                 source_path=source_path)\n        if source_bytes is None:\n            source_bytes = self.get_data(source_path)\n        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1112"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1112",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1112,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "code_object = self.source_to_code(source_bytes, source_path)",
@@ -299,7 +427,14 @@
         "explanation": "If no acceptable cached code was obtained, compile actual source bytes.",
         "excerpt": "        if source_bytes is None:\n            source_bytes = self.get_data(source_path)\n        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)\n        if (not sys.dont_write_bytecode and bytecode_path is not None and\n                source_mtime is not None):\n            if hash_based:\n                if source_hash is None:\n                    source_hash = _imp.source_hash(_RAW_MAGIC_NUMBER,\n                                                   source_bytes)\n                data = _code_to_hash_pyc(code_object, source_hash, check_source)\n            else:\n                data = _code_to_timestamp_pyc(code_object, source_mtime,\n                                              len(source_bytes))\n            try:\n                self._cache_bytecode(source_path, bytecode_path, data)\n            except NotImplementedError:\n                pass\n        return code_object\n\n",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1129"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1129",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1129,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "if (not sys.dont_write_bytecode",
@@ -309,7 +444,14 @@
         "explanation": "A source code object can be produced even when cache writing is suppressed; optional writing is a later operation.",
         "excerpt": "        code_object = self.source_to_code(source_bytes, source_path)\n        _bootstrap._verbose_message('code object from {}', source_path)\n        if (not sys.dont_write_bytecode and bytecode_path is not None and\n                source_mtime is not None):\n            if hash_based:\n                if source_hash is None:\n                    source_hash = _imp.source_hash(_RAW_MAGIC_NUMBER,\n                                                   source_bytes)\n                data = _code_to_hash_pyc(code_object, source_hash, check_source)\n            else:\n                data = _code_to_timestamp_pyc(code_object, source_mtime,\n                                              len(source_bytes))\n            try:\n                self._cache_bytecode(source_path, bytecode_path, data)\n            except NotImplementedError:\n                pass\n        return code_object\n\n\nclass FileLoader:\n",
         "sha256": "949e115a77dd6b25280195c30b6f5146a303212816b3221430ad82467d4f3133",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1131"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/importlib/_bootstrap_external.py#L1131",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/importlib/_bootstrap_external.py",
+          "line": 1131,
+          "offset": 0,
+          "excerpt_unchanged": true
+        }
       }
     ]
   },
@@ -381,7 +523,15 @@
         "explanation": "Run the site initialization phases when automatic site startup is enabled.",
         "excerpt": "\n\ndef main():\n    \"\"\"Add standard site-specific directories to the module search path.\n\n    This function is called automatically when this module is imported,\n    unless the python interpreter was started with the -S flag.\n    \"\"\"\n    global ENABLE_USER_SITE\n\n    orig_path = sys.path[:]\n    known_paths = removeduppaths()\n    if orig_path != sys.path:\n        # removeduppaths() might make sys.path absolute.\n        # fix __file__ and __cached__ of already imported modules too.\n        abs_paths()\n\n    known_paths = venv(known_paths)\n    if ENABLE_USER_SITE is None:\n        ENABLE_USER_SITE = check_enableusersite()\n    known_paths = addusersitepackages(known_paths)",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L592"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L592",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 611,
+          "offset": 19,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "known_paths = venv(known_paths)",
@@ -391,7 +541,14 @@
         "explanation": "Process the applicable virtual environment before later user/system site phases.",
         "excerpt": "        abs_paths()\n\n    known_paths = venv(known_paths)\n    if ENABLE_USER_SITE is None:\n        ENABLE_USER_SITE = check_enableusersite()\n    known_paths = addusersitepackages(known_paths)\n    known_paths = addsitepackages(known_paths)\n    setquit()\n    setcopyright()\n    sethelper()\n    if not sys.flags.isolated:\n        enablerlcompleter()\n    execsitecustomize()\n    if ENABLE_USER_SITE:\n        execusercustomize()\n\n# Prevent extending of sys.path when python was started with -S and\n# site is imported later.\nif not sys.flags.no_site:\n    main()\n",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L607"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L607",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 626,
+          "offset": 19,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "def addsitedir(sitedir, known_paths=None):",
@@ -401,7 +558,15 @@
         "explanation": "Add the site directory, list eligible .pth files and process them in sorted order.",
         "excerpt": "\n\ndef addsitedir(sitedir, known_paths=None):\n    \"\"\"Add 'sitedir' argument to sys.path if missing and handle .pth files in\n    'sitedir'\"\"\"\n    _trace(f\"Adding directory: {sitedir!r}\")\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    sitedir, sitedircase = makepath(sitedir)\n    if not sitedircase in known_paths:\n        sys.path.append(sitedir)        # Add path component\n        known_paths.add(sitedircase)\n    try:\n        names = os.listdir(sitedir)\n    except OSError:\n        return\n    names = [name for name in names\n             if name.endswith(\".pth\") and not name.startswith(\".\")]",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L216"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L216",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 222,
+          "offset": 6,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def addpackage(sitedir, name, known_paths):",
@@ -411,7 +576,15 @@
         "explanation": "Read the selected startup file, skipping comments/blanks and tracking duplicate paths.",
         "excerpt": "\n\ndef addpackage(sitedir, name, known_paths):\n    \"\"\"Process a .pth file within the site-packages directory:\n       For each line in the file, either combine it with sitedir to a path\n       and add that to known_paths, or execute it if it starts with 'import '.\n    \"\"\"\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    fullname = os.path.join(sitedir, name)\n    try:\n        st = os.lstat(fullname)\n    except OSError:\n        return\n    if ((getattr(st, 'st_flags', 0) & stat.UF_HIDDEN) or\n        (getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_HIDDEN)):\n        _trace(f\"Skipping hidden .pth file: {fullname!r}\")\n        return",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L161"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L161",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 167,
+          "offset": 6,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "if line.startswith((\"import \", \"import\\t\")):",
@@ -421,7 +594,14 @@
         "explanation": "Executable import-prefixed lines call exec; ordinary lines add existing relative/absolute paths.",
         "excerpt": "                continue\n            try:\n                if line.startswith((\"import \", \"import\\t\")):\n                    exec(line)\n                    continue\n                line = line.rstrip()\n                dir, dircase = makepath(sitedir, line)\n                if not dircase in known_paths and os.path.exists(dir):\n                    sys.path.append(dir)\n                    known_paths.add(dircase)\n            except Exception as exc:\n                print(\"Error processing line {:d} of {}:\\n\".format(n+1, fullname),\n                      file=sys.stderr)\n                import traceback\n                for record in traceback.format_exception(exc):\n                    for line in record.splitlines():\n                        print('  '+line, file=sys.stderr)\n                print(\"\\nRemainder of file ignored\", file=sys.stderr)\n                break\n    if reset:\n        known_paths = None",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L194"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L194",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 200,
+          "offset": 6,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "Remainder of file ignored",
@@ -431,7 +611,14 @@
         "explanation": "On a line-processing exception, report the error and stop the remaining lines in that .pth file.",
         "excerpt": "                    for line in record.splitlines():\n                        print('  '+line, file=sys.stderr)\n                print(\"\\nRemainder of file ignored\", file=sys.stderr)\n                break\n    if reset:\n        known_paths = None\n    return known_paths\n\n\ndef addsitedir(sitedir, known_paths=None):\n    \"\"\"Add 'sitedir' argument to sys.path if missing and handle .pth files in\n    'sitedir'\"\"\"\n    _trace(f\"Adding directory: {sitedir!r}\")\n    if known_paths is None:\n        known_paths = _init_pathinfo()\n        reset = True\n    else:\n        reset = False\n    sitedir, sitedircase = makepath(sitedir)\n    if not sitedircase in known_paths:\n        sys.path.append(sitedir)        # Add path component",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L209"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L209",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 215,
+          "offset": 6,
+          "excerpt_unchanged": true
+        }
       }
     ]
   },
@@ -452,7 +639,15 @@
         "explanation": "Compute context/directories; write config and set up interpreter; optionally bootstrap pip and install scripts.",
         "excerpt": "        self.upgrade_deps = upgrade_deps\n\n    def create(self, env_dir):\n        \"\"\"\n        Create a virtual environment in a directory.\n\n        :param env_dir: The target directory to create an environment in.\n\n        \"\"\"\n        env_dir = os.path.abspath(env_dir)\n        context = self.ensure_directories(env_dir)\n        # See issue 24875. We need system_site_packages to be False\n        # until after pip is installed.\n        true_system_site_packages = self.system_site_packages\n        self.system_site_packages = False\n        self.create_configuration(context)\n        self.setup_python(context)\n        if self.with_pip:\n            self._setup_pip(context)\n        if not self.upgrade:\n            self.setup_scripts(context)",
         "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L60"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L60",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/venv/__init__.py",
+          "line": 61,
+          "offset": 1,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def create_configuration(self, context):",
@@ -462,7 +657,15 @@
         "explanation": "Write pyvenv.cfg including home and include-system-site-packages rather than creating an OS sandbox.",
         "excerpt": "        return context\n\n    def create_configuration(self, context):\n        \"\"\"\n        Create a configuration file indicating where the environment's Python\n        was copied from, and whether the system site-packages should be made\n        available in the environment.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        \"\"\"\n        context.cfg_path = path = os.path.join(context.env_dir, 'pyvenv.cfg')\n        with open(path, 'w', encoding='utf-8') as f:\n            f.write('home = %s\\n' % context.python_dir)\n            if self.system_site_packages:\n                incl = 'true'\n            else:\n                incl = 'false'\n            f.write('include-system-site-packages = %s\\n' % incl)\n            f.write('version = %d.%d.%d\\n' % sys.version_info[:3])\n            if self.prompt is not None:",
         "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L174"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L174",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/venv/__init__.py",
+          "line": 175,
+          "offset": 1,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "def setup_python(self, context):",
@@ -472,7 +675,15 @@
         "explanation": "Set up executable copies/symlinks and conventional names according to platform/options.",
         "excerpt": "            shutil.copyfile(src, dst)\n\n    def setup_python(self, context):\n        \"\"\"\n        Set up a Python executable in the environment.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        \"\"\"\n        binpath = context.bin_path\n        path = context.env_exe\n        copier = self.symlink_or_copy\n        dirname = context.python_dir\n        if os.name != 'nt':\n            copier(context.executable, path)\n            if not os.path.islink(path):\n                os.chmod(path, 0o755)\n            for suffix in ('python', 'python3', f'python3.{sys.version_info[1]}'):\n                path = os.path.join(binpath, suffix)\n                if not os.path.exists(path):\n                    # Issue 18807: make copies if",
         "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L281"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L281",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/venv/__init__.py",
+          "line": 282,
+          "offset": 1,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "# READ pyvenv.cfg",
@@ -492,7 +703,15 @@
         "explanation": "In the inspected 3.12.3 site code, find pyvenv.cfg near the executable, set active prefixes and apply environment site policy.",
         "excerpt": "    sys.__interactivehook__ = register_readline\n\ndef venv(known_paths):\n    global PREFIXES, ENABLE_USER_SITE\n\n    env = os.environ\n    if sys.platform == 'darwin' and '__PYVENV_LAUNCHER__' in env:\n        executable = sys._base_executable = os.environ['__PYVENV_LAUNCHER__']\n    else:\n        executable = sys.executable\n    exe_dir = os.path.dirname(os.path.abspath(executable))\n    site_prefix = os.path.dirname(exe_dir)\n    sys._home = None\n    conf_basename = 'pyvenv.cfg'\n    candidate_conf = next(\n        (\n            conffile for conffile in (\n                os.path.join(exe_dir, conf_basename),\n                os.path.join(site_prefix, conf_basename)\n            )\n            if os.path.isfile(conffile)",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L497"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L497",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 516,
+          "offset": 19,
+          "excerpt_unchanged": true,
+          "definition_unchanged": true
+        }
       },
       {
         "symbol": "sys.prefix = sys.exec_prefix = site_prefix",
@@ -502,7 +721,14 @@
         "explanation": "This assignment is why suppressing site can affect active prefixes in 3.12, unlike the documented 3.14 path-initialization behavior.",
         "excerpt": "                        sys._home = value\n\n        sys.prefix = sys.exec_prefix = site_prefix\n\n        # Doing this here ensures venv takes precedence over user-site\n        addsitepackages(known_paths, [sys.prefix])\n\n        # addsitepackages will process site_prefix again if its in PREFIXES,\n        # but that's ok; known_paths will prevent anything being added twice\n        if system_site == \"true\":\n            PREFIXES.insert(0, sys.prefix)\n        else:\n            PREFIXES = [sys.prefix]\n            ENABLE_USER_SITE = False\n\n    return known_paths\n\n\ndef execsitecustomize():\n    \"\"\"Run custom site specific code, if available.\"\"\"\n    try:",
         "sha256": "72296c68b28b4af912b6cf361d529562210679468e0e3ed04bec8e40a273bb62",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L536"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/site.py#L536",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/site.py",
+          "line": 555,
+          "offset": 19,
+          "excerpt_unchanged": true
+        }
       },
       {
         "symbol": "def install_scripts(self, context, path):",
@@ -512,7 +738,15 @@
         "explanation": "Generate shell-specific activation scripts from templates and substitutions; literal paths can become stale after relocation.",
         "excerpt": "        return text\n\n    def install_scripts(self, context, path):\n        \"\"\"\n        Install scripts into the created environment from a directory.\n\n        :param context: The information for the environment creation request\n                        being processed.\n        :param path:    Absolute pathname of a directory containing script.\n                        Scripts in the 'common' subdirectory of this directory,\n                        and those in the directory named for the platform\n                        being run on, are installed in the created environment.\n                        Placeholder variables are replaced with environment-\n                        specific values.\n        \"\"\"\n        binpath = context.bin_path\n        plen = len(path)\n        for root, dirs, files in os.walk(path):\n            if root == path:  # at top-level, remove irrelevant dirs\n                for d in dirs[:]:\n                    if d not in ('common', os.name):",
         "sha256": "ce2e0f80e0b3fa49715e4263d95193dc2371a58c75bdc0f82b7d461bd7dc803b",
-        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L405"
+        "url": "https://github.com/python/cpython/blob/v3.12.3/Lib/venv/__init__.py#L405",
+        "ubuntu": {
+          "package": "python3.12 3.12.3-1ubuntu0.18",
+          "file": "sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/venv/__init__.py",
+          "line": 454,
+          "offset": 49,
+          "excerpt_unchanged": true,
+          "definition_unchanged": false
+        }
       }
     ]
   }

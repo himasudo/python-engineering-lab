@@ -6,6 +6,7 @@ All application code, supplementary explanations, the specimen and tests were wr
 | --- | --- | --- | --- |
 | CPython | v3.12.3 | Selected literal source files, excerpts and SHA-256 | sources/cpython-3.12.3/LICENSE |
 | pip | installed 26.2.2 | Build-environment/build/install implementation files | sources/pip-26.2.2/licenses/ |
+| pip (Debian/Ubuntu) | python3-pip 24.0+dfsg-1ubuntu1.3 | `utils/misc.py`, `utils/virtualenv.py`, `commands/install.py`, `commands/uninstall.py`, `req/req_uninstall.py`, `exceptions.py` copied from the installed package (PEP 668 and uninstall walkthroughs); hashes in `SOURCE.json` | sources/pip-24.0-debian/licenses/copyright |
 | setuptools | installed 84.2.1 | Build hooks, discovery and editable-wheel implementation | sources/setuptools-84.2.1/licenses/ |
 
 Full provenance is in content/sources.json. Installed-tool upstream tag URLs are navigational and not independently matched byte for byte; local retained files and hashes are authoritative for what was inspected. Most official-documentation links are living references; not every link was independently opened.
@@ -30,4 +31,4 @@ The Memory Systems Lab (github.com/himasudo/memory-system-interactive, commit d3
 
 Added upstream CPython v3.12.3 files (PSF license, `sources/cpython-3.12.3/LICENSE`): `Python/ceval_gil.c`, `Python/condvar.h`, `Python/thread_pthread.h`, `Python/ceval_macros.h`, `Include/internal/pycore_gil.h`. They were taken from the original tarball inside Ubuntu's `python3.12_3.12.3.orig.tar.xz`, whose SHA-256 equals that of python.org's `Python-3.12.3.tar.xz`.
 
-`sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/` holds seven Debian/Ubuntu patches from that source package, the six files they produce (`patched/`), the package's `debian/copyright` (`copyright`) and `patch-impact.json`. The patches and patched files are distributed under the Python license as stated in that copyright file. No Ubuntu binaries are redistributed.
+`sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/` holds seven Debian/Ubuntu patches from that source package, the six files they produce (`patched/`), the package's `debian/copyright` (`copyright`), `patch-impact.json`, and `installed/EXTERNALLY-MANAGED` (the PEP 668 marker file as installed by `libpython3.12-stdlib`). The patches and patched files are distributed under the Python license as stated in that copyright file. No Ubuntu binaries are redistributed.

@@ -274,7 +274,132 @@ The environment may also contain editable-install paths, native-extension depend
 
 A venv does not isolate the Linux kernel, network, arbitrary environment variables, filesystem permissions, system compilers or native shared libraries. Containers add OS-level resource/filesystem/process-visibility mechanisms but still have their own boundary and host-kernel assumptions. The decision is driven by what must be controlled: Python dependency lookup, system library availability, process isolation or deployment packaging. Calling all these mechanisms “an isolated environment” without identifying the boundary makes failures harder to reason about.
 
-## 15. Diagnose an import failure by its earliest violated contract
+## 15. Ubuntu's python3.12 layer: what the learner's interpreter adds to upstream 3.12.3
+
+Sections 10 to 14 cite upstream CPython v3.12.3, and their measured probes ran on a separately built upstream 3.12.3. The learner runs `/usr/bin/python3.12` from Ubuntu's `python3.12 3.12.3-1ubuntu*` packages, which Linux Mint 22 also uses. The orig tarball of that package is byte-identical to python.org's 3.12.3, but its patch series changes `site.py`, `sysconfig.py`, `venv/__init__.py`, the POSIX `activate` template, `ensurepip/__init__.py` and `importlib/_bootstrap_external.py` (see `sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patch-impact.json`). The `installed-equals-patched` record checks that the files on the capture host are byte-identical to the retained patched copies, so the line numbers below are the lines that run.
+
+| Evidence kind | What it covers here |
+| --- | --- |
+| Source-code inspection | Retained patched files under `sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patched/Lib/`, the six retained patches, and Debian's pip 24.0 files under `sources/pip-24.0-debian/` |
+| Measured execution | `evidence/ubuntu-env.json`, from `python3 experiments/ubuntu_env.py` on Ubuntu 24.04.5 (container), python3.12 3.12.3-1ubuntu0.18, python3-pip 24.0+dfsg-1ubuntu1.3 |
+| Unverified | The same behaviour on the learner's Linux Mint 22 machine. Mint uses Ubuntu's noble packages, but no capture from Mint is in this repository |
+
+### Site directories: dist-packages, and three of them
+
+Upstream `site.getsitepackages()` returns `{prefix}/lib/python3.12/site-packages`. Ubuntu's `site.py` (patched lines 375 to 401) returns, for the prefix `/usr`:
+
+1. `/usr/local/lib/python3.12/dist-packages`: where a non-Debian installer writes by default.
+2. `/usr/lib/python3/dist-packages`: where Debian packages (`python3-*`) install, shared by every Python 3 version.
+3. `/usr/lib/python3.12/dist-packages`: listed, but not present on the capture host, so `site` does not add it to `sys.path`.
+
+The measured `system-paths` record shows exactly these three, and `sys.path` ends with the two that exist. `/usr/lib/python3.12/site-packages` is not on the path at all. Inside a venv, the same function first appends `lib/python3.12/site-packages` under the venv prefix (line 387, `is_virtual_environment`), then the three Debian-style names under that prefix. Only `site-packages` exists in a venv, so only it reaches `sys.path` (`venv-paths`).
+
+With `--system-site-packages`, `/usr` is also a prefix. Line 387 is evaluated per call, not per prefix, so `/usr/lib/python3.12/site-packages` is also listed for `/usr`. The measured `venv-system-site-path` record shows eight candidates and four real `sys.path` additions: the venv's `site-packages`, then `/usr/local/lib/python3.12/dist-packages` and `/usr/lib/python3/dist-packages`. That order is why a package installed in the venv shadows a Debian copy, and why removing it from the venv exposes the Debian one again.
+
+### Install schemes: posix_local, deb_system and venv
+
+`sysconfig` decides where an installer writes, separately from where `site` reads. Ubuntu adds two schemes (patched lines 40 and 52) and changes `_get_preferred_schemes` (lines 308 to 331):
+
+| Condition | `get_default_scheme()` | `purelib` | `scripts` | Record |
+| --- | --- | --- | --- | --- |
+| System interpreter | `posix_local` | `/usr/local/lib/python3.12/dist-packages` | `/usr/local/bin` | `system-paths` |
+| System interpreter, `DEB_PYTHON_INSTALL_LAYOUT=deb` (set by Debian package builds) | `deb_system` | `/usr/lib/python3/dist-packages` | `/usr/bin` | `system-paths-deb-layout` |
+| Inside a venv | `venv` (line 341 returns it before the Debian branch runs) | `{venv}/lib/python3.12/site-packages` | `{venv}/bin` | `venv-paths` |
+
+Upstream's `posix_prefix` scheme is still defined and still returns `/usr/lib/python3.12/site-packages`, a directory that is not on `sys.path`. A tool that asks for `posix_prefix` by name instead of the default scheme would install somewhere this interpreter never imports from. pip 24.0 asks for the default scheme, so this does not happen with Ubuntu's own pip; it is a counterexample to the claim that "the scheme name does not matter".
+
+### PEP 668: the EXTERNALLY-MANAGED marker
+
+`libpython3.12-stdlib` installs `/usr/lib/python3.12/EXTERNALLY-MANAGED` (copy in `installed/EXTERNALLY-MANAGED`). The file is data. Nothing in CPython reads it; pip does. The chain in Debian's pip 24.0:
+
+1. `commands/install.py` line 275 computes `installing_into_current_environment`: false when `--dry-run` is combined with `--report`, or when `--root`, `--target` or `--prefix` is given.
+2. Line 285 calls `check_externally_managed()` unless `--break-system-packages` (or `PIP_BREAK_SYSTEM_PACKAGES`) is set.
+3. `utils/misc.py` line 639 returns early when `running_under_virtualenv()` is true, which `utils/virtualenv.py` line 19 decides by `sys.prefix != sys.base_prefix`. Otherwise it looks for `EXTERNALLY-MANAGED` in `sysconfig.get_path("stdlib")` and raises `ExternallyManagedEnvironment` with the file's `Error=` text.
+4. `commands/uninstall.py` line 98 makes the same check, before pip looks up whether the named distribution is installed.
+
+| Command on `/usr/bin/python3.12` (all dry runs, `--no-index`) | Exit | Record |
+| --- | --- | --- |
+| `pip install --dry-run WHEEL` | 1, `externally-managed-environment` | `pep668-blocked` |
+| `pip install --dry-run --report FILE WHEEL` | 0 | `pep668-report-exemption` |
+| `pip install --dry-run --target DIR WHEEL` | 0 | `pep668-target-exemption` |
+| `pip install --dry-run --break-system-packages WHEEL` | 0 | `pep668-override-flag` |
+| `PIP_BREAK_SYSTEM_PACKAGES=1 pip install --dry-run WHEEL` | 0 | `pep668-override-env` |
+| `pip uninstall -y lab-not-installed-xyz` | 1, `externally-managed-environment` | `pep668-uninstall` |
+| The same install from inside a venv | 0 | `venv-pip-not-blocked` |
+
+So `--dry-run` alone is not an exemption: the check runs before resolution. The block depends on two facts at once: the interpreter is not in a venv, and its stdlib directory has the marker. Deleting the marker or passing `--break-system-packages` removes the check, not the reason for it. pip would then write into `/usr/local/lib/python3.12/dist-packages`, which comes before `/usr/lib/python3/dist-packages` on `sys.path`. A pip-installed `requests` would therefore shadow the Debian `python3-requests` for every system tool that imports it, without either package manager knowing about the other.
+
+### ensurepip is disabled for the system interpreter, and venv takes pip from /usr/share/python-wheels
+
+`ensurepip-disabled.diff` adds `_ensurepip_is_disabled_in_debian_for_system()` (patched `ensurepip/__init__.py` line 10) and calls it first in `_bootstrap` (line 178). It returns early in a venv; otherwise it prints a message and exits with status 1. The `ensurepip-system` record ran `python3.12 -m ensurepip --root TMP`: exit 1, the Debian message, and `TMP` was never created.
+
+Inside a venv the same code runs, but returns early, and `_get_packages()` (line 87) finds pip. The wheel does not come from `ensurepip/_bundled`, which the Ubuntu package does not ship (`bundled_wheels_dir_exists` is false). The build sets `WHEEL_PKG_DIR=/usr/share/python-wheels/`, an upstream configure option, and line 98 uses that directory only if every bundled project is found there. The `venv-ensurepip-source` record reports `wheel_path: /usr/share/python-wheels/pip-24.0-py3-none-any.whl` from the `python3-pip-whl` package. So the pip in a new venv is Debian's 24.0 wheel, not upstream 3.12.3's bundled 24.0 wheel and not the newest pip from PyPI. Upgrading `python3-pip-whl` with apt changes the pip that the next `python3.12 -m venv` seeds.
+
+The ensurepip directory is in the `python3.12-venv` package, not in `libpython3.12-stdlib`. When it is missing, upstream venv would fail with a `CalledProcessError` from `ensurepip`. Ubuntu's `_setup_pip` (patched `venv/__init__.py` line 358) catches it, checks for `ensurepip/__main__.py` and prints "apt install python3.12-venv". This case is Source-code inspection only: the capture host has `python3.12-venv` installed, and removing a system package is outside what the experiment may do.
+
+### activate quoting: CVE-2024-9287
+
+Upstream 3.12.3's `replace_variables` substitutes the venv path into `activate` with `str.replace`, inside double quotes: `export VIRTUAL_ENV="__VENV_DIR__"`. A directory name containing `$(...)` is then executed by the shell that sources `activate`. Ubuntu's `CVE-2024-9287.patch` (patched `venv/__init__.py` lines 406 to 451) quotes each value with `shlex.quote` and removes the double quotes from the template (patched `activate` line 45).
+
+The experiment creates a venv whose directory name contains `$(touch PWNED)` and sources `activate` in a clean bash from an empty directory:
+
+| Template | `VIRTUAL_ENV` line | After `source activate` | Record |
+| --- | --- | --- | --- |
+| Ubuntu patched (generated by `python3.12 -m venv`) | `export VIRTUAL_ENV='/tmp/.../env $(touch PWNED) x'` | `VIRTUAL_ENV` keeps the literal text; no `PWNED` file | `activate-patched-source` |
+| Upstream 3.12.3 text substitution | `export VIRTUAL_ENV="/tmp/.../env $(touch PWNED) x"` | `touch` ran, `PWNED` exists, and `VIRTUAL_ENV` became `/tmp/.../env  x` | `activate-upstream-source` |
+
+The upstream row reconstructs the template by reversing the CVE patch's `activate` hunk on the retained patched file, then applies upstream's unquoted `str.replace`. It runs the reconstructed text, not an unpatched venv builder. The lesson for diagnosis: an `activate` script is generated shell code, and two interpreters with the same version string can generate different code.
+
+### sys.path[0] by launch mode, measured on the system interpreter
+
+The `sys-path0` record runs a probe from a directory that is not the script's directory:
+
+| Launch | `sys.path[0]` |
+| --- | --- |
+| `python3.12 DIR/show.py` | `DIR` (the script's directory, absolute) |
+| `python3.12 -c ...` and `python3.12 -` (stdin) | `''`, the current directory, resolved at each lookup |
+| `python3.12 -m show` from `DIR` | `DIR` as an absolute path, fixed at startup |
+| `-P` with a script or `-c` | nothing prepended: `sys.path[0]` is `/usr/lib/python312.zip` |
+| `-I` with a script | the same as `-P` (`-I` implies `-P`), and `sys.flags.isolated` is 1 |
+| `-P -m show` from `DIR` | `No module named show`, exit 1 |
+
+The last row is the counterexample to "`-m` finds modules in the current directory": it does so only because `-m` prepends the current directory, and `-P` removes that entry. These are upstream behaviours that Ubuntu does not patch; measuring them on `/usr/bin/python3.12` checks that the upstream table in section 10 holds for the learner's interpreter.
+
+### Missing path entries and unwritable caches
+
+`/usr/lib/python312.zip` is on `sys.path` but does not exist. The `system-path-entries` record shows `sys.path_importer_cache` holding `None` for it after startup: `PathFinder._path_importer_cache` tried each hook, none accepted the path, and `None` is cached so later imports skip it without calling the hooks again. Every existing directory maps to a `FileFinder`. Creating the zip file later would not be noticed until that `None` entry is removed or `importlib.invalidate_caches()` is called, which in 3.12.3 deletes `None` entries and relative-path entries (`PathFinder.invalidate_caches`, `_bootstrap_external.py` lines 1439 to 1446).
+
+The `pyc-unwritable` record imports a module from a root-owned directory as the unprivileged user `nobody`. The import succeeds and `__cached__` still names `__pycache__/leaf.cpython-312.pyc`, but no `__pycache__` directory is created: `SourceFileLoader.set_data` (`_bootstrap_external.py` lines 1212 to 1241) catches the `OSError` from creating the directory, logs it only under `-v`, and returns. `__cached__` is where the cache would be, not proof that it exists. The same import as root (`pyc-writable-root`) writes the file. For the same reason Debian compiles packaged modules when the package is installed: `python3-distro`'s `postinst` runs `py3compile -p python3-distro`, and `/usr/lib/python3/dist-packages/distro/__pycache__/` holds the result. Without that step every normal user would recompile those modules on every start.
+
+### Debian-installed distributions have no RECORD
+
+The `system-dist-info` record lists the distributions under `/usr/lib/python3/dist-packages`. Every `.dist-info` there has `INSTALLER` set to `debian` and no `RECORD` file, and several are old-style `.egg-info` directories. For all of them `importlib.metadata.distribution(name).files` is `None`.
+
+pip uses `RECORD` to know which files to delete. Debian's pip 24.0 `req/req_uninstall.py` raises `UninstallationError` when it is missing and adds the `INSTALLER` text as a hint. Two measured cases, both inside temporary venvs so nothing on the system could be removed:
+
+| Case | Result | Record |
+| --- | --- | --- |
+| A dist-info with `INSTALLER` = `debian` and no `RECORD`, created inside a venv | Exit 1: `Cannot uninstall labdebianlike 1.0, RECORD file not found. Hint: The package was installed by debian.` The module file stays | `uninstall-no-record` |
+| `pip uninstall -y distro` from a `--system-site-packages` venv, where `distro` is Debian's copy in `/usr/lib/python3/dist-packages` | Exit 0 with `Not uninstalling distro at /usr/lib/python3/dist-packages, outside environment ...` and `No files were found to uninstall`. The Debian copy stays | `uninstall-outside-env` |
+
+The second row exits 0 although nothing was removed, so a script that checks only the exit status would wrongly conclude that the package is gone. Parts E and F come back to RECORD: it is the installer's own list of what it wrote, and only an installer that wrote one can be undone file by file.
+
+### What changes for the learner
+
+| Upstream claim in sections 10 to 14 | On Ubuntu/Mint python3.12 |
+| --- | --- |
+| Third-party code lives in `lib/python3.12/site-packages` | Outside a venv: `/usr/local/lib/python3.12/dist-packages` and `/usr/lib/python3/dist-packages` |
+| `python -m pip install X` installs into the running interpreter | Blocked by PEP 668 outside a venv |
+| `python -m ensurepip` bootstraps pip | Disabled outside a venv |
+| `python -m venv` seeds pip from a wheel inside the stdlib | Seeds from `/usr/share/python-wheels`, and needs the `python3.12-venv` package |
+| `activate` is generated by text substitution | Values are shell-quoted (CVE-2024-9287 fix) |
+| Inside a venv | Same as upstream: `venv` scheme, `site-packages`, no PEP 668, ensurepip allowed |
+
+The last row is the practical point: once a venv is active, the learner's interpreter behaves like the upstream source the walkthroughs cite. The differences are all at the system level.
+
+Reproduce: `python3 experiments/ubuntu_env.py` (writes `evidence/ubuntu-env.json`; dry runs and temporary directories only; the unwritable-cache case needs root and `runuser`, and is recorded as skipped otherwise).
+
+## 16. Diagnose an import failure by its earliest violated contract
 
 An import traceback contains execution context, not just the final exception name. ModuleNotFoundError can name the requested package, a missing parent or a transitive import executed by the package body. A package may have been located correctly and then failed while importing its dependency. Reinstalling the requested package without examining the failing name can target the wrong layer.
 
@@ -293,7 +418,7 @@ Follow a controlled sequence. First record exact interpreter, launch mode and wo
 
 Do not use import timing as proof of a universal performance law. `-X importtime` measures an instrumented execution with startup, dependency cache and filesystem cache conditions. A first process and a repeated import within that process exercise different work. A .pyc experiment can separate compilation reuse from module-body execution; a module-cache experiment can separate discovery from cached object retrieval. Decide which work you intend to measure before comparing durations.
 
-## 16. Practice through changed conditions, with explicit evidence
+## 17. Practice through changed conditions, with explicit evidence
 
 Use the app's browser model for predictions and this module's real probes for execution. The following variations require reasoning rather than copying a finished assignment:
 

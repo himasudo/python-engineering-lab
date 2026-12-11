@@ -193,6 +193,15 @@ def main() -> None:
                                 data=json.loads(vp.stdout) if vp.returncode == 0 else None, evidence='Measured execution'))
             run('venv-pip-not-blocked', 'Does PEP 668 apply inside the venv?',
                 [vpy, '-m', 'pip', 'install', '--dry-run', '--no-index', '--no-deps', str(wheels[0])] if wheels else [vpy, '-V'])
+            sp = venv_dir / 'lib/python3.12/site-packages'
+            fake = sp / 'labdebianlike-1.0.dist-info'
+            fake.mkdir()
+            (fake / 'METADATA').write_text('Metadata-Version: 2.1\nName: labdebianlike\nVersion: 1.0\n')
+            (fake / 'INSTALLER').write_text('debian\n')
+            (sp / 'labdebianlike.py').write_text('X = 1\n')
+            run('uninstall-no-record', 'pip uninstall of a distribution whose dist-info has INSTALLER=debian and no RECORD (made inside the venv).',
+                [vpy, '-m', 'pip', 'uninstall', '-y', 'labdebianlike'], expected=1)
+            records[-1]['module_still_present'] = (sp / 'labdebianlike.py').exists()
         ssp = tmp / 'system-site'
         p = run('venv-system-site', 'What does --system-site-packages add to sys.path?', [python, '-m', 'venv', '--without-pip', '--system-site-packages', ssp])
         if p.returncode == 0:
@@ -201,6 +210,12 @@ def main() -> None:
                 print(json.dumps({"sys_path": sys.path, "getsitepackages": site.getsitepackages()}))''')
             records[-1]['command'][0] = str(ssp / 'bin/python')
             records[-1].update(_rerun(records[-1], base_env))
+            ssp_pip = tmp / 'system-site-pip'
+            if run('venv-system-site-pip', 'A --system-site-packages venv with pip, to test uninstalling a Debian package from inside it.',
+                   [python, '-m', 'venv', '--system-site-packages', ssp_pip]).returncode == 0:
+                run('uninstall-outside-env', 'From inside that venv, `pip uninstall -y distro` (installed by Debian in /usr/lib/python3/dist-packages): what happens?',
+                    [ssp_pip / 'bin/python', '-m', 'pip', 'uninstall', '-y', 'distro'])
+                records[-1]['debian_copy_still_present'] = Path('/usr/lib/python3/dist-packages/distro/__init__.py').exists()
 
         # 7. Activate quoting (CVE-2024-9287): patched builder vs the upstream template and substitution.
         hostile = tmp / 'env $(touch PWNED) x'
