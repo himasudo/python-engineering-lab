@@ -25,3 +25,9 @@ Original synthetic dependency wheels, the dev sentinel and native trace_probe ex
 `evidence/native-trace.json` and `evidence/native-trace/*.txt` contain output of tools run against Ubuntu 24.04 packages: `python3.12-minimal` and `python3.12-dbg` 3.12.3-1ubuntu0.18 (PSF license; Ubuntu's patched build of v3.12.3), strace 6.8, GDB 15.1 and GNU binutils 2.42. No package binaries are redistributed; the records contain command output only, including symbol and library names the tools printed. The Ubuntu package carries distribution patches on top of v3.12.3, so line-level source claims refer to the retained upstream files in `sources/cpython-3.12.3`; the structure layouts used in A21 were read from the Ubuntu debug build's DWARF information rather than assumed from the upstream header.
 
 The Memory Systems Lab (github.com/himasudo/memory-system-interactive, commit d336063c826703d6550d64098499ff29f9e65ee1) is referenced by route and title only; none of its text, code or data is copied into this repository.
+
+## GIL sources and Ubuntu patch audit (11 December 2026, second pass)
+
+Added upstream CPython v3.12.3 files (PSF license, `sources/cpython-3.12.3/LICENSE`): `Python/ceval_gil.c`, `Python/condvar.h`, `Python/thread_pthread.h`, `Python/ceval_macros.h`, `Include/internal/pycore_gil.h`. They were taken from the original tarball inside Ubuntu's `python3.12_3.12.3.orig.tar.xz`, whose SHA-256 equals that of python.org's `Python-3.12.3.tar.xz`.
+
+`sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/` holds seven Debian/Ubuntu patches from that source package, the six files they produce (`patched/`), the package's `debian/copyright` (`copyright`) and `patch-impact.json`. The patches and patched files are distributed under the Python license as stated in that copyright file. No Ubuntu binaries are redistributed.

@@ -2358,6 +2358,43 @@
     "Thread start and join are inside the measured interval, so a few switches belong to starting and joining the threads."
    ],
    "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gil-futex-parser-check",
+   "interpreter": "release",
+   "question": "Why are the futex totals in native-trace.json (gil-handoff-*) much lower than the repeated counts?",
+   "changed_variable": "parser only; one trace of the 2-thread, 5 ms configuration read two ways",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "gil.py",
+    "2",
+    "0.005",
+    "20000000"
+   ],
+   "cwd": "$WORK",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "observations": {
+    "futex_between_markers_complete_lines_only": 114,
+    "futex_between_markers_unfinished_and_resumed_joined": 849,
+    "unfinished_lines_in_trace": 735,
+    "futex_lines_in_trace": 850
+   },
+   "limits": [
+    "One traced run; the point is the ratio between the two parsers on the same text, not the totals."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)",
+   "captured_utc": "2026-12-11T10:33:40Z",
+   "host": {
+    "kernel": "6.18.44-fc-v1523",
+    "machine": "x86_64",
+    "online_cpus": 4,
+    "sched_affinity_cpus": 4,
+    "libc": "glibc 2.39",
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "ptrace_scope": null
+   }
   }
  ]
 }

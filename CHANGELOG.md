@@ -1,5 +1,37 @@
 # Change log
 
+## 2026-12-11 — Review findings on the native evidence (second pass)
+
+Base: `ac3b839`. Findings and status: [AUDIT_2026-12-11.md](AUDIT_2026-12-11.md) section 6.
+
+### Added
+
+- `experiments/native_trials.py` and `evidence/native-trials.json` (8 records, ASSISTANT_RUN): GIL timing over 15 interleaved runs per configuration; release futex counts by operation and result; startup and allocator repeatability; futex calls attributed to `ceval_gil.c` lines with `strace -k` + `addr2line` on `python3.12d`; `gil->switch_number` read with GDB; a parser check for the first capture.
+- Upstream sources `Python/ceval_gil.c`, `condvar.h`, `thread_pthread.h`, `ceval_macros.h`, `Include/internal/pycore_gil.h`; source walk `gil-handoff` (13 steps). Walks: 29 / 166 locations; excerpt index: 193.
+- `research/ubuntu_patch_audit.py` and `sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/`: the 89 Ubuntu patches applied to v3.12.3, which files they change, and the patched copies of the files the lab cites.
+- `tests/test_native_trials.py` (retained evidence, walk excerpts and hashes, Ubuntu audit) and `tests/test_native_live.py` (live runs on the current machine; skipped with the missing tool named).
+- `/api/experiments` collection `native-trials`. Source-walk caption shows the enclosing function when a step names a statement.
+
+### Corrected
+
+- A22 rewritten: source protocol with line numbers, futex attribution, `switch_number`, repeated timing; "39 % longer" and the CPU ÷ wall exclusion inference withdrawn; first-capture futex totals labelled as undercounted.
+- `native_trace.py`: joins `<unfinished ...>`/`<... resumed>` strace lines before counting; records full `.pyc` paths.
+- A18: six `.pyc` files, not five; `_distutils_hack` and `tarfile_data_filter_default` are host-dependent `.pth` imports, not part of the interpreter package.
+- A21: arena counts given as ranges over 7 runs.
+- Counts in README, COVERAGE, `tools/build_bundle.py` (79 sections, 29 walks, 166 locations, 193 excerpts); `tools/coverage_matrix.py` Part A evidence lists `native-trials.json`.
+- LIMITATIONS: corrections list; retained-evidence versus live tests. THIRD_PARTY: new sources and Ubuntu patches.
+
+### Verification (ASSISTANT_RUN, this machine)
+
+- `python3 -m unittest discover -s tests`: 73 tests OK (5 of them live).
+- `node --test tests/*.test.mjs`: 21 pass.
+- Clean checkout: see the PR description for the commands and results.
+
+### Still limited
+
+- Results are from a shared 4-vCPU virtual machine; no learner-machine rerun.
+- Parts B–H do not yet reflect the Ubuntu patches to `site`, `sysconfig`, `venv` and `ensurepip`.
+
 ## 2026-12-11 — Native evidence for the release interpreter
 
 Base: `d14e9b4` (import commit). Details and the gap register: [AUDIT_2026-12-11.md](AUDIT_2026-12-11.md).

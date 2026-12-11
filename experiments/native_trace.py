@@ -112,6 +112,39 @@ def parse_strace(text: str):
     return calls
 
 
+def parse_resumed(text):
+    """strace -f splits a blocking call into '<unfinished ...>' and '<... futex resumed>' lines;
+    with -k the stack is printed after the resumed line. Join each pair into one call line
+    (at the position of its first line) and attach the stack that follows the resumed line."""
+    pending, out, current = {}, [], None
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if line.startswith(' >'):
+            if current is not None:
+                current.append(line)
+            continue
+        m = re.match(r'^(\d+)\s+(.*)$', line)
+        if not m:
+            current = None
+            continue
+        pid, body = m.groups()
+        if body.endswith('<unfinished ...>'):
+            block = [None]
+            pending[pid] = (body[:-len('<unfinished ...>')].rstrip(), block)
+            out.append(block)
+            current = None
+            continue
+        r = re.match(r'^<\.\.\. (\w+) resumed>(.*)$', body)
+        if r and pid in pending:
+            start, block = pending.pop(pid)
+            block[0] = f'{pid} {start}{r[2]}'
+            current = block
+            continue
+        current = [f'{pid} {body}']
+        out.append(current)
+    return '\n'.join('\n'.join(block) for block in out if block[0] is not None)
+
+
 def opened_paths(calls):
     result = []
     for call in calls:
@@ -218,7 +251,7 @@ def summarize_startup(calls):
     first(lambda c: c['name'] == 'exit_group', 'process exits')
     return {'total_syscalls': len(calls), 'by_name': dict(names.most_common()), 'successful_opens': len(ok),
             'failed_opens': len(failed), 'failed_open_errors': dict(collections.Counter(o['error'] for o in failed)),
-            'pyc_opened': sorted({Path(p).name for p in ok if p.endswith('.pyc')}),
+            'pyc_opened': sorted({p for p in ok if p.endswith('.pyc')}),
             'py_source_opened': sorted({p for p in ok if p.endswith('.py')}),
             'shared_objects_opened': [p for p in ok if '.so' in Path(p).name],
             'arena_sized_mmaps': len(arena_maps), 'milestones': milestones}
@@ -538,7 +571,10 @@ def probe_gil(rec, python):
         targv = strace_argv(trace, ['-e', 'trace=futex,getppid']) + argv
         tcode, tout, terr = run(targv, rec.workdir, minimal_env(rec.workdir))
         text = trace.read_text() if trace.exists() else ''
-        calls = parse_strace(text)
+        # Join '<unfinished ...>' / '<... resumed>' pairs first. The first capture (11 December 2026)
+        # parsed complete lines only and so dropped every futex call that blocked while the other
+        # thread made a call; record gil-futex-parser-check in native-trials.json measures the gap.
+        calls = parse_strace(parse_resumed(text))
         inside, marks, futex = False, 0, collections.Counter()
         for c in calls:
             if c['name'] == 'getppid':

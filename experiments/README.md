@@ -202,7 +202,21 @@ python3 experiments/native_trace.py --out /tmp/native-trace.json
 
 **Observe:** see sections A18–A22 of `content/deep_execution.md`; each record holds question, changed variable, command, competing predictions, raw trace file and limits.
 
-**Limits:** Values are for one interpreter build, kernel and filesystem. Arena counts vary by one between runs. Release-build static functions are not named.
+**Limits:** Values are for one interpreter build, kernel and filesystem. Arena counts vary between runs. Release-build static functions are not named. The first capture's GIL futex totals were undercounted (see A22); the script now joins split strace lines.
+
+### Repeated trials and GIL line attribution (`native_trials.py` → `evidence/native-trials.json`)
+
+```bash
+sudo apt install strace gdb binutils python3.12-dbg   # on the learner's own machine, only if wanted
+python3 experiments/native_trials.py --out /tmp/native-trials.json   # about 75 s
+python3 -m unittest tests.test_native_live                           # a few seconds; invariants only
+```
+
+**Question:** Do the A18, A21 and A22 results survive repetition, and which lines of `Python/ceval_gil.c` make the futex calls?
+
+**Method:** 15 untraced timing runs per configuration (1, 2 and 4 threads; 5 ms and 0.5 ms), interleaved in seeded random order; 7 traced runs for futex counts, startup counts and allocator counts; `strace -k` on `python3.12d` with `addr2line` for line attribution; GDB reading `gil->switch_number` at two markers. Every trial is kept with median, quartiles, minimum and maximum.
+
+**Limits:** Shared 4-vCPU virtual machine; traced runs are slowed by tracing; line attribution uses the debug build. Missing tools produce skipped records with the reason.
 
 ## 11. Deliberately break packaging (12 variants)
 

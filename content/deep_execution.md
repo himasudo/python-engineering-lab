@@ -590,11 +590,22 @@ Question: what does `python3.12 -I -c pass` ask of the kernel, and which of thos
 
 | Variant | System calls | `.pyc` files opened |
 | --- | --- | --- |
-| default | 395 | 5: `encodings/__init__`, `encodings.aliases`, `encodings.utf_8`, `sitecustomize`, `tarfile_data_filter_default` |
+| default | 395 | 6: `encodings/__init__`, `encodings.aliases`, `encodings.utf_8`, `sitecustomize`, `_distutils_hack/__init__`, `tarfile_data_filter_default` |
 | `-X frozen_modules=off` | 604 | 15: adds `_collections_abc`, `_sitebuiltins`, `abc`, `codecs`, `genericpath`, `io`, `os`, `posixpath`, `site`, `stat` |
 | `-S` | 277 | 3: the `encodings` modules only |
 
-Competing predictions: every startup module is read from the standard library directory, or some are compiled into the executable. Result: ten modules that the default run imports produce no file access at all; they are frozen into the executable and become file accesses only when freezing is turned off. `-S` removes `site`, which removes `sitecustomize` and the distribution's `tarfile_data_filter_default` hook. In all three runs the order is the same: `execve` (call 0), ld.so reads `/etc/ld.so.cache` (4), opens libc (32), the first 1 MiB anonymous `mmap` (77), `getpath` probing for `pyvenv.cfg` (83), and the first `.pyc` (123). The 1 MiB mapping before any Python module is imported is a pymalloc arena: record `arena-origin-strace-k` shows its stack as `__mmap ← PyMem_RawCalloc+0x80 ← PyObject_Malloc+… ← _PyObject_GC_New ← PyDict_New ← … ← Py_InitializeFromConfig`. The binary is stripped, so the two inner names are only the nearest exported symbols in front of static code (A20 explains the labelling); in the source the static path is `_PyMem_ArenaAlloc` called from `new_arena`. The exported caller chain shows that `PyDict_New` during interpreter initialisation needed the first object block (A21). Limits: counts depend on this filesystem, distribution layout and environment; strace stops the process at each call, so no durations are recorded.
+Competing predictions: every startup module is read from the standard library directory, or some are compiled into the executable. Result: ten modules that the default run imports produce no file access at all; they are frozen into the executable and become file accesses only when freezing is turned off. `-S` removes `site`, which removes `sitecustomize` and the two modules that `.pth` files start (below). In all three runs the order is the same: `execve` (call 0), ld.so reads `/etc/ld.so.cache` (4), opens libc (32), the first 1 MiB anonymous `mmap` (77), `getpath` probing for `pyvenv.cfg` (83), and the first `.pyc` (123). The 1 MiB mapping before any Python module is imported is a pymalloc arena: record `arena-origin-strace-k` shows its stack as `__mmap ← PyMem_RawCalloc+0x80 ← PyObject_Malloc+… ← _PyObject_GC_New ← PyDict_New ← … ← Py_InitializeFromConfig`. The binary is stripped, so the two inner names are only the nearest exported symbols in front of static code (A20 explains the labelling); in the source the static path is `_PyMem_ArenaAlloc` called from `new_arena`. The exported caller chain shows that `PyDict_New` during interpreter initialisation needed the first object block (A21). Limits: counts depend on this filesystem, distribution layout and environment; strace stops the process at each call, so no durations are recorded.
+
+#### Correction (11 December 2026): which startup modules belong to the distribution
+
+The first version of this table listed five `.pyc` files and called `tarfile_data_filter_default` a distribution hook. Both statements were wrong. The capture script collected `.pyc` names by base name, so `encodings/__pycache__/__init__.cpython-312.pyc` and `_distutils_hack/__pycache__/__init__.cpython-312.pyc` collapsed into one entry; the full paths in record `pyc-check-mode-default` show six files, and record `startup-syscalls-repeat` in `evidence/native-trials.json` counts six in each of 7 runs. The two files outside `/usr/lib/python3.12` are started by `.pth` files that `site` executes, and neither is part of `python3.12-minimal`:
+
+| `.pyc` | Started by | Owner (`dpkg -S`) |
+| --- | --- | --- |
+| `_distutils_hack/__init__` | `/usr/lib/python3/dist-packages/distutils-precedence.pth` | `python3-setuptools` |
+| `tarfile_data_filter_default` | `/usr/local/lib/python3.12/dist-packages/tarfile_data_filter_default.pth` | no package; a file of the capture machine's image |
+
+`sitecustomize` is distribution-owned: `/usr/lib/python3.12/sitecustomize.py` belongs to `libpython3.12-minimal` and is a symbolic link to `/etc/python3.12/sitecustomize.py`. Consequence for the learner: on Linux Mint the default count and the `.pyc` list depend on which packages put `.pth` files in `dist-packages`. Without `python3-setuptools` and without the image-specific file, the source predicts four `.pyc` files (the three `encodings` modules and `sitecustomize`) and fewer system calls; this was not measured on Mint (**Unverified**). The `-X frozen_modules=off` and `-S` comparisons, the order of the milestones and the arena origin do not depend on those files. Repetition (`startup-syscalls-repeat`, 7 runs each, same machine): default 395 every run, `-X frozen_modules=off` 604 every run, `-S` 277 or 278. `experiments/native_trace.py` now records full paths.
 
 ### A19 — Import system calls and the two kinds of `.pyc` validation
 
@@ -648,13 +659,13 @@ A script allocates, in phases separated by `os.getppid()` markers that appear in
 
 | | Release (pymalloc) | Release, `PYTHONMALLOC=malloc` | Debug build (hooks + pymalloc) |
 | --- | --- | --- | --- |
-| Syscalls in the 30,000-object phase | 4 × `mmap(1 MiB)`, 1 other | 29 × `brk`, 1 `mmap` | 5 × `mmap(1 MiB)`, 3 `brk`, 1 other |
+| Syscalls in the 30,000-object phase | 4 × `mmap(1 MiB)` (4–5 over 7 runs), 1 other | 29 × `brk`, 1 `mmap` | 5 × `mmap(1 MiB)`, 3 `brk`, 1 other |
 | Small objects in | anonymous 1 MiB arenas (30,000/30,000) | `[heap]` | anonymous arenas |
 | Most common address step | 144 | 144 | 160 |
 | Most small objects in one 16 KiB-aligned window | 113 | 114 (no pools) | 102 |
 | 1,033-byte objects in | `[heap]` | `[heap]` | `[heap]` |
 | 4 MiB object | own `mmap(4,198,400)`, object at mapping +16 | same, +16 | same, +48 |
-| Arena `munmap(1 MiB)` after delete + collect | 2 | 0 | 3 |
+| Arena `munmap(1 MiB)` after delete + collect | 2 (2–4 over 7 runs) | 0 | 3 |
 
 Interpretation, checked against the source arithmetic:
 
@@ -662,29 +673,105 @@ Interpretation, checked against the source arithmetic:
 - The debug hooks add `3 × sizeof(size_t)` = 24 bytes (`PYMEM_DEBUG_EXTRA_BYTES`), so 157 bytes → class 9 → 160-byte blocks and 102 per pool; GDB on the default debug allocator reads `szidx` 9.
 - Without pymalloc the same objects come from glibc's `brk` heap. The 144-byte step there is glibc's chunk size for a 133-byte request (request + 8-byte header, rounded to 16), not a pymalloc class; the 16 KiB window count has no meaning without pools.
 - 1,033 bytes exceeds 512 and goes to glibc in every configuration. The 4 MiB request exceeds glibc's mmap threshold and gets its own mapping of 4 MiB + one page; the object starts 16 bytes in (glibc's mmapped-chunk header). In the debug build it starts 48 bytes in: the object-domain debug hook adds 16 bytes before the data, and `_PyObject_Malloc`'s fallback calls `PyMem_RawMalloc`, whose raw-domain debug hook adds another 16 (source: `_PyObject_Malloc` and `_PyMem_DebugRawAlloc`, `data = p + 2*SST`).
-- Freeing 30,000 objects returned only two whole arenas to the kernel in the release run (three in the debug run). An arena is unmapped only when every pool in it is empty; the arena mapped at startup and arenas holding other live objects stay.
+- Freeing 30,000 objects returned only two whole arenas to the kernel in the release run (three in the debug run). Over 7 repeated release runs (record `allocator-repeat` in `evidence/native-trials.json`) the phase mapped 4 or 5 arenas and released 2 to 4, while the 144-byte step and the 113-per-window maximum were identical in every run. An arena is unmapped only when every pool in it is empty; the arena mapped at startup and arenas holding other live objects stay. The arena counts therefore depend on what startup left in partly used arenas; the block size and blocks per pool follow from the size-class arithmetic and do not vary.
 
 Limits: `id()` equal to the address is a CPython implementation detail; arena counts vary by one between runs depending on what startup left in partly used arenas; region names are a single read of `/proc/self/maps`; glibc's threshold is dynamic after frees. Debug-build layouts differ from release layouts, which is why the release run is the reference for sizes.
 
 ### A22 — The GIL as two threads and a futex: measured hand-offs
 
-Refresher: atomic instructions, fences and why a contended lock ends in a kernel sleep are covered in the Memory Systems Lab (V.04 *Fences and atomic instructions*, V.06 *Coherence: one value per address*, V.09 *False sharing*). This section measures CPython's use of them.
+Refresher: atomic instructions, fences and why a contended lock ends in a kernel sleep are covered in the Memory Systems Lab (V.04 *Fences and atomic instructions*, V.06 *Coherence: one value per address*, V.09 *False sharing*). This section adds only the CPython layer: which state is the GIL, which lines of `Python/ceval_gil.c` block and wake, and what the kernel sees.
 
-#### State read from the debug build
+Evidence used here, by kind:
 
-GDB on `python3.12d` (record `gdb-gil-state`) prints `struct _gil_runtime_state` from DWARF information: `interval`, `last_holder`, `locked`, `switch_number`, and two pthread mutex/condition-variable pairs (`mutex`/`cond`, `switch_mutex`/`switch_cond`), defined in `Python/ceval_gil.c` (`take_gil` at line 338, `drop_gil` at line 274 of the Ubuntu build). After `sys.setswitchinterval(0.0005)` the field `interval` reads 500: the interval is stored in microseconds. In 3.12 this state hangs off the interpreter (`_PyRuntime._main_interpreter.ceval.gil`). `ceval_gil.c` is not among the retained source files, so the structure is reported as read from the binary's debug information, not from `sources/`.
+| Kind | Where |
+| --- | --- |
+| Source-code inspection | `sources/cpython-3.12.3/Python/ceval_gil.c`, `condvar.h`, `thread_pthread.h`, `ceval_macros.h`, `Include/internal/pycore_gil.h`; walk **gil-handoff** in the Execution walks view (13 steps, each pinned to a line and a SHA-256) |
+| Distribution check | `sources/ubuntu-python3.12-3.12.3-1ubuntu0.18/patch-impact.json`, produced by `research/ubuntu_patch_audit.py` |
+| Measured execution, first capture | `evidence/native-trace.json`, records `gil-handoff-*` and `gdb-gil-state` (one run each) |
+| Measured execution, repeated | `evidence/native-trials.json`, records `gil-timing-trials` (15 runs per configuration), `gil-release-futex-trials`, `gil-futex-attribution-*`, `gil-switch-number-trials` (7 runs each), `gil-futex-parser-check` |
 
-#### The experiment
+#### Is the Ubuntu build's GIL code the upstream code?
 
-Question: do two CPU-bound Python threads run in parallel on a 4-CPU machine, and what does handing the GIL over cost? The script runs 20,000,000 iterations of `x += 1`, split over one or two threads. Isolated variables: thread count (1 → 2) and, with two threads, the switch interval (5 ms → 0.5 ms). Timing comes from an untraced run; futex calls between two `getppid()` markers come from a second run under `strace -f -e trace=futex,getppid`.
+`research/ubuntu_patch_audit.py` unpacks the `python3.12 3.12.3-1ubuntu0.18` source package, checks that its original tarball has the SHA-256 of python.org's `Python-3.12.3.tar.xz` (it does), applies all 89 patches in `debian/patches/series` (all apply) and compares every file. 117 files change. None of `ceval_gil.c`, `condvar.h`, `thread_pthread.h`, `ceval.c`, `ceval_macros.h`, `bytecodes.c` or `pycore_gil.h` is among them, so upstream line numbers are the Ubuntu build's line numbers. The debug binary agrees: GDB's `info line take_gil` and `info line drop_gil` (record `gdb-gil-state`) report lines 338 and 274 of `../Python/ceval_gil.c`, the first body lines of both functions in the retained upstream file. The files Ubuntu does change and this lab cites are listed in Part D (`site.py`, `sysconfig.py`, `venv`, `ensurepip`, `importlib/_bootstrap_external.py`).
 
-| Variant | Wall s | CPU s / wall s | Voluntary context switches | Futex calls during the work |
+#### State and the hand-off protocol, from the source
+
+`struct _gil_runtime_state` (`pycore_gil.h:23`) holds `interval` in microseconds (default 5000, `_gil_initialize`, `ceval_gil.c:221`), `last_holder`, `locked`, `switch_number`, the pair `mutex`/`cond`, and, because `FORCE_SWITCHING` is defined, the pair `switch_mutex`/`switch_cond`. GDB on `python3.12d` after `sys.setswitchinterval(0.0005)` reads `interval` = 500.
+
+1. A thread that wants the GIL calls `take_gil`, locks `gil->mutex` (`:364`) and, while `locked` is set, waits on `gil->cond` for at most one interval (`COND_TIMED_WAIT`, `:376` → `PyCOND_TIMEDWAIT`, `condvar.h:73` → `pthread_cond_timedwait`). The condition variable was initialised with `CLOCK_MONOTONIC` (`thread_pthread.h:136`).
+2. If the wait timed out, the GIL is still locked and `switch_number` has not changed since the wait began, the waiter sets `gil_drop_request` and the eval breaker (`SET_GIL_DROP_REQUEST`, `:84`) and waits again. It does not take the GIL by force.
+3. The holder keeps executing bytecode. At instructions that check the eval breaker (`JUMP_BACKWARD`, `bytecodes.c:2153`, via `CHECK_EVAL_BREAKER`, `ceval_macros.h:119`; also `RESUME` and calls) it enters `_Py_HandlePending`, which calls `drop_gil` and then `take_gil` (`ceval_gil.c:1054`, `:1058`).
+4. `drop_gil` locks `gil->mutex` (`:297`), clears `locked`, signals `gil->cond` (`:300`) and unlocks (`:301`). Because a drop was requested and this thread is still `last_holder`, it then waits on `switch_cond` (`:323`) until another thread has taken the GIL. Without this step the dropping thread could re-take the GIL before the woken thread runs.
+5. The woken waiter leaves the loop, sets `locked`, and, if it differs from `last_holder`, increments `switch_number` (`:416`), signals `switch_cond` (`:420`) and unlocks `switch_mutex` (`:421`) and finally `gil->mutex` (`:455`).
+
+Mutual exclusion is established here, by the source: `locked` becomes 1 only inside `take_gil` while `gil->mutex` is held and after the loop has seen it 0. The measurements below do not prove it; they are consistent with it.
+
+#### Which line made each futex call (debug build, `strace -k`)
+
+`python3.12d` has symbols, so `strace -f -k -e trace=futex,getppid` prints the native stack of every futex call. `experiments/native_trials.py` resolves the interpreter frames with `addr2line` (executable loaded at `0x400000`, return address − 1) and keeps the first CPython frame above libc. libc's own internal labels are not used; the exported `pthread_*` function next to the CPython frame is. Two threads, 2,000,000 iterations, futex calls between the two `getppid()` markers:
+
+| CPython line | libc call | Futex operation → result | 5 ms | 0.5 ms |
+| --- | --- | --- | --- | --- |
+| `take_gil :376` timed wait | `pthread_cond_timedwait` | `WAIT_BITSET` → `ETIMEDOUT` | 69 | 188 |
+| `take_gil :376` | `pthread_cond_timedwait` | `WAKE` | 65 | 178 |
+| `take_gil :376` | `pthread_cond_timedwait` | `WAIT` (re-locking the mutex) → ok / `EAGAIN` | 22 / 22 | 79 / 70 |
+| `drop_gil :300` signal `cond` | `pthread_cond_signal` | `WAKE` | 63 | 172 |
+| `take_gil :455` unlock `mutex` | `pthread_mutex_unlock` | `WAKE` | 64 | 173 |
+| `drop_gil :301` unlock `mutex` | `pthread_mutex_unlock` | `WAKE` | 47 | 152 |
+| `drop_gil :297` lock `mutex` | `pthread_mutex_lock` | `WAIT` → `EAGAIN` | 24 | 86 |
+| `drop_gil :323` wait `switch_cond` | `pthread_cond_wait` | `WAIT_BITSET\|CLOCK_REALTIME` or `WAIT`, ok / `EAGAIN` | 61 | 163 |
+| `take_gil :420` signal `switch_cond` | `pthread_cond_signal` | `WAKE` | 39 | 108 |
+| `drop_gil :325`, `take_gil :421` unlock `switch_mutex` | `pthread_mutex_unlock` | `WAKE` | 39 + 22 | 108 + 55 |
+| all of `ceval_gil.c` | | | **549 of 557** | **1,568 of 1,576** |
+
+The other 8 calls in each run come from `thread_pthread.h:490` and `:553`, the lock that `Thread.join()` waits on. Grouping the calls by futex address gives six GIL words: one shared by `:297`, `:301`, `:376` and `:455` (`gil->mutex`), one by `:323`, `:325` and `:421` (`switch_mutex`), and two each for `:376`/`:300` and `:323`/`:420`. The two words per condition variable are consistent with glibc 2.39's condition variable, which keeps two waiter groups with a futex word each; that is read from glibc's design, not from retained glibc source (**Unverified** here).
+
+What the table connects. Every `ETIMEDOUT` is step 1 ending without a signal, which is the precondition for a drop request in step 2. Every `drop_gil :300` wake is step 4 waking the waiter. Every `:323` wait is the holder blocking until the hand-off completes, and every `:420` wake is the new holder releasing it. `EAGAIN` means the futex word had already changed before the kernel put the thread to sleep, so the call returned at once; it is a lost race, not an error. An untimed `pthread_cond_wait` appears with `FUTEX_CLOCK_REALTIME` set and no timeout; with no timeout the clock flag has no effect. Limits: tracing stops the process at every futex call, which makes the debug runs slow (CPU/wall 0.36 at 5 ms) and changes how many hand-offs happen, so these counts are for attributing calls to lines, not for estimating hand-off frequency.
+
+#### How often ownership changes, without tracing in between (GDB, `switch_number`)
+
+GDB breaks only at the two `getppid()` markers and prints `gil->switch_number`. Seven runs per configuration, debug build, 2,000,000 iterations:
+
+| Configuration | Ownership changes (median, min–max) | Wall s (median) | Wall time ÷ interval |
+| --- | --- | --- | --- |
+| 1 thread | 4 (4–4) | 0.459 | 92 |
+| 2 threads, 5 ms | 94 (89–99) | 0.483 | 97 |
+| 2 threads, 0.5 ms | 768 (749–787) | 0.521 | 1,041 |
+
+With one worker thread the 4 changes are the main thread and the worker passing the GIL at thread start and `join()`. With two workers at 5 ms the number of ownership changes is close to the number of 5 ms intervals in the run, which is what steps 1–5 predict: each interval the waiter times out, requests a drop and receives the GIL. At 0.5 ms there were 0.74 changes per interval: a hand-off takes long enough that one cannot complete every 0.5 ms on this machine. These data do not say which part of the hand-off (wake-up latency, scheduling, the holder reaching an eval-breaker check) takes the time. `switch_number` counts only changes of holder; a thread that drops and re-takes the GIL itself does not increment it (`:414–416`).
+
+#### Timing, repeated (release build, untraced)
+
+Fifteen runs per configuration, 20,000,000 iterations in total in every configuration, configurations shuffled within each round with a fixed seed so that drift on the shared machine affects all of them. Host: 4 virtual CPUs (Intel Xeon 2.10 GHz), Linux 6.18, glibc 2.39, load average 0.08–0.25.
+
+| Configuration | Wall s median (p25–p75; min–max) | CPU ÷ wall median | Voluntary context switches median |
+| --- | --- | --- | --- |
+| 1 thread | 0.509 (0.492–0.523; 0.457–0.641) | 0.98 | 6 |
+| 2 threads, 5 ms | 0.587 (0.556–0.648; 0.530–0.722) | 0.98 | 292 |
+| 2 threads, 0.5 ms | 0.599 (0.566–0.643; 0.518–0.755) | 1.01 | 2,030 |
+| 4 threads, 5 ms | 0.599 (0.566–0.611; 0.544–0.651) | 0.98 | 581 |
+
+Competing predictions: two threads halve the wall time, or they take turns. Result: no configuration was faster than one thread; every multi-thread median was 15–18 % slower, but every multi-thread range overlaps the one-thread range, so these data show "no speed-up" and do not establish the size of a slowdown. The 0.5 ms interval multiplied voluntary context switches by about 7 relative to 5 ms and changed the median wall time by 2 %, inside overlapping ranges. CPU ÷ wall near 1 means that on average about one CPU was busy for the process. That is consistent with the source's mutual exclusion but does not by itself show that two threads never ran at the same instant; the waiting thread's time is spent blocked in the kernel, not on a CPU.
+
+#### Release-build futex counts, repeated, and a correction
+
+Seven traced runs of the release binary (`strace -f -e trace=futex,getppid`, 20,000,000 iterations): 2 threads at 5 ms made 888 futex calls (median; 861–958) of which 110 were timed waits that returned `ETIMEDOUT`; at 0.5 ms, 6,704 (6,331–7,762) with 815 timeouts. The operations and results have the same pattern as the attributed debug runs; without symbols the release calls are not attributed to lines.
+
+The first capture (`gil-handoff-*` in `native-trace.json`, table below) reported 105 and 775. Those totals are wrong. Under `strace -f`, a futex call that blocks while the other thread makes a call is printed as `<unfinished ...>` and completed later by a `<... futex resumed>` line; the first script parsed complete lines only and dropped every such call. Record `gil-futex-parser-check` reads one new trace both ways: 114 futex calls counted from complete lines only, 849 with the split lines joined (735 of 850 futex lines were split). `experiments/native_trace.py` now joins the lines. The first capture's timings and context-switch counts are not affected and are kept as captured:
+
+| First capture (one run each) | Wall s | CPU s / wall s | Voluntary context switches | Futex calls as first reported (undercounted) |
 | --- | --- | --- | --- | --- |
 | 1 thread | 0.385 | 0.99 | 8 | 7 |
 | 2 threads, 5 ms | 0.537 | 0.97 | 262 | 105 |
 | 2 threads, 0.5 ms | 0.590 | 1.00 | 2,094 | 775 |
 
-Competing predictions: two threads halve the wall time, or they take turns. Result: wall time did not drop (in this run two threads took 39 % longer than one) and CPU time stayed equal to wall time, so at most one CPU executed bytecode at any moment even though four were available. With two threads the waiting thread sleeps in `FUTEX_WAIT_BITSET_PRIVATE` (a timed condition-variable wait of one interval); when the wait times out it sets the drop request, the holder releases the GIL at its next eval-breaker check and wakes the waiter (`FUTEX_WAKE_PRIVATE`). That sequence is upstream `take_gil`/`drop_gil` behaviour; it is **Unverified** line by line here because `ceval_gil.c` is not retained and the debug package ships no source, but the futex pattern and the counts below are measured. A tenfold shorter interval gave about seven times as many futex calls and eight times as many voluntary context switches. Wall time rose by 10 % in this single run, which these data do not separate from run-to-run variation. The one-thread run has almost no futex traffic because nobody waits for the GIL.
+Two statements in the first version of this section are withdrawn: "two threads took 39 % longer than one" (one run; the repeated median ratio is 1.15 with overlapping ranges) and "at most one CPU executed bytecode at any moment" as a conclusion from CPU ÷ wall (the exclusion comes from the source, above).
 
-Limits: one run per variant on a shared machine; read the ratios, not the seconds. Tracing changes timing, which is why futex counts and timings come from separate runs. This is the default GIL build; the free-threaded build of 3.13 and later removes this behaviour and is outside this module. Code that releases the GIL (blocking I/O, `time.sleep`, many C extensions) is not covered by this measurement.
+#### What is specific to this machine
 
+- Wall times, ratios and the 0.74 changes per 0.5 ms interval belong to a 4-vCPU shared virtual machine. On a learner's laptop the medians will differ; the absence of a speed-up and the shape of the futex pattern should not.
+- Futex operation names depend on glibc's condition-variable and mutex implementation (2.39 here, as in Ubuntu 24.04 and Linux Mint 22) and on the clock chosen in `thread_pthread.h`.
+- `strace` and GDB need ptrace permission. Ubuntu's `procps` package sets `kernel.yama.ptrace_scope = 1` in `/etc/sysctl.d/10-ptrace.conf`, which still allows a tool to trace a child it starts itself; every command here runs that way. The capture machine's kernel has no Yama module (`/proc/sys/kernel/yama/ptrace_scope` is absent), so attaching to an already running process may behave differently on Mint.
+- This is the default GIL build. The free-threaded build of 3.13 and later replaces this mechanism and is outside this module. Code that releases the GIL (blocking I/O, `time.sleep`, many C extensions) is not covered by this measurement.
+
+Reproduce: `sudo apt install python3.12-dbg strace gdb binutils`, then `python3 experiments/native_trials.py --out /tmp/native-trials.json` (about 75 s on the capture machine). Probes whose tool is missing are recorded as skipped with the reason. `python3 -m unittest tests.test_native_live` runs a short version and checks the invariants above on your machine.

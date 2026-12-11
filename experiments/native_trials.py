@@ -87,7 +87,8 @@ def rounded(obj, digits=4):
 
 def host_facts():
     facts = {'kernel': os.uname().release, 'machine': os.uname().machine, 'online_cpus': os.cpu_count(),
-             'sched_affinity_cpus': len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None}
+             'sched_affinity_cpus': len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None,
+             'libc': os.confstr('CS_GNU_LIBC_VERSION') if hasattr(os, 'confstr') else None}
     try:
         model = [l.split(':', 1)[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')]
         facts['cpu_model'] = model[0] if model else None
@@ -246,37 +247,7 @@ def between_markers(calls):
     return result
 
 
-def parse_resumed(text):
-    """strace -f splits a blocking call into '<unfinished ...>' and '<... futex resumed>' lines;
-    with -k the stack is printed after the resumed line. Join each pair into one call line
-    (at the position of its first line) and attach the stack that follows the resumed line."""
-    pending, out, current = {}, [], None
-    for raw in text.splitlines():
-        line = raw.rstrip()
-        if line.startswith(' >'):
-            if current is not None:
-                current.append(line)
-            continue
-        m = re.match(r'^(\d+)\s+(.*)$', line)
-        if not m:
-            current = None
-            continue
-        pid, body = m.groups()
-        if body.endswith('<unfinished ...>'):
-            block = [None]
-            pending[pid] = (body[:-len('<unfinished ...>')].rstrip(), block)
-            out.append(block)
-            current = None
-            continue
-        r = re.match(r'^<\.\.\. (\w+) resumed>(.*)$', body)
-        if r and pid in pending:
-            start, block = pending.pop(pid)
-            block[0] = f'{pid} {start}{r[2]}'
-            current = block
-            continue
-        current = [f'{pid} {body}']
-        out.append(current)
-    return '\n'.join('\n'.join(block) for block in out if block[0] is not None)
+parse_resumed = nt.parse_resumed  # moved to native_trace.py so both scripts parse traces the same way
 
 
 def probe_futex_attribution(rec, debug, work, configs):
@@ -468,6 +439,31 @@ def probe_allocator_repeat(rec, python, trials):
             limits=['Stride and per-window counts follow from size-class arithmetic; arena counts depend on how full the arenas left by startup are.'])
 
 
+# ---------------------------------------------------------------- 6. parser check for the first A22 capture
+def probe_parser_check(rec, python, work):
+    """Count futex calls in one trace twice: complete lines only (the first A22 method) and with
+    '<unfinished ...>' / '<... resumed>' pairs joined. With -f, a call that blocks while another
+    thread makes a call is split over two lines; a parser that reads complete lines only drops it."""
+    script = rec.workdir / 'gil.py'
+    script.write_text(GIL_SCRIPT)
+    trace = rec.workdir / 'parser-check.strace'
+    argv = nt.strace_argv(trace, ['-e', 'trace=futex,getppid']) + [python, '-I', str(script), '2', '0.005', str(work)]
+    code, out, err = nt.run(argv, rec.workdir, nt.minimal_env(rec.workdir), timeout=600)
+    text = trace.read_text() if trace.exists() else ''
+    complete_only = sum(1 for c in between_markers(nt.parse_strace(text)) if c['name'] == 'futex')
+    joined = sum(1 for c in between_markers(nt.parse_strace(parse_resumed(text))) if c['name'] == 'futex')
+    rec.add(id='gil-futex-parser-check', interpreter='release',
+            question='Why are the futex totals in native-trace.json (gil-handoff-*) much lower than the repeated counts?',
+            changed_variable='parser only; one trace of the 2-thread, 5 ms configuration read two ways',
+            command=[python, '-I', 'gil.py', '2', '0.005', str(work)], cwd=rec.workdir, exit_code=code, expected_exit=0,
+            observations={'futex_between_markers_complete_lines_only': complete_only,
+                          'futex_between_markers_unfinished_and_resumed_joined': joined,
+                          'unfinished_lines_in_trace': text.count('<unfinished ...>'),
+                          'futex_lines_in_trace': text.count('futex(')},
+            limits=['One traced run; the point is the ratio between the two parsers on the same text, not the totals.'])
+    trace.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--release', default='/usr/bin/python3.12')
@@ -476,12 +472,29 @@ def main():
     parser.add_argument('--traced-trials', type=int, default=7, help='traced or debugged trials per configuration')
     parser.add_argument('--seed', type=int, default=20261211)
     parser.add_argument('--out', default=str(ROOT / 'evidence' / 'native-trials.json'))
+    parser.add_argument('--only', choices=['parser-check'], help='run one probe and replace its record in an existing --out file')
     args = parser.parse_args()
     out_json = Path(args.out).resolve()
     raw_dir = out_json.parent / 'native-trials'
     debug = args.debug if args.debug and Path(args.debug).exists() else None
     have = {name: shutil.which(name) for name in ('strace', 'gdb')}
     two = [('2-threads', 2, 0.005), ('2-threads-0.5ms', 2, 0.0005)]
+    if args.only:
+        with tempfile.TemporaryDirectory(prefix='native-trials-') as tmp:
+            rec = nt.Recorder(out_json, raw_dir, Path(tmp).resolve())
+            if not have['strace']:
+                rec.add(id='gil-futex-parser-check', status='skipped', reason='strace not found')
+            else:
+                probe_parser_check(rec, args.release, 20_000_000)
+            document = json.loads(out_json.read_text())
+            for record in rec.records:
+                record['evidence'] = LABEL
+                record['captured_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+                record['host'] = host_facts()
+                document['records'] = [r for r in document['records'] if r.get('id') != record['id']] + [record]
+            out_json.write_text(json.dumps(document, indent=1) + '\n')
+        print(out_json)
+        return
     with tempfile.TemporaryDirectory(prefix='native-trials-') as tmp:
         rec = nt.Recorder(out_json, raw_dir, Path(tmp).resolve())
         probe_gil_timing(rec, args.release, args.trials, 20_000_000, args.seed)
@@ -489,6 +502,7 @@ def main():
             probe_release_futex(rec, args.release, args.traced_trials, 20_000_000, two)
             probe_startup_repeat(rec, args.release, args.traced_trials)
             probe_allocator_repeat(rec, args.release, args.traced_trials)
+            probe_parser_check(rec, args.release, 20_000_000)
             if debug:
                 probe_futex_attribution(rec, debug, 2_000_000, two)
             else:

@@ -12,7 +12,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -26,7 +27,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -40,7 +42,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -54,7 +57,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -68,7 +72,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -82,7 +87,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -96,7 +102,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -110,7 +117,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -124,7 +132,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -138,7 +147,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -152,7 +162,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -166,7 +177,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -180,7 +192,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -194,7 +207,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -208,7 +222,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -222,7 +237,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -236,7 +252,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -250,7 +267,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -264,7 +282,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -278,7 +297,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -292,7 +312,8 @@
         "evidence/execution-deep.json",
         "evidence/cpython-build.json",
         "evidence/native.json",
-        "evidence/native-trace.json"
+        "evidence/native-trace.json",
+        "evidence/native-trials.json"
       ],
       "boundary": "Implementation comparison explained; only CPython was executed."
     },

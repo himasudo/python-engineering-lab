@@ -148,7 +148,11 @@ python experiments/native_tags.py
 
 **Observe:** 28 records: identity and ELF headers, ld.so library order, startup system calls, pyc header flags, import file-system calls, `strace -k` evaluator stacks, the stack of the first arena `mmap`, allocator phases with object addresses classified against `/proc/self/maps`, GDB `bt`/`py-bt` with interpreter-frame fields, GDB reads of `struct pool_header` and of the GIL state, and futex counts for one versus two CPU-bound threads.
 
-**Limits:** Release static functions are unnamed; GDB reads use the debug build; strace timing is not recorded; arena counts vary by one between runs.
+**Limits:** Release static functions are unnamed; GDB reads use the debug build; strace timing is not recorded; arena counts vary between runs. The GIL futex totals in records `gil-handoff-*` are undercounted (split strace lines were dropped); see `native-trials.json`.
+
+## Repeated native trials (`native_trials.py` → `evidence/native-trials.json`)
+
+**Observe:** 8 records: GIL timing distributions (15 runs × 4 configurations), release futex counts by operation and result, startup and allocator repeatability, futex calls attributed to `ceval_gil.c` lines for two switch intervals, `switch_number` ownership changes, and the parser check that explains the first capture's undercount. Section A22 interprets them.
 
 ## System-level recipes and independent practice
 
