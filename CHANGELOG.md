@@ -1,5 +1,25 @@
 # Change log
 
+## 2026-12-11 — Interactive tools expose real state (milestone 3)
+
+Base: `39915d3`. Audit rows R10 to R12 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).
+
+### Added
+
+- Configuration inspector: `workbench/discovery.py` runs setuptools 84.2.1 (`artifacts/setuptools-84.2.1-py3-none-any.whl`) in a separate `-I` process on a temporary copy of one of five fixed trees. It shows `packages`, `package_dir`, `py_modules`, `package_data`, `PackageDiscoveryError`, and with "Also build the wheel" the wheel members and METADATA. A "Remove packages.find" button switches to automatic discovery. `tests/test_discovery.py` (8 tests).
+- `experiments/import_machinery.py` and `evidence/import-machinery.json` (9 records, ASSISTANT_RUN on Ubuntu python3.12 3.12.3): startup `meta_path`, path hooks, `path_importer_cache`, `sys.path` and already-imported modules under `-I -S`, `-I` and `-s`; built-in and frozen names; suffix lists; `.pth` files and their Debian owners; precedence inside one entry and across entries; script-directory `json.py` versus `os.py`; the finder cache for a missing entry and for `''`; `site.addsitedir` on each kind of `.pth` line.
+- Import simulator: `startupPath` (launch mode, `-I`, `-P`, `-S`, `PYTHONPATH`, site directories, `.pth` rules from `site.addpackage`), `meta_path` consultation, `path_importer_cache` kept between traces, FileFinder suffix order (extension, source, sourceless), empty-directory namespace portions, zip entries. The page shows the startup log, the trace, the finder cache and `sys.modules`; four Ubuntu presets. The view moved to `web/import_ui.mjs`. `tests/import_model.test.mjs` (6), `tests/import_ui.test.mjs` (4), `tests/test_import_machinery.py` (7).
+- Failure lab: entries link recorded runs; `/api/failures` attaches command, exit status, output head and tail, and provenance. New entries: PEP 668, disabled ensurepip, pip uninstall of a Debian package. `tests/test_failures.py` (4).
+
+### Corrected
+
+- Failure lab labels: every entry said "Unverified local experiment recipe". Recipes are now labelled as recipes, and the 11 with recorded runs say so. The wrong-ABI limitation claimed no incompatible wheel was tested; two pip rejections are recorded. The import-shadowing entry now explains why `os.py` does not shadow `os`.
+- COVERAGE, LIMITATIONS and the chapter note on the import simulator.
+
+### Still limited
+
+- No manual browser check was done for these pages in this pass; the views are rendered and checked in Node tests only. The import simulator does not execute module bodies or `.pth` import lines.
+
 ## 2026-12-11 — Ubuntu's python3.12 layer (Parts B to D)
 
 Base: `1765187`. Closes most of audit row R9 ([AUDIT_2026-12-11.md](AUDIT_2026-12-11.md)).

@@ -32,12 +32,12 @@ The initial module now has five deep-reader modules covering Parts A–H, 80 nav
 | --- | --- |
 | Execution explorer | Six reversible schematic operations with actor/state/source expansion; separate measured-state explorer for refcounts, cycles, frames, tokens/AST/code/namespaces, adaptive bytecode, allocation counters and structure layouts. |
 | Expandable layers | Operation-context details, retained source links and stateful source walkthroughs explaining inputs, outputs and failure boundaries. Distinct call entrances stay distinct. |
-| Import simulator | Editable paths/cwd/files/packages/__init__.py/cache/alias request and one .pth path model; real import probes complement intentionally excluded execution features. |
-| Pyproject explorer | Real parsing/finding plus field-specific changes and transfer into bounded actual build/install experiments; dedicated fixed cases for broader backend mechanisms. |
+| Import simulator | Startup model (launch mode, -I/-P/-S, PYTHONPATH, site directories, .pth line rules), meta_path order with the measured built-in and frozen names, modules already imported at startup, path hooks and `path_importer_cache` (None for missing entries, cwd key for ''), FileFinder suffix order, namespace portions, zip entries, editable cache/alias request. Rules and lists measured on Ubuntu python3.12 (`evidence/import-machinery.json`). Module bodies are not executed. |
+| Pyproject explorer | Real tomllib parsing plus real setuptools 84.2.1 discovery on five fixed trees (src layout, flat layout, ambiguous flat layout, single module, missing `__init__.py`), with an optional real wheel build; settings that would import project code are dropped. Transfer into bounded actual build/install experiments. |
 | Dependency explorer | Editable real-version candidate metadata, requirements/constraints/target fields, explicit prerelease policy, active directed graph and reversible decision log; actual pip/uv evidence linked. |
 | Wheel explorer | Actual regular, editable and native artifact records, metadata/member hashes, binary identification; installed additions separately retained. |
 | Source explorer | 29 sequential walkthroughs, 166 exact symbol locations, full retained files and hashes; 193 excerpt catalog entries. |
-| Failure laboratory | Original 12 prediction/reveal entries plus actual workbench, dependency, import, data/config and native-tag failure captures. |
+| Failure laboratory | 15 prediction/reveal entries (12 original plus PEP 668, disabled ensurepip, Debian uninstall). 11 show their recorded runs (command, exit status, output) with provenance: inherited capture or ASSISTANT_RUN on Ubuntu python3.12. 4 remain unverified recipes. |
 | Navigation/usability | Deep content split into 80 sections, searchable sidebar, semantic rendered tables/headings/code, light/dark themes, responsive CSS, copy controls and focus/skip behavior. |
 
 ## Verification scope

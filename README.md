@@ -35,12 +35,13 @@ The initial setuptools/packaging fixture wheels were reconstructed from inspecte
 | --- | --- |
 | **Deep reader** | Five modules, 80 navigable sections: native/CPython execution; imports/venvs; packaging/config/install; dependencies/reproducibility; integrated lifecycle. About 39,000 words of deep material (32,400 in the import commit), plus the shorter orientation, field references and experiment guides. |
 | **Execution** | Six reversible schematic operation traces, operand-stack model and links into measured refcount/frame/code/specialization/allocation/layout observations. |
-| **Imports** | Mutable filesystem/search paths/cwd/package layout/cache and import aliases; real hook/cache/startup probes are linked through the reader/evidence tools. |
-| **TOML** | Real parsing/finding, per-field ownership/default/failure references and transfer of supported edits into a real fixed-specimen build. |
+| **Imports** | Virtual filesystem and launch mode (script, `-c`, `-m`, `-I`, `-P`, `-S`, `PYTHONPATH`, `.pth` files): the page shows sys.path being built, each `meta_path` finder consulted, `path_importer_cache` and `sys.modules`. Lists and rules are measured on Ubuntu python3.12. |
+| **TOML** | Real parsing and real setuptools 84.2.1 discovery (optionally a wheel build) on five fixed trees, per-field ownership/default/failure references and transfer of supported edits into a real fixed-specimen build. |
 | **Dependencies** | Real PEP440/508 parsing, extras/markers/Requires-Python/constraints, target-aware graph and reversible finite search; compare actual pip/uv evidence. |
 | **Build lab** | 25 captured controlled cases and a live local run button. Metadata, in-tree hooks, dynamic build/runtime requirements, discovery/data/layouts, editable strategies, native build, entry-point consumers and uninstall. |
 | **Wheels** | Actual regular, editable and native archive records, literal metadata/member contents and hashes; installed additions retained separately. |
 | **Source walks** | 29 walkthroughs / 166 exact locations explaining inputs, state, outputs and failure boundaries; 193 indexed literal excerpts and full retained files. |
+| **Failures** | 15 predict-then-reveal failures; 11 show the recorded command, exit status and output, labelled inherited capture or ASSISTANT_RUN. |
 | **Evidence** | Exact commands, working directories, target versions, stdout/stderr/status, assertions, actual source/build provenance and deliberate failures. |
 
 Numbers describe structure, not mastery or correctness by themselves. Read [COVERAGE.md](COVERAGE.md), [REQUIREMENT_MATRIX.md](REQUIREMENT_MATRIX.md) and [LIMITATIONS.md](LIMITATIONS.md) for the actual scope and boundaries.

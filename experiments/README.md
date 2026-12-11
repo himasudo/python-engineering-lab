@@ -239,3 +239,12 @@ Choose one scenario: discovery root, backend, build requirement, Python constrai
 **Observe/why:** On the distribution interpreter: site directories and install schemes with and without `DEB_PYTHON_INSTALL_LAYOUT=deb`; pip's PEP 668 block and the four ways past it (all `--dry-run --no-index` with the setuptools wheel from `/usr/share/python-wheels`); `ensurepip` refusing to run outside a venv (`--root` is a temporary directory); where a new venv's pip comes from; `--system-site-packages` path order; `activate` generated for a directory named with `$(touch PWNED)`, sourced with Ubuntu's quoting and with upstream text substitution; `sys.path[0]` for script, `-c`, stdin, `-m`, `-P` and `-I`; `None` importer-cache entries; an import by `nobody` from a root-owned directory; pip uninstall without RECORD and from outside the environment. Imports section 15 explains each result with patched-source line numbers.
 
 **Limits:** Captured on Ubuntu 24.04.5 in a container, not on Linux Mint. Nothing outside temporary directories is written. The missing-`python3.12-venv` case is source inspection only. The upstream `activate` row reruns reconstructed upstream text, not an unpatched venv builder.
+
+## 14. Import machinery for the simulator (measured, ASSISTANT_RUN)
+
+**Commands:** `python3 experiments/import_machinery.py [--python /usr/bin/python3.12]` writes `evidence/import-machinery.json` (9 records).
+
+**Observe/why:** `sys.meta_path`, `sys.path_hooks`, `sys.path_importer_cache`, `sys.path` and the modules already imported right after startup under `-I -S`, `-I` and `-s`; built-in and frozen module names; extension, source and bytecode suffixes; the `.pth` files in the site directories and the Debian package that owns each; which candidate wins inside one entry (module file over namespace directory, source over sourceless bytecode) and across entries (a later regular package over an earlier namespace portion); a script-directory `json.py` shadowing `json` while `os.py` does not; `None` cached for a missing entry and `''` cached under the working directory; `site.addsitedir` on a comment, a path, a missing path and an import line. The import simulator's lists and rules are copies of these results, checked by `tests/test_import_machinery.py`.
+
+**Limits:** Captured on Ubuntu 24.04 in a container. Its site directories hold `.pth` files a learner machine may not have; the `pth-files` record names the owner where `dpkg` knows one. Temporary directories are deleted afterwards.
+

@@ -1,0 +1,775 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-11T10:56:39Z",
+  "interpreter": "/usr/bin/python3.12",
+  "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "host": {
+    "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39"
+  },
+  "records": [
+    {
+      "id": "startup-isolated-nosite",
+      "question": "Import-system state right after startup with -I -S -c",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-S",
+        "-c",
+        "\nimport sys\nmodules_at_start = sorted(sys.modules)  # before this probe imports anything\nimport json\nout = dict(\n    meta_path=[getattr(f, '__module__', '?') + '.' + (f.__name__ if isinstance(f, type) else type(f).__name__) for f in sys.meta_path],\n    path_hooks=[getattr(h, '__module__', '?') + '.' + getattr(h, '__qualname__', type(h).__name__) for h in sys.path_hooks],\n    path_importer_cache={k: (None if v is None else type(v).__name__) for k, v in sys.path_importer_cache.items()},\n    path=sys.path,\n    modules=modules_at_start,\n    flags=dict(isolated=sys.flags.isolated, no_site=sys.flags.no_site, safe_path=sys.flags.safe_path, no_user_site=sys.flags.no_user_site),\n    builtin_module_names=list(sys.builtin_module_names),\n)\nimport _imp\nout['frozen_module_names'] = sorted(_imp._frozen_module_names())\nimport importlib.machinery as m\nout['suffixes'] = dict(extension=m.EXTENSION_SUFFIXES, source=m.SOURCE_SUFFIXES, bytecode=m.BYTECODE_SUFFIXES)\nimport os\nout['os_origin'] = os.__spec__.origin\nprint(json.dumps(out))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"meta_path\": [\"_frozen_importlib.BuiltinImporter\", \"_frozen_importlib.FrozenImporter\", \"_frozen_importlib_external.PathFinder\"], \"path_hooks\": [\"zipimport.zipimporter\", \"_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder\"], \"path_importer_cache\": {\"/usr/lib/python312.zip\": null, \"/usr/lib/python3.12\": \"FileFinder\", \"/usr/lib/python3.12/encodings\": \"FileFinder\", \"/usr/lib/python3.12/json\": \"FileFinder\", \"/usr/lib/python3.12/re\": \"FileFinder\", \"/usr/lib/python3.12/lib-dynload\": \"FileFinder\"}, \"path\": [\"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\"], \"modules\": [\"__main__\", \"_abc\", \"_codecs\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_imp\", \"_io\", \"_signal\", \"_thread\", \"_warnings\", \"_weakref\", \"abc\", \"builtins\", \"codecs\", \"encodings\", \"encodings.aliases\", \"encodings.utf_8\", \"io\", \"marshal\", \"posix\", \"sys\", \"time\", \"zipimport\"], \"flags\": {\"isolated\": 1, \"no_site\": 1, \"safe_path\": true, \"no_user_site\": 1}, \"builtin_module_names\": [\"_abc\", \"_ast\", \"_bisect\", \"_blake2\", \"_codecs\", \"_collections\", \"_csv\", \"_datetime\", \"_elementtree\", \"_functools\", \"_heapq\", \"_imp\", \"_io\", \"_locale\", \"_md5\", \"_opcode\", \"_operator\", \"_pickle\", \"_posixsubprocess\", \"_random\", \"_sha1\", \"_sha2\", \"_sha3\", \"_signal\", \"_socket\", \"_sre\", \"_stat\", \"_statistics\", \"_string\", \"_struct\", \"_symtable\", \"_thread\", \"_tokenize\", \"_tracemalloc\", \"_typing\", \"_warnings\", \"_weakref\", \"array\", \"atexit\", \"binascii\", \"builtins\", \"cmath\", \"errno\", \"faulthandler\", \"fcntl\", \"gc\", \"grp\", \"itertools\", \"marshal\", \"math\", \"posix\", \"pwd\", \"pyexpat\", \"select\", \"spwd\", \"sys\", \"syslog\", \"time\", \"unicodedata\", \"zlib\"], \"frozen_module_names\": [\"__hello__\", \"__hello_alias__\", \"__hello_only__\", \"__phello__\", \"__phello__.__init__\", \"__phello__.ham\", \"__phello__.ham.__init__\", \"__phello__.ham.eggs\", \"__phello__.spam\", \"__phello_alias__\", \"__phello_alias__.spam\", \"_collections_abc\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_sitebuiltins\", \"abc\", \"codecs\", \"genericpath\", \"importlib.machinery\", \"importlib.util\", \"io\", \"ntpath\", \"os\", \"os.path\", \"posixpath\", \"runpy\", \"site\", \"stat\", \"zipimport\"], \"suffixes\": {\"extension\": [\".cpython-312-x86_64-linux-gnu.so\", \".abi3.so\", \".so\"], \"source\": [\".py\"], \"bytecode\": [\".pyc\"]}, \"os_origin\": \"frozen\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "meta_path": [
+          "_frozen_importlib.BuiltinImporter",
+          "_frozen_importlib.FrozenImporter",
+          "_frozen_importlib_external.PathFinder"
+        ],
+        "path_hooks": [
+          "zipimport.zipimporter",
+          "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+        ],
+        "path_importer_cache": {
+          "/usr/lib/python312.zip": null,
+          "/usr/lib/python3.12": "FileFinder",
+          "/usr/lib/python3.12/encodings": "FileFinder",
+          "/usr/lib/python3.12/json": "FileFinder",
+          "/usr/lib/python3.12/re": "FileFinder",
+          "/usr/lib/python3.12/lib-dynload": "FileFinder"
+        },
+        "path": [
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload"
+        ],
+        "modules": [
+          "__main__",
+          "_abc",
+          "_codecs",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "abc",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "io",
+          "marshal",
+          "posix",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "flags": {
+          "isolated": 1,
+          "no_site": 1,
+          "safe_path": true,
+          "no_user_site": 1
+        },
+        "builtin_module_names": [
+          "_abc",
+          "_ast",
+          "_bisect",
+          "_blake2",
+          "_codecs",
+          "_collections",
+          "_csv",
+          "_datetime",
+          "_elementtree",
+          "_functools",
+          "_heapq",
+          "_imp",
+          "_io",
+          "_locale",
+          "_md5",
+          "_opcode",
+          "_operator",
+          "_pickle",
+          "_posixsubprocess",
+          "_random",
+          "_sha1",
+          "_sha2",
+          "_sha3",
+          "_signal",
+          "_socket",
+          "_sre",
+          "_stat",
+          "_statistics",
+          "_string",
+          "_struct",
+          "_symtable",
+          "_thread",
+          "_tokenize",
+          "_tracemalloc",
+          "_typing",
+          "_warnings",
+          "_weakref",
+          "array",
+          "atexit",
+          "binascii",
+          "builtins",
+          "cmath",
+          "errno",
+          "faulthandler",
+          "fcntl",
+          "gc",
+          "grp",
+          "itertools",
+          "marshal",
+          "math",
+          "posix",
+          "pwd",
+          "pyexpat",
+          "select",
+          "spwd",
+          "sys",
+          "syslog",
+          "time",
+          "unicodedata",
+          "zlib"
+        ],
+        "frozen_module_names": [
+          "__hello__",
+          "__hello_alias__",
+          "__hello_only__",
+          "__phello__",
+          "__phello__.__init__",
+          "__phello__.ham",
+          "__phello__.ham.__init__",
+          "__phello__.ham.eggs",
+          "__phello__.spam",
+          "__phello_alias__",
+          "__phello_alias__.spam",
+          "_collections_abc",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_sitebuiltins",
+          "abc",
+          "codecs",
+          "genericpath",
+          "importlib.machinery",
+          "importlib.util",
+          "io",
+          "ntpath",
+          "os",
+          "os.path",
+          "posixpath",
+          "runpy",
+          "site",
+          "stat",
+          "zipimport"
+        ],
+        "suffixes": {
+          "extension": [
+            ".cpython-312-x86_64-linux-gnu.so",
+            ".abi3.so",
+            ".so"
+          ],
+          "source": [
+            ".py"
+          ],
+          "bytecode": [
+            ".pyc"
+          ]
+        },
+        "os_origin": "frozen"
+      }
+    },
+    {
+      "id": "startup-isolated",
+      "question": "Import-system state right after startup with -I -c",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-c",
+        "\nimport sys\nmodules_at_start = sorted(sys.modules)  # before this probe imports anything\nimport json\nout = dict(\n    meta_path=[getattr(f, '__module__', '?') + '.' + (f.__name__ if isinstance(f, type) else type(f).__name__) for f in sys.meta_path],\n    path_hooks=[getattr(h, '__module__', '?') + '.' + getattr(h, '__qualname__', type(h).__name__) for h in sys.path_hooks],\n    path_importer_cache={k: (None if v is None else type(v).__name__) for k, v in sys.path_importer_cache.items()},\n    path=sys.path,\n    modules=modules_at_start,\n    flags=dict(isolated=sys.flags.isolated, no_site=sys.flags.no_site, safe_path=sys.flags.safe_path, no_user_site=sys.flags.no_user_site),\n    builtin_module_names=list(sys.builtin_module_names),\n)\nimport _imp\nout['frozen_module_names'] = sorted(_imp._frozen_module_names())\nimport importlib.machinery as m\nout['suffixes'] = dict(extension=m.EXTENSION_SUFFIXES, source=m.SOURCE_SUFFIXES, bytecode=m.BYTECODE_SUFFIXES)\nimport os\nout['os_origin'] = os.__spec__.origin\nprint(json.dumps(out))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"meta_path\": [\"_distutils_hack.DistutilsMetaFinder\", \"_tarfile_data_filter_default.TarfileFinder\", \"_frozen_importlib.BuiltinImporter\", \"_frozen_importlib.FrozenImporter\", \"_frozen_importlib_external.PathFinder\"], \"path_hooks\": [\"zipimport.zipimporter\", \"_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder\"], \"path_importer_cache\": {\"/usr/lib/python312.zip\": null, \"/usr/lib/python3.12\": \"FileFinder\", \"/usr/lib/python3.12/encodings\": \"FileFinder\", \"/usr/lib/python3.12/lib-dynload\": \"FileFinder\", \"/usr/local/lib/python3.12/dist-packages\": \"FileFinder\", \"/usr/lib/python3/dist-packages\": \"FileFinder\", \"/usr/lib/python3.12/json\": \"FileFinder\", \"/usr/lib/python3.12/re\": \"FileFinder\"}, \"path\": [\"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"modules\": [\"__main__\", \"_abc\", \"_codecs\", \"_collections_abc\", \"_distutils_hack\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_imp\", \"_io\", \"_signal\", \"_sitebuiltins\", \"_stat\", \"_tarfile_data_filter_default\", \"_thread\", \"_warnings\", \"_weakref\", \"abc\", \"builtins\", \"codecs\", \"encodings\", \"encodings.aliases\", \"encodings.utf_8\", \"genericpath\", \"io\", \"marshal\", \"os\", \"os.path\", \"posix\", \"posixpath\", \"site\", \"sitecustomize\", \"stat\", \"sys\", \"time\", \"zipimport\"], \"flags\": {\"isolated\": 1, \"no_site\": 0, \"safe_path\": true, \"no_user_site\": 1}, \"builtin_module_names\": [\"_abc\", \"_ast\", \"_bisect\", \"_blake2\", \"_codecs\", \"_collections\", \"_csv\", \"_datetime\", \"_elementtree\", \"_functools\", \"_heapq\", \"_imp\", \"_io\", \"_locale\", \"_md5\", \"_opcode\", \"_operator\", \"_pickle\", \"_posixsubprocess\", \"_random\", \"_sha1\", \"_sha2\", \"_sha3\", \"_signal\", \"_socket\", \"_sre\", \"_stat\", \"_statistics\", \"_string\", \"_struct\", \"_symtable\", \"_thread\", \"_tokenize\", \"_tracemalloc\", \"_typing\", \"_warnings\", \"_weakref\", \"array\", \"atexit\", \"binascii\", \"builtins\", \"cmath\", \"errno\", \"faulthandler\", \"fcntl\", \"gc\", \"grp\", \"itertools\", \"marshal\", \"math\", \"posix\", \"pwd\", \"pyexpat\", \"select\", \"spwd\", \"sys\", \"syslog\", \"time\", \"unicodedata\", \"zlib\"], \"frozen_module_names\": [\"__hello__\", \"__hello_alias__\", \"__hello_only__\", \"__phello__\", \"__phello__.__init__\", \"__phello__.ham\", \"__phello__.ham.__init__\", \"__phello__.ham.eggs\", \"__phello__.spam\", \"__phello_alias__\", \"__phello_alias__.spam\", \"_collections_abc\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_sitebuiltins\", \"abc\", \"codecs\", \"genericpath\", \"importlib.machinery\", \"importlib.util\", \"io\", \"ntpath\", \"os\", \"os.path\", \"posixpath\", \"runpy\", \"site\", \"stat\", \"zipimport\"], \"suffixes\": {\"extension\": [\".cpython-312-x86_64-linux-gnu.so\", \".abi3.so\", \".so\"], \"source\": [\".py\"], \"bytecode\": [\".pyc\"]}, \"os_origin\": \"frozen\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "meta_path": [
+          "_distutils_hack.DistutilsMetaFinder",
+          "_tarfile_data_filter_default.TarfileFinder",
+          "_frozen_importlib.BuiltinImporter",
+          "_frozen_importlib.FrozenImporter",
+          "_frozen_importlib_external.PathFinder"
+        ],
+        "path_hooks": [
+          "zipimport.zipimporter",
+          "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+        ],
+        "path_importer_cache": {
+          "/usr/lib/python312.zip": null,
+          "/usr/lib/python3.12": "FileFinder",
+          "/usr/lib/python3.12/encodings": "FileFinder",
+          "/usr/lib/python3.12/lib-dynload": "FileFinder",
+          "/usr/local/lib/python3.12/dist-packages": "FileFinder",
+          "/usr/lib/python3/dist-packages": "FileFinder",
+          "/usr/lib/python3.12/json": "FileFinder",
+          "/usr/lib/python3.12/re": "FileFinder"
+        },
+        "path": [
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "modules": [
+          "__main__",
+          "_abc",
+          "_codecs",
+          "_collections_abc",
+          "_distutils_hack",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_sitebuiltins",
+          "_stat",
+          "_tarfile_data_filter_default",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "abc",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "genericpath",
+          "io",
+          "marshal",
+          "os",
+          "os.path",
+          "posix",
+          "posixpath",
+          "site",
+          "sitecustomize",
+          "stat",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "flags": {
+          "isolated": 1,
+          "no_site": 0,
+          "safe_path": true,
+          "no_user_site": 1
+        },
+        "builtin_module_names": [
+          "_abc",
+          "_ast",
+          "_bisect",
+          "_blake2",
+          "_codecs",
+          "_collections",
+          "_csv",
+          "_datetime",
+          "_elementtree",
+          "_functools",
+          "_heapq",
+          "_imp",
+          "_io",
+          "_locale",
+          "_md5",
+          "_opcode",
+          "_operator",
+          "_pickle",
+          "_posixsubprocess",
+          "_random",
+          "_sha1",
+          "_sha2",
+          "_sha3",
+          "_signal",
+          "_socket",
+          "_sre",
+          "_stat",
+          "_statistics",
+          "_string",
+          "_struct",
+          "_symtable",
+          "_thread",
+          "_tokenize",
+          "_tracemalloc",
+          "_typing",
+          "_warnings",
+          "_weakref",
+          "array",
+          "atexit",
+          "binascii",
+          "builtins",
+          "cmath",
+          "errno",
+          "faulthandler",
+          "fcntl",
+          "gc",
+          "grp",
+          "itertools",
+          "marshal",
+          "math",
+          "posix",
+          "pwd",
+          "pyexpat",
+          "select",
+          "spwd",
+          "sys",
+          "syslog",
+          "time",
+          "unicodedata",
+          "zlib"
+        ],
+        "frozen_module_names": [
+          "__hello__",
+          "__hello_alias__",
+          "__hello_only__",
+          "__phello__",
+          "__phello__.__init__",
+          "__phello__.ham",
+          "__phello__.ham.__init__",
+          "__phello__.ham.eggs",
+          "__phello__.spam",
+          "__phello_alias__",
+          "__phello_alias__.spam",
+          "_collections_abc",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_sitebuiltins",
+          "abc",
+          "codecs",
+          "genericpath",
+          "importlib.machinery",
+          "importlib.util",
+          "io",
+          "ntpath",
+          "os",
+          "os.path",
+          "posixpath",
+          "runpy",
+          "site",
+          "stat",
+          "zipimport"
+        ],
+        "suffixes": {
+          "extension": [
+            ".cpython-312-x86_64-linux-gnu.so",
+            ".abi3.so",
+            ".so"
+          ],
+          "source": [
+            ".py"
+          ],
+          "bytecode": [
+            ".pyc"
+          ]
+        },
+        "os_origin": "frozen"
+      }
+    },
+    {
+      "id": "startup-plain",
+      "question": "Import-system state right after startup with -s -c",
+      "command": [
+        "/usr/bin/python3.12",
+        "-s",
+        "-c",
+        "\nimport sys\nmodules_at_start = sorted(sys.modules)  # before this probe imports anything\nimport json\nout = dict(\n    meta_path=[getattr(f, '__module__', '?') + '.' + (f.__name__ if isinstance(f, type) else type(f).__name__) for f in sys.meta_path],\n    path_hooks=[getattr(h, '__module__', '?') + '.' + getattr(h, '__qualname__', type(h).__name__) for h in sys.path_hooks],\n    path_importer_cache={k: (None if v is None else type(v).__name__) for k, v in sys.path_importer_cache.items()},\n    path=sys.path,\n    modules=modules_at_start,\n    flags=dict(isolated=sys.flags.isolated, no_site=sys.flags.no_site, safe_path=sys.flags.safe_path, no_user_site=sys.flags.no_user_site),\n    builtin_module_names=list(sys.builtin_module_names),\n)\nimport _imp\nout['frozen_module_names'] = sorted(_imp._frozen_module_names())\nimport importlib.machinery as m\nout['suffixes'] = dict(extension=m.EXTENSION_SUFFIXES, source=m.SOURCE_SUFFIXES, bytecode=m.BYTECODE_SUFFIXES)\nimport os\nout['os_origin'] = os.__spec__.origin\nprint(json.dumps(out))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"meta_path\": [\"_distutils_hack.DistutilsMetaFinder\", \"_tarfile_data_filter_default.TarfileFinder\", \"_frozen_importlib.BuiltinImporter\", \"_frozen_importlib.FrozenImporter\", \"_frozen_importlib_external.PathFinder\"], \"path_hooks\": [\"zipimport.zipimporter\", \"_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder\"], \"path_importer_cache\": {\"/usr/lib/python312.zip\": null, \"/usr/lib/python3.12\": \"FileFinder\", \"/usr/lib/python3.12/encodings\": \"FileFinder\", \"/usr/lib/python3.12/lib-dynload\": \"FileFinder\", \"/usr/local/lib/python3.12/dist-packages\": \"FileFinder\", \"/usr/lib/python3/dist-packages\": \"FileFinder\", \"/tmp/lab-import-pz2o12th\": \"FileFinder\", \"/usr/lib/python3.12/json\": \"FileFinder\", \"/usr/lib/python3.12/re\": \"FileFinder\"}, \"path\": [\"\", \"/usr/lib/python312.zip\", \"/usr/lib/python3.12\", \"/usr/lib/python3.12/lib-dynload\", \"/usr/local/lib/python3.12/dist-packages\", \"/usr/lib/python3/dist-packages\"], \"modules\": [\"__main__\", \"_abc\", \"_codecs\", \"_collections_abc\", \"_distutils_hack\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_imp\", \"_io\", \"_signal\", \"_sitebuiltins\", \"_stat\", \"_tarfile_data_filter_default\", \"_thread\", \"_warnings\", \"_weakref\", \"abc\", \"builtins\", \"codecs\", \"encodings\", \"encodings.aliases\", \"encodings.utf_8\", \"genericpath\", \"io\", \"marshal\", \"os\", \"os.path\", \"posix\", \"posixpath\", \"site\", \"sitecustomize\", \"stat\", \"sys\", \"time\", \"zipimport\"], \"flags\": {\"isolated\": 0, \"no_site\": 0, \"safe_path\": false, \"no_user_site\": 1}, \"builtin_module_names\": [\"_abc\", \"_ast\", \"_bisect\", \"_blake2\", \"_codecs\", \"_collections\", \"_csv\", \"_datetime\", \"_elementtree\", \"_functools\", \"_heapq\", \"_imp\", \"_io\", \"_locale\", \"_md5\", \"_opcode\", \"_operator\", \"_pickle\", \"_posixsubprocess\", \"_random\", \"_sha1\", \"_sha2\", \"_sha3\", \"_signal\", \"_socket\", \"_sre\", \"_stat\", \"_statistics\", \"_string\", \"_struct\", \"_symtable\", \"_thread\", \"_tokenize\", \"_tracemalloc\", \"_typing\", \"_warnings\", \"_weakref\", \"array\", \"atexit\", \"binascii\", \"builtins\", \"cmath\", \"errno\", \"faulthandler\", \"fcntl\", \"gc\", \"grp\", \"itertools\", \"marshal\", \"math\", \"posix\", \"pwd\", \"pyexpat\", \"select\", \"spwd\", \"sys\", \"syslog\", \"time\", \"unicodedata\", \"zlib\"], \"frozen_module_names\": [\"__hello__\", \"__hello_alias__\", \"__hello_only__\", \"__phello__\", \"__phello__.__init__\", \"__phello__.ham\", \"__phello__.ham.__init__\", \"__phello__.ham.eggs\", \"__phello__.spam\", \"__phello_alias__\", \"__phello_alias__.spam\", \"_collections_abc\", \"_frozen_importlib\", \"_frozen_importlib_external\", \"_sitebuiltins\", \"abc\", \"codecs\", \"genericpath\", \"importlib.machinery\", \"importlib.util\", \"io\", \"ntpath\", \"os\", \"os.path\", \"posixpath\", \"runpy\", \"site\", \"stat\", \"zipimport\"], \"suffixes\": {\"extension\": [\".cpython-312-x86_64-linux-gnu.so\", \".abi3.so\", \".so\"], \"source\": [\".py\"], \"bytecode\": [\".pyc\"]}, \"os_origin\": \"frozen\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "meta_path": [
+          "_distutils_hack.DistutilsMetaFinder",
+          "_tarfile_data_filter_default.TarfileFinder",
+          "_frozen_importlib.BuiltinImporter",
+          "_frozen_importlib.FrozenImporter",
+          "_frozen_importlib_external.PathFinder"
+        ],
+        "path_hooks": [
+          "zipimport.zipimporter",
+          "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+        ],
+        "path_importer_cache": {
+          "/usr/lib/python312.zip": null,
+          "/usr/lib/python3.12": "FileFinder",
+          "/usr/lib/python3.12/encodings": "FileFinder",
+          "/usr/lib/python3.12/lib-dynload": "FileFinder",
+          "/usr/local/lib/python3.12/dist-packages": "FileFinder",
+          "/usr/lib/python3/dist-packages": "FileFinder",
+          "/tmp/lab-import-pz2o12th": "FileFinder",
+          "/usr/lib/python3.12/json": "FileFinder",
+          "/usr/lib/python3.12/re": "FileFinder"
+        },
+        "path": [
+          "",
+          "/usr/lib/python312.zip",
+          "/usr/lib/python3.12",
+          "/usr/lib/python3.12/lib-dynload",
+          "/usr/local/lib/python3.12/dist-packages",
+          "/usr/lib/python3/dist-packages"
+        ],
+        "modules": [
+          "__main__",
+          "_abc",
+          "_codecs",
+          "_collections_abc",
+          "_distutils_hack",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_imp",
+          "_io",
+          "_signal",
+          "_sitebuiltins",
+          "_stat",
+          "_tarfile_data_filter_default",
+          "_thread",
+          "_warnings",
+          "_weakref",
+          "abc",
+          "builtins",
+          "codecs",
+          "encodings",
+          "encodings.aliases",
+          "encodings.utf_8",
+          "genericpath",
+          "io",
+          "marshal",
+          "os",
+          "os.path",
+          "posix",
+          "posixpath",
+          "site",
+          "sitecustomize",
+          "stat",
+          "sys",
+          "time",
+          "zipimport"
+        ],
+        "flags": {
+          "isolated": 0,
+          "no_site": 0,
+          "safe_path": false,
+          "no_user_site": 1
+        },
+        "builtin_module_names": [
+          "_abc",
+          "_ast",
+          "_bisect",
+          "_blake2",
+          "_codecs",
+          "_collections",
+          "_csv",
+          "_datetime",
+          "_elementtree",
+          "_functools",
+          "_heapq",
+          "_imp",
+          "_io",
+          "_locale",
+          "_md5",
+          "_opcode",
+          "_operator",
+          "_pickle",
+          "_posixsubprocess",
+          "_random",
+          "_sha1",
+          "_sha2",
+          "_sha3",
+          "_signal",
+          "_socket",
+          "_sre",
+          "_stat",
+          "_statistics",
+          "_string",
+          "_struct",
+          "_symtable",
+          "_thread",
+          "_tokenize",
+          "_tracemalloc",
+          "_typing",
+          "_warnings",
+          "_weakref",
+          "array",
+          "atexit",
+          "binascii",
+          "builtins",
+          "cmath",
+          "errno",
+          "faulthandler",
+          "fcntl",
+          "gc",
+          "grp",
+          "itertools",
+          "marshal",
+          "math",
+          "posix",
+          "pwd",
+          "pyexpat",
+          "select",
+          "spwd",
+          "sys",
+          "syslog",
+          "time",
+          "unicodedata",
+          "zlib"
+        ],
+        "frozen_module_names": [
+          "__hello__",
+          "__hello_alias__",
+          "__hello_only__",
+          "__phello__",
+          "__phello__.__init__",
+          "__phello__.ham",
+          "__phello__.ham.__init__",
+          "__phello__.ham.eggs",
+          "__phello__.spam",
+          "__phello_alias__",
+          "__phello_alias__.spam",
+          "_collections_abc",
+          "_frozen_importlib",
+          "_frozen_importlib_external",
+          "_sitebuiltins",
+          "abc",
+          "codecs",
+          "genericpath",
+          "importlib.machinery",
+          "importlib.util",
+          "io",
+          "ntpath",
+          "os",
+          "os.path",
+          "posixpath",
+          "runpy",
+          "site",
+          "stat",
+          "zipimport"
+        ],
+        "suffixes": {
+          "extension": [
+            ".cpython-312-x86_64-linux-gnu.so",
+            ".abi3.so",
+            ".so"
+          ],
+          "source": [
+            ".py"
+          ],
+          "bytecode": [
+            ".pyc"
+          ]
+        },
+        "os_origin": "frozen"
+      }
+    },
+    {
+      "id": "pth-files",
+      "question": "Which .pth files do the site directories hold, and which package installed each?",
+      "data": [
+        {
+          "file": "/usr/local/lib/python3.12/dist-packages/tarfile_data_filter_default.pth",
+          "site_dir": "/usr/local/lib/python3.12/dist-packages",
+          "debian_package": null,
+          "lines": [
+            {
+              "kind": "import",
+              "text": "import sys, _frozen_importlib as i, _frozen_importlib_external as e; s = e.spec_from_file_location(\"_tarfile_data_filter_default\", sitedir + \"/tarfile_data_filt"
+            }
+          ]
+        },
+        {
+          "file": "/usr/local/lib/python3.12/dist-packages/uno.pth",
+          "site_dir": "/usr/local/lib/python3.12/dist-packages",
+          "debian_package": null,
+          "lines": [
+            {
+              "kind": "path",
+              "text": "/usr/lib/python3/dist-packages"
+            }
+          ]
+        },
+        {
+          "file": "/usr/lib/python3/dist-packages/distutils-precedence.pth",
+          "site_dir": "/usr/lib/python3/dist-packages",
+          "debian_package": "python3-setuptools",
+          "lines": [
+            {
+              "kind": "import",
+              "text": "import os; var = 'SETUPTOOLS_USE_DISTUTILS'; enabled = os.environ.get(var, 'local') == 'local'; enabled and __import__('_distutils_hack').add_shim(); "
+            }
+          ]
+        }
+      ],
+      "evidence": "Measured execution",
+      "note": "Files without a Debian owner were added to this capture host, not by Ubuntu packages."
+    },
+    {
+      "id": "precedence",
+      "question": "Which candidate wins inside one sys.path entry, and across entries?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-c",
+        "\nimport sys, json, importlib.util\nsys.path[:0] = ['/tmp/lab-import-pz2o12th/entryA', '/tmp/lab-import-pz2o12th/entryB']\nout = {}\nfor n in ('pkgx', 'emptyns', 'nsx', 'both', 'onlypyc'):\n    s = importlib.util.find_spec(n)\n    out[n] = dict(origin=s.origin, loader=type(s.loader).__name__ if s.loader else None,\n                  search_locations=list(s.submodule_search_locations) if s.submodule_search_locations is not None else None)\nimport both\nout['both_SOURCE'] = both.SOURCE\nprint(json.dumps(out))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"pkgx\": {\"origin\": \"/tmp/lab-import-pz2o12th/entryA/pkgx.py\", \"loader\": \"SourceFileLoader\", \"search_locations\": null}, \"emptyns\": {\"origin\": null, \"loader\": null, \"search_locations\": [\"/tmp/lab-import-pz2o12th/entryA/emptyns\"]}, \"nsx\": {\"origin\": \"/tmp/lab-import-pz2o12th/entryB/nsx/__init__.py\", \"loader\": \"SourceFileLoader\", \"search_locations\": [\"/tmp/lab-import-pz2o12th/entryB/nsx\"]}, \"both\": {\"origin\": \"/tmp/lab-import-pz2o12th/entryA/both.py\", \"loader\": \"SourceFileLoader\", \"search_locations\": null}, \"onlypyc\": {\"origin\": \"/tmp/lab-import-pz2o12th/entryA/onlypyc.pyc\", \"loader\": \"SourcelessFileLoader\", \"search_locations\": null}, \"both_SOURCE\": true}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "pkgx": {
+          "origin": "/tmp/lab-import-pz2o12th/entryA/pkgx.py",
+          "loader": "SourceFileLoader",
+          "search_locations": null
+        },
+        "emptyns": {
+          "origin": null,
+          "loader": null,
+          "search_locations": [
+            "/tmp/lab-import-pz2o12th/entryA/emptyns"
+          ]
+        },
+        "nsx": {
+          "origin": "/tmp/lab-import-pz2o12th/entryB/nsx/__init__.py",
+          "loader": "SourceFileLoader",
+          "search_locations": [
+            "/tmp/lab-import-pz2o12th/entryB/nsx"
+          ]
+        },
+        "both": {
+          "origin": "/tmp/lab-import-pz2o12th/entryA/both.py",
+          "loader": "SourceFileLoader",
+          "search_locations": null
+        },
+        "onlypyc": {
+          "origin": "/tmp/lab-import-pz2o12th/entryA/onlypyc.pyc",
+          "loader": "SourcelessFileLoader",
+          "search_locations": null
+        },
+        "both_SOURCE": true
+      }
+    },
+    {
+      "id": "shadow-script-dir",
+      "question": "A script directory holds json.py and os.py. Which one shadows the standard library?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-s",
+        "/tmp/lab-import-pz2o12th/shadow/main.py"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 1,
+      "expected_exit": 1,
+      "passed": true,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/lab-import-pz2o12th/shadow/main.py\", line 6, in <module>\n    print(j.dumps(dict(path0=sys.path[0], already_imported_before_main=before,\n          ^^^^^^^\nAttributeError: module 'json' has no attribute 'dumps'\n",
+      "evidence": "Measured execution",
+      "data": null,
+      "note": "Expected to fail: main.py imports json, gets the shadow module, which has no dumps."
+    },
+    {
+      "id": "shadow-script-dir-repr",
+      "question": "Same, printing with repr so the shadowed json is not needed",
+      "command": [
+        "/usr/bin/python3.12",
+        "-s",
+        "/tmp/lab-import-pz2o12th/shadow/main.py"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{'path0': '/tmp/lab-import-pz2o12th/shadow', 'already_imported_before_main': {'os': True, 'json': False}, 'json_file': '/tmp/lab-import-pz2o12th/shadow/json.py', 'os_origin': 'frozen', 'json_is_shadow': True, 'os_is_shadow': False}",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "path0": "/tmp/lab-import-pz2o12th/shadow",
+        "already_imported_before_main": {
+          "os": true,
+          "json": false
+        },
+        "json_file": "/tmp/lab-import-pz2o12th/shadow/json.py",
+        "os_origin": "frozen",
+        "json_is_shadow": true,
+        "os_is_shadow": false
+      }
+    },
+    {
+      "id": "finder-cache",
+      "question": "What does PathFinder cache for a missing entry and for the empty string?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-c",
+        "\nimport sys, json, os\nsys.path[:0] = ['/nonexistent-lab-entry', '']\ntry:\n    import lab_no_such_module\nexcept ModuleNotFoundError as e:\n    err = str(e)\nc = sys.path_importer_cache\nprint(json.dumps(dict(error=err, missing_entry=repr(c.get('/nonexistent-lab-entry', 'absent')),\n                      empty_string_key=repr(c.get('', 'absent')), cwd=os.getcwd(),\n                      cwd_key=type(c.get(os.getcwd())).__name__ if os.getcwd() in c else 'absent')))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"error\": \"No module named 'lab_no_such_module'\", \"missing_entry\": \"None\", \"empty_string_key\": \"'absent'\", \"cwd\": \"/tmp/lab-import-pz2o12th\", \"cwd_key\": \"FileFinder\"}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "error": "No module named 'lab_no_such_module'",
+        "missing_entry": "None",
+        "empty_string_key": "'absent'",
+        "cwd": "/tmp/lab-import-pz2o12th",
+        "cwd_key": "FileFinder"
+      }
+    },
+    {
+      "id": "pth-processing",
+      "question": "What does site.addsitedir do with each kind of .pth line?",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-c",
+        "\nimport sys, json, site\nbefore = list(sys.path)\nsite.addsitedir('/tmp/lab-import-pz2o12th/sitedir')\nprint(json.dumps(dict(added=[p for p in sys.path if p not in before], import_line_ran=getattr(sys, 'lab_pth_ran', False))))\n"
+      ],
+      "cwd": "/tmp/lab-import-pz2o12th",
+      "exit_code": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "stdout": "{\"added\": [\"/tmp/lab-import-pz2o12th/sitedir\", \"/tmp/lab-import-pz2o12th/sitedir/real\"], \"import_line_ran\": true}\n",
+      "stderr": "",
+      "evidence": "Measured execution",
+      "data": {
+        "added": [
+          "/tmp/lab-import-pz2o12th/sitedir",
+          "/tmp/lab-import-pz2o12th/sitedir/real"
+        ],
+        "import_line_ran": true
+      }
+    }
+  ],
+  "limits": [
+    "Captured on Ubuntu 24.04 (container) with Ubuntu python3.12. Not captured on Linux Mint.",
+    "Site directories of the capture host can hold .pth files that a learner machine does not; pth-files names the owning package where dpkg knows one.",
+    "Temporary paths in the records no longer exist."
+  ]
+}

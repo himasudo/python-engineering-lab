@@ -179,7 +179,7 @@ python -S -c 'import sys; print(sys.prefix, sys.base_prefix); print(sys.path)'
 python -I -c 'import sys; print(sys.path)'
 ```
 
-Compare controlled modes on your interpreter, and do not generalize the output to all versions or embedded interpreters. The import simulator models explicit search entries; it does not reproduce all of startup.
+Compare controlled modes on your interpreter, and do not generalize the output to all versions or embedded interpreters. The import simulator builds sys.path from the launch mode, flags and .pth files, using rules measured on Ubuntu python3.12; it does not run sitecustomize or the code in .pth import lines.
 
 ## machinery | Cache, finders, specs and loaders
 `sys.modules` is a mapping of names to module objects already participating in import. A cache hit normally returns the existing module without rerunning top-level code. Assigning None as a cache value can deliberately block an import. Deleting a key does not delete all references to the old module and can permit another module object for the same name later.

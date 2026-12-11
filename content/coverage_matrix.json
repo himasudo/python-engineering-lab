@@ -325,7 +325,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -337,7 +338,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -349,7 +351,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -361,7 +364,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -373,7 +377,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -385,7 +390,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -397,7 +403,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -409,7 +416,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -421,7 +429,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -433,7 +442,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -445,7 +455,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -457,7 +468,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -469,7 +481,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -481,7 +494,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -493,7 +507,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -505,7 +520,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -517,7 +533,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -529,7 +546,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -541,7 +559,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -553,7 +572,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
@@ -565,7 +585,8 @@
       "reader_route": "#depth/imports",
       "evidence": [
         "evidence/imports-deep.json",
-        "evidence/ubuntu-env.json"
+        "evidence/ubuntu-env.json",
+        "evidence/import-machinery.json"
       ],
       "boundary": "Explanation/source walkthrough plus selected controlled measurements; read cited records for the exact measured variant."
     },
