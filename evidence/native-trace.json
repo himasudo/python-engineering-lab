@@ -1,0 +1,2359 @@
+{
+ "schema": "python-lab-native-trace-v1",
+ "captured_utc": "2026-12-11T09:57:11Z",
+ "host": {
+  "kernel": "6.18.44-fc-v1523",
+  "machine": "x86_64",
+  "tools": {
+   "strace": "strace -- version 6.8",
+   "gdb": "GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1",
+   "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.42"
+  }
+ },
+ "interpreters": {
+  "release": "/usr/bin/python3.12",
+  "debug": "/usr/bin/python3.12d"
+ },
+ "environment_policy": "Each command ran with only PATH=/usr/bin:/bin, LANG=C.UTF-8, HOME=<temporary directory> plus the listed env_changes.",
+ "records": [
+  {
+   "id": "identity-release",
+   "question": "Which exact release interpreter and build configuration produced the following records?",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "\nimport json, platform, struct, sys, sysconfig\nkeys = ['Py_DEBUG', 'Py_TRACE_REFS', 'Py_ENABLE_SHARED', 'WITH_PYMALLOC', 'SOABI', 'EXT_SUFFIX', 'CC', 'LDLIBRARY', 'PY_CFLAGS_NODIST']\nprint(json.dumps({'version': sys.version, 'executable': sys.executable, 'implementation': platform.python_implementation(),\n  'platform': platform.platform(), 'pointer_bits': struct.calcsize('P') * 8, 'prefix': sys.prefix,\n  'config': {k: sysconfig.get_config_var(k) for k in keys}, 'frozen_modules_option': sys._xoptions.get('frozen_modules')}))\n"
+   ],
+   "cwd": "$WORK",
+   "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "HOME": "$WORK"
+   },
+   "stdout": "{\"version\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\", \"executable\": \"/usr/bin/python3.12\", \"implementation\": \"CPython\", \"platform\": \"Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39\", \"pointer_bits\": 64, \"prefix\": \"/usr\", \"config\": {\"Py_DEBUG\": 0, \"Py_TRACE_REFS\": 0, \"Py_ENABLE_SHARED\": 1, \"WITH_PYMALLOC\": 1, \"SOABI\": \"cpython-312-x86_64-linux-gnu\", \"EXT_SUFFIX\": \".cpython-312-x86_64-linux-gnu.so\", \"CC\": \"x86_64-linux-gnu-gcc\", \"LDLIBRARY\": \"libpython3.12.so\", \"PY_CFLAGS_NODIST\": \"-Wdate-time -D_FORTIFY_SOURCE=3 -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -fstack-protector -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I../Include/internal\"}, \"frozen_modules_option\": null}\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "observations": {
+    "distribution_package": "python3.12-minimal 3.12.3-1ubuntu0.18 amd64",
+    "gnu_build_id": "2977cf0bbd8b8e5f9be9ba84feff1e94765a1e05",
+    "file": "/usr/bin/python3.12: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=2977cf0bbd8b8e5f9be9ba84feff1e94765a1e05, for GNU/Linux 3.2.0, stripped",
+    "python": {
+     "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+     "executable": "/usr/bin/python3.12",
+     "implementation": "CPython",
+     "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+     "pointer_bits": 64,
+     "prefix": "/usr",
+     "config": {
+      "Py_DEBUG": 0,
+      "Py_TRACE_REFS": 0,
+      "Py_ENABLE_SHARED": 1,
+      "WITH_PYMALLOC": 1,
+      "SOABI": "cpython-312-x86_64-linux-gnu",
+      "EXT_SUFFIX": ".cpython-312-x86_64-linux-gnu.so",
+      "CC": "x86_64-linux-gnu-gcc",
+      "LDLIBRARY": "libpython3.12.so",
+      "PY_CFLAGS_NODIST": "-Wdate-time -D_FORTIFY_SOURCE=3 -g -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -fstack-protector -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection   -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I../Include/internal"
+     },
+     "frozen_modules_option": null
+    }
+   },
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "identity-debug",
+   "question": "Which exact debug interpreter and build configuration produced the following records?",
+   "command": [
+    "/usr/bin/python3.12d",
+    "-I",
+    "-c",
+    "\nimport json, platform, struct, sys, sysconfig\nkeys = ['Py_DEBUG', 'Py_TRACE_REFS', 'Py_ENABLE_SHARED', 'WITH_PYMALLOC', 'SOABI', 'EXT_SUFFIX', 'CC', 'LDLIBRARY', 'PY_CFLAGS_NODIST']\nprint(json.dumps({'version': sys.version, 'executable': sys.executable, 'implementation': platform.python_implementation(),\n  'platform': platform.platform(), 'pointer_bits': struct.calcsize('P') * 8, 'prefix': sys.prefix,\n  'config': {k: sysconfig.get_config_var(k) for k in keys}, 'frozen_modules_option': sys._xoptions.get('frozen_modules')}))\n"
+   ],
+   "cwd": "$WORK",
+   "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "HOME": "$WORK"
+   },
+   "stdout": "{\"version\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\", \"executable\": \"/usr/bin/python3.12d\", \"implementation\": \"CPython\", \"platform\": \"Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39\", \"pointer_bits\": 64, \"prefix\": \"/usr\", \"config\": {\"Py_DEBUG\": 1, \"Py_TRACE_REFS\": 0, \"Py_ENABLE_SHARED\": 1, \"WITH_PYMALLOC\": 1, \"SOABI\": \"cpython-312d-x86_64-linux-gnu\", \"EXT_SUFFIX\": \".cpython-312d-x86_64-linux-gnu.so\", \"CC\": \"x86_64-linux-gnu-gcc\", \"LDLIBRARY\": \"libpython3.12d.so\", \"PY_CFLAGS_NODIST\": \"-Wdate-time -D_FORTIFY_SOURCE=3 -g -Og -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -fstack-protector -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection  -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I../Include/internal\"}, \"frozen_modules_option\": null}\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "observations": {
+    "distribution_package": "python3.12-dbg 3.12.3-1ubuntu0.18 amd64",
+    "gnu_build_id": "43d24f61f77dbab32404cc18cfbb9e8266bec876",
+    "file": "/usr/bin/python3.12d: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=43d24f61f77dbab32404cc18cfbb9e8266bec876, for GNU/Linux 3.2.0, with debug_info, not stripped",
+    "python": {
+     "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+     "executable": "/usr/bin/python3.12d",
+     "implementation": "CPython",
+     "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+     "pointer_bits": 64,
+     "prefix": "/usr",
+     "config": {
+      "Py_DEBUG": 1,
+      "Py_TRACE_REFS": 0,
+      "Py_ENABLE_SHARED": 1,
+      "WITH_PYMALLOC": 1,
+      "SOABI": "cpython-312d-x86_64-linux-gnu",
+      "EXT_SUFFIX": ".cpython-312d-x86_64-linux-gnu.so",
+      "CC": "x86_64-linux-gnu-gcc",
+      "LDLIBRARY": "libpython3.12d.so",
+      "PY_CFLAGS_NODIST": "-Wdate-time -D_FORTIFY_SOURCE=3 -g -Og -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer   -fstack-protector -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection  -std=c11 -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wstrict-prototypes -Werror=implicit-function-declaration -fvisibility=hidden  -I../Include/internal"
+     },
+     "frozen_modules_option": null
+    }
+   },
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "elf-release",
+   "question": "How is the stripped release interpreter linked, and which of its functions can a tool name without debug information?",
+   "changed_variable": "none (static inspection; no program execution)",
+   "command": [
+    "readelf",
+    "-W",
+    "-h",
+    "-l",
+    "-d",
+    "/usr/bin/python3.12"
+   ],
+   "cwd": "/",
+   "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x657c50\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          8022912 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         14\n  Size of section headers:           64 (bytes)\n  Number of section headers:         33\n  Section header string table index: 32\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x000310 0x000310 R   0x8\n  INTERP         0x000350 0x0000000000400350 0x0000000000400350 0x00001c 0x00001c R   0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x01f648 0x01f648 R   0x1000\n  LOAD           0x020000 0x0000000000420000 0x0000000000420000 0x2e309d 0x2e309d R E 0x1000\n  LOAD           0x304000 0x0000000000704000 0x0000000000704000 0x324258 0x324258 R   0x1000\n  LOAD           0x628dc8 0x0000000000a29dc8 0x0000000000a29dc8 0x17dab8 0x1812c0 RW  0x1000\n  DYNAMIC        0x628dd8 0x0000000000a29dd8 0x0000000000a29dd8 0x000200 0x000200 RW  0x8\n  NOTE           0x000370 0x0000000000400370 0x0000000000400370 0x000020 0x000020 R   0x8\n  NOTE           0x000390 0x0000000000400390 0x0000000000400390 0x000044 0x000044 R   0x4\n  TLS            0x628dc8 0x0000000000a29dc8 0x0000000000a29dc8 0x000000 0x000010 R   0x8\n  GNU_PROPERTY   0x000370 0x0000000000400370 0x0000000000400370 0x000020 0x000020 R   0x8\n  GNU_EH_FRAME   0x5b1ee4 0x00000000009b1ee4 0x00000000009b1ee4 0x0164ec 0x0164ec R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x628dc8 0x0000000000a29dc8 0x0000000000a29dc8 0x000238 0x000238 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .interp .note.gnu.property .note.gnu.build-id .note.ABI-tag .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .text .fini \n   04     .rodata .stapsdt.base .eh_frame_hdr .eh_frame \n   05     .init_array .fini_array .dynamic .got .got.plt .data .PyRuntime .probes .bss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.ABI-tag \n   09     .tbss \n   10     .note.gnu.property \n   11     .eh_frame_hdr \n   12     \n   13     .init_array .fini_array .dynamic .got \n\nDynamic section at offset 0x628dd8 contains 27 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libexpat.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x420000\n 0x000000000000000d (FINI)               0x703090\n 0x0000000000000019 (INIT_ARRAY)         0xa29dc8\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0xa29dd0\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x4003d8\n 0x0000000000000005 (STRTAB)             0x410e48\n 0x0000000000000006 (SYMTAB)             0x4037e0\n 0x000000000000000a (STRSZ)              41712 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0xa29fe8\n 0x0000000000000002 (PLTRELSZ)           12072 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x41c720\n 0x0000000000000007 (RELA)               0x41c4f8\n 0x0000000000000008 (RELASZ)             552 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x41c318\n 0x000000006fffffff (VERNEEDNUM)         3\n 0x000000006ffffff0 (VERSYM)             0x41b138\n 0x0000000000000000 (NULL)               0x0\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "evidence": "Measured file inspection (ASSISTANT_RUN)",
+   "observations": {
+    "elf_type": "EXEC",
+    "entry": "0x657c50",
+    "program_interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "needed": [
+     "libm.so.6",
+     "libz.so.1",
+     "libexpat.so.1",
+     "libc.so.6"
+    ],
+    "load_segments": [
+     {
+      "offset": "0x000000",
+      "vaddr": "0x0000000000400000",
+      "filesz": "0x01f648",
+      "memsz": "0x01f648",
+      "flags": "R"
+     },
+     {
+      "offset": "0x020000",
+      "vaddr": "0x0000000000420000",
+      "filesz": "0x2e309d",
+      "memsz": "0x2e309d",
+      "flags": "R E"
+     },
+     {
+      "offset": "0x304000",
+      "vaddr": "0x0000000000704000",
+      "filesz": "0x324258",
+      "memsz": "0x324258",
+      "flags": "R"
+     },
+     {
+      "offset": "0x628dc8",
+      "vaddr": "0x0000000000a29dc8",
+      "filesz": "0x17dab8",
+      "memsz": "0x1812c0",
+      "flags": "RW"
+     }
+    ],
+    "dynamic_symbol_count": 1765,
+    "release_dynamic_symbols": {
+     "new_arena": false,
+     "builtin_len": false,
+     "cfunction_vectorcall_O": false,
+     "pymain_run_python": false,
+     "_PyEval_EvalFrameDefault": true,
+     "PyObject_Malloc": true,
+     "Py_BytesMain": true
+    },
+    "debug_build_symbol_table": {
+     "new_arena": true,
+     "builtin_len": true,
+     "cfunction_vectorcall_O": true,
+     "pymain_run_python": true,
+     "_PyEval_EvalFrameDefault": true,
+     "PyObject_Malloc": true,
+     "Py_BytesMain": true
+    }
+   },
+   "limits": [
+    "Exported dynamic symbols are the only names available in the stripped release executable.",
+    "A file view does not show relocation or which pages become resident."
+   ]
+  },
+  {
+   "id": "dynamic-linker-libs",
+   "question": "Which shared objects does ld.so locate and initialise before CPython code runs?",
+   "changed_variable": "LD_DEBUG=libs makes the dynamic linker report its own work on stderr",
+   "command": [
+    "env",
+    "LD_DEBUG=libs",
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "      3518:\tfind library=libm.so.6 [0]; searching\n      3518:\t search cache=/etc/ld.so.cache\n      3518:\t  trying file=/lib/x86_64-linux-gnu/libm.so.6\n      3518:\t\n      3518:\tfind library=libz.so.1 [0]; searching\n      3518:\t search cache=/etc/ld.so.cache\n      3518:\t  trying file=/lib/x86_64-linux-gnu/libz.so.1\n      3518:\t\n      3518:\tfind library=libexpat.so.1 [0]; searching\n      3518:\t search cache=/etc/ld.so.cache\n      3518:\t  trying file=/lib/x86_64-linux-gnu/libexpat.so.1\n      3518:\t\n      3518:\tfind library=libc.so.6 [0]; searching\n      3518:\t search cache=/etc/ld.so.cache\n      3518:\t  trying file=/lib/x86_64-linux-gnu/libc.so.6\n      3518:\t\n      3518:\t\n      3518:\tcalling init: /lib64/ld-linux-x86-64.so.2\n      3518:\t\n      3518:\t\n      3518:\tcalling init: /lib/x86_64-linux-gnu/libc.so.6\n      3518:\t\n      3518:\t\n      3518:\tcalling init: /lib/x86_64-linux-gnu/libexpat.so.1\n      3518:\t\n      3518:\t\n      3518:\tcalling init: /lib/x86_64-linux-gnu/libz.so.1\n      3518:\t\n      3518:\t\n      3518:\tcalling init: /lib/x86_64-linux-gnu/libm.so.6\n      3518:\t\n      3518:\t\n      3518:\tinitialize program: /usr/bin/python3.12\n      3518:\t\n      3518:\t\n      3518:\ttransferring control: /usr/bin/python3.12\n      3518:\t\n      3518:\t\n      3518:\tcalling fini:  [0]\n      3518:\t\n      3518:\t\n      3518:\tcalling fini: /lib/x86_64-linux-gnu/libm.so.6 [0]\n      3518:\t\n      3518:\t\n      3518:\tcalling fini: /lib/x86_64-linux-gnu/libz.so.1 [0]\n      3518:\t\n      3518:\t\n      3518:\tcalling fini: /lib/x86_64-linux-gnu/libexpat.so.1 [0]\n      3518:\t\n      3518:\t\n      3518:\tcalling fini: /lib/x86_64-linux-gnu/libc.so.6 [0]\n      3518:\t\n      3518:\t\n      3518:\tcalling fini: /lib64/ld-linux-x86-64.so.2 [0]\n      3518:\t\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/ld-debug-libs.txt",
+   "observations": {
+    "find_library_order": [
+     "libm.so.6",
+     "libz.so.1",
+     "libexpat.so.1",
+     "libc.so.6"
+    ],
+    "init_order": [
+     "/lib64/ld-linux-x86-64.so.2",
+     "/lib/x86_64-linux-gnu/libc.so.6",
+     "/lib/x86_64-linux-gnu/libexpat.so.1",
+     "/lib/x86_64-linux-gnu/libz.so.1",
+     "/lib/x86_64-linux-gnu/libm.so.6"
+    ]
+   },
+   "limits": [
+    "Only libraries loaded at startup with -S appear; extension modules imported later are loaded by dlopen through the import system."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "startup-strace-default",
+   "question": "Which system calls does `python -I -c pass` issue from execve to exit, and what changes when one startup input changes?",
+   "changed_variable": "none (baseline)",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/startup-default.strace",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "HOME": "$WORK"
+   },
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/startup-default.strace.txt",
+   "observations": {
+    "total_syscalls": 395,
+    "by_name": {
+     "rt_sigaction": 66,
+     "newfstatat": 60,
+     "fstat": 44,
+     "openat": 36,
+     "read": 34,
+     "close": 29,
+     "mmap": 27,
+     "lseek": 27,
+     "ioctl": 19,
+     "getdents64": 14,
+     "brk": 12,
+     "mprotect": 6,
+     "fcntl": 4,
+     "pread64": 2,
+     "munmap": 2,
+     "getrandom": 2,
+     "execve": 1,
+     "access": 1,
+     "arch_prctl": 1,
+     "set_tid_address": 1,
+     "set_robust_list": 1,
+     "rseq": 1,
+     "prlimit64": 1,
+     "futex": 1,
+     "gettid": 1,
+     "readlink": 1,
+     "exit_group": 1
+    },
+    "successful_opens": 29,
+    "failed_opens": 7,
+    "failed_open_errors": {
+     "ENOENT": 7
+    },
+    "pyc_opened": [
+     "__init__.cpython-312.pyc",
+     "aliases.cpython-312.pyc",
+     "sitecustomize.cpython-312.pyc",
+     "tarfile_data_filter_default.cpython-312.pyc",
+     "utf_8.cpython-312.pyc"
+    ],
+    "py_source_opened": [
+     "/usr/lib/python3.12/encodings/__init__.py",
+     "/usr/lib/python3.12/encodings/aliases.py",
+     "/usr/lib/python3.12/encodings/utf_8.py",
+     "/usr/lib/python3.12/sitecustomize.py"
+    ],
+    "shared_objects_opened": [
+     "/etc/ld.so.cache",
+     "/lib/x86_64-linux-gnu/libm.so.6",
+     "/lib/x86_64-linux-gnu/libz.so.1",
+     "/lib/x86_64-linux-gnu/libexpat.so.1",
+     "/lib/x86_64-linux-gnu/libc.so.6"
+    ],
+    "arena_sized_mmaps": 2,
+    "milestones": [
+     {
+      "index": 0,
+      "syscall": "execve",
+      "what": "kernel replaces the program image"
+     },
+     {
+      "index": 4,
+      "syscall": "openat",
+      "what": "ld.so reads its library cache"
+     },
+     {
+      "index": 32,
+      "syscall": "openat",
+      "what": "ld.so opens libc"
+     },
+     {
+      "index": 77,
+      "syscall": "mmap",
+      "what": "first 1 MiB anonymous mapping (pymalloc arena size)"
+     },
+     {
+      "index": 83,
+      "syscall": "openat",
+      "what": "getpath looks for pyvenv.cfg"
+     },
+     {
+      "index": 123,
+      "syscall": "openat",
+      "what": "first cached bytecode file opened"
+     },
+     {
+      "index": 394,
+      "syscall": "exit_group",
+      "what": "process exits"
+     }
+    ]
+   },
+   "predictions": {
+    "competing": [
+     "Startup reads the standard-library modules it needs from .py/.pyc files every time.",
+     "Some startup modules are frozen into the executable, so their files are never opened."
+    ]
+   },
+   "limits": [
+    "strace changes timing and adds its own ptrace stops; no durations are recorded.",
+    "Counts describe this interpreter, filesystem and environment; another distribution layout opens other paths."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "startup-strace-frozen-off",
+   "question": "Which system calls does `python -I -c pass` issue from execve to exit, and what changes when one startup input changes?",
+   "changed_variable": "-X frozen_modules=off: startup modules come from files instead of data compiled into the executable",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/startup-frozen-off.strace",
+    "/usr/bin/python3.12",
+    "-I",
+    "-X",
+    "frozen_modules=off",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "HOME": "$WORK"
+   },
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/startup-frozen-off.strace.txt",
+   "observations": {
+    "total_syscalls": 604,
+    "by_name": {
+     "newfstatat": 90,
+     "fstat": 84,
+     "read": 74,
+     "lseek": 67,
+     "rt_sigaction": 66,
+     "openat": 56,
+     "close": 49,
+     "ioctl": 39,
+     "mmap": 27,
+     "getdents64": 14,
+     "brk": 11,
+     "mprotect": 6,
+     "fcntl": 4,
+     "pread64": 2,
+     "munmap": 2,
+     "getrandom": 2,
+     "execve": 1,
+     "access": 1,
+     "arch_prctl": 1,
+     "set_tid_address": 1,
+     "set_robust_list": 1,
+     "rseq": 1,
+     "prlimit64": 1,
+     "futex": 1,
+     "gettid": 1,
+     "readlink": 1,
+     "exit_group": 1
+    },
+    "successful_opens": 49,
+    "failed_opens": 7,
+    "failed_open_errors": {
+     "ENOENT": 7
+    },
+    "pyc_opened": [
+     "__init__.cpython-312.pyc",
+     "_collections_abc.cpython-312.pyc",
+     "_sitebuiltins.cpython-312.pyc",
+     "abc.cpython-312.pyc",
+     "aliases.cpython-312.pyc",
+     "codecs.cpython-312.pyc",
+     "genericpath.cpython-312.pyc",
+     "io.cpython-312.pyc",
+     "os.cpython-312.pyc",
+     "posixpath.cpython-312.pyc",
+     "site.cpython-312.pyc",
+     "sitecustomize.cpython-312.pyc",
+     "stat.cpython-312.pyc",
+     "tarfile_data_filter_default.cpython-312.pyc",
+     "utf_8.cpython-312.pyc"
+    ],
+    "py_source_opened": [
+     "/usr/lib/python3.12/_collections_abc.py",
+     "/usr/lib/python3.12/_sitebuiltins.py",
+     "/usr/lib/python3.12/abc.py",
+     "/usr/lib/python3.12/codecs.py",
+     "/usr/lib/python3.12/encodings/__init__.py",
+     "/usr/lib/python3.12/encodings/aliases.py",
+     "/usr/lib/python3.12/encodings/utf_8.py",
+     "/usr/lib/python3.12/genericpath.py",
+     "/usr/lib/python3.12/io.py",
+     "/usr/lib/python3.12/os.py",
+     "/usr/lib/python3.12/posixpath.py",
+     "/usr/lib/python3.12/site.py",
+     "/usr/lib/python3.12/sitecustomize.py",
+     "/usr/lib/python3.12/stat.py"
+    ],
+    "shared_objects_opened": [
+     "/etc/ld.so.cache",
+     "/lib/x86_64-linux-gnu/libm.so.6",
+     "/lib/x86_64-linux-gnu/libz.so.1",
+     "/lib/x86_64-linux-gnu/libexpat.so.1",
+     "/lib/x86_64-linux-gnu/libc.so.6"
+    ],
+    "arena_sized_mmaps": 2,
+    "milestones": [
+     {
+      "index": 0,
+      "syscall": "execve",
+      "what": "kernel replaces the program image"
+     },
+     {
+      "index": 4,
+      "syscall": "openat",
+      "what": "ld.so reads its library cache"
+     },
+     {
+      "index": 32,
+      "syscall": "openat",
+      "what": "ld.so opens libc"
+     },
+     {
+      "index": 77,
+      "syscall": "mmap",
+      "what": "first 1 MiB anonymous mapping (pymalloc arena size)"
+     },
+     {
+      "index": 83,
+      "syscall": "openat",
+      "what": "getpath looks for pyvenv.cfg"
+     },
+     {
+      "index": 123,
+      "syscall": "openat",
+      "what": "first cached bytecode file opened"
+     },
+     {
+      "index": 603,
+      "syscall": "exit_group",
+      "what": "process exits"
+     }
+    ]
+   },
+   "predictions": {
+    "competing": [
+     "Startup reads the standard-library modules it needs from .py/.pyc files every time.",
+     "Some startup modules are frozen into the executable, so their files are never opened."
+    ]
+   },
+   "limits": [
+    "strace changes timing and adds its own ptrace stops; no durations are recorded.",
+    "Counts describe this interpreter, filesystem and environment; another distribution layout opens other paths."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "startup-strace-no-site",
+   "question": "Which system calls does `python -I -c pass` issue from execve to exit, and what changes when one startup input changes?",
+   "changed_variable": "-S: site is not imported during initialisation",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/startup-no-site.strace",
+    "/usr/bin/python3.12",
+    "-I",
+    "-S",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "HOME": "$WORK"
+   },
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/startup-no-site.strace.txt",
+   "observations": {
+    "total_syscalls": 277,
+    "by_name": {
+     "rt_sigaction": 66,
+     "fstat": 28,
+     "newfstatat": 28,
+     "mmap": 26,
+     "openat": 24,
+     "read": 20,
+     "close": 17,
+     "lseek": 16,
+     "ioctl": 12,
+     "brk": 9,
+     "mprotect": 6,
+     "getdents64": 4,
+     "fcntl": 4,
+     "pread64": 2,
+     "munmap": 2,
+     "getrandom": 2,
+     "execve": 1,
+     "access": 1,
+     "arch_prctl": 1,
+     "set_tid_address": 1,
+     "set_robust_list": 1,
+     "rseq": 1,
+     "prlimit64": 1,
+     "futex": 1,
+     "gettid": 1,
+     "readlink": 1,
+     "exit_group": 1
+    },
+    "successful_opens": 17,
+    "failed_opens": 7,
+    "failed_open_errors": {
+     "ENOENT": 7
+    },
+    "pyc_opened": [
+     "__init__.cpython-312.pyc",
+     "aliases.cpython-312.pyc",
+     "utf_8.cpython-312.pyc"
+    ],
+    "py_source_opened": [
+     "/usr/lib/python3.12/encodings/__init__.py",
+     "/usr/lib/python3.12/encodings/aliases.py",
+     "/usr/lib/python3.12/encodings/utf_8.py"
+    ],
+    "shared_objects_opened": [
+     "/etc/ld.so.cache",
+     "/lib/x86_64-linux-gnu/libm.so.6",
+     "/lib/x86_64-linux-gnu/libz.so.1",
+     "/lib/x86_64-linux-gnu/libexpat.so.1",
+     "/lib/x86_64-linux-gnu/libc.so.6"
+    ],
+    "arena_sized_mmaps": 1,
+    "milestones": [
+     {
+      "index": 0,
+      "syscall": "execve",
+      "what": "kernel replaces the program image"
+     },
+     {
+      "index": 4,
+      "syscall": "openat",
+      "what": "ld.so reads its library cache"
+     },
+     {
+      "index": 32,
+      "syscall": "openat",
+      "what": "ld.so opens libc"
+     },
+     {
+      "index": 77,
+      "syscall": "mmap",
+      "what": "first 1 MiB anonymous mapping (pymalloc arena size)"
+     },
+     {
+      "index": 83,
+      "syscall": "openat",
+      "what": "getpath looks for pyvenv.cfg"
+     },
+     {
+      "index": 123,
+      "syscall": "openat",
+      "what": "first cached bytecode file opened"
+     },
+     {
+      "index": 276,
+      "syscall": "exit_group",
+      "what": "process exits"
+     }
+    ]
+   },
+   "predictions": {
+    "competing": [
+     "Startup reads the standard-library modules it needs from .py/.pyc files every time.",
+     "Some startup modules are frozen into the executable, so their files are never opened."
+    ]
+   },
+   "limits": [
+    "strace changes timing and adds its own ptrace stops; no durations are recorded.",
+    "Counts describe this interpreter, filesystem and environment; another distribution layout opens other paths."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)",
+   "comparison": {
+    "pyc_only_with_frozen_off": [
+     "_collections_abc.cpython-312.pyc",
+     "_sitebuiltins.cpython-312.pyc",
+     "abc.cpython-312.pyc",
+     "codecs.cpython-312.pyc",
+     "genericpath.cpython-312.pyc",
+     "io.cpython-312.pyc",
+     "os.cpython-312.pyc",
+     "posixpath.cpython-312.pyc",
+     "site.cpython-312.pyc",
+     "stat.cpython-312.pyc"
+    ],
+    "pyc_only_with_site": [
+     "sitecustomize.cpython-312.pyc",
+     "tarfile_data_filter_default.cpython-312.pyc"
+    ],
+    "total_syscalls": {
+     "default": 395,
+     "frozen-off": 604,
+     "no-site": 277
+    }
+   }
+  },
+  {
+   "id": "pyc-header-flags",
+   "question": "What invalidation mode do the distribution-installed startup .pyc files use?",
+   "changed_variable": "none (reads 16-byte pyc headers and recomputes importlib.util.source_hash)",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "\nimport importlib.util, json, sys\nrows = []\nfor name in sys.argv[1:]:\n    spec = importlib.util.find_spec(name)\n    pyc = importlib.util.cache_from_source(spec.origin)\n    head = open(pyc, 'rb').read(16)\n    flags = int.from_bytes(head[4:8], 'little')\n    row = {'module': name, 'flags': flags, 'hash_based': bool(flags & 1), 'check_source': bool(flags & 2)}\n    if flags & 1:\n        row['source_hash_matches'] = head[8:16] == importlib.util.source_hash(open(spec.origin, 'rb').read())\n    rows.append(row)\nprint(json.dumps(rows))\n",
+    "encodings",
+    "encodings.aliases",
+    "encodings.utf_8",
+    "sitecustomize"
+   ],
+   "cwd": "$WORK",
+   "stdout": "[{\"module\": \"encodings\", \"flags\": 3, \"hash_based\": true, \"check_source\": true, \"source_hash_matches\": true}, {\"module\": \"encodings.aliases\", \"flags\": 3, \"hash_based\": true, \"check_source\": true, \"source_hash_matches\": true}, {\"module\": \"encodings.utf_8\", \"flags\": 3, \"hash_based\": true, \"check_source\": true, \"source_hash_matches\": true}, {\"module\": \"sitecustomize\", \"flags\": 3, \"hash_based\": true, \"check_source\": true, \"source_hash_matches\": true}]\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "observations": {
+    "headers": [
+     {
+      "module": "encodings",
+      "flags": 3,
+      "hash_based": true,
+      "check_source": true,
+      "source_hash_matches": true
+     },
+     {
+      "module": "encodings.aliases",
+      "flags": 3,
+      "hash_based": true,
+      "check_source": true,
+      "source_hash_matches": true
+     },
+     {
+      "module": "encodings.utf_8",
+      "flags": 3,
+      "hash_based": true,
+      "check_source": true,
+      "source_hash_matches": true
+     },
+     {
+      "module": "sitecustomize",
+      "flags": 3,
+      "hash_based": true,
+      "check_source": true,
+      "source_hash_matches": true
+     }
+    ]
+   },
+   "limits": [
+    "Header flags describe how this distribution compiled its standard library; python.org builds may differ."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "pyc-check-mode-default",
+   "question": "Does startup read standard-library source files when their .pyc is valid?",
+   "changed_variable": "none (baseline: --check-hash-based-pycs default)",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/pycmode-default.strace",
+    "-e",
+    "trace=openat",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/pycmode-default.strace.txt",
+   "predictions": {
+    "competing": [
+     "A valid .pyc is used without touching the .py file.",
+     "Checked hash-based pycs make the loader read and hash the source on every import."
+    ]
+   },
+   "observations": {
+    "py_sources_opened": [
+     "/usr/lib/python3.12/encodings/__init__.py",
+     "/usr/lib/python3.12/encodings/aliases.py",
+     "/usr/lib/python3.12/encodings/utf_8.py",
+     "/usr/lib/python3.12/sitecustomize.py"
+    ],
+    "pyc_opened": [
+     "/usr/lib/python3.12/__pycache__/sitecustomize.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/__init__.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/aliases.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/utf_8.cpython-312.pyc",
+     "/usr/lib/python3/dist-packages/_distutils_hack/__pycache__/__init__.cpython-312.pyc",
+     "/usr/local/lib/python3.12/dist-packages/__pycache__/tarfile_data_filter_default.cpython-312.pyc"
+    ]
+   },
+   "limits": [
+    "openat only; the read() calls that follow are in the default startup trace."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "pyc-check-mode-never",
+   "question": "Does startup read standard-library source files when their .pyc is valid?",
+   "changed_variable": "--check-hash-based-pycs never: checked hash-based pycs are trusted without reading the source",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/pycmode-never.strace",
+    "-e",
+    "trace=openat",
+    "/usr/bin/python3.12",
+    "-I",
+    "--check-hash-based-pycs",
+    "never",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/pycmode-never.strace.txt",
+   "predictions": {
+    "competing": [
+     "A valid .pyc is used without touching the .py file.",
+     "Checked hash-based pycs make the loader read and hash the source on every import."
+    ]
+   },
+   "observations": {
+    "py_sources_opened": [],
+    "pyc_opened": [
+     "/usr/lib/python3.12/__pycache__/sitecustomize.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/__init__.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/aliases.cpython-312.pyc",
+     "/usr/lib/python3.12/encodings/__pycache__/utf_8.cpython-312.pyc",
+     "/usr/lib/python3/dist-packages/_distutils_hack/__pycache__/__init__.cpython-312.pyc",
+     "/usr/local/lib/python3.12/dist-packages/__pycache__/tarfile_data_filter_default.cpython-312.pyc"
+    ]
+   },
+   "limits": [
+    "openat only; the read() calls that follow are in the default startup trace."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "import-strace-cold",
+   "question": "Which filesystem calls does importing labpkg.mod make on the project tree, and what decides whether the source or the cached bytecode is read?",
+   "changed_variable": "no __pycache__ exists yet",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/import-cold.strace",
+    "-e",
+    "trace=openat,newfstatat,statx,stat,lstat,getdents64,mkdir,rename,unlink",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "import sys; sys.path.insert(0, '$WORK/import-tree'); import labpkg.mod; print(labpkg.mod.VALUE, labpkg.mod.__cached__)"
+   ],
+   "cwd": "$WORK",
+   "stdout": "7 $WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/import-cold.strace.txt",
+   "predictions": {
+    "competing": [
+     "The path finder tests each candidate suffix (.py, .pyc, .so ...) with a separate stat call and sees ENOENT for the missing ones.",
+     "FileFinder lists each directory once, then decides from its cached listing without stat calls for absent suffixes."
+    ]
+   },
+   "observations": {
+    "syscalls_touching_tree": 29,
+    "by_name": {
+     "newfstatat": 18,
+     "openat": 8,
+     "mkdir": 1,
+     "rename": 2
+    },
+    "directory_listings": [
+     "<tree>",
+     "<tree>/labpkg"
+    ],
+    "source_opened": true,
+    "pyc_opened_for_read": true,
+    "pyc_temp_created": true,
+    "renamed_into_place": [
+     "\"<tree>/labpkg/__pycache__/__init__.cpython-312.pyc.<id>\", \"<tree>/labpkg/__pycache__/__init__.cpython-312.pyc\"",
+     "\"<tree>/labpkg/__pycache__/mod.cpython-312.pyc.<id>\", \"<tree>/labpkg/__pycache__/mod.cpython-312.pyc\""
+    ],
+    "enoent_on_tree": [
+     "<tree>/labpkg/__init__.cpython-312-x86_64-linux-gnu.so",
+     "<tree>/labpkg/__init__.abi3.so",
+     "<tree>/labpkg/__init__.so",
+     "<tree>/labpkg/__pycache__/__init__.cpython-312.pyc",
+     "<tree>/labpkg/__pycache__",
+     "<tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+    ],
+    "stdout": "7 <tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+   },
+   "limits": [
+    "Only calls whose arguments contain the temporary tree are kept; stdlib imports are filtered out.",
+    "The interpreter runs with -I, so cwd is not on sys.path and the tree is added explicitly."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "import-strace-warm",
+   "question": "Which filesystem calls does importing labpkg.mod make on the project tree, and what decides whether the source or the cached bytecode is read?",
+   "changed_variable": "cache written by the cold run is present and valid",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/import-warm.strace",
+    "-e",
+    "trace=openat,newfstatat,statx,stat,lstat,getdents64,mkdir,rename,unlink",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "import sys; sys.path.insert(0, '$WORK/import-tree'); import labpkg.mod; print(labpkg.mod.VALUE, labpkg.mod.__cached__)"
+   ],
+   "cwd": "$WORK",
+   "stdout": "7 $WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/import-warm.strace.txt",
+   "predictions": {
+    "competing": [
+     "The path finder tests each candidate suffix (.py, .pyc, .so ...) with a separate stat call and sees ENOENT for the missing ones.",
+     "FileFinder lists each directory once, then decides from its cached listing without stat calls for absent suffixes."
+    ]
+   },
+   "observations": {
+    "syscalls_touching_tree": 17,
+    "by_name": {
+     "newfstatat": 13,
+     "openat": 4
+    },
+    "directory_listings": [
+     "<tree>",
+     "<tree>/labpkg"
+    ],
+    "source_opened": false,
+    "pyc_opened_for_read": true,
+    "pyc_temp_created": false,
+    "renamed_into_place": [],
+    "enoent_on_tree": [
+     "<tree>/labpkg/__init__.cpython-312-x86_64-linux-gnu.so",
+     "<tree>/labpkg/__init__.abi3.so",
+     "<tree>/labpkg/__init__.so"
+    ],
+    "stdout": "7 <tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+   },
+   "limits": [
+    "Only calls whose arguments contain the temporary tree are kept; stdlib imports are filtered out.",
+    "The interpreter runs with -I, so cwd is not on sys.path and the tree is added explicitly."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "import-strace-source-touched",
+   "question": "Which filesystem calls does importing labpkg.mod make on the project tree, and what decides whether the source or the cached bytecode is read?",
+   "changed_variable": "source mtime moved forward 10 s; cached .pyc header now disagrees",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/import-source-touched.strace",
+    "-e",
+    "trace=openat,newfstatat,statx,stat,lstat,getdents64,mkdir,rename,unlink",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "import sys; sys.path.insert(0, '$WORK/import-tree'); import labpkg.mod; print(labpkg.mod.VALUE, labpkg.mod.__cached__)"
+   ],
+   "cwd": "$WORK",
+   "stdout": "7 $WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/import-source-touched.strace.txt",
+   "predictions": {
+    "competing": [
+     "The path finder tests each candidate suffix (.py, .pyc, .so ...) with a separate stat call and sees ENOENT for the missing ones.",
+     "FileFinder lists each directory once, then decides from its cached listing without stat calls for absent suffixes."
+    ]
+   },
+   "observations": {
+    "syscalls_touching_tree": 22,
+    "by_name": {
+     "newfstatat": 15,
+     "openat": 6,
+     "rename": 1
+    },
+    "directory_listings": [
+     "<tree>",
+     "<tree>/labpkg"
+    ],
+    "source_opened": true,
+    "pyc_opened_for_read": true,
+    "pyc_temp_created": true,
+    "renamed_into_place": [
+     "\"<tree>/labpkg/__pycache__/mod.cpython-312.pyc.<id>\", \"<tree>/labpkg/__pycache__/mod.cpython-312.pyc\""
+    ],
+    "enoent_on_tree": [
+     "<tree>/labpkg/__init__.cpython-312-x86_64-linux-gnu.so",
+     "<tree>/labpkg/__init__.abi3.so",
+     "<tree>/labpkg/__init__.so"
+    ],
+    "stdout": "7 <tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+   },
+   "limits": [
+    "Only calls whose arguments contain the temporary tree are kept; stdlib imports are filtered out.",
+    "The interpreter runs with -I, so cwd is not on sys.path and the tree is added explicitly."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "import-strace-cold-dont-write",
+   "question": "Which filesystem calls does importing labpkg.mod make on the project tree, and what decides whether the source or the cached bytecode is read?",
+   "changed_variable": "-B (sys.dont_write_bytecode) on a fresh copy without cache",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/import-cold-dont-write.strace",
+    "-e",
+    "trace=openat,newfstatat,statx,stat,lstat,getdents64,mkdir,rename,unlink",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-c",
+    "import sys; sys.path.insert(0, '$WORK/import-tree-B'); import labpkg.mod; print(labpkg.mod.VALUE, labpkg.mod.__cached__)"
+   ],
+   "cwd": "$WORK",
+   "stdout": "7 $WORK/import-tree-B/labpkg/__pycache__/mod.cpython-312.pyc\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/import-cold-dont-write.strace.txt",
+   "predictions": {
+    "competing": [
+     "The path finder tests each candidate suffix (.py, .pyc, .so ...) with a separate stat call and sees ENOENT for the missing ones.",
+     "FileFinder lists each directory once, then decides from its cached listing without stat calls for absent suffixes."
+    ]
+   },
+   "observations": {
+    "syscalls_touching_tree": 19,
+    "by_name": {
+     "newfstatat": 13,
+     "openat": 6
+    },
+    "directory_listings": [
+     "<tree>",
+     "<tree>/labpkg"
+    ],
+    "source_opened": true,
+    "pyc_opened_for_read": true,
+    "pyc_temp_created": false,
+    "renamed_into_place": [],
+    "enoent_on_tree": [
+     "<tree>/labpkg/__init__.cpython-312-x86_64-linux-gnu.so",
+     "<tree>/labpkg/__init__.abi3.so",
+     "<tree>/labpkg/__init__.so",
+     "<tree>/labpkg/__pycache__/__init__.cpython-312.pyc",
+     "<tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+    ],
+    "stdout": "7 <tree>/labpkg/__pycache__/mod.cpython-312.pyc"
+   },
+   "limits": [
+    "Only calls whose arguments contain the temporary tree are kept; stdlib imports are filtered out.",
+    "The interpreter runs with -I, so cwd is not on sys.path and the tree is added explicitly."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "strace-k-release-inline",
+   "question": "Does the stripped release build show the same evaluator re-entry pattern at the getppid system call?",
+   "changed_variable": "measure() called from bytecode",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/kstack-inline.strace",
+    "-k",
+    "-e",
+    "trace=getppid",
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/kstack-inline.py"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/kstack-inline.strace.txt",
+   "observations": {
+    "getppid_calls": 1,
+    "stack_symbols_innermost_first": [
+     "getppid",
+     "_Py_AtExit",
+     "PyCMethod_New",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "PyEval_EvalCode",
+     "PyRun_StringFlags",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_AnyFileObject",
+     "Py_RunMain",
+     "Py_BytesMain",
+     "__libc_init_first",
+     "__libc_start_main",
+     "_start"
+    ],
+    "evaluator_invocations": 1
+   },
+   "limits": [
+    "strace -k labels each return address with the nearest preceding exported symbol; static functions such as os_getppid are shown under an unrelated exported name plus an offset.",
+    "Only frames recoverable by the unwinder appear."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "strace-k-release-native-reentry",
+   "question": "Does the stripped release build show the same evaluator re-entry pattern at the getppid system call?",
+   "changed_variable": "measure() called by sorted() as key callback",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/kstack-native-reentry.strace",
+    "-k",
+    "-e",
+    "trace=getppid",
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/kstack-native-reentry.py"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/kstack-native-reentry.strace.txt",
+   "observations": {
+    "getppid_calls": 1,
+    "stack_symbols_innermost_first": [
+     "getppid",
+     "_Py_AtExit",
+     "PyCMethod_New",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "PyObject_CallOneArg",
+     "PyList_Sort",
+     "PyList_GetItem",
+     "PyCMethod_New",
+     "PyObject_Vectorcall",
+     "_PyWeakref_ClearRef",
+     "PyCMethod_New",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "PyEval_EvalCode",
+     "PyRun_StringFlags",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_AnyFileObject",
+     "Py_RunMain",
+     "Py_BytesMain",
+     "__libc_init_first",
+     "__libc_start_main",
+     "_start"
+    ],
+    "evaluator_invocations": 2
+   },
+   "limits": [
+    "strace -k labels each return address with the nearest preceding exported symbol; static functions such as os_getppid are shown under an unrelated exported name plus an offset.",
+    "Only frames recoverable by the unwinder appear."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "arena-origin-strace-k",
+   "question": "Is the 1 MiB anonymous mapping made at startup requested by the object allocator?",
+   "changed_variable": "none (strace -k on mmap only)",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/arena-origin.strace",
+    "-k",
+    "-e",
+    "trace=mmap",
+    "/usr/bin/python3.12",
+    "-I",
+    "-c",
+    "pass"
+   ],
+   "cwd": "$WORK",
+   "stdout": "",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/arena-origin.strace.txt",
+   "observations": {
+    "arena_sized_anonymous_mmaps": 2,
+    "stacks_innermost_first": [
+     [
+      "__mmap",
+      "PyMem_RawCalloc",
+      "PyObject_Malloc",
+      "PyObject_Malloc",
+      "_PyObject_GC_New",
+      "PyDict_New",
+      "PyType_GetTypeDataSize",
+      "_Py_IsLocaleCoercionTarget",
+      "Py_InitializeFromConfig",
+      "Py_InitializeFromConfig",
+      "Py_BytesMain",
+      "Py_BytesMain",
+      "Py_BytesMain",
+      "__libc_init_first",
+      "__libc_start_main",
+      "_start"
+     ],
+     [
+      "__mmap",
+      "PyMem_RawCalloc",
+      "PyObject_Malloc",
+      "PyMem_Malloc",
+      "_PySlice_GetLongIndices",
+      "_PyStructSequence_NewType",
+      "PyInit__signal",
+      "PyModule_ExecDef",
+      "_Py_hashtable_clear",
+      "PyCMethod_New",
+      "_PyEval_EvalFrameDefault",
+      "PyObject_CallFunctionObjArgs",
+      "PyObject_CallMethodObjArgs",
+      "PyImport_ImportModuleLevelObject",
+      "_PyWeakref_ClearRef",
+      "PyCMethod_New",
+      "PyObject_CallFunction",
+      "PyImport_Import",
+      "PyImport_ImportModule",
+      "_PyErr_CheckSignalsTstate",
+      "_Py_IsLocaleCoercionTarget",
+      "_Py_IsLocaleCoercionTarget",
+      "Py_InitializeFromConfig",
+      "Py_BytesMain",
+      "Py_BytesMain",
+      "Py_BytesMain",
+      "__libc_init_first",
+      "__libc_start_main",
+      "_start"
+     ]
+    ],
+    "via_PyObject_Malloc": [
+     true,
+     true
+    ]
+   },
+   "limits": [
+    "Stripped binary: static callers such as _PyMem_ArenaAlloc and new_arena appear under the nearest exported symbol (here PyMem_RawCalloc and PyObject_Malloc plus offsets)."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gil-handoff-1-thread",
+   "question": "Do two CPU-bound Python threads run in parallel, and what does a GIL hand-off cost in system calls?",
+   "changed_variable": "one thread does all the work (baseline)",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "1",
+    "0.005",
+    "20000000"
+   ],
+   "traced_command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/gil-1-thread.strace",
+    "-e",
+    "trace=futex,getppid",
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "1",
+    "0.005",
+    "20000000"
+   ],
+   "cwd": "$WORK",
+   "stdout": "{\"threads\": 1, \"switch_interval\": 0.005, \"total_iterations\": 20000000, \"wall_s\": 0.385, \"cpu_s\": 0.383, \"cpu_over_wall\": 0.99, \"voluntary_ctx_switches\": 8, \"involuntary_ctx_switches\": 1}\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "traced_exit_code": 0,
+   "raw_trace": "evidence/native-trace/gil-1-thread.strace.txt",
+   "predictions": {
+    "competing": [
+     "Two threads finish the same total work in about half the wall time (parallel execution).",
+     "Only the thread holding the GIL runs bytecode; the other waits on a futex and is handed the GIL about once per switch interval."
+    ]
+   },
+   "observations": {
+    "untraced_timing": {
+     "threads": 1,
+     "switch_interval": 0.005,
+     "total_iterations": 20000000,
+     "wall_s": 0.385,
+     "cpu_s": 0.383,
+     "cpu_over_wall": 0.99,
+     "voluntary_ctx_switches": 8,
+     "involuntary_ctx_switches": 1
+    },
+    "futex_calls_during_work": {
+     "FUTEX_WAKE_PRIVATE": 6,
+     "FUTEX_WAIT_BITSET_PRIVATE": 1
+    },
+    "futex_total_during_work": 7
+   },
+   "limits": [
+    "Timings are from one untraced run on a shared machine and vary between runs; compare cpu_over_wall and futex counts, not absolute seconds.",
+    "Futex counts come from a second, traced run of the same command; tracing slows each system call.",
+    "The default build has the GIL; free-threaded 3.13+ builds behave differently and are out of scope."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gil-handoff-2-threads",
+   "question": "Do two CPU-bound Python threads run in parallel, and what does a GIL hand-off cost in system calls?",
+   "changed_variable": "two threads share the same total work; default 5 ms switch interval",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "2",
+    "0.005",
+    "20000000"
+   ],
+   "traced_command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/gil-2-threads.strace",
+    "-e",
+    "trace=futex,getppid",
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "2",
+    "0.005",
+    "20000000"
+   ],
+   "cwd": "$WORK",
+   "stdout": "{\"threads\": 2, \"switch_interval\": 0.005, \"total_iterations\": 20000000, \"wall_s\": 0.537, \"cpu_s\": 0.518, \"cpu_over_wall\": 0.97, \"voluntary_ctx_switches\": 262, \"involuntary_ctx_switches\": 1}\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "traced_exit_code": 0,
+   "raw_trace": "evidence/native-trace/gil-2-threads.strace.txt",
+   "predictions": {
+    "competing": [
+     "Two threads finish the same total work in about half the wall time (parallel execution).",
+     "Only the thread holding the GIL runs bytecode; the other waits on a futex and is handed the GIL about once per switch interval."
+    ]
+   },
+   "observations": {
+    "untraced_timing": {
+     "threads": 2,
+     "switch_interval": 0.005,
+     "total_iterations": 20000000,
+     "wall_s": 0.537,
+     "cpu_s": 0.518,
+     "cpu_over_wall": 0.97,
+     "voluntary_ctx_switches": 262,
+     "involuntary_ctx_switches": 1
+    },
+    "futex_calls_during_work": {
+     "FUTEX_WAKE_PRIVATE": 53,
+     "FUTEX_WAIT_BITSET_PRIVATE": 50,
+     "FUTEX_WAIT_PRIVATE": 2
+    },
+    "futex_total_during_work": 105
+   },
+   "limits": [
+    "Timings are from one untraced run on a shared machine and vary between runs; compare cpu_over_wall and futex counts, not absolute seconds.",
+    "Futex counts come from a second, traced run of the same command; tracing slows each system call.",
+    "The default build has the GIL; free-threaded 3.13+ builds behave differently and are out of scope."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gil-handoff-2-threads-0.5ms",
+   "question": "Do two CPU-bound Python threads run in parallel, and what does a GIL hand-off cost in system calls?",
+   "changed_variable": "two threads; switch interval lowered to 0.5 ms",
+   "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "2",
+    "0.0005",
+    "20000000"
+   ],
+   "traced_command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/gil-2-threads-0.5ms.strace",
+    "-e",
+    "trace=futex,getppid",
+    "/usr/bin/python3.12",
+    "-I",
+    "$WORK/gil.py",
+    "2",
+    "0.0005",
+    "20000000"
+   ],
+   "cwd": "$WORK",
+   "stdout": "{\"threads\": 2, \"switch_interval\": 0.0005, \"total_iterations\": 20000000, \"wall_s\": 0.59, \"cpu_s\": 0.592, \"cpu_over_wall\": 1.0, \"voluntary_ctx_switches\": 2094, \"involuntary_ctx_switches\": 0}\n",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "traced_exit_code": 0,
+   "raw_trace": "evidence/native-trace/gil-2-threads-0.5ms.strace.txt",
+   "predictions": {
+    "competing": [
+     "Two threads finish the same total work in about half the wall time (parallel execution).",
+     "Only the thread holding the GIL runs bytecode; the other waits on a futex and is handed the GIL about once per switch interval."
+    ]
+   },
+   "observations": {
+    "untraced_timing": {
+     "threads": 2,
+     "switch_interval": 0.0005,
+     "total_iterations": 20000000,
+     "wall_s": 0.59,
+     "cpu_s": 0.592,
+     "cpu_over_wall": 1.0,
+     "voluntary_ctx_switches": 2094,
+     "involuntary_ctx_switches": 0
+    },
+    "futex_calls_during_work": {
+     "FUTEX_WAKE_PRIVATE": 315,
+     "FUTEX_WAIT_BITSET_PRIVATE": 419,
+     "FUTEX_WAIT_PRIVATE": 41
+    },
+    "futex_total_during_work": 775
+   },
+   "limits": [
+    "Timings are from one untraced run on a shared machine and vary between runs; compare cpu_over_wall and futex counts, not absolute seconds.",
+    "Futex counts come from a second, traced run of the same command; tracing slows each system call.",
+    "The default build has the GIL; free-threaded 3.13+ builds behave differently and are out of scope."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "allocator-bridge-release",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "Which allocator layer and which kind of mapping hold a 133-byte, a 1033-byte and a 4 MiB object request?",
+   "changed_variable": "release build, default allocator",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/alloc-release.strace",
+    "-e",
+    "trace=mmap,munmap,brk,getppid",
+    "/usr/bin/python3.12",
+    "-s",
+    "-P",
+    "$WORK/alloc.py"
+   ],
+   "cwd": "$WORK",
+   "env_changes": {},
+   "stdout": "{\"sys_getsizeof\": {\"small\": 133, \"medium\": 1033, \"large\": 4194337}, \"large_id\": 140295286628368, \"small_regions\": {\"[anonymous]\": 30000}, \"medium_regions\": {\"[heap]\": 200}, \"large_region\": \"[anonymous]\", \"stride_counts\": {\"144\": 29733, \"256\": 261, \"-2096896\": 3, \"-589568\": 1}, \"max_small_objects_per_16k_aligned_window\": 113}",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/alloc-release.strace.txt",
+   "interpreter": "release",
+   "predictions": {
+    "competing": [
+     "Every Python object is obtained from malloc, so small objects live in the brk heap.",
+     "Requests up to 512 bytes are carved from 1 MiB pymalloc arenas obtained with mmap; larger ones go to the raw allocator."
+    ]
+   },
+   "observations": {
+    "syscalls_per_phase": {
+     "0": {
+      "brk": 16,
+      "mmap(8192)": 6,
+      "mmap(44284)": 1,
+      "mmap(950296)": 1,
+      "mmap(520192)": 1,
+      "mmap(360448)": 1,
+      "mmap(110744)": 1,
+      "mmap(73728)": 1,
+      "mmap(24576)": 2,
+      "mmap(188552)": 1,
+      "mmap(131072)": 1,
+      "mmap(32768)": 1,
+      "mmap(12288)": 1,
+      "mmap(2174352)": 1,
+      "mmap(1609728)": 1,
+      "mmap(323584)": 1,
+      "mmap(52624)": 1,
+      "munmap(44284)": 1,
+      "mmap(360460)": 1,
+      "mmap(27028)": 1,
+      "mmap(1048576)": 2,
+      "mmap(266240)": 1,
+      "mmap(135168)": 1,
+      "mmap(16384)": 1,
+      "mmap(51104)": 1,
+      "mmap(28672)": 1
+     },
+     "1": {
+      "mmap(1048576)": 4,
+      "mmap(139264)": 1
+     },
+     "2": {
+      "brk": 1
+     },
+     "3": {
+      "mmap(4198400)": 1
+     },
+     "4": {
+      "mmap(1048576)": 1,
+      "brk": 4,
+      "mmap(249856)": 1,
+      "mmap(241664)": 1,
+      "mmap(139264)": 1,
+      "munmap(241664)": 1,
+      "munmap(1048576)": 2,
+      "munmap(249856)": 1
+     },
+     "5": {
+      "brk": 1,
+      "mmap(499712)": 1,
+      "mmap(516096)": 1,
+      "munmap(516096)": 2,
+      "munmap(4198400)": 1,
+      "munmap(249856)": 2,
+      "munmap(16384)": 1
+     }
+    },
+    "phase_names": {
+     "0": "startup",
+     "1": "30000 x bytes(100)",
+     "2": "200 x bytes(1000)",
+     "3": "one bytes(4 MiB)",
+     "4": "inspect maps; del small; gc.collect()",
+     "5": "exit"
+    },
+    "arena_mmaps_during_small_phase": 4,
+    "small_objects_inside_arenas_mapped_in_small_phase": 28368,
+    "small_objects_inside_any_traced_arena": 30000,
+    "small_object_count": 30000,
+    "medium_objects_inside_any_traced_arena": 0,
+    "arena_munmaps_after_release": 2,
+    "large_object_mmap_calls": [
+     "NULL, 4198400, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 = 0x7f990ab92000"
+    ],
+    "large_id_minus_mapping_start": 16,
+    "sys_getsizeof": {
+     "small": 133,
+     "medium": 1033,
+     "large": 4194337
+    },
+    "small_regions": {
+     "[anonymous]": 30000
+    },
+    "medium_regions": {
+     "[heap]": 200
+    },
+    "large_region": "[anonymous]",
+    "stride_counts": {
+     "144": 29733,
+     "256": 261,
+     "-2096896": 3,
+     "-589568": 1
+    },
+    "max_small_objects_per_16k_aligned_window": 113
+   },
+   "limits": [
+    "id() equals the object address in CPython; this is an implementation detail, not a language guarantee.",
+    "glibc decides between brk and mmap for raw allocations (M_MMAP_THRESHOLD, default 128 KiB, adjusted dynamically after frees).",
+    "Region names come from /proc/self/maps at one moment; adjacent anonymous mappings can be merged by the kernel into one line.",
+    "max_small_objects_per_16k_aligned_window counts addresses sharing one 16 KiB-aligned window; it equals objects per pool only when pymalloc is active.",
+    "Arena counts vary between runs by one, depending on how many partly used arenas startup left behind."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "allocator-bridge-release-pymalloc-off",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "Which allocator layer and which kind of mapping hold a 133-byte, a 1033-byte and a 4 MiB object request?",
+   "changed_variable": "PYTHONMALLOC=malloc routes object memory to libc malloc",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/alloc-release-pymalloc-off.strace",
+    "-e",
+    "trace=mmap,munmap,brk,getppid",
+    "/usr/bin/python3.12",
+    "-s",
+    "-P",
+    "$WORK/alloc.py"
+   ],
+   "cwd": "$WORK",
+   "env_changes": {
+    "PYTHONMALLOC": "malloc"
+   },
+   "stdout": "{\"sys_getsizeof\": {\"small\": 133, \"medium\": 1033, \"large\": 4194337}, \"large_id\": 139974227488784, \"small_regions\": {\"[heap]\": 30000}, \"medium_regions\": {\"[heap]\": 200}, \"large_region\": \"[anonymous]\", \"stride_counts\": {\"144\": 29904, \"288\": 1, \"352\": 1, \"416\": 1}, \"max_small_objects_per_16k_aligned_window\": 114}",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/alloc-release-pymalloc-off.strace.txt",
+   "interpreter": "release",
+   "predictions": {
+    "competing": [
+     "Every Python object is obtained from malloc, so small objects live in the brk heap.",
+     "Requests up to 512 bytes are carved from 1 MiB pymalloc arenas obtained with mmap; larger ones go to the raw allocator."
+    ]
+   },
+   "observations": {
+    "syscalls_per_phase": {
+     "0": {
+      "brk": 23,
+      "mmap(8192)": 6,
+      "mmap(44284)": 1,
+      "mmap(950296)": 1,
+      "mmap(520192)": 1,
+      "mmap(360448)": 1,
+      "mmap(110744)": 1,
+      "mmap(73728)": 1,
+      "mmap(24576)": 2,
+      "mmap(188552)": 1,
+      "mmap(131072)": 1,
+      "mmap(32768)": 1,
+      "mmap(12288)": 1,
+      "mmap(2174352)": 1,
+      "mmap(1609728)": 1,
+      "mmap(323584)": 1,
+      "mmap(52624)": 1,
+      "munmap(44284)": 1,
+      "mmap(360460)": 1,
+      "mmap(27028)": 1,
+      "mmap(16384)": 1,
+      "mmap(51104)": 1,
+      "mmap(28672)": 1
+     },
+     "1": {
+      "brk": 29,
+      "mmap(139264)": 1
+     },
+     "2": {
+      "brk": 2
+     },
+     "3": {
+      "mmap(4198400)": 1
+     },
+     "4": {
+      "brk": 15,
+      "mmap(155648)": 1,
+      "mmap(241664)": 1,
+      "mmap(249856)": 1,
+      "munmap(241664)": 1,
+      "munmap(249856)": 1
+     },
+     "5": {
+      "munmap(4198400)": 1,
+      "munmap(249856)": 2,
+      "munmap(16384)": 1
+     }
+    },
+    "phase_names": {
+     "0": "startup",
+     "1": "30000 x bytes(100)",
+     "2": "200 x bytes(1000)",
+     "3": "one bytes(4 MiB)",
+     "4": "inspect maps; del small; gc.collect()",
+     "5": "exit"
+    },
+    "arena_mmaps_during_small_phase": 0,
+    "small_objects_inside_arenas_mapped_in_small_phase": 0,
+    "small_objects_inside_any_traced_arena": 0,
+    "small_object_count": 30000,
+    "medium_objects_inside_any_traced_arena": 0,
+    "arena_munmaps_after_release": 0,
+    "large_object_mmap_calls": [
+     "NULL, 4198400, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 = 0x7f4e4a1b7000"
+    ],
+    "large_id_minus_mapping_start": 16,
+    "sys_getsizeof": {
+     "small": 133,
+     "medium": 1033,
+     "large": 4194337
+    },
+    "small_regions": {
+     "[heap]": 30000
+    },
+    "medium_regions": {
+     "[heap]": 200
+    },
+    "large_region": "[anonymous]",
+    "stride_counts": {
+     "144": 29904,
+     "288": 1,
+     "352": 1,
+     "416": 1
+    },
+    "max_small_objects_per_16k_aligned_window": 114
+   },
+   "limits": [
+    "id() equals the object address in CPython; this is an implementation detail, not a language guarantee.",
+    "glibc decides between brk and mmap for raw allocations (M_MMAP_THRESHOLD, default 128 KiB, adjusted dynamically after frees).",
+    "Region names come from /proc/self/maps at one moment; adjacent anonymous mappings can be merged by the kernel into one line.",
+    "max_small_objects_per_16k_aligned_window counts addresses sharing one 16 KiB-aligned window; it equals objects per pool only when pymalloc is active.",
+    "Arena counts vary between runs by one, depending on how many partly used arenas startup left behind."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "allocator-bridge-debug-hooks",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "Which allocator layer and which kind of mapping hold a 133-byte, a 1033-byte and a 4 MiB object request?",
+   "changed_variable": "Py_DEBUG build: debug hooks wrap pymalloc by default",
+   "command": [
+    "strace",
+    "-f",
+    "-qq",
+    "-s",
+    "160",
+    "-o",
+    "$WORK/alloc-debug-hooks.strace",
+    "-e",
+    "trace=mmap,munmap,brk,getppid",
+    "/usr/bin/python3.12d",
+    "-s",
+    "-P",
+    "$WORK/alloc.py"
+   ],
+   "cwd": "$WORK",
+   "env_changes": {},
+   "stdout": "{\"sys_getsizeof\": {\"small\": 133, \"medium\": 1033, \"large\": 4194337}, \"large_id\": 140524748763184, \"small_regions\": {\"[anonymous]\": 30000}, \"medium_regions\": {\"[heap]\": 200}, \"large_region\": \"[anonymous]\", \"stride_counts\": {\"160\": 29701, \"224\": 288, \"-2080544\": 3, \"-405376\": 1}, \"max_small_objects_per_16k_aligned_window\": 102}",
+   "stderr": "",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "raw_trace": "evidence/native-trace/alloc-debug-hooks.strace.txt",
+   "interpreter": "debug",
+   "predictions": {
+    "competing": [
+     "Every Python object is obtained from malloc, so small objects live in the brk heap.",
+     "Requests up to 512 bytes are carved from 1 MiB pymalloc arenas obtained with mmap; larger ones go to the raw allocator."
+    ]
+   },
+   "observations": {
+    "syscalls_per_phase": {
+     "0": {
+      "brk": 13,
+      "mmap(8192)": 6,
+      "mmap(44284)": 1,
+      "mmap(950296)": 1,
+      "mmap(520192)": 1,
+      "mmap(360448)": 1,
+      "mmap(110744)": 1,
+      "mmap(73728)": 1,
+      "mmap(24576)": 2,
+      "mmap(188552)": 1,
+      "mmap(131072)": 1,
+      "mmap(32768)": 1,
+      "mmap(12288)": 1,
+      "mmap(2174352)": 1,
+      "mmap(1609728)": 1,
+      "mmap(323584)": 1,
+      "mmap(52624)": 1,
+      "munmap(44284)": 1,
+      "mmap(360460)": 1,
+      "mmap(27028)": 1,
+      "mmap(1048576)": 3,
+      "mmap(266240)": 1,
+      "mmap(135168)": 1,
+      "mmap(16384)": 1,
+      "mmap(42944)": 1,
+      "mmap(20480)": 1
+     },
+     "1": {
+      "mmap(1048576)": 5,
+      "brk": 3,
+      "mmap(249856)": 1
+     },
+     "2": {
+      "brk": 1
+     },
+     "3": {
+      "mmap(4198400)": 1
+     },
+     "4": {
+      "brk": 4,
+      "mmap(1048576)": 2,
+      "mmap(221184)": 1,
+      "mmap(241664)": 1,
+      "mmap(139264)": 1,
+      "munmap(241664)": 1,
+      "munmap(1048576)": 3,
+      "munmap(249856)": 1
+     },
+     "5": {
+      "brk": 1,
+      "mmap(499712)": 1,
+      "mmap(516096)": 1,
+      "munmap(516096)": 2,
+      "munmap(4198400)": 1,
+      "munmap(249856)": 2,
+      "munmap(1048576)": 6,
+      "munmap(16384)": 1
+     }
+    },
+    "phase_names": {
+     "0": "startup",
+     "1": "30000 x bytes(100)",
+     "2": "200 x bytes(1000)",
+     "3": "one bytes(4 MiB)",
+     "4": "inspect maps; del small; gc.collect()",
+     "5": "exit"
+    },
+    "arena_mmaps_during_small_phase": 5,
+    "small_objects_inside_arenas_mapped_in_small_phase": 26956,
+    "small_objects_inside_any_traced_arena": 30000,
+    "small_object_count": 30000,
+    "medium_objects_inside_any_traced_arena": 0,
+    "arena_munmaps_after_release": 3,
+    "large_object_mmap_calls": [
+     "NULL, 4198400, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0 = 0x7fce77bb7000"
+    ],
+    "large_id_minus_mapping_start": 48,
+    "sys_getsizeof": {
+     "small": 133,
+     "medium": 1033,
+     "large": 4194337
+    },
+    "small_regions": {
+     "[anonymous]": 30000
+    },
+    "medium_regions": {
+     "[heap]": 200
+    },
+    "large_region": "[anonymous]",
+    "stride_counts": {
+     "160": 29701,
+     "224": 288,
+     "-2080544": 3,
+     "-405376": 1
+    },
+    "max_small_objects_per_16k_aligned_window": 102
+   },
+   "limits": [
+    "id() equals the object address in CPython; this is an implementation detail, not a language guarantee.",
+    "glibc decides between brk and mmap for raw allocations (M_MMAP_THRESHOLD, default 128 KiB, adjusted dynamically after frees).",
+    "Region names come from /proc/self/maps at one moment; adjacent anonymous mappings can be merged by the kernel into one line.",
+    "max_small_objects_per_16k_aligned_window counts addresses sharing one 16 KiB-aligned window; it equals objects per pool only when pymalloc is active.",
+    "Arena counts vary between runs by one, depending on how many partly used arenas startup left behind."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gdb-eval-frames-inline",
+   "question": "How many native evaluator invocations carry the Python call chain when len() runs inside measure()?",
+   "changed_variable": "measure() is called from bytecode in outer()",
+   "command": [
+    "gdb",
+    "-batch",
+    "-nx",
+    "-iex",
+    "add-auto-load-safe-path /usr/share/gdb/auto-load",
+    "-ex",
+    "set pagination off",
+    "-ex",
+    "set print frame-arguments none",
+    "-ex",
+    "set print entry-values no",
+    "-ex",
+    "set print address on",
+    "-ex",
+    "break builtin_divmod",
+    "-ex",
+    "run",
+    "-ex",
+    "break builtin_len",
+    "-ex",
+    "continue",
+    "-ex",
+    "bt",
+    "-ex",
+    "py-bt",
+    "-ex",
+    "frame function _PyEval_EvalFrameDefault",
+    "-ex",
+    "p frame->f_code->co_name",
+    "-ex",
+    "p frame->owner",
+    "-ex",
+    "p frame->previous->f_code->co_name",
+    "-ex",
+    "p frame->previous->owner",
+    "-ex",
+    "p frame->previous->previous->f_code->co_name",
+    "-ex",
+    "p frame->previous->previous->owner",
+    "-ex",
+    "p/x (unsigned long)frame",
+    "-ex",
+    "p/x (unsigned long)$sp",
+    "-ex",
+    "p (char*)frame >= (char*)tstate->datastack_chunk && (char*)frame < (char*)tstate->datastack_limit",
+    "-ex",
+    "kill",
+    "--args",
+    "/usr/bin/python3.12d",
+    "-I",
+    "$WORK/eval-inline.py"
+   ],
+   "cwd": "$WORK",
+   "stdout": "Breakpoint 1 at 0x59769b: file ../Python/clinic/bltinmodule.c.h, line 446.\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, builtin_divmod (module=..., args=..., nargs=...) at ../Python/clinic/bltinmodule.c.h:446\nBreakpoint 2 at 0x596324: file ../Python/bltinmodule.c, line 1719.\n\nBreakpoint 2, builtin_len (module=..., obj=...) at ../Python/bltinmodule.c:1719\n#0  builtin_len (module=..., obj=...) at ../Python/bltinmodule.c:1719\n#1  0x00000000004ff117 in cfunction_vectorcall_O (func=..., args=..., nargsf=..., kwnames=...) at ../Objects/methodobject.c:509\n#2  0x00000000004b7089 in _PyObject_VectorcallTstate (tstate=..., callable=..., args=..., nargsf=..., kwnames=...) at ../Include/internal/pycore_call.h:92\n#3  0x00000000004b7159 in PyObject_Vectorcall (callable=..., args=..., nargsf=..., kwnames=...) at ../Objects/call.c:325\n#4  0x00000000005aa8a2 in _PyEval_EvalFrameDefault (tstate=..., frame=..., throwflag=...) at Python/bytecodes.c:2706\n#5  0x00000000005b0236 in _PyEval_EvalFrame (tstate=..., frame=..., throwflag=...) at ../Include/internal/pycore_ceval.h:89\n#6  0x00000000005b0355 in _PyEval_Vector (tstate=..., func=..., locals=..., args=..., argcount=..., kwnames=...) at ../Python/ceval.c:1683\n#7  0x00000000005b0409 in PyEval_EvalCode (co=..., globals=..., locals=...) at ../Python/ceval.c:578\n#8  0x0000000000606e52 in run_eval_code_obj (tstate=..., co=..., globals=..., locals=...) at ../Python/pythonrun.c:1722\n#9  0x0000000000606f15 in run_mod (mod=..., filename=..., globals=..., locals=..., flags=..., arena=...) at ../Python/pythonrun.c:1743\n#10 0x0000000000606fd9 in pyrun_file (fp=..., filename=..., start=..., globals=..., locals=..., closeit=..., flags=...) at ../Python/pythonrun.c:1643\n#11 0x0000000000609bee in _PyRun_SimpleFileObject (fp=..., filename=..., closeit=..., flags=...) at ../Python/pythonrun.c:433\n#12 0x0000000000609da9 in _PyRun_AnyFileObject (fp=..., filename=..., closeit=..., flags=...) at ../Python/pythonrun.c:78\n#13 0x000000000062ba58 in pymain_run_file_obj (program_name=..., filename=..., skip_source_first_line=...) at ../Modules/main.c:360\n#14 0x000000000062bb64 in pymain_run_file (config=...) at ../Modules/main.c:379\n#15 0x000000000062c38e in pymain_run_python (exitcode=...) at ../Modules/main.c:629\n#16 0x000000000062c5fe in Py_RunMain () at ../Modules/main.c:709\n#17 0x000000000062c652 in pymain_main (args=...) at ../Modules/main.c:739\n#18 0x000000000062c6da in Py_BytesMain (argc=..., argv=...) at ../Modules/main.c:763\n#19 0x0000000000422083 in main (argc=..., argv=...) at ../Programs/python.c:15\nTraceback (most recent call first):\n  <built-in method len of module object at remote 0x7ffff7b96750>\n  File \"$WORK/eval-inline.py\", line 2, in measure\n    return len(items) + 1\n  File \"$WORK/eval-inline.py\", line 6, in outer\n    return measure([1, 2, 3])\n  File \"$WORK/eval-inline.py\", line 8, in <module>\n    print(outer())\n#4  0x00000000005aa8a2 in _PyEval_EvalFrameDefault (tstate=..., frame=..., throwflag=...) at Python/bytecodes.c:2706\n$1 = 'measure'\n$2 = 0 '\\000'\n$3 = 'outer'\n$4 = 0 '\\000'\n$5 = '<module>'\n$6 = 0 '\\000'\n$7 = 0x7ffff7fb00f0\n$8 = 0x7fffffffe640\n$9 = 1\nKill the program being debugged? (y or n) [answered Y; input not from terminal]",
+   "stderr": "warning: 446\t../Python/clinic/bltinmodule.c.h: No such file or directory\nwarning: 1719\t../Python/bltinmodule.c: No such file or directory\nwarning: 2706\tPython/bytecodes.c: No such file or directory\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "interpreter": "debug",
+   "predictions": {
+    "competing": [
+     "Each Python call gets its own C-level _PyEval_EvalFrameDefault frame (pre-3.11 model).",
+     "Python-to-Python calls from bytecode reuse the running evaluator; only calls made from C start a new one."
+    ]
+   },
+   "observations": {
+    "native_frames_innermost_first": [
+     "builtin_len",
+     "cfunction_vectorcall_O",
+     "_PyObject_VectorcallTstate",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "_PyEval_EvalFrame",
+     "_PyEval_Vector",
+     "PyEval_EvalCode",
+     "run_eval_code_obj",
+     "run_mod",
+     "pyrun_file",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_AnyFileObject",
+     "pymain_run_file_obj",
+     "pymain_run_file",
+     "pymain_run_python",
+     "Py_RunMain",
+     "pymain_main",
+     "Py_BytesMain",
+     "main"
+    ],
+    "python_frames_innermost_first": [
+     "measure",
+     "outer",
+     "<module>"
+    ],
+    "evaluator_invocations": 1,
+    "gdb_values": [
+     "'measure'",
+     "0 '\\000'",
+     "'outer'",
+     "0 '\\000'",
+     "'<module>'",
+     "0 '\\000'",
+     "0x7ffff7fb00f0",
+     "0x7fffffffe640",
+     "1"
+    ]
+   },
+   "limits": [
+    "Ubuntu python3.12d is a Py_DEBUG build of the same 3.12.3 source; optimisation and inlining differ from the release executable.",
+    "GDB names inlined helpers only where debug information records them."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gdb-eval-frames-native-reentry",
+   "question": "How many native evaluator invocations carry the Python call chain when len() runs inside measure()?",
+   "changed_variable": "measure() is called by sorted(), a C function, as its key callback",
+   "command": [
+    "gdb",
+    "-batch",
+    "-nx",
+    "-iex",
+    "add-auto-load-safe-path /usr/share/gdb/auto-load",
+    "-ex",
+    "set pagination off",
+    "-ex",
+    "set print frame-arguments none",
+    "-ex",
+    "set print entry-values no",
+    "-ex",
+    "set print address on",
+    "-ex",
+    "break builtin_divmod",
+    "-ex",
+    "run",
+    "-ex",
+    "break builtin_len",
+    "-ex",
+    "continue",
+    "-ex",
+    "bt",
+    "-ex",
+    "py-bt",
+    "-ex",
+    "frame function _PyEval_EvalFrameDefault",
+    "-ex",
+    "p frame->f_code->co_name",
+    "-ex",
+    "p frame->owner",
+    "-ex",
+    "p frame->previous->f_code->co_name",
+    "-ex",
+    "p frame->previous->owner",
+    "-ex",
+    "p frame->previous->previous->f_code->co_name",
+    "-ex",
+    "p frame->previous->previous->owner",
+    "-ex",
+    "p/x (unsigned long)frame",
+    "-ex",
+    "p/x (unsigned long)$sp",
+    "-ex",
+    "p (char*)frame >= (char*)tstate->datastack_chunk && (char*)frame < (char*)tstate->datastack_limit",
+    "-ex",
+    "kill",
+    "--args",
+    "/usr/bin/python3.12d",
+    "-I",
+    "$WORK/eval-native-reentry.py"
+   ],
+   "cwd": "$WORK",
+   "stdout": "Breakpoint 1 at 0x59769b: file ../Python/clinic/bltinmodule.c.h, line 446.\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, builtin_divmod (module=..., args=..., nargs=...) at ../Python/clinic/bltinmodule.c.h:446\nBreakpoint 2 at 0x596324: file ../Python/bltinmodule.c, line 1719.\n\nBreakpoint 2, builtin_len (module=..., obj=...) at ../Python/bltinmodule.c:1719\n#0  builtin_len (module=..., obj=...) at ../Python/bltinmodule.c:1719\n#1  0x00000000004ff117 in cfunction_vectorcall_O (func=..., args=..., nargsf=..., kwnames=...) at ../Objects/methodobject.c:509\n#2  0x00000000004b7089 in _PyObject_VectorcallTstate (tstate=..., callable=..., args=..., nargsf=..., kwnames=...) at ../Include/internal/pycore_call.h:92\n#3  0x00000000004b7159 in PyObject_Vectorcall (callable=..., args=..., nargsf=..., kwnames=...) at ../Objects/call.c:325\n#4  0x00000000005aa8a2 in _PyEval_EvalFrameDefault (tstate=..., frame=..., throwflag=...) at Python/bytecodes.c:2706\n#5  0x00000000005b0236 in _PyEval_EvalFrame (tstate=..., frame=..., throwflag=...) at ../Include/internal/pycore_ceval.h:89\n#6  0x00000000005b0355 in _PyEval_Vector (tstate=..., func=..., locals=..., args=..., argcount=..., kwnames=...) at ../Python/ceval.c:1683\n#7  0x00000000004b6d5b in _PyFunction_Vectorcall (func=..., stack=..., nargsf=..., kwnames=...) at ../Objects/call.c:419\n#8  0x00000000004b7089 in _PyObject_VectorcallTstate (tstate=..., callable=..., args=..., nargsf=..., kwnames=...) at ../Include/internal/pycore_call.h:92\n#9  0x00000000004b71c6 in PyObject_CallOneArg (func=..., arg=...) at ../Objects/call.c:401\n#10 0x00000000004de100 in list_sort_impl (self=..., keyfunc=..., reverse=...) at ../Objects/listobject.c:2299\n#11 0x00000000004df06a in list_sort (self=..., args=..., nargs=..., kwnames=...) at ../Objects/clinic/listobject.c.h:223\n#12 0x00000000004feee2 in cfunction_vectorcall_FASTCALL_KEYWORDS (func=..., args=..., nargsf=..., kwnames=...) at ../Objects/methodobject.c:438\n#13 0x00000000004b7089 in _PyObject_VectorcallTstate (tstate=..., callable=..., args=..., nargsf=..., kwnames=...) at ../Include/internal/pycore_call.h:92\n#14 0x00000000004b7159 in PyObject_Vectorcall (callable=..., args=..., nargsf=..., kwnames=...) at ../Objects/call.c:325\n#15 0x00000000005955a6 in builtin_sorted (self=..., args=..., nargs=..., kwnames=...) at ../Python/bltinmodule.c:2435\n#16 0x00000000004feee2 in cfunction_vectorcall_FASTCALL_KEYWORDS (func=..., args=..., nargsf=..., kwnames=...) at ../Objects/methodobject.c:438\n#17 0x00000000004b7089 in _PyObject_VectorcallTstate (tstate=..., callable=..., args=..., nargsf=..., kwnames=...) at ../Include/internal/pycore_call.h:92\n#18 0x00000000004b7159 in PyObject_Vectorcall (callable=..., args=..., nargsf=..., kwnames=...) at ../Objects/call.c:325\n#19 0x00000000005aa8a2 in _PyEval_EvalFrameDefault (tstate=..., frame=..., throwflag=...) at Python/bytecodes.c:2706\n#20 0x00000000005b0236 in _PyEval_EvalFrame (tstate=..., frame=..., throwflag=...) at ../Include/internal/pycore_ceval.h:89\n#21 0x00000000005b0355 in _PyEval_Vector (tstate=..., func=..., locals=..., args=..., argcount=..., kwnames=...) at ../Python/ceval.c:1683\n#22 0x00000000005b0409 in PyEval_EvalCode (co=..., globals=..., locals=...) at ../Python/ceval.c:578\n#23 0x0000000000606e52 in run_eval_code_obj (tstate=..., co=..., globals=..., locals=...) at ../Python/pythonrun.c:1722\n#24 0x0000000000606f15 in run_mod (mod=..., filename=..., globals=..., locals=..., flags=..., arena=...) at ../Python/pythonrun.c:1743\n#25 0x0000000000606fd9 in pyrun_file (fp=..., filename=..., start=..., globals=..., locals=..., closeit=..., flags=...) at ../Python/pythonrun.c:1643\n#26 0x0000000000609bee in _PyRun_SimpleFileObject (fp=..., filename=..., closeit=..., flags=...) at ../Python/pythonrun.c:433\n#27 0x0000000000609da9 in _PyRun_AnyFileObject (fp=..., filename=..., closeit=..., flags=...) at ../Python/pythonrun.c:78\n#28 0x000000000062ba58 in pymain_run_file_obj (program_name=..., filename=..., skip_source_first_line=...) at ../Modules/main.c:360\n#29 0x000000000062bb64 in pymain_run_file (config=...) at ../Modules/main.c:379\n#30 0x000000000062c38e in pymain_run_python (exitcode=...) at ../Modules/main.c:629\n#31 0x000000000062c5fe in Py_RunMain () at ../Modules/main.c:709\n#32 0x000000000062c652 in pymain_main (args=...) at ../Modules/main.c:739\n#33 0x000000000062c6da in Py_BytesMain (argc=..., argv=...) at ../Modules/main.c:763\n#34 0x0000000000422083 in main (argc=..., argv=...) at ../Programs/python.c:15\nTraceback (most recent call first):\n  <built-in method len of module object at remote 0x7ffff7b96750>\n  File \"$WORK/eval-native-reentry.py\", line 2, in measure\n    return len(items) + 1\n  <built-in method sort of list object at remote 0x7ffff7a2fcf0>\n  <built-in method sorted of module object at remote 0x7ffff7b96750>\n  File \"$WORK/eval-native-reentry.py\", line 6, in outer\n    return sorted([[1, 2, 3]], key=measure)\n  File \"$WORK/eval-native-reentry.py\", line 8, in <module>\n    print(outer())\n#4  0x00000000005aa8a2 in _PyEval_EvalFrameDefault (tstate=..., frame=..., throwflag=...) at Python/bytecodes.c:2706\n$1 = 'measure'\n$2 = 0 '\\000'\n$3 = '<interpreter trampoline>'\n$4 = 3 '\\003'\n$5 = 'outer'\n$6 = 0 '\\000'\n$7 = 0x7ffff7fb00f0\n$8 = 0x7fffffffd130\n$9 = 1\nKill the program being debugged? (y or n) [answered Y; input not from terminal]",
+   "stderr": "warning: 446\t../Python/clinic/bltinmodule.c.h: No such file or directory\nwarning: 1719\t../Python/bltinmodule.c: No such file or directory\nwarning: 2706\tPython/bytecodes.c: No such file or directory\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "interpreter": "debug",
+   "predictions": {
+    "competing": [
+     "Each Python call gets its own C-level _PyEval_EvalFrameDefault frame (pre-3.11 model).",
+     "Python-to-Python calls from bytecode reuse the running evaluator; only calls made from C start a new one."
+    ]
+   },
+   "observations": {
+    "native_frames_innermost_first": [
+     "builtin_len",
+     "cfunction_vectorcall_O",
+     "_PyObject_VectorcallTstate",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "_PyEval_EvalFrame",
+     "_PyEval_Vector",
+     "_PyFunction_Vectorcall",
+     "_PyObject_VectorcallTstate",
+     "PyObject_CallOneArg",
+     "list_sort_impl",
+     "list_sort",
+     "cfunction_vectorcall_FASTCALL_KEYWORDS",
+     "_PyObject_VectorcallTstate",
+     "PyObject_Vectorcall",
+     "builtin_sorted",
+     "cfunction_vectorcall_FASTCALL_KEYWORDS",
+     "_PyObject_VectorcallTstate",
+     "PyObject_Vectorcall",
+     "_PyEval_EvalFrameDefault",
+     "_PyEval_EvalFrame",
+     "_PyEval_Vector",
+     "PyEval_EvalCode",
+     "run_eval_code_obj",
+     "run_mod",
+     "pyrun_file",
+     "_PyRun_SimpleFileObject",
+     "_PyRun_AnyFileObject",
+     "pymain_run_file_obj",
+     "pymain_run_file",
+     "pymain_run_python",
+     "Py_RunMain",
+     "pymain_main",
+     "Py_BytesMain",
+     "main"
+    ],
+    "python_frames_innermost_first": [
+     "measure",
+     "outer",
+     "<module>"
+    ],
+    "evaluator_invocations": 2,
+    "gdb_values": [
+     "'measure'",
+     "0 '\\000'",
+     "'<interpreter trampoline>'",
+     "3 '\\003'",
+     "'outer'",
+     "0 '\\000'",
+     "0x7ffff7fb00f0",
+     "0x7fffffffd130",
+     "1"
+    ]
+   },
+   "limits": [
+    "Ubuntu python3.12d is a Py_DEBUG build of the same 3.12.3 source; optimisation and inlining differ from the release executable.",
+    "GDB names inlined helpers only where debug information records them."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gdb-pool-header-pymalloc",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "Which pool and size class does pymalloc use for one bytes(100) object, read with type information instead of guessed offsets?",
+   "changed_variable": "PYTHONMALLOC=pymalloc removes the debug hooks: same size classes as a release build",
+   "command": [
+    "gdb",
+    "-batch",
+    "-nx",
+    "-iex",
+    "add-auto-load-safe-path /usr/share/gdb/auto-load",
+    "-ex",
+    "set pagination off",
+    "-ex",
+    "break builtin_divmod",
+    "-ex",
+    "run",
+    "-ex",
+    "break builtin_len",
+    "-ex",
+    "continue",
+    "-ex",
+    "p sizeof(struct pool_header)",
+    "-ex",
+    "p/x (unsigned long)obj",
+    "-ex",
+    "p ((PyVarObject*)obj)->ob_size",
+    "-ex",
+    "p *(struct pool_header*)((unsigned long)obj & ~0x3fffUL)",
+    "-ex",
+    "p ((struct pool_header*)((unsigned long)obj & ~0x3fffUL))->szidx",
+    "-ex",
+    "p (((struct pool_header*)((unsigned long)obj & ~0x3fffUL))->szidx + 1) << 4",
+    "-ex",
+    "p _PyRuntime._main_interpreter.obmalloc.mgmt.narenas_currently_allocated",
+    "-ex",
+    "kill",
+    "--args",
+    "/usr/bin/python3.12d",
+    "-s",
+    "-P",
+    "$WORK/pool.py"
+   ],
+   "cwd": "$WORK",
+   "env_changes": {
+    "PYTHONMALLOC": "pymalloc"
+   },
+   "stdout": "Breakpoint 1 at 0x59769b: file ../Python/clinic/bltinmodule.c.h, line 446.\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, builtin_divmod (module=<module at remote 0x7ffff7b958a0>, args=args@entry=0x7ffff7fb0080, nargs=nargs@entry=2) at ../Python/clinic/bltinmodule.c.h:446\nBreakpoint 2 at 0x596324: file ../Python/bltinmodule.c, line 1719.\n\nBreakpoint 2, builtin_len (module=<module at remote 0x7ffff7b958a0>, obj=obj@entry=b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00') at ../Python/bltinmodule.c:1719\n$1 = 48\n$2 = 0x7ffff7b56820\n$3 = 100\n$4 = {ref = {_padding = 0x60 <error: Cannot access memory at address 0x60>, count = 96}, freeblock = 0x7ffff7b57630 \"\", nextpool = 0xbafd30 <_PyRuntime+96464>, prevpool = 0xbafd30 <_PyRuntime+96464>, arenaindex = 0, szidx = 8, nextoffset = 14016, maxnextoffset = 16240}\n$5 = 8\n$6 = 144\n$7 = 2\nKill the program being debugged? (y or n) [answered Y; input not from terminal]",
+   "stderr": "warning: 446\t../Python/clinic/bltinmodule.c.h: No such file or directory\nwarning: 1719\t../Python/bltinmodule.c: No such file or directory\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "interpreter": "debug",
+   "observations": {
+    "gdb_values": [
+     "48",
+     "0x7ffff7b56820",
+     "100",
+     "{ref = {_padding = 0x60 <error: Cannot access memory at address 0x60>, count = 96}, freeblock = 0x7ffff7b57630 \"\", nextpool = 0xbafd30 <_PyRuntime+96464>, prevpool = 0xbafd30 <_PyRuntime+96464>, arenaindex = 0, szidx = 8, nextoffset = 14016, maxnextoffset = 16240}",
+     "8",
+     "144",
+     "2"
+    ]
+   },
+   "limits": [
+    "The pool header is located by masking the object address with POOL_SIZE-1 (16 KiB), as pymalloc itself does (POOL_ADDR in obmalloc.c).",
+    "The debug interpreter shares source with the release build; struct layouts are read from its DWARF information."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gdb-pool-header-debug-hooks",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "Which pool and size class does pymalloc use for one bytes(100) object, read with type information instead of guessed offsets?",
+   "changed_variable": "default Py_DEBUG allocator: debug hooks add guard words around each block",
+   "command": [
+    "gdb",
+    "-batch",
+    "-nx",
+    "-iex",
+    "add-auto-load-safe-path /usr/share/gdb/auto-load",
+    "-ex",
+    "set pagination off",
+    "-ex",
+    "break builtin_divmod",
+    "-ex",
+    "run",
+    "-ex",
+    "break builtin_len",
+    "-ex",
+    "continue",
+    "-ex",
+    "p sizeof(struct pool_header)",
+    "-ex",
+    "p/x (unsigned long)obj",
+    "-ex",
+    "p ((PyVarObject*)obj)->ob_size",
+    "-ex",
+    "p *(struct pool_header*)((unsigned long)obj & ~0x3fffUL)",
+    "-ex",
+    "p ((struct pool_header*)((unsigned long)obj & ~0x3fffUL))->szidx",
+    "-ex",
+    "p (((struct pool_header*)((unsigned long)obj & ~0x3fffUL))->szidx + 1) << 4",
+    "-ex",
+    "p _PyRuntime._main_interpreter.obmalloc.mgmt.narenas_currently_allocated",
+    "-ex",
+    "kill",
+    "--args",
+    "/usr/bin/python3.12d",
+    "-s",
+    "-P",
+    "$WORK/pool.py"
+   ],
+   "cwd": "$WORK",
+   "env_changes": {},
+   "stdout": "Breakpoint 1 at 0x59769b: file ../Python/clinic/bltinmodule.c.h, line 446.\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, builtin_divmod (module=<module at remote 0x7ffff7b96750>, args=args@entry=0x7ffff7fb0080, nargs=nargs@entry=2) at ../Python/clinic/bltinmodule.c.h:446\nBreakpoint 2 at 0x596324: file ../Python/bltinmodule.c, line 1719.\n\nBreakpoint 2, builtin_len (module=<module at remote 0x7ffff7b96750>, obj=obj@entry=b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00') at ../Python/bltinmodule.c:1719\n$1 = 48\n$2 = 0x7ffff7b5af20\n$3 = 100\n$4 = {ref = {_padding = 0x64 <error: Cannot access memory at address 0x64>, count = 100}, freeblock = 0x7ffff7b5beb0 \"\", nextpool = 0xbafd40 <_PyRuntime+96480>, prevpool = 0xbafd40 <_PyRuntime+96480>, arenaindex = 0, szidx = 9, nextoffset = 16208, maxnextoffset = 16224}\n$5 = 9\n$6 = 160\n$7 = 2\nKill the program being debugged? (y or n) [answered Y; input not from terminal]",
+   "stderr": "warning: 446\t../Python/clinic/bltinmodule.c.h: No such file or directory\nwarning: 1719\t../Python/bltinmodule.c: No such file or directory\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "interpreter": "debug",
+   "observations": {
+    "gdb_values": [
+     "48",
+     "0x7ffff7b5af20",
+     "100",
+     "{ref = {_padding = 0x64 <error: Cannot access memory at address 0x64>, count = 100}, freeblock = 0x7ffff7b5beb0 \"\", nextpool = 0xbafd40 <_PyRuntime+96480>, prevpool = 0xbafd40 <_PyRuntime+96480>, arenaindex = 0, szidx = 9, nextoffset = 16208, maxnextoffset = 16224}",
+     "9",
+     "160",
+     "2"
+    ]
+   },
+   "limits": [
+    "The pool header is located by masking the object address with POOL_SIZE-1 (16 KiB), as pymalloc itself does (POOL_ADDR in obmalloc.c).",
+    "The debug interpreter shares source with the release build; struct layouts are read from its DWARF information."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  },
+  {
+   "id": "gdb-gil-state",
+   "interpreter_flags": [
+    "-s",
+    "-P"
+   ],
+   "question": "What state implements the GIL in this build, and in which unit is the switch interval stored?",
+   "changed_variable": "sys.setswitchinterval(0.0005) before the breakpoint",
+   "command": [
+    "gdb",
+    "-batch",
+    "-nx",
+    "-iex",
+    "add-auto-load-safe-path /usr/share/gdb/auto-load",
+    "-ex",
+    "set pagination off",
+    "-ex",
+    "break builtin_divmod",
+    "-ex",
+    "run",
+    "-ex",
+    "p _PyRuntime._main_interpreter.ceval.gil->interval",
+    "-ex",
+    "p _PyRuntime._main_interpreter.ceval.gil->switch_number",
+    "-ex",
+    "info line take_gil",
+    "-ex",
+    "info line drop_gil",
+    "-ex",
+    "ptype struct _gil_runtime_state",
+    "-ex",
+    "kill",
+    "--args",
+    "/usr/bin/python3.12d",
+    "-s",
+    "-P",
+    "-c",
+    "import sys; sys.setswitchinterval(0.0005); divmod(1, 1)"
+   ],
+   "cwd": "$WORK",
+   "stdout": "Breakpoint 1 at 0x59769b: file ../Python/clinic/bltinmodule.c.h, line 446.\nUsing host libthread_db library \"/lib/x86_64-linux-gnu/libthread_db.so.1\".\n\nBreakpoint 1, builtin_divmod (module=<module at remote 0x7ffff7b96750>, args=args@entry=0x7ffff7fb0078, nargs=nargs@entry=2) at ../Python/clinic/bltinmodule.c.h:446\n$1 = 500\n$2 = 1\nLine 338 of \"../Python/ceval_gil.c\" starts at address 0x5d9c5b <take_gil> and ends at 0x5d9c6f <take_gil+20>.\nLine 274 of \"../Python/ceval_gil.c\" starts at address 0x5d944c <drop_gil> and ends at 0x5d9457 <drop_gil+11>.\ntype = struct _gil_runtime_state {\n    unsigned long interval;\n    _Py_atomic_address last_holder;\n    _Py_atomic_int locked;\n    unsigned long switch_number;\n    pthread_cond_t cond;\n    pthread_mutex_t mutex;\n    pthread_cond_t switch_cond;\n    pthread_mutex_t switch_mutex;\n}\nKill the program being debugged? (y or n) [answered Y; input not from terminal]",
+   "stderr": "warning: 446\t../Python/clinic/bltinmodule.c.h: No such file or directory\n",
+   "exit_code": 0,
+   "expected_exit": 0,
+   "interpreter": "debug",
+   "observations": {
+    "gdb_values": [
+     "500",
+     "1"
+    ]
+   },
+   "limits": [
+    "Read from the debug build; the release build is compiled from the same source but its layout was not read directly."
+   ],
+   "evidence": "Measured execution (ASSISTANT_RUN)"
+  }
+ ]
+}

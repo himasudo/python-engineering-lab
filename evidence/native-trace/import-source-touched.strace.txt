@@ -1,0 +1,22 @@
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  openat(AT_FDCWD, "$WORK/import-tree", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__init__.cpython-312-x86_64-linux-gnu.so", 0x7ffc53738c00, 0) = -1 ENOENT (No such file or directory)
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__init__.abi3.so", 0x7ffc53738c00, 0) = -1 ENOENT (No such file or directory)
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__init__.so", 0x7ffc53738c00, 0) = -1 ENOENT (No such file or directory)
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+3551  openat(AT_FDCWD, "$WORK/import-tree/labpkg/__pycache__/__init__.cpython-312.pyc", O_RDONLY|O_CLOEXEC) = 3
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  openat(AT_FDCWD, "$WORK/import-tree/labpkg", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/mod.py", {st_mode=S_IFREG|0644, st_size=10, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/mod.py", {st_mode=S_IFREG|0644, st_size=10, ...}, 0) = 0
+3551  openat(AT_FDCWD, "$WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc", O_RDONLY|O_CLOEXEC) = 3
+3551  openat(AT_FDCWD, "$WORK/import-tree/labpkg/mod.py", O_RDONLY|O_CLOEXEC) = 3
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/mod.py", {st_mode=S_IFREG|0644, st_size=10, ...}, 0) = 0
+3551  newfstatat(AT_FDCWD, "$WORK/import-tree/labpkg/__pycache__", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3551  openat(AT_FDCWD, "$WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc.140605320528432", O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC, 0644) = 3
+3551  rename("$WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc.140605320528432", "$WORK/import-tree/labpkg/__pycache__/mod.cpython-312.pyc") = 0

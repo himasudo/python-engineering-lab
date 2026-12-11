@@ -19,3 +19,9 @@ Additional exact CPython v3.12.3 files and the official full source archive are 
 Research-tool wheels downloaded through pip retain their own distribution license metadata. This includes build1.6.1, pyproject_hooks1.3.3, pytest9.2.0, mypy2.4.1, Ruff0.17.7 and supporting requirements. No license is inferred from a filename or from a hash. The downloaded pip26.2.2 wheel is distinct from the initial reconstructed setuptools/packaging fixtures.
 
 Original synthetic dependency wheels, the dev sentinel and native trace_probe extension are generated from included assistant-authored source. They are teaching specimens, not public package provenance claims. Their bytes and expected failures are explicitly labeled in the evidence.
+
+## Native trace additions (11 December 2026)
+
+`evidence/native-trace.json` and `evidence/native-trace/*.txt` contain output of tools run against Ubuntu 24.04 packages: `python3.12-minimal` and `python3.12-dbg` 3.12.3-1ubuntu0.18 (PSF license; Ubuntu's patched build of v3.12.3), strace 6.8, GDB 15.1 and GNU binutils 2.42. No package binaries are redistributed; the records contain command output only, including symbol and library names the tools printed. The Ubuntu package carries distribution patches on top of v3.12.3, so line-level source claims refer to the retained upstream files in `sources/cpython-3.12.3`; the structure layouts used in A21 were read from the Ubuntu debug build's DWARF information rather than assumed from the upstream header.
+
+The Memory Systems Lab (github.com/himasudo/memory-system-interactive, commit d336063c826703d6550d64098499ff29f9e65ee1) is referenced by route and title only; none of its text, code or data is copied into this repository.

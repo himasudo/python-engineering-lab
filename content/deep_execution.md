@@ -72,7 +72,7 @@ An ENOENT from execve means an executable path or required interpreter path coul
 
 #### Verification and limits
 
-The local `strace` recipe can expose process-related calls and file/mapping operations. This execution workspace previously denied ptrace, so no successful syscall trace is claimed. On a local Linux machine that permits tracing an ordinary child, preserve stderr and the selected executable version. Do not weaken a tracing protection to obtain a teaching artifact. A shell's own tracing output exposes shell operations, not a full kernel or CPython execution trace.
+The local `strace` recipe can expose process-related calls and file/mapping operations. The workspace that produced the original evidence denied ptrace, so A16 claims no syscall trace. A later workspace (11 December 2026) permitted tracing an ordinary child; A18 to A22 record those traces for the distribution's release interpreter. On a local Linux machine that permits tracing an ordinary child, preserve stderr and the selected executable version. Do not weaken a tracing protection to obtain a teaching artifact. A shell's own tracing output exposes shell operations, not a full kernel or CPython execution trace.
 
 ### A03 — Linux loads ELF segments; the linker resolves native dependencies
 
@@ -107,19 +107,18 @@ Never run `ldd` on arbitrary untrusted binaries merely because it looks like a t
 
 ### A04 — Virtual addresses, page tables and resident memory explain different observations
 
-#### Mechanism from an instruction's address to a memory access
+#### Refresher: covered in the Memory Systems Lab
 
-The CPU's program counter identifies an instruction address in the executing process's virtual-address context. On a conventional MMU-based system, address translation uses page-table state selected by the kernel and caches translations in the TLB. Page-table entries associate virtual pages with physical frames and permissions, or describe an address for which a translation is not currently present. The exact page-table format is architecture-specific; the Python language does not define it.
+Address translation, page tables, the TLB, page faults, demand paging, file mappings, copy-on-write and fault costs are taught with measured runs in the Memory Systems Lab (`memory_end_to_end.html`, commit `d336063`): III.03 *A process's address space* (`#vm-space`), III.07 *The page walk* (`#vm-walk`), III.08 *The TLB: a cache of translations* (`#vm-tlb`), III.14 *Page faults: what the CPU reports* (`#vm-faults`), III.15 *Demand paging and the zero page* (`#vm-demand`), III.16 *File mappings, the page cache and major faults* (`#vm-files`), III.17 *fork and copy-on-write* (`#vm-cow`) and III.19 *What a page fault costs* (`#vm-cost`). Read those for the mechanism. The four facts this chapter relies on:
 
-A user-mode instruction does not ordinarily write arbitrary kernel page tables to make an invalid pointer safe. The kernel manages process memory mappings and handles faults. Context switching preserves/restores execution context; an interpreter scheduling operation inside one thread is not necessarily an OS context switch.
+- Every address a Python process prints (`id()`, a GDB pointer, a line of `/proc/self/maps`) is a virtual address in that process; ASLR moves mappings between runs.
+- Mapping memory reserves address space; physical pages arrive on first touch through minor faults, or major faults when file data must be read.
+- RSS counts resident pages, not reachable Python objects.
+- A `free()` in user space returns memory to the kernel only when an allocator decides to unmap or trim a whole region.
 
-`/proc/self/maps` describes virtual mappings with address ranges, permissions, offsets and backing information. Those are **virtual** addresses. ASLR can change placement across launches. Two processes can map the same file-backed library at different virtual positions and still share physical backing pages where appropriate. A mapping in one process does not establish a globally unique physical address for a Python object.
+#### Python bridge: which layer issues the mapping
 
-#### Demand paging and fault categories
-
-Mapping a region does not necessarily allocate and populate every backing page immediately. First access can trigger a page fault. The kernel evaluates whether the access is valid under the region and permission rules. It may instantiate zero-filled backing, bring file data into memory, establish a mapping to an existing cached page, perform copy-on-write, or reject the access. A normal demand-paging fault is not synonymous with a process crash.
-
-A minor-fault count and major-fault count are accounting observations. A major fault generally involves I/O; a minor fault can be resolved without such I/O. These counts are influenced by filesystem/page-cache state, previous accesses, process startup and other work. One Python allocation is not guaranteed to correspond to exactly one fault. Many small Python allocations can be satisfied from an already resident allocator pool without entering the kernel.
+What the Memory Systems Lab does not cover is which CPython layer causes each mapping. For a release CPython 3.12.3, A21 measures it: small objects come from 1 MiB pymalloc arenas created with `mmap`, medium requests from glibc's `brk` heap, and large requests from their own `mmap`. A18 shows that the first arena is mapped during interpreter initialisation, before any user code.
 
 | Quantity | Describes | Does not directly establish |
 | --- | --- | --- |
@@ -274,7 +273,7 @@ Introspection changes the state being observed. Materializing a frame wrapper an
 
 #### Native stack versus Python frame stack
 
-CPython 3.11 and later introduced execution paths where ordinary Python-to-Python calls can enter another interpreter frame without a fresh recursive C evaluator invocation for each call. Native stack frames still exist for C execution, but a Python frame chain is not a guaranteed one-to-one map onto native call frames. Extension callbacks and other paths can also cross back into Python. A debugger must identify which stack representation it is showing.
+CPython 3.11 and later introduced execution paths where ordinary Python-to-Python calls can enter another interpreter frame without a fresh recursive C evaluator invocation for each call. Native stack frames still exist for C execution, but a Python frame chain is not a guaranteed one-to-one map onto native call frames. Extension callbacks and other paths can also cross back into Python. A debugger must identify which stack representation it is showing. A20 measures this on 3.12.3: one evaluator invocation for a chain of three Python frames called from bytecode, and a second invocation, entered through an `<interpreter trampoline>` frame, when `sorted()` calls a Python key function.
 
 ### A09 — Trace `increment(7)` through the evaluator, then change the operand type
 
@@ -456,7 +455,7 @@ This chain explains why one Python object allocation often produces no mmap/brk 
 
 `sys._debugmallocstats`, when available in the relevant CPython build, writes allocator statistics to stderr. It is a diagnostic interface, not a stable application API. Keep the exact runtime/build and allocator environment variables in the evidence record. Debug allocator hooks add padding and checks, so their block sizes differ from an ordinary release allocator's layout even for the same logical Python objects.
 
-Do not use ctypes to read an arbitrary id as a guessed structure merely to obtain a dramatic memory picture. A wrong layout or lifetime assumption can crash the process. Prefer pinned C definitions, a deliberately compiled type-aware extension, debugger inspection of a matching build where permitted, and ordinary Python-level observations.
+Do not use ctypes to read an arbitrary id as a guessed structure merely to obtain a dramatic memory picture. A wrong layout or lifetime assumption can crash the process. Prefer pinned C definitions, a deliberately compiled type-aware extension, debugger inspection of a matching build where permitted, and ordinary Python-level observations. A21 does the debugger inspection: GDB reads `struct pool_header` from DWARF information in `python3.12d`, and strace ties each allocation phase to its `mmap` and `brk` calls.
 
 ### A15 — Use the source and experiments together to defend an explanation
 
@@ -572,3 +571,120 @@ An address shown as `1169 <main>` in this linked artifact's disassembly is part 
 Instruction caches and data caches contain bytes; the TLB caches address translations and associated access information. A successful cache hit does not mean no virtual-address translation rules exist. Conversely, a TLB miss is not automatically an invalid access or major page fault; the processor can obtain a translation from page-table state under the architecture's rules. This is why a Python object access cannot be assigned one universal number of RAM accesses from the source expression alone.
 
 The experiment establishes that this compiler/linker emitted the recorded bytes for a known C program and that its executable ran. It does not establish which CPU cache line was resident, the number of retired micro-operations, native instruction timings or the exact CPU sequence for every CPython opcode. Those would require separately designed measurements and declared hardware conditions.
+
+### A18 — The release interpreter on the learner's distribution: ELF, ld.so and startup system calls
+
+Sections A16 and A17 measured a locally built `--with-pydebug` 3.12.3. The records in `evidence/native-trace.json` measure the executable a learner on Ubuntu or Linux Mint actually runs: `/usr/bin/python3.12` from `python3.12-minimal 3.12.3-1ubuntu0.18` (GNU build ID `2977cf0b…`), plus `python3.12d` from `python3.12-dbg` of the same source package for the debugger records. Label: **Measured execution (ASSISTANT_RUN)**, captured 11 December 2026 with strace 6.8 and GDB 15.1 on Linux 6.18 x86-64. Every command ran with only `PATH`, `LANG` and a temporary `HOME`; temporary paths are recorded as `$WORK`. Regenerate with `python3 experiments/native_trace.py` on a machine that has strace, GDB and `python3.12-dbg`.
+
+Hardware and kernel refresher. Program headers, mappings, demand paging and `/proc/self/maps` are taught in the Memory Systems Lab (III.03 *A process's address space*, III.15 *Demand paging and the zero page*, III.16 *File mappings, the page cache and major faults*); this section only adds what is specific to the CPython binary.
+
+#### What the release binary is made of
+
+`readelf` on the release binary reports type `EXEC` (not PIE), entry `0x657c50`, PT_INTERP `/lib64/ld-linux-x86-64.so.2` and four PT_LOAD segments: R at `0x400000`, R+X at `0x420000` (≈2.9 MiB of code), R at `0x704000`, and RW at `0xa29dc8` whose memory size exceeds its file size by 0x3808 bytes of zero-initialised `.bss`. DT_NEEDED lists only `libm`, `libz`, `libexpat` and `libc`. Although `sysconfig` reports `Py_ENABLE_SHARED=1` and `LDLIBRARY=libpython3.12.so` (the distribution also ships a shared library for embedders), this executable links the interpreter statically and does not load `libpython3.12.so`. The `LD_DEBUG=libs` record shows ld.so searching for the four libraries in DT_NEEDED order and running initialisers after relocation, libc's immediately after ld.so's own.
+
+The binary is stripped. Its dynamic symbol table holds 1,765 exported names: `_PyEval_EvalFrameDefault`, `PyObject_Malloc` and `Py_BytesMain` are present; static functions such as `new_arena`, `builtin_len`, `cfunction_vectorcall_O` and `pymain_run_python` are absent and exist only in the debug build's symbol table. That absence decides what a native tool can name (A20).
+
+#### Startup system calls
+
+Question: what does `python3.12 -I -c pass` ask of the kernel, and which of those requests are caused by file-based modules? Isolated variables: `-X frozen_modules=off` and `-S`, one at a time.
+
+| Variant | System calls | `.pyc` files opened |
+| --- | --- | --- |
+| default | 395 | 5: `encodings/__init__`, `encodings.aliases`, `encodings.utf_8`, `sitecustomize`, `tarfile_data_filter_default` |
+| `-X frozen_modules=off` | 604 | 15: adds `_collections_abc`, `_sitebuiltins`, `abc`, `codecs`, `genericpath`, `io`, `os`, `posixpath`, `site`, `stat` |
+| `-S` | 277 | 3: the `encodings` modules only |
+
+Competing predictions: every startup module is read from the standard library directory, or some are compiled into the executable. Result: ten modules that the default run imports produce no file access at all; they are frozen into the executable and become file accesses only when freezing is turned off. `-S` removes `site`, which removes `sitecustomize` and the distribution's `tarfile_data_filter_default` hook. In all three runs the order is the same: `execve` (call 0), ld.so reads `/etc/ld.so.cache` (4), opens libc (32), the first 1 MiB anonymous `mmap` (77), `getpath` probing for `pyvenv.cfg` (83), and the first `.pyc` (123). The 1 MiB mapping before any Python module is imported is a pymalloc arena: record `arena-origin-strace-k` shows its stack as `__mmap ← PyMem_RawCalloc+0x80 ← PyObject_Malloc+… ← _PyObject_GC_New ← PyDict_New ← … ← Py_InitializeFromConfig`. The binary is stripped, so the two inner names are only the nearest exported symbols in front of static code (A20 explains the labelling); in the source the static path is `_PyMem_ArenaAlloc` called from `new_arena`. The exported caller chain shows that `PyDict_New` during interpreter initialisation needed the first object block (A21). Limits: counts depend on this filesystem, distribution layout and environment; strace stops the process at each call, so no durations are recorded.
+
+### A19 — Import system calls and the two kinds of `.pyc` validation
+
+#### A package import, cold and warm
+
+Question: which file-system operations does `import labpkg.mod` perform, and what changes between a first import, a second import, an import after the source's mtime changes, and an import under `-B`? The tree is created fresh in a temporary directory; only calls naming that tree are kept.
+
+| Run | Calls on the tree | Source read | `.pyc` written |
+| --- | --- | --- | --- |
+| cold | 29 | yes | yes: `mkdir __pycache__`, write to `*.pyc.<id>`, two `rename`s |
+| warm | 17 | no | no |
+| source mtime +10 s | 22 | yes | `mod` only, one `rename` |
+| cold with `-B` | 19 | yes | no |
+
+`FileFinder` lists each directory once (`getdents64`) and answers later lookups from that cached listing, so no `stat` is spent on absent files such as `mod.cpython-312-x86_64-linux-gnu.so`. Package detection is different: it stats `__init__` with each extension-module suffix (`.cpython-312-x86_64-linux-gnu.so`, `.abi3.so`, `.so`) and receives ENOENT before it finds `__init__.py`, in every run. A new `.pyc` is written under a temporary name and renamed over the final name, so a concurrent reader never sees a partly written file. Source: `Lib/importlib/_bootstrap_external.py` in `sources/cpython-3.12.3` (`_write_atomic`, `FileFinder._fill_cache`, `SourceLoader.get_code`).
+
+#### Why startup reads `encodings/__init__.py` after a valid `.pyc`
+
+The default startup trace opens `encodings/__pycache__/__init__.cpython-312.pyc`, reads 5,790 bytes, and then opens and reads `encodings/__init__.py`. The warm user import above never reads its source. The headers explain the difference: all four distribution-compiled modules checked in record `pyc-header-flags` have flags = 3, meaning a hash-based `.pyc` (bit 0) whose source must be checked (bit 1). The 8 bytes after the flags equal `importlib.util.source_hash()` of the installed source. For such a file `SourceLoader.get_code` reads the source and compares SipHash values on every import; a timestamp-based `.pyc` such as the one written for `labpkg` compares mtime and size from `stat` and does not open the source. Isolated variable: `--check-hash-based-pycs never`. Result: the same startup opens the same six `.pyc` files and no `.py` file. Interpretation: the extra source reads are the cost of reproducible, hash-validated distribution bytecode, not a stale cache. Limit: python.org and self-built installations normally use timestamp `.pyc` files and do not show this.
+
+### A20 — Python frames and C frames, measured with GDB and strace -k
+
+Refresher: native call frames, return addresses and the x86-64 calling convention are covered in the Memory Systems Lab (II.02 *From C to machine code*) and in A17 above. This section measures how CPython 3.12 maps Python calls onto them.
+
+#### The experiment
+
+Question: when `len()` runs inside `measure()`, how many native `_PyEval_EvalFrameDefault` invocations hold the Python chain `measure → outer → <module>`? Isolated variable: whether `measure` is called from bytecode (`return measure()`) or by a C function (`sorted([[1, 2, 3]], key=measure)`). Competing predictions: one evaluator per Python call (the pre-3.11 recursive model), or one evaluator per entry from C. GDB runs `python3.12d` with a breakpoint on `builtin_len`, prints `bt`, `py-bt` and fields of the `_PyInterpreterFrame` named `frame` in the innermost evaluator.
+
+| Case | Python frames (`py-bt`) | `_PyEval_EvalFrameDefault` in `bt` | Frame chain from the innermost evaluator (`owner`) |
+| --- | --- | --- | --- |
+| called from bytecode | measure, outer, `<module>` | 1 | measure (0) → outer (0) → `<module>` (0) |
+| called by `sorted` | measure, outer, `<module>` | 2 | measure (0) → `<interpreter trampoline>` (3) → outer (0) |
+
+In the first case one C invocation of the evaluator runs all three Python frames: `CALL` pushes a new `_PyInterpreterFrame` and jumps back to the dispatch loop. In the second, the native stack between the two evaluators is `PyObject_CallOneArg → list_sort_impl → list_sort → builtin_sorted`; `_PyEval_Vector` entered a fresh evaluator and pushed an entry frame whose `co_name` is `<interpreter trampoline>` and whose `owner` is 3, `FRAME_OWNED_BY_CSTACK` in `Include/internal/pycore_frame.h`. When that evaluator returns through the entry frame, control goes back to C instead of continuing with the caller's bytecode. `frame` lies inside `tstate->datastack_chunk … datastack_limit` (the test printed 1) and is far from `$sp`: interpreter frames are allocated in a per-thread data stack, not on the C stack.
+
+The same contrast on the **release** binary, using `strace -k` at a `getppid()` call made inside `measure`, shows one `_PyEval_EvalFrameDefault` return address for the bytecode call and two for the `sorted` callback. Because the release binary is stripped, strace labels static functions with the nearest preceding exported symbol: `os_getppid` appears as `_Py_AtExit+offset` and `cfunction_vectorcall_*` as `PyCMethod_New+offset`. Only exported names such as `_PyEval_EvalFrameDefault` and `PyList_Sort` are reliable in that output. Limits: `python3.12d` is compiled with `-Og` and `Py_DEBUG`, so inlining differs from the release build; the frame-count result was reproduced on the release binary only through exported symbols.
+
+Consequences. Python recursion depth and C stack depth are separate quantities in 3.12: deep pure-Python recursion grows the data stack, while recursion that passes through C (key functions, `__eq__` called by a C container, extension callbacks) also consumes C stack for every crossing. A native profiler or core dump without CPython-aware unwinding shows only the evaluator entries, not each Python function.
+
+### A21 — From `bytes(100)` to an `mmap`: pymalloc, glibc and the kernel
+
+Refresher: what an anonymous mapping, a page fault and RSS are, and how glibc chooses between `brk` and `mmap` (`M_MMAP_THRESHOLD`), is covered in the Memory Systems Lab (III.03, III.15, III.19 *What a page fault costs*). This section measures the CPython layer above it.
+
+#### Configuration read from the source
+
+`Include/internal/pycore_obmalloc.h` at v3.12.3 on 64-bit Linux selects `ALIGNMENT` 16, `SMALL_REQUEST_THRESHOLD` 512, `POOL_SIZE` 16 KiB and `ARENA_SIZE` 1 MiB (large pools and arenas are enabled together with the radix tree). A request of *n* ≤ 512 bytes uses size class `(n-1) >> 4`, block size `(class+1) × 16`. Pools are found from a block address by `POOL_ADDR`, which rounds down to 16 KiB. Arenas come from `_PyMem_ArenaAlloc` in `Objects/obmalloc.c`, which calls `mmap(NULL, size, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS)`. Requests over 512 bytes, or when pymalloc cannot serve them, go to `PyMem_RawMalloc`, which is glibc `malloc`.
+
+#### The experiment
+
+A script allocates, in phases separated by `os.getppid()` markers that appear in the strace output: 30,000 × `bytes(100)` (`sys.getsizeof` 133), 200 × `bytes(1000)` (1,033), one 4 MiB `bytes` (4,194,337), then reads `/proc/self/maps`, deletes the small objects and runs `gc.collect()`. It records each object's `id()` (its address in CPython) and the mapping that contains it. Isolated variable: the allocator, by `PYTHONMALLOC=malloc` on the release binary, and by using the debug build whose default allocator wraps pymalloc with debug hooks. These runs use `-s -P` instead of `-I`, because `-I` implies `-E` and would ignore `PYTHONMALLOC`.
+
+| | Release (pymalloc) | Release, `PYTHONMALLOC=malloc` | Debug build (hooks + pymalloc) |
+| --- | --- | --- | --- |
+| Syscalls in the 30,000-object phase | 4 × `mmap(1 MiB)`, 1 other | 29 × `brk`, 1 `mmap` | 5 × `mmap(1 MiB)`, 3 `brk`, 1 other |
+| Small objects in | anonymous 1 MiB arenas (30,000/30,000) | `[heap]` | anonymous arenas |
+| Most common address step | 144 | 144 | 160 |
+| Most small objects in one 16 KiB-aligned window | 113 | 114 (no pools) | 102 |
+| 1,033-byte objects in | `[heap]` | `[heap]` | `[heap]` |
+| 4 MiB object | own `mmap(4,198,400)`, object at mapping +16 | same, +16 | same, +48 |
+| Arena `munmap(1 MiB)` after delete + collect | 2 | 0 | 3 |
+
+Interpretation, checked against the source arithmetic:
+
+- 133 bytes → class 8 → 144-byte blocks; (16,384 − 48-byte pool header) // 144 = 113 blocks per pool, the measured maximum. GDB on `python3.12d` with `PYTHONMALLOC=pymalloc` reads the real `struct pool_header` for one such object: `sizeof` 48, `szidx` 8, `maxnextoffset` 16,240 = 16,384 − 144, `arenaindex` 0, two arenas currently allocated.
+- The debug hooks add `3 × sizeof(size_t)` = 24 bytes (`PYMEM_DEBUG_EXTRA_BYTES`), so 157 bytes → class 9 → 160-byte blocks and 102 per pool; GDB on the default debug allocator reads `szidx` 9.
+- Without pymalloc the same objects come from glibc's `brk` heap. The 144-byte step there is glibc's chunk size for a 133-byte request (request + 8-byte header, rounded to 16), not a pymalloc class; the 16 KiB window count has no meaning without pools.
+- 1,033 bytes exceeds 512 and goes to glibc in every configuration. The 4 MiB request exceeds glibc's mmap threshold and gets its own mapping of 4 MiB + one page; the object starts 16 bytes in (glibc's mmapped-chunk header). In the debug build it starts 48 bytes in: the object-domain debug hook adds 16 bytes before the data, and `_PyObject_Malloc`'s fallback calls `PyMem_RawMalloc`, whose raw-domain debug hook adds another 16 (source: `_PyObject_Malloc` and `_PyMem_DebugRawAlloc`, `data = p + 2*SST`).
+- Freeing 30,000 objects returned only two whole arenas to the kernel in the release run (three in the debug run). An arena is unmapped only when every pool in it is empty; the arena mapped at startup and arenas holding other live objects stay.
+
+Limits: `id()` equal to the address is a CPython implementation detail; arena counts vary by one between runs depending on what startup left in partly used arenas; region names are a single read of `/proc/self/maps`; glibc's threshold is dynamic after frees. Debug-build layouts differ from release layouts, which is why the release run is the reference for sizes.
+
+### A22 — The GIL as two threads and a futex: measured hand-offs
+
+Refresher: atomic instructions, fences and why a contended lock ends in a kernel sleep are covered in the Memory Systems Lab (V.04 *Fences and atomic instructions*, V.06 *Coherence: one value per address*, V.09 *False sharing*). This section measures CPython's use of them.
+
+#### State read from the debug build
+
+GDB on `python3.12d` (record `gdb-gil-state`) prints `struct _gil_runtime_state` from DWARF information: `interval`, `last_holder`, `locked`, `switch_number`, and two pthread mutex/condition-variable pairs (`mutex`/`cond`, `switch_mutex`/`switch_cond`), defined in `Python/ceval_gil.c` (`take_gil` at line 338, `drop_gil` at line 274 of the Ubuntu build). After `sys.setswitchinterval(0.0005)` the field `interval` reads 500: the interval is stored in microseconds. In 3.12 this state hangs off the interpreter (`_PyRuntime._main_interpreter.ceval.gil`). `ceval_gil.c` is not among the retained source files, so the structure is reported as read from the binary's debug information, not from `sources/`.
+
+#### The experiment
+
+Question: do two CPU-bound Python threads run in parallel on a 4-CPU machine, and what does handing the GIL over cost? The script runs 20,000,000 iterations of `x += 1`, split over one or two threads. Isolated variables: thread count (1 → 2) and, with two threads, the switch interval (5 ms → 0.5 ms). Timing comes from an untraced run; futex calls between two `getppid()` markers come from a second run under `strace -f -e trace=futex,getppid`.
+
+| Variant | Wall s | CPU s / wall s | Voluntary context switches | Futex calls during the work |
+| --- | --- | --- | --- | --- |
+| 1 thread | 0.385 | 0.99 | 8 | 7 |
+| 2 threads, 5 ms | 0.537 | 0.97 | 262 | 105 |
+| 2 threads, 0.5 ms | 0.590 | 1.00 | 2,094 | 775 |
+
+Competing predictions: two threads halve the wall time, or they take turns. Result: wall time did not drop (in this run two threads took 39 % longer than one) and CPU time stayed equal to wall time, so at most one CPU executed bytecode at any moment even though four were available. With two threads the waiting thread sleeps in `FUTEX_WAIT_BITSET_PRIVATE` (a timed condition-variable wait of one interval); when the wait times out it sets the drop request, the holder releases the GIL at its next eval-breaker check and wakes the waiter (`FUTEX_WAKE_PRIVATE`). That sequence is upstream `take_gil`/`drop_gil` behaviour; it is **Unverified** line by line here because `ceval_gil.c` is not retained and the debug package ships no source, but the futex pattern and the counts below are measured. A tenfold shorter interval gave about seven times as many futex calls and eight times as many voluntary context switches. Wall time rose by 10 % in this single run, which these data do not separate from run-to-run variation. The one-thread run has almost no futex traffic because nobody waits for the GIL.
+
+Limits: one run per variant on a shared machine; read the ratios, not the seconds. Tracing changes timing, which is why futex counts and timings come from separate runs. This is the default GIL build; the free-threaded build of 3.13 and later removes this behaviour and is outside this module. Code that releases the GIL (blocking I/O, `time.sleep`, many C extensions) is not covered by this measurement.
+

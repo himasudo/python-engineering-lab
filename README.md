@@ -85,7 +85,7 @@ python -m pip install --no-index --find-links artifacts --find-links artifacts/r
 
 The original full-download native research wheels target Linuxx86-64/Python3.12; restore the optional wheelhouse for the offline optional-tool command above (see REPOSITORY_DISTRIBUTION.md). uv CLI is optional for reproducing the uv cases; its captured0.13.13 results are included even when the CLI is absent. No foreign native binary is executed by target-resolution experiments.
 
-Original lifecycle/native/marker probes remain in `experiments/`. [experiments/README.md](experiments/README.md) explains the original controlled observations; [experiments/DEEP_GUIDE.md](experiments/DEEP_GUIDE.md) maps the expanded collections. GDB/strace recipes are retained because GDB was unavailable and ptrace was blocked in this workspace.
+Original lifecycle/native/marker probes remain in `experiments/`. [experiments/README.md](experiments/README.md) explains the original controlled observations; [experiments/DEEP_GUIDE.md](experiments/DEEP_GUIDE.md) maps the expanded collections. GDB/strace recipes are retained because GDB was unavailable and ptrace was blocked in the original workspace. `experiments/native_trace.py` adds measured strace and GDB evidence for the release and debug CPython 3.12.3 builds (`evidence/native-trace.json`, execution sections A18–A22); [AUDIT_2026-12-11.md](AUDIT_2026-12-11.md) records the audit, the Memory Systems Lab overlap map and the gap register, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 ## Verify the application and retained evidence
 

@@ -1,0 +1,400 @@
+3590  futex(0x7fcfabc0572c, FUTEX_WAKE_PRIVATE, 2147483647) = 0
+3590  getppid()                         = 3587
+3590  futex(0x333845a0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0x333845a0, FUTEX_WAKE_PRIVATE, 1) = 1
+3590  <... futex resumed>)              = 0
+3590  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=945459445}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=946228045}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = 0
+3590  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1) = 1
+3590  futex(0x3340e9a0, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=947190081}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=948037365}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0x3340e9a0, FUTEX_WAKE_PRIVATE, 1) = 1
+3590  <... futex resumed>)              = 0
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=948456359}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 1
+3591  <... futex resumed>)              = 0
+3590  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=948456359}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2d8, FUTEX_WAKE_PRIVATE, 1) = 0
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1) = 1
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1) = 0
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=949006950}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3590  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=949062153}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  <... futex resumed>)              = 1
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = 0
+3590  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=949062153}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 1
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a2dc, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a2dc, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3590  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3591  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=949946597}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=949929303}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=950583901}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3590  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = 1
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=950583901}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 1
+3592  futex(0xb4a2d8, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3591  futex(0xb4a2d8, FUTEX_WAKE_PRIVATE, 1) = 1
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=950990382}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3590  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951222644}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951657536}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 1
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951222644}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951859234}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3590  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951918274}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = 1
+3591  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=951859234}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  <... futex resumed>)              = 0
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=952708971}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3590  <... futex resumed>)              = 0
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3590  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  <... futex resumed>)              = 0
+3590  <... futex resumed>)              = 1
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3590  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3590  <... futex resumed>)              = 0
+3592  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=952708971}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3590  futex(0x7fcfa4000b70, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3592  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=953519782}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=954279888}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=954505296}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2dc, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a2dc, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=955464964}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=956251025}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2d8, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a2d8, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=957141993}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=957884249}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 1
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = 0
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=958182151}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a2dc, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3591  futex(0xb4a2dc, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 1
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=959062372}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=959803912}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 1
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2d8, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a2d8, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  <... futex resumed>)              = 0
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1) = 1
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=961080193}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=961818991}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = 0
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3592  <... futex resumed>)              = 0
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=962624930}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=963410595}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1) = 1
+3592  futex(0xb4a2dc, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = 0
+3591  futex(0xb4a2dc, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 1
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=964535209}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=965437027}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2d8, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a2d8, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=966488576}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3592  <... futex resumed>)              = 0
+3592  futex(0xb4a284, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=967173035}, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  futex(0xb4a284, FUTEX_WAKE_PRIVATE, 1) = 1
+3592  <... futex resumed>)              = 0
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  <... futex resumed>)              = 0
+3592  <... futex resumed>)              = 0
+3591  futex(0xb4a280, FUTEX_WAIT_BITSET_PRIVATE, 0, {tv_sec=1137, tv_nsec=967444589}, FUTEX_BITSET_MATCH_ANY) = -1 ETIMEDOUT (Connection timed out)
+3592  futex(0xb4a280, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3591  futex(0xb4a288, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = 0
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2dc, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+3591  futex(0xb4a2dc, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAIT_PRIVATE, 2, NULL <unfinished ...>
+3591  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+3592  <... futex resumed>)              = -1 EAGAIN (Resource temporarily unavailable)
+3591  <... futex resumed>)              = 0
+3592  futex(0xb4a2e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>

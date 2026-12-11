@@ -1,0 +1,19 @@
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  openat(AT_FDCWD, "$WORK/import-tree-B", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.cpython-312-x86_64-linux-gnu.so", 0x7ffe12575420, 0) = -1 ENOENT (No such file or directory)
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.abi3.so", 0x7ffe12575420, 0) = -1 ENOENT (No such file or directory)
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.so", 0x7ffe12575420, 0) = -1 ENOENT (No such file or directory)
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.py", {st_mode=S_IFREG|0644, st_size=0, ...}, 0) = 0
+3555  openat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__pycache__/__init__.cpython-312.pyc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+3555  openat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__init__.py", O_RDONLY|O_CLOEXEC) = 3
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+3555  openat(AT_FDCWD, "$WORK/import-tree-B/labpkg", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/mod.py", {st_mode=S_IFREG|0644, st_size=10, ...}, 0) = 0
+3555  newfstatat(AT_FDCWD, "$WORK/import-tree-B/labpkg/mod.py", {st_mode=S_IFREG|0644, st_size=10, ...}, 0) = 0
+3555  openat(AT_FDCWD, "$WORK/import-tree-B/labpkg/__pycache__/mod.cpython-312.pyc", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+3555  openat(AT_FDCWD, "$WORK/import-tree-B/labpkg/mod.py", O_RDONLY|O_CLOEXEC) = 3

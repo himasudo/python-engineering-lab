@@ -21,7 +21,7 @@ python experiments/execution_deep.py --python .research/Python-3.12.3/python --c
 
 **Why:** Runtime objects, compiler output, frame state, references, allocator state and OS mappings have different owners/lifetimes. The deep module explains the structures/call paths behind each probe.
 
-**Limits:** This is a 64-bit debug build, not a claim about exact release-build allocator bytes. Page counters are aggregate observations. GDB/ptrace remains unavailable; fixed type-aware instrumentation does not claim an arbitrary native debugger trace. Concrete explanatory counters correspond to the retained run and vary on rerun.
+**Limits:** This is a 64-bit debug build, not a claim about exact release-build allocator bytes. Page counters are aggregate observations. GDB/ptrace was unavailable when this collection was captured; a later release/debug collection with GDB is described under Native trace collection below. Concrete explanatory counters correspond to the retained run and vary on rerun.
 
 ## Import and venv machinery
 
@@ -140,6 +140,16 @@ python experiments/native_tags.py
 
 **Limits:** Foreign-target candidate checking is not foreign native execution. No binary is renamed to fake compatibility. The native source/build command remains inspectable and reproducible on a compatible system.
 
+## Native trace collection (`native_trace.py` → `evidence/native-trace.json`)
+
+**Interpreters:** Ubuntu `python3.12` 3.12.3-1ubuntu0.18 (release, stripped, non-PIE) and `python3.12d` from `python3.12-dbg` of the same source package (`Py_DEBUG`, `-Og`, DWARF). Captured 11 December 2026 with strace 6.8 and GDB 15.1 (ASSISTANT_RUN).
+
+**Controlled variables:** one per record: `-X frozen_modules=off`, `-S`, `--check-hash-based-pycs never`, cold/warm/touched/`-B` import, bytecode call versus C callback, `PYTHONMALLOC=malloc`, debug allocator hooks, thread count and switch interval.
+
+**Observe:** 28 records: identity and ELF headers, ld.so library order, startup system calls, pyc header flags, import file-system calls, `strace -k` evaluator stacks, the stack of the first arena `mmap`, allocator phases with object addresses classified against `/proc/self/maps`, GDB `bt`/`py-bt` with interpreter-frame fields, GDB reads of `struct pool_header` and of the GIL state, and futex counts for one versus two CPU-bound threads.
+
+**Limits:** Release static functions are unnamed; GDB reads use the debug build; strace timing is not recorded; arena counts vary by one between runs.
+
 ## System-level recipes and independent practice
 
-The original [README](README.md) retains GDB and strace recipes with prerequisites, exact question, observations and limits. They remain unmeasured here because of tool/policy constraints. Use source/walk/probe evidence to explain one mechanism, change one input, predict its effect, then defend the observation independently in the ChatGPT Project. No assistant-written companion result constitutes learner assignment acceptance.
+The original [README](README.md) retains GDB and strace recipes with prerequisites, exact question, observations and limits. Those exact recipes remain unmeasured; the native trace collection below measures related fixed experiments. Use source/walk/probe evidence to explain one mechanism, change one input, predict its effect, then defend the observation independently in the ChatGPT Project. No assistant-written companion result constitutes learner assignment acceptance.

@@ -43,7 +43,7 @@ assert not (root/'.research').exists()
 manifest=json.loads((root/'MANIFEST_SHA256.json').read_text())
 for name,digest in manifest.items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest
 docs=server.depth_documents();walks=server.source_walks()
-assert len(docs)==5 and sum(len(d['sections']) for d in docs)==74
+assert len(docs)==5 and sum(len(d['sections']) for d in docs)==79
 assert len(walks)==28 and sum(len(w['steps']) for w in walks)==153
 http=server.ThreadingHTTPServer(('127.0.0.1',0),server.Handler)
 t=threading.Thread(target=http.serve_forever,daemon=True);t.start()
@@ -55,7 +55,7 @@ finally:http.shutdown();http.server_close();t.join()
 result=build_case('metadata-static')
 assert result['status']=='captured',result
 assert all(c['exit_code']==0 for c in result['commands']),result
-print(json.dumps({'manifest_files':len(manifest),'modules':len(docs),'sections':74,'walks':len(walks),'walk_steps':153,'http_routes':routes,'fresh_build':result}))
+print(json.dumps({'manifest_files':len(manifest),'modules':len(docs),'sections':79,'walks':len(walks),'walk_steps':153,'http_routes':routes,'fresh_build':result}))
 '''
 
 

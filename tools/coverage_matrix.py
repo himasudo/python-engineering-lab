@@ -15,7 +15,7 @@ if len(sys.argv)>1:
 groups=json.loads(config.read_text())
 modules={'A':'execution','B':'imports','C':'imports','D':'packaging','E':'packaging','F':'packaging','G':'dependencies','H':'integration'}
 files={'execution':'deep_execution.md','imports':'deep_imports_env.md','packaging':'deep_packaging.md','dependencies':'deep_dependencies.md','integration':'deep_integration.md'}
-evidence={'A':['execution-deep.json','cpython-build.json','native.json'],'B':['imports-deep.json'],'C':['imports-deep.json','execution-deep.json'],'D':['workbench/metadata-static.json','build-frontend.json','index-cache.json'],'E':['workbench/verification.json','packaging-matrix.json'],'F':['workbench/verification.json','build-frontend.json'],'G':['dependencies-deep.json','index-cache.json'],'H':['workbench/verification.json','lifecycle.json']}
+evidence={'A':['execution-deep.json','cpython-build.json','native.json','native-trace.json'],'B':['imports-deep.json'],'C':['imports-deep.json','execution-deep.json'],'D':['workbench/metadata-static.json','build-frontend.json','index-cache.json'],'E':['workbench/verification.json','packaging-matrix.json'],'F':['workbench/verification.json','build-frontend.json'],'G':['dependencies-deep.json','index-cache.json'],'H':['workbench/verification.json','lifecycle.json']}
 rows=[]
 for group in groups:
  for index,topic in enumerate(group['topics']):
@@ -26,7 +26,7 @@ for group in groups:
   if 'PyPI' in topic:boundary='Service/interface explained; real pip requests measured against a private Simple index, not public PyPI availability.'
   rows.append({'id':group['part']+f'{index+1:02d}','part':group['part'],'topic':topic,'material':'content/'+files[modules[group['part']]],'reader_route':'#depth/'+modules[group['part']],'evidence':['evidence/'+p for p in evidence[group['part']]],'boundary':boundary})
 (ROOT/'content/coverage_matrix.json').write_text(json.dumps({'schema':'python-engineering-topic-coverage-v2','meaning':'A traceability index, not a claim that each topic has exhaustive dynamic instrumentation.','topics':rows},indent=2))
-lines=['# Requirement-to-evidence matrix','', '11 December 2026. Technical bullets from Parts A–G and integration requirements from Part H are indexed below. Evidence is attributed at the suite/case level; this does not imply every variant of every topic was executed.','', '| ID | Requested topic | Explanatory material | Evidence | Boundary |','| --- | --- | --- | --- | --- |']
+lines=['# Requirement-to-evidence matrix','', '11 December 2026. Technical bullets from Parts A–H and the integration requirements are indexed below. Evidence is attributed at the suite/case level; this does not imply every variant of every topic was executed.','', '| ID | Requested topic | Explanatory material | Evidence | Boundary |','| --- | --- | --- | --- | --- |']
 for r in rows:
  topic=r['topic'].replace('|','\\|');lines.append('| '+r['id']+' | '+topic+' | ['+r['material']+']('+r['material']+') | '+', '.join('['+Path(p).name+']('+p+')' for p in r['evidence'])+' | '+r['boundary']+' |')
 (ROOT/'REQUIREMENT_MATRIX.md').write_text('\n'.join(lines)+'\n');print('Indexed',len(rows),'technical requirement bullets.')

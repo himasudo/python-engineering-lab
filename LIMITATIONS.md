@@ -36,7 +36,11 @@ Native research-tool wheels target the captured Linuxx86-64/Python3.12 environme
 
 ## Native instrumentation
 
-GCC, readelf, objdump, a safe type-aware CPython layout extension and a numeric-protocol extension were executed. The workspace still denies ptrace, and GDB is absent. GDB/strace recipes are supplied without claimed output. No security protection was weakened. Physical page tables, TLB events, precise instruction-cycle costs, every allocator block and a release/debug comparison matrix were not measured.
+GCC, readelf, objdump, a safe type-aware CPython layout extension and a numeric-protocol extension were executed. The workspace that produced that evidence denied ptrace and had no GDB; no security protection was weakened.
+
+A later workspace (11 December 2026, ASSISTANT_RUN) permitted ptrace for an ordinary child and had strace 6.8 and GDB 15.1. `evidence/native-trace.json` records startup, import, allocator, GIL futex and `strace -k` traces of Ubuntu's release `python3.12` 3.12.3 (1ubuntu0.18), and GDB sessions on `python3.12d` from `python3.12-dbg` of the same source package. Limits of that evidence: no release-build debug symbols were available (debuginfod and the dbgsym archive were unreachable), so the release binary is only named through its 1,765 exported symbols and static functions appear under the nearest exported name; GDB structure reads use the `-Og` `Py_DEBUG` build, whose inlining and allocator hooks differ from release; strace adds a stop per call, so no durations are recorded; arena counts vary by one between runs; the Ubuntu build carries distribution patches over the upstream v3.12.3 files retained in `sources/`. Those traces were captured in the build workspace (ASSISTANT_RUN), not reproduced on the learner's machine (USER_EVIDENCE would be a rerun of `experiments/native_trace.py` there).
+
+Still not measured: physical page tables, TLB events, precise instruction-cycle costs and every allocator block. The release/debug allocator comparison now covers one object size per allocator tier (A21), not a full matrix.
 
 Page-fault/resource counters are aggregate process observations. Allocation can touch/zero pages before an explicit later touch loop. tracemalloc, shallow getsizeof, virtual mappings and RSS measure different quantities. Native addresses and counters vary across runs; concrete values in explanatory interpretation correspond to the retained run.
 

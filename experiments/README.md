@@ -169,7 +169,7 @@ continue
 
 **Controls:** Matching source tag, executable, flags and helper version; fixed tiny script.
 
-**Limits:** GDB is absent here and ptrace is restricted. No GDB output is claimed. A native evaluator breakpoint is not a clean one-to-one breakpoint for every Python function call.
+**Limits:** GDB was absent and ptrace restricted in the workspace that wrote this recipe, so no output is claimed for this exact recipe. A later workspace ran a related fixed experiment with Ubuntu's `python3.12d` (`experiments/native_trace.py`, records `gdb-eval-frames-*` and `gdb-pool-header-*` in `evidence/native-trace.json`). A native evaluator breakpoint is not a clean one-to-one breakpoint for every Python function call: in 3.12 one evaluator invocation can run several Python frames.
 
 ## 10. Real system-call trace (local recipe after workspace denial)
 
@@ -187,7 +187,22 @@ strace -f -e trace=process,openat,mmap python -c 'import json; print(json.dumps(
 
 **Controls:** Fixed tiny command; compare with and without one import in fresh processes.
 
-**Limits:** The included attempt failed with Operation not permitted. Do not weaken system tracing protections just to obtain this evidence. A successful local trace remains a measurement of that interpreter/build and filesystem cache state.
+**Limits:** The included attempt failed with Operation not permitted. Do not weaken system tracing protections just to obtain this evidence. A later workspace permitted tracing; `experiments/native_trace.py` records startup, import and allocator traces in `evidence/native-trace.json`. A successful local trace remains a measurement of that interpreter/build and filesystem cache state.
+
+## 11. Native trace collection (measured, ASSISTANT_RUN)
+
+**Question:** Which system calls, native frames and allocator structures correspond to Python startup, import, calls and object allocation in the distribution's release CPython 3.12.3?
+
+```bash
+sudo apt install strace gdb python3.12-dbg   # on the learner's own machine, only if wanted
+python3 experiments/native_trace.py --out /tmp/native-trace.json
+```
+
+**Prerequisites:** Linux x86-64, strace, readelf/nm, GDB and Ubuntu/Debian `python3.12-dbg` for the GDB records; missing tools are recorded as skipped. The script never edits the system interpreter; every command runs from a temporary directory with only `PATH`, `LANG` and a temporary `HOME`.
+
+**Observe:** see sections A18–A22 of `content/deep_execution.md`; each record holds question, changed variable, command, competing predictions, raw trace file and limits.
+
+**Limits:** Values are for one interpreter build, kernel and filesystem. Arena counts vary by one between runs. Release-build static functions are not named.
 
 ## 11. Deliberately break packaging (12 variants)
 
