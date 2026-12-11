@@ -166,7 +166,7 @@ def analyze_toml(text,tree='src-layout',build_wheel=False):
     warnings=[];errors=[]
     build=data.get('build-system');project=data.get('project',{})
     if not isinstance(project,dict):raise ValueError('project must be a table')
-    if build is None:warnings.append('No build-system: tool-only files are valid. Frontend fallback is not simulated.')
+    if build is None:warnings.append('No build-system: tool-only files are valid. pip would fall back to setuptools.build_meta:__legacy__; this inspector does not simulate that fallback, so setuptools discovery is skipped.')
     elif not isinstance(build,dict):errors.append('build-system must be a table')
     else:
         req=build.get('requires')
